@@ -1,0 +1,1357 @@
+{
+ "schema": 1,
+ "game": "slicer",
+ "level_count": 50,
+ "levels": [
+  {
+   "level": 1,
+   "tier": "Tutorial",
+   "objective": "Tutorial: 30 seconds, 1 crystal per wave, score 50+",
+   "params": {
+    "round_seconds": 30.0,
+    "spawn_gap": 1.6,
+    "launch_speed": 700,
+    "gravity": 800,
+    "crystal_size": 104,
+    "per_wave": 1,
+    "bomb_chance": 0.0,
+    "gold_chance": 0.04,
+    "bomb_penalty": 0
+   },
+   "goal_score": 50,
+   "stars": {
+    "two_score": 50,
+    "three_score": 85
+   },
+   "rewards": {
+    "first_clear_coins": 17
+   },
+   "unlock": {
+    "requires_level": 0
+   }
+  },
+  {
+   "level": 2,
+   "tier": "Tutorial",
+   "objective": "Tutorial: 29.8 seconds, 1 crystal per wave, score 50+",
+   "params": {
+    "round_seconds": 29.8,
+    "spawn_gap": 1.58,
+    "launch_speed": 703,
+    "gravity": 804,
+    "crystal_size": 103,
+    "per_wave": 1,
+    "bomb_chance": 0.0,
+    "gold_chance": 0.042,
+    "bomb_penalty": 0
+   },
+   "goal_score": 50,
+   "stars": {
+    "two_score": 50,
+    "three_score": 85
+   },
+   "rewards": {
+    "first_clear_coins": 19
+   },
+   "unlock": {
+    "requires_level": 1
+   }
+  },
+  {
+   "level": 3,
+   "tier": "Tutorial",
+   "objective": "Tutorial: 29.7 seconds, 1 crystal per wave, score 50+",
+   "params": {
+    "round_seconds": 29.7,
+    "spawn_gap": 1.56,
+    "launch_speed": 707,
+    "gravity": 808,
+    "crystal_size": 102,
+    "per_wave": 1,
+    "bomb_chance": 0.0,
+    "gold_chance": 0.043,
+    "bomb_penalty": 0
+   },
+   "goal_score": 50,
+   "stars": {
+    "two_score": 50,
+    "three_score": 90
+   },
+   "rewards": {
+    "first_clear_coins": 21
+   },
+   "unlock": {
+    "requires_level": 2
+   }
+  },
+  {
+   "level": 4,
+   "tier": "Tutorial",
+   "objective": "Tutorial: 29.5 seconds, 1 crystal per wave, score 50+",
+   "params": {
+    "round_seconds": 29.5,
+    "spawn_gap": 1.54,
+    "launch_speed": 710,
+    "gravity": 812,
+    "crystal_size": 102,
+    "per_wave": 1,
+    "bomb_chance": 0.0,
+    "gold_chance": 0.045,
+    "bomb_penalty": 0
+   },
+   "goal_score": 50,
+   "stars": {
+    "two_score": 50,
+    "three_score": 90
+   },
+   "rewards": {
+    "first_clear_coins": 23
+   },
+   "unlock": {
+    "requires_level": 3
+   }
+  },
+  {
+   "level": 5,
+   "tier": "Tutorial",
+   "objective": "Tutorial: 29.3 seconds, 1 crystal per wave, score 55+",
+   "params": {
+    "round_seconds": 29.3,
+    "spawn_gap": 1.53,
+    "launch_speed": 713,
+    "gravity": 816,
+    "crystal_size": 101,
+    "per_wave": 1,
+    "bomb_chance": 0.0,
+    "gold_chance": 0.047,
+    "bomb_penalty": 0
+   },
+   "goal_score": 55,
+   "stars": {
+    "two_score": 55,
+    "three_score": 90
+   },
+   "rewards": {
+    "first_clear_coins": 25
+   },
+   "unlock": {
+    "requires_level": 4
+   }
+  },
+  {
+   "level": 6,
+   "tier": "Easy",
+   "objective": "Easy: 29.2 seconds, 2 crystals per wave, score 105+",
+   "params": {
+    "round_seconds": 29.2,
+    "spawn_gap": 1.51,
+    "launch_speed": 716,
+    "gravity": 820,
+    "crystal_size": 100,
+    "per_wave": 2,
+    "bomb_chance": 0.0,
+    "gold_chance": 0.048,
+    "bomb_penalty": 0
+   },
+   "goal_score": 105,
+   "stars": {
+    "two_score": 105,
+    "three_score": 180
+   },
+   "rewards": {
+    "first_clear_coins": 27
+   },
+   "unlock": {
+    "requires_level": 5
+   }
+  },
+  {
+   "level": 7,
+   "tier": "Easy",
+   "objective": "Easy: 29 seconds, 2 crystals per wave, score 110+",
+   "params": {
+    "round_seconds": 29.0,
+    "spawn_gap": 1.49,
+    "launch_speed": 720,
+    "gravity": 824,
+    "crystal_size": 99,
+    "per_wave": 2,
+    "bomb_chance": 0.0,
+    "gold_chance": 0.05,
+    "bomb_penalty": 0
+   },
+   "goal_score": 110,
+   "stars": {
+    "two_score": 110,
+    "three_score": 180
+   },
+   "rewards": {
+    "first_clear_coins": 29
+   },
+   "unlock": {
+    "requires_level": 6
+   }
+  },
+  {
+   "level": 8,
+   "tier": "Easy",
+   "objective": "Easy: 28.9 seconds, 2 crystals per wave, score 110+, avoid the bombs",
+   "params": {
+    "round_seconds": 28.9,
+    "spawn_gap": 1.47,
+    "launch_speed": 723,
+    "gravity": 829,
+    "crystal_size": 99,
+    "per_wave": 2,
+    "bomb_chance": 0.08,
+    "gold_chance": 0.051,
+    "bomb_penalty": 20
+   },
+   "goal_score": 110,
+   "stars": {
+    "two_score": 110,
+    "three_score": 180
+   },
+   "rewards": {
+    "first_clear_coins": 31
+   },
+   "unlock": {
+    "requires_level": 7
+   }
+  },
+  {
+   "level": 9,
+   "tier": "Easy",
+   "objective": "Easy: 28.7 seconds, 2 crystals per wave, score 120+, avoid the bombs",
+   "params": {
+    "round_seconds": 28.7,
+    "spawn_gap": 1.45,
+    "launch_speed": 726,
+    "gravity": 833,
+    "crystal_size": 98,
+    "per_wave": 2,
+    "bomb_chance": 0.085,
+    "gold_chance": 0.053,
+    "bomb_penalty": 20
+   },
+   "goal_score": 120,
+   "stars": {
+    "two_score": 120,
+    "three_score": 195
+   },
+   "rewards": {
+    "first_clear_coins": 33
+   },
+   "unlock": {
+    "requires_level": 8
+   }
+  },
+  {
+   "level": 10,
+   "tier": "Easy",
+   "objective": "Easy: 28.5 seconds, 2 crystals per wave, score 120+, avoid the bombs",
+   "params": {
+    "round_seconds": 28.5,
+    "spawn_gap": 1.43,
+    "launch_speed": 729,
+    "gravity": 837,
+    "crystal_size": 97,
+    "per_wave": 2,
+    "bomb_chance": 0.09,
+    "gold_chance": 0.055,
+    "bomb_penalty": 20
+   },
+   "goal_score": 120,
+   "stars": {
+    "two_score": 120,
+    "three_score": 195
+   },
+   "rewards": {
+    "first_clear_coins": 85
+   },
+   "unlock": {
+    "requires_level": 9
+   }
+  },
+  {
+   "level": 11,
+   "tier": "Normal",
+   "objective": "Normal: 28.4 seconds, 2 crystals per wave, score 120+, avoid the bombs",
+   "params": {
+    "round_seconds": 28.4,
+    "spawn_gap": 1.42,
+    "launch_speed": 733,
+    "gravity": 841,
+    "crystal_size": 96,
+    "per_wave": 2,
+    "bomb_chance": 0.096,
+    "gold_chance": 0.056,
+    "bomb_penalty": 20
+   },
+   "goal_score": 120,
+   "stars": {
+    "two_score": 120,
+    "three_score": 195
+   },
+   "rewards": {
+    "first_clear_coins": 37
+   },
+   "unlock": {
+    "requires_level": 10
+   }
+  },
+  {
+   "level": 12,
+   "tier": "Normal",
+   "objective": "Normal: 28.2 seconds, 2 crystals per wave, score 120+, avoid the bombs",
+   "params": {
+    "round_seconds": 28.2,
+    "spawn_gap": 1.4,
+    "launch_speed": 736,
+    "gravity": 845,
+    "crystal_size": 95,
+    "per_wave": 2,
+    "bomb_chance": 0.101,
+    "gold_chance": 0.058,
+    "bomb_penalty": 20
+   },
+   "goal_score": 120,
+   "stars": {
+    "two_score": 120,
+    "three_score": 200
+   },
+   "rewards": {
+    "first_clear_coins": 39
+   },
+   "unlock": {
+    "requires_level": 11
+   }
+  },
+  {
+   "level": 13,
+   "tier": "Normal",
+   "objective": "Normal: 28 seconds, 2 crystals per wave, score 125+, avoid the bombs",
+   "params": {
+    "round_seconds": 28.0,
+    "spawn_gap": 1.38,
+    "launch_speed": 739,
+    "gravity": 849,
+    "crystal_size": 95,
+    "per_wave": 2,
+    "bomb_chance": 0.106,
+    "gold_chance": 0.06,
+    "bomb_penalty": 20
+   },
+   "goal_score": 125,
+   "stars": {
+    "two_score": 125,
+    "three_score": 200
+   },
+   "rewards": {
+    "first_clear_coins": 41
+   },
+   "unlock": {
+    "requires_level": 12
+   }
+  },
+  {
+   "level": 14,
+   "tier": "Normal",
+   "objective": "Normal: 27.9 seconds, 2 crystals per wave, score 125+, avoid the bombs",
+   "params": {
+    "round_seconds": 27.9,
+    "spawn_gap": 1.36,
+    "launch_speed": 742,
+    "gravity": 853,
+    "crystal_size": 94,
+    "per_wave": 2,
+    "bomb_chance": 0.111,
+    "gold_chance": 0.061,
+    "bomb_penalty": 20
+   },
+   "goal_score": 125,
+   "stars": {
+    "two_score": 125,
+    "three_score": 200
+   },
+   "rewards": {
+    "first_clear_coins": 43
+   },
+   "unlock": {
+    "requires_level": 13
+   }
+  },
+  {
+   "level": 15,
+   "tier": "Normal",
+   "objective": "Normal: 27.7 seconds, 2 crystals per wave, score 125+, avoid the bombs",
+   "params": {
+    "round_seconds": 27.7,
+    "spawn_gap": 1.34,
+    "launch_speed": 746,
+    "gravity": 857,
+    "crystal_size": 93,
+    "per_wave": 2,
+    "bomb_chance": 0.117,
+    "gold_chance": 0.063,
+    "bomb_penalty": 20
+   },
+   "goal_score": 125,
+   "stars": {
+    "two_score": 125,
+    "three_score": 200
+   },
+   "rewards": {
+    "first_clear_coins": 45
+   },
+   "unlock": {
+    "requires_level": 14
+   }
+  },
+  {
+   "level": 16,
+   "tier": "Normal",
+   "objective": "Normal: 27.6 seconds, 3 crystals per wave, score 200+, avoid the bombs",
+   "params": {
+    "round_seconds": 27.6,
+    "spawn_gap": 1.32,
+    "launch_speed": 749,
+    "gravity": 861,
+    "crystal_size": 92,
+    "per_wave": 3,
+    "bomb_chance": 0.122,
+    "gold_chance": 0.064,
+    "bomb_penalty": 20
+   },
+   "goal_score": 200,
+   "stars": {
+    "two_score": 200,
+    "three_score": 320
+   },
+   "rewards": {
+    "first_clear_coins": 47
+   },
+   "unlock": {
+    "requires_level": 15
+   }
+  },
+  {
+   "level": 17,
+   "tier": "Normal",
+   "objective": "Normal: 27.4 seconds, 3 crystals per wave, score 205+, avoid the bombs",
+   "params": {
+    "round_seconds": 27.4,
+    "spawn_gap": 1.31,
+    "launch_speed": 752,
+    "gravity": 865,
+    "crystal_size": 92,
+    "per_wave": 3,
+    "bomb_chance": 0.127,
+    "gold_chance": 0.066,
+    "bomb_penalty": 20
+   },
+   "goal_score": 205,
+   "stars": {
+    "two_score": 205,
+    "three_score": 325
+   },
+   "rewards": {
+    "first_clear_coins": 49
+   },
+   "unlock": {
+    "requires_level": 16
+   }
+  },
+  {
+   "level": 18,
+   "tier": "Normal",
+   "objective": "Normal: 27.2 seconds, 3 crystals per wave, score 205+, avoid the bombs",
+   "params": {
+    "round_seconds": 27.2,
+    "spawn_gap": 1.29,
+    "launch_speed": 756,
+    "gravity": 869,
+    "crystal_size": 91,
+    "per_wave": 3,
+    "bomb_chance": 0.132,
+    "gold_chance": 0.068,
+    "bomb_penalty": 20
+   },
+   "goal_score": 205,
+   "stars": {
+    "two_score": 205,
+    "three_score": 325
+   },
+   "rewards": {
+    "first_clear_coins": 51
+   },
+   "unlock": {
+    "requires_level": 17
+   }
+  },
+  {
+   "level": 19,
+   "tier": "Normal",
+   "objective": "Normal: 27.1 seconds, 3 crystals per wave, score 210+, avoid the bombs",
+   "params": {
+    "round_seconds": 27.1,
+    "spawn_gap": 1.27,
+    "launch_speed": 759,
+    "gravity": 873,
+    "crystal_size": 90,
+    "per_wave": 3,
+    "bomb_chance": 0.138,
+    "gold_chance": 0.069,
+    "bomb_penalty": 20
+   },
+   "goal_score": 210,
+   "stars": {
+    "two_score": 210,
+    "three_score": 330
+   },
+   "rewards": {
+    "first_clear_coins": 53
+   },
+   "unlock": {
+    "requires_level": 18
+   }
+  },
+  {
+   "level": 20,
+   "tier": "Normal",
+   "objective": "Normal: 26.9 seconds, 3 crystals per wave, score 210+, avoid the bombs",
+   "params": {
+    "round_seconds": 26.9,
+    "spawn_gap": 1.25,
+    "launch_speed": 762,
+    "gravity": 878,
+    "crystal_size": 89,
+    "per_wave": 3,
+    "bomb_chance": 0.143,
+    "gold_chance": 0.071,
+    "bomb_penalty": 20
+   },
+   "goal_score": 210,
+   "stars": {
+    "two_score": 210,
+    "three_score": 330
+   },
+   "rewards": {
+    "first_clear_coins": 105
+   },
+   "unlock": {
+    "requires_level": 19
+   }
+  },
+  {
+   "level": 21,
+   "tier": "Challenging",
+   "objective": "Challenging: 26.7 seconds, 3 crystals per wave, score 210+, avoid the bombs",
+   "params": {
+    "round_seconds": 26.7,
+    "spawn_gap": 1.23,
+    "launch_speed": 765,
+    "gravity": 882,
+    "crystal_size": 88,
+    "per_wave": 3,
+    "bomb_chance": 0.148,
+    "gold_chance": 0.073,
+    "bomb_penalty": 20
+   },
+   "goal_score": 210,
+   "stars": {
+    "two_score": 210,
+    "three_score": 330
+   },
+   "rewards": {
+    "first_clear_coins": 57
+   },
+   "unlock": {
+    "requires_level": 20
+   }
+  },
+  {
+   "level": 22,
+   "tier": "Challenging",
+   "objective": "Challenging: 26.6 seconds, 3 crystals per wave, score 225+, avoid the bombs",
+   "params": {
+    "round_seconds": 26.6,
+    "spawn_gap": 1.21,
+    "launch_speed": 769,
+    "gravity": 886,
+    "crystal_size": 88,
+    "per_wave": 3,
+    "bomb_chance": 0.153,
+    "gold_chance": 0.074,
+    "bomb_penalty": 20
+   },
+   "goal_score": 225,
+   "stars": {
+    "two_score": 225,
+    "three_score": 350
+   },
+   "rewards": {
+    "first_clear_coins": 59
+   },
+   "unlock": {
+    "requires_level": 21
+   }
+  },
+  {
+   "level": 23,
+   "tier": "Challenging",
+   "objective": "Challenging: 26.4 seconds, 3 crystals per wave, score 225+, avoid the bombs",
+   "params": {
+    "round_seconds": 26.4,
+    "spawn_gap": 1.2,
+    "launch_speed": 772,
+    "gravity": 890,
+    "crystal_size": 87,
+    "per_wave": 3,
+    "bomb_chance": 0.159,
+    "gold_chance": 0.076,
+    "bomb_penalty": 20
+   },
+   "goal_score": 225,
+   "stars": {
+    "two_score": 225,
+    "three_score": 355
+   },
+   "rewards": {
+    "first_clear_coins": 61
+   },
+   "unlock": {
+    "requires_level": 22
+   }
+  },
+  {
+   "level": 24,
+   "tier": "Challenging",
+   "objective": "Challenging: 26.2 seconds, 3 crystals per wave, score 230+, avoid the bombs",
+   "params": {
+    "round_seconds": 26.2,
+    "spawn_gap": 1.18,
+    "launch_speed": 775,
+    "gravity": 894,
+    "crystal_size": 86,
+    "per_wave": 3,
+    "bomb_chance": 0.164,
+    "gold_chance": 0.078,
+    "bomb_penalty": 20
+   },
+   "goal_score": 230,
+   "stars": {
+    "two_score": 230,
+    "three_score": 355
+   },
+   "rewards": {
+    "first_clear_coins": 63
+   },
+   "unlock": {
+    "requires_level": 23
+   }
+  },
+  {
+   "level": 25,
+   "tier": "Challenging",
+   "objective": "Challenging: 26.1 seconds, 3 crystals per wave, score 230+, avoid the bombs",
+   "params": {
+    "round_seconds": 26.1,
+    "spawn_gap": 1.16,
+    "launch_speed": 778,
+    "gravity": 898,
+    "crystal_size": 85,
+    "per_wave": 3,
+    "bomb_chance": 0.169,
+    "gold_chance": 0.079,
+    "bomb_penalty": 20
+   },
+   "goal_score": 230,
+   "stars": {
+    "two_score": 230,
+    "three_score": 360
+   },
+   "rewards": {
+    "first_clear_coins": 65
+   },
+   "unlock": {
+    "requires_level": 24
+   }
+  },
+  {
+   "level": 26,
+   "tier": "Challenging",
+   "objective": "Challenging: 25.9 seconds, 3 crystals per wave, score 235+, avoid the bombs",
+   "params": {
+    "round_seconds": 25.9,
+    "spawn_gap": 1.14,
+    "launch_speed": 782,
+    "gravity": 902,
+    "crystal_size": 85,
+    "per_wave": 3,
+    "bomb_chance": 0.174,
+    "gold_chance": 0.081,
+    "bomb_penalty": 20
+   },
+   "goal_score": 235,
+   "stars": {
+    "two_score": 235,
+    "three_score": 360
+   },
+   "rewards": {
+    "first_clear_coins": 67
+   },
+   "unlock": {
+    "requires_level": 25
+   }
+  },
+  {
+   "level": 27,
+   "tier": "Challenging",
+   "objective": "Challenging: 25.8 seconds, 3 crystals per wave, score 250+, avoid the bombs",
+   "params": {
+    "round_seconds": 25.8,
+    "spawn_gap": 1.12,
+    "launch_speed": 785,
+    "gravity": 906,
+    "crystal_size": 84,
+    "per_wave": 3,
+    "bomb_chance": 0.18,
+    "gold_chance": 0.082,
+    "bomb_penalty": 20
+   },
+   "goal_score": 250,
+   "stars": {
+    "two_score": 250,
+    "three_score": 380
+   },
+   "rewards": {
+    "first_clear_coins": 69
+   },
+   "unlock": {
+    "requires_level": 26
+   }
+  },
+  {
+   "level": 28,
+   "tier": "Challenging",
+   "objective": "Challenging: 25.6 seconds, 3 crystals per wave, score 250+, avoid the bombs",
+   "params": {
+    "round_seconds": 25.6,
+    "spawn_gap": 1.1,
+    "launch_speed": 788,
+    "gravity": 910,
+    "crystal_size": 83,
+    "per_wave": 3,
+    "bomb_chance": 0.185,
+    "gold_chance": 0.084,
+    "bomb_penalty": 20
+   },
+   "goal_score": 250,
+   "stars": {
+    "two_score": 250,
+    "three_score": 380
+   },
+   "rewards": {
+    "first_clear_coins": 71
+   },
+   "unlock": {
+    "requires_level": 27
+   }
+  },
+  {
+   "level": 29,
+   "tier": "Challenging",
+   "objective": "Challenging: 25.4 seconds, 3 crystals per wave, score 255+, avoid the bombs",
+   "params": {
+    "round_seconds": 25.4,
+    "spawn_gap": 1.09,
+    "launch_speed": 791,
+    "gravity": 914,
+    "crystal_size": 82,
+    "per_wave": 3,
+    "bomb_chance": 0.19,
+    "gold_chance": 0.086,
+    "bomb_penalty": 20
+   },
+   "goal_score": 255,
+   "stars": {
+    "two_score": 255,
+    "three_score": 385
+   },
+   "rewards": {
+    "first_clear_coins": 73
+   },
+   "unlock": {
+    "requires_level": 28
+   }
+  },
+  {
+   "level": 30,
+   "tier": "Challenging",
+   "objective": "Challenging: 25.3 seconds, 3 crystals per wave, score 255+, avoid the bombs",
+   "params": {
+    "round_seconds": 25.3,
+    "spawn_gap": 1.07,
+    "launch_speed": 795,
+    "gravity": 918,
+    "crystal_size": 82,
+    "per_wave": 3,
+    "bomb_chance": 0.195,
+    "gold_chance": 0.087,
+    "bomb_penalty": 20
+   },
+   "goal_score": 255,
+   "stars": {
+    "two_score": 255,
+    "three_score": 385
+   },
+   "rewards": {
+    "first_clear_coins": 125
+   },
+   "unlock": {
+    "requires_level": 29
+   }
+  },
+  {
+   "level": 31,
+   "tier": "Hard",
+   "objective": "Hard: 25.1 seconds, 4 crystals per wave, score 345+, avoid the bombs",
+   "params": {
+    "round_seconds": 25.1,
+    "spawn_gap": 1.05,
+    "launch_speed": 798,
+    "gravity": 922,
+    "crystal_size": 81,
+    "per_wave": 4,
+    "bomb_chance": 0.2,
+    "gold_chance": 0.089,
+    "bomb_penalty": 20
+   },
+   "goal_score": 345,
+   "stars": {
+    "two_score": 345,
+    "three_score": 520
+   },
+   "rewards": {
+    "first_clear_coins": 77
+   },
+   "unlock": {
+    "requires_level": 30
+   }
+  },
+  {
+   "level": 32,
+   "tier": "Hard",
+   "objective": "Hard: 24.9 seconds, 4 crystals per wave, score 360+, avoid the bombs",
+   "params": {
+    "round_seconds": 24.9,
+    "spawn_gap": 1.03,
+    "launch_speed": 801,
+    "gravity": 927,
+    "crystal_size": 80,
+    "per_wave": 4,
+    "bomb_chance": 0.206,
+    "gold_chance": 0.091,
+    "bomb_penalty": 20
+   },
+   "goal_score": 360,
+   "stars": {
+    "two_score": 360,
+    "three_score": 545
+   },
+   "rewards": {
+    "first_clear_coins": 79
+   },
+   "unlock": {
+    "requires_level": 31
+   }
+  },
+  {
+   "level": 33,
+   "tier": "Hard",
+   "objective": "Hard: 24.8 seconds, 4 crystals per wave, score 365+, avoid the bombs",
+   "params": {
+    "round_seconds": 24.8,
+    "spawn_gap": 1.01,
+    "launch_speed": 804,
+    "gravity": 931,
+    "crystal_size": 79,
+    "per_wave": 4,
+    "bomb_chance": 0.211,
+    "gold_chance": 0.092,
+    "bomb_penalty": 20
+   },
+   "goal_score": 365,
+   "stars": {
+    "two_score": 365,
+    "three_score": 550
+   },
+   "rewards": {
+    "first_clear_coins": 81
+   },
+   "unlock": {
+    "requires_level": 32
+   }
+  },
+  {
+   "level": 34,
+   "tier": "Hard",
+   "objective": "Hard: 24.6 seconds, 4 crystals per wave, score 370+, avoid the bombs",
+   "params": {
+    "round_seconds": 24.6,
+    "spawn_gap": 0.99,
+    "launch_speed": 808,
+    "gravity": 935,
+    "crystal_size": 78,
+    "per_wave": 4,
+    "bomb_chance": 0.216,
+    "gold_chance": 0.094,
+    "bomb_penalty": 20
+   },
+   "goal_score": 370,
+   "stars": {
+    "two_score": 370,
+    "three_score": 555
+   },
+   "rewards": {
+    "first_clear_coins": 83
+   },
+   "unlock": {
+    "requires_level": 33
+   }
+  },
+  {
+   "level": 35,
+   "tier": "Hard",
+   "objective": "Hard: 24.4 seconds, 4 crystals per wave, score 375+, avoid the bombs",
+   "params": {
+    "round_seconds": 24.4,
+    "spawn_gap": 0.98,
+    "launch_speed": 811,
+    "gravity": 939,
+    "crystal_size": 78,
+    "per_wave": 4,
+    "bomb_chance": 0.221,
+    "gold_chance": 0.096,
+    "bomb_penalty": 20
+   },
+   "goal_score": 375,
+   "stars": {
+    "two_score": 375,
+    "three_score": 555
+   },
+   "rewards": {
+    "first_clear_coins": 85
+   },
+   "unlock": {
+    "requires_level": 34
+   }
+  },
+  {
+   "level": 36,
+   "tier": "Hard",
+   "objective": "Hard: 24.3 seconds, 4 crystals per wave, score 390+, avoid the bombs",
+   "params": {
+    "round_seconds": 24.3,
+    "spawn_gap": 0.96,
+    "launch_speed": 814,
+    "gravity": 943,
+    "crystal_size": 77,
+    "per_wave": 4,
+    "bomb_chance": 0.227,
+    "gold_chance": 0.097,
+    "bomb_penalty": 20
+   },
+   "goal_score": 390,
+   "stars": {
+    "two_score": 390,
+    "three_score": 585
+   },
+   "rewards": {
+    "first_clear_coins": 87
+   },
+   "unlock": {
+    "requires_level": 35
+   }
+  },
+  {
+   "level": 37,
+   "tier": "Hard",
+   "objective": "Hard: 24.1 seconds, 4 crystals per wave, score 395+, avoid the bombs",
+   "params": {
+    "round_seconds": 24.1,
+    "spawn_gap": 0.94,
+    "launch_speed": 818,
+    "gravity": 947,
+    "crystal_size": 76,
+    "per_wave": 4,
+    "bomb_chance": 0.232,
+    "gold_chance": 0.099,
+    "bomb_penalty": 20
+   },
+   "goal_score": 395,
+   "stars": {
+    "two_score": 395,
+    "three_score": 590
+   },
+   "rewards": {
+    "first_clear_coins": 89
+   },
+   "unlock": {
+    "requires_level": 36
+   }
+  },
+  {
+   "level": 38,
+   "tier": "Hard",
+   "objective": "Hard: 24 seconds, 4 crystals per wave, score 400+, avoid the bombs",
+   "params": {
+    "round_seconds": 24.0,
+    "spawn_gap": 0.92,
+    "launch_speed": 821,
+    "gravity": 951,
+    "crystal_size": 75,
+    "per_wave": 4,
+    "bomb_chance": 0.237,
+    "gold_chance": 0.1,
+    "bomb_penalty": 20
+   },
+   "goal_score": 400,
+   "stars": {
+    "two_score": 400,
+    "three_score": 590
+   },
+   "rewards": {
+    "first_clear_coins": 91
+   },
+   "unlock": {
+    "requires_level": 37
+   }
+  },
+  {
+   "level": 39,
+   "tier": "Hard",
+   "objective": "Hard: 23.8 seconds, 4 crystals per wave, score 420+, avoid the bombs",
+   "params": {
+    "round_seconds": 23.8,
+    "spawn_gap": 0.9,
+    "launch_speed": 824,
+    "gravity": 955,
+    "crystal_size": 75,
+    "per_wave": 4,
+    "bomb_chance": 0.242,
+    "gold_chance": 0.102,
+    "bomb_penalty": 20
+   },
+   "goal_score": 420,
+   "stars": {
+    "two_score": 420,
+    "three_score": 620
+   },
+   "rewards": {
+    "first_clear_coins": 93
+   },
+   "unlock": {
+    "requires_level": 38
+   }
+  },
+  {
+   "level": 40,
+   "tier": "Hard",
+   "objective": "Hard: 23.6 seconds, 4 crystals per wave, score 425+, avoid the bombs",
+   "params": {
+    "round_seconds": 23.6,
+    "spawn_gap": 0.88,
+    "launch_speed": 827,
+    "gravity": 959,
+    "crystal_size": 74,
+    "per_wave": 4,
+    "bomb_chance": 0.248,
+    "gold_chance": 0.104,
+    "bomb_penalty": 20
+   },
+   "goal_score": 425,
+   "stars": {
+    "two_score": 425,
+    "three_score": 625
+   },
+   "rewards": {
+    "first_clear_coins": 145
+   },
+   "unlock": {
+    "requires_level": 39
+   }
+  },
+  {
+   "level": 41,
+   "tier": "Expert",
+   "objective": "Expert: 23.5 seconds, 4 crystals per wave, score 425+, avoid the bombs",
+   "params": {
+    "round_seconds": 23.5,
+    "spawn_gap": 0.87,
+    "launch_speed": 831,
+    "gravity": 963,
+    "crystal_size": 73,
+    "per_wave": 4,
+    "bomb_chance": 0.253,
+    "gold_chance": 0.105,
+    "bomb_penalty": 20
+   },
+   "goal_score": 425,
+   "stars": {
+    "two_score": 425,
+    "three_score": 625
+   },
+   "rewards": {
+    "first_clear_coins": 97
+   },
+   "unlock": {
+    "requires_level": 40
+   }
+  },
+  {
+   "level": 42,
+   "tier": "Expert",
+   "objective": "Expert: 23.3 seconds, 4 crystals per wave, score 450+, avoid the bombs",
+   "params": {
+    "round_seconds": 23.3,
+    "spawn_gap": 0.85,
+    "launch_speed": 834,
+    "gravity": 967,
+    "crystal_size": 72,
+    "per_wave": 4,
+    "bomb_chance": 0.258,
+    "gold_chance": 0.107,
+    "bomb_penalty": 20
+   },
+   "goal_score": 450,
+   "stars": {
+    "two_score": 450,
+    "three_score": 655
+   },
+   "rewards": {
+    "first_clear_coins": 99
+   },
+   "unlock": {
+    "requires_level": 41
+   }
+  },
+  {
+   "level": 43,
+   "tier": "Expert",
+   "objective": "Expert: 23.1 seconds, 4 crystals per wave, score 450+, avoid the bombs",
+   "params": {
+    "round_seconds": 23.1,
+    "spawn_gap": 0.83,
+    "launch_speed": 837,
+    "gravity": 971,
+    "crystal_size": 71,
+    "per_wave": 4,
+    "bomb_chance": 0.263,
+    "gold_chance": 0.109,
+    "bomb_penalty": 20
+   },
+   "goal_score": 450,
+   "stars": {
+    "two_score": 450,
+    "three_score": 660
+   },
+   "rewards": {
+    "first_clear_coins": 101
+   },
+   "unlock": {
+    "requires_level": 42
+   }
+  },
+  {
+   "level": 44,
+   "tier": "Expert",
+   "objective": "Expert: 23 seconds, 4 crystals per wave, score 475+, avoid the bombs",
+   "params": {
+    "round_seconds": 23.0,
+    "spawn_gap": 0.81,
+    "launch_speed": 840,
+    "gravity": 976,
+    "crystal_size": 71,
+    "per_wave": 4,
+    "bomb_chance": 0.269,
+    "gold_chance": 0.11,
+    "bomb_penalty": 20
+   },
+   "goal_score": 475,
+   "stars": {
+    "two_score": 475,
+    "three_score": 690
+   },
+   "rewards": {
+    "first_clear_coins": 103
+   },
+   "unlock": {
+    "requires_level": 43
+   }
+  },
+  {
+   "level": 45,
+   "tier": "Expert",
+   "objective": "Expert: 22.8 seconds, 4 crystals per wave, score 475+, avoid the bombs",
+   "params": {
+    "round_seconds": 22.8,
+    "spawn_gap": 0.79,
+    "launch_speed": 844,
+    "gravity": 980,
+    "crystal_size": 70,
+    "per_wave": 4,
+    "bomb_chance": 0.274,
+    "gold_chance": 0.112,
+    "bomb_penalty": 20
+   },
+   "goal_score": 475,
+   "stars": {
+    "two_score": 475,
+    "three_score": 695
+   },
+   "rewards": {
+    "first_clear_coins": 105
+   },
+   "unlock": {
+    "requires_level": 44
+   }
+  },
+  {
+   "level": 46,
+   "tier": "Expert",
+   "objective": "Expert: 22.7 seconds, 4 crystals per wave, score 500+, avoid the bombs",
+   "params": {
+    "round_seconds": 22.7,
+    "spawn_gap": 0.77,
+    "launch_speed": 847,
+    "gravity": 984,
+    "crystal_size": 69,
+    "per_wave": 4,
+    "bomb_chance": 0.279,
+    "gold_chance": 0.113,
+    "bomb_penalty": 20
+   },
+   "goal_score": 500,
+   "stars": {
+    "two_score": 500,
+    "three_score": 725
+   },
+   "rewards": {
+    "first_clear_coins": 107
+   },
+   "unlock": {
+    "requires_level": 45
+   }
+  },
+  {
+   "level": 47,
+   "tier": "Expert",
+   "objective": "Expert: 22.5 seconds, 4 crystals per wave, score 505+, avoid the bombs",
+   "params": {
+    "round_seconds": 22.5,
+    "spawn_gap": 0.76,
+    "launch_speed": 850,
+    "gravity": 988,
+    "crystal_size": 68,
+    "per_wave": 4,
+    "bomb_chance": 0.284,
+    "gold_chance": 0.115,
+    "bomb_penalty": 20
+   },
+   "goal_score": 505,
+   "stars": {
+    "two_score": 505,
+    "three_score": 725
+   },
+   "rewards": {
+    "first_clear_coins": 109
+   },
+   "unlock": {
+    "requires_level": 46
+   }
+  },
+  {
+   "level": 48,
+   "tier": "Expert",
+   "objective": "Expert: 22.3 seconds, 4 crystals per wave, score 505+, avoid the bombs",
+   "params": {
+    "round_seconds": 22.3,
+    "spawn_gap": 0.74,
+    "launch_speed": 853,
+    "gravity": 992,
+    "crystal_size": 68,
+    "per_wave": 4,
+    "bomb_chance": 0.29,
+    "gold_chance": 0.117,
+    "bomb_penalty": 20
+   },
+   "goal_score": 505,
+   "stars": {
+    "two_score": 505,
+    "three_score": 730
+   },
+   "rewards": {
+    "first_clear_coins": 111
+   },
+   "unlock": {
+    "requires_level": 47
+   }
+  },
+  {
+   "level": 49,
+   "tier": "Expert",
+   "objective": "Expert: 22.2 seconds, 4 crystals per wave, score 530+, avoid the bombs",
+   "params": {
+    "round_seconds": 22.2,
+    "spawn_gap": 0.72,
+    "launch_speed": 857,
+    "gravity": 996,
+    "crystal_size": 67,
+    "per_wave": 4,
+    "bomb_chance": 0.295,
+    "gold_chance": 0.118,
+    "bomb_penalty": 20
+   },
+   "goal_score": 530,
+   "stars": {
+    "two_score": 530,
+    "three_score": 760
+   },
+   "rewards": {
+    "first_clear_coins": 113
+   },
+   "unlock": {
+    "requires_level": 48
+   }
+  },
+  {
+   "level": 50,
+   "tier": "Master",
+   "objective": "Master: 22 seconds, 4 crystals per wave, score 550+, avoid the bombs",
+   "params": {
+    "round_seconds": 22.0,
+    "spawn_gap": 0.7,
+    "launch_speed": 860,
+    "gravity": 1000,
+    "crystal_size": 66,
+    "per_wave": 4,
+    "bomb_chance": 0.3,
+    "gold_chance": 0.12,
+    "bomb_penalty": 20
+   },
+   "goal_score": 550,
+   "stars": {
+    "two_score": 550,
+    "three_score": 790
+   },
+   "rewards": {
+    "first_clear_coins": 315
+   },
+   "unlock": {
+    "requires_level": 49
+   }
+  }
+ ]
+}

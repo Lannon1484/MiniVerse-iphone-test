@@ -1,0 +1,25 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+QA_PASS isolated user-data directory
+QA_PASS the game is in the registry
+QA_PASS pipes level data passes validation (50 levels)
+QA_PASS the game allows 50 levels and is a converted game
+QA_PASS level 1 is Tutorial, level 50 is Master and pays more
+QA_PASS the game builds and follows the game contract
+QA_PASS the game starts level 1 and is running
+QA_PASS a quarter turn moves each opening clockwise
+QA_PASS opposite sides
+QA_PASS neighbours stop at the board edge
+QA_PASS water flows only through pipes that open toward each other
+QA_PASS all 50 stored solutions connect every tile
+QA_PASS level 1 starts unsolved with its par
+QA_PASS taps off the board are ignored
+QA_PASS a hint points at a tile that is not yet right
+QA_PASS RESET restores the starting tiles and the move count
+QA_PASS playing the stored solution connects every tile within par turns
+QA_PASS stars: par = 3 (2 when a hint was used)
+QA_PASS level 25 pins at least one tile
+QA_PASS a pinned tile does not turn
+QA_PASS level 50 is a 6x7 board
+QA_PASS the game starts on levels 1, 8, 16, 27, 38 and 50
+QA_ALL_PASS newgame_pipes

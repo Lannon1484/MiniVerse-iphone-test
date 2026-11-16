@@ -7,9 +7,12 @@ signal gameplay_sound(kind: String)
 
 const CAPACITY := 4
 const Difficulty = preload("res://scripts/difficulty.gd")
+const FantasyTheme = preload("res://ui/fantasy_theme.gd")
+const LevelData = preload("res://scripts/level_data.gd")
+const SortRules = preload("res://scripts/sort_rules.gd")
 var difficulty_level: int = 1
-const PALETTE := [Color("#ff65bc"), Color("#5be9ff"), Color("#ffe17b"), Color("#87f3ae")]
-const LABELS := ["PINK", "BLUE", "GOLD", "GREEN"]
+const PALETTE := [Color("#ff55cc"), Color("#43e9ff"), Color("#ffd15a"), Color("#42d77d"), Color("#ff8c3a"), Color("#8f6bff"), Color("#ff4040"), Color("#dfe3f2")]
+const LABELS := ["PINK", "BLUE", "GOLD", "GREEN", "ORANGE", "VIOLET", "RED", "SILVER"]
 
 var tubes: Array = []
 var history: Array = []
@@ -23,6 +26,8 @@ var status: Label
 var move_label: Label
 var tube_grid: GridContainer
 var rng := RandomNumberGenerator.new()
+var par_moves: int = 0
+var three_star_moves: int = 0
 
 func start_game() -> void:
     rng.randomize()
@@ -62,16 +67,7 @@ func _build_ui() -> void:
     tube_grid.add_theme_constant_override("v_separation", 14)
     tube_grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     layout.add_child(tube_grid)
-    for i in range(6):
-        var button := Button.new()
-        button.custom_minimum_size = Vector2(0, 178)
-        button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-        button.add_theme_stylebox_override("normal", _tube_style(false))
-        button.add_theme_stylebox_override("hover", _tube_style(true))
-        button.add_theme_stylebox_override("pressed", _tube_style(true))
-        button.pressed.connect(_pick.bind(i))
-        tube_grid.add_child(button)
-        buttons.append(button)
+    # The tube buttons are created per puzzle in _build_tube_buttons(): levels have between 5 and 10 tubes.
 
     status = Label.new()
     status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -83,19 +79,39 @@ func _build_ui() -> void:
     var undo := Button.new()
     undo.text = "UNDO LAST MOVE"
     undo.custom_minimum_size.y = 54
+    FantasyTheme.apply_button(undo, false)
     undo.pressed.connect(_undo)
     layout.add_child(undo)
 
     var reset := Button.new()
     reset.text = "NEW PUZZLE"
     reset.custom_minimum_size.y = 54
+    FantasyTheme.apply_button(reset)
     reset.pressed.connect(_new_game)
     layout.add_child(reset)
 
+# One button per tube, two rows (so 6 tubes = 3 columns, 10 tubes = 5 columns).
+func _build_tube_buttons(count: int) -> void:
+    for b in buttons:
+        if is_instance_valid(b):
+            b.queue_free()
+    buttons.clear()
+    tube_grid.columns = maxi(3, int(ceil(float(count) / 2.0)))
+    for i in range(count):
+        var button := Button.new()
+        button.custom_minimum_size = Vector2(0, 178)
+        button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+        button.add_theme_stylebox_override("normal", _tube_style(false))
+        button.add_theme_stylebox_override("hover", _tube_style(true))
+        button.add_theme_stylebox_override("pressed", _tube_style(true))
+        button.pressed.connect(_pick.bind(i))
+        tube_grid.add_child(button)
+        buttons.append(button)
+
 func _tube_style(highlight: bool) -> StyleBoxFlat:
     var style := StyleBoxFlat.new()
-    style.bg_color = Color("#69309c") if highlight else Color("#281650")
-    style.border_color = Color("#fff1a8") if highlight else Color("#dfb5ff")
+    style.bg_color = Color("#51358c") if highlight else Color("#241b4d")
+    style.border_color = Color("#fff0b4") if highlight else Color("#ffd15a")
     style.set_border_width_all(4)
     style.shadow_color = Color("#14072f", 0.7)
     style.shadow_size = 6
@@ -117,6 +133,13 @@ func _new_game() -> void:
         pour_effect = null
     history.clear()
     tubes.clear()
+    par_moves = 0
+    three_star_moves = 0
+    var cfg: Dictionary = LevelData.get_level("sort", difficulty_level)
+    var layout: Array = cfg.get("params", {}).get("layout", [])
+    if not layout.is_empty():
+        _load_layout(cfg, layout)
+        return
     var pieces: Array[int] = []
     for color_id in range(4):
         for j in range(CAPACITY):
@@ -132,7 +155,15 @@ func _new_game() -> void:
     elif difficulty_level == 4:
         pieces = [0, 1, 2, 3, 1, 2, 3, 0, 2, 3, 0, 1, 3, 0, 1, 2]
     else:
-        pieces.shuffle()
+        # Higher levels previously shuffled all 16 pieces at random, which
+        # could produce layouts with no practical solution. Reuse the curated
+        # four-color arrangement and randomize only color identities and tube
+        # positions; this preserves the puzzle's solvability.
+        pieces = [0, 1, 2, 3, 1, 2, 3, 0, 2, 3, 0, 1, 3, 0, 1, 2]
+        var color_order: Array[int] = [0, 1, 2, 3]
+        color_order.shuffle()
+        for index in range(pieces.size()):
+            pieces[index] = color_order[pieces[index]]
     for i in range(4):
         var tube: Array[int] = []
         for j in range(CAPACITY):
@@ -140,6 +171,30 @@ func _new_game() -> void:
         tubes.append(tube)
     tubes.append([])
     tubes.append([])
+    if difficulty_level >= 5:
+        tubes.shuffle()
+    _build_tube_buttons(tubes.size())
+    status.text = "LEVEL %d • Sort the colors! Select a tube to begin." % difficulty_level
+    _refresh()
+
+# Level data: a fixed layout. Colours are shown in a random order each time and (from level 5, like before) the tubes are shuffled;
+# neither changes the puzzle.
+func _load_layout(cfg: Dictionary, layout: Array) -> void:
+    var colors: int = int(cfg["params"].get("colors", 4))
+    var order: Array[int] = []
+    for c in range(colors):
+        order.append(c)
+    if difficulty_level >= 5:
+        order.shuffle()
+    tubes = SortRules.copy_tubes(layout)
+    for tube in tubes:
+        for k in range(tube.size()):
+            tube[k] = order[int(tube[k])]
+    if difficulty_level >= 5:
+        tubes.shuffle()
+    par_moves = int(cfg["params"].get("par", 0))
+    three_star_moves = int(cfg.get("stars", {}).get("three_moves", 0))
+    _build_tube_buttons(tubes.size())
     status.text = "LEVEL %d • Sort the colors! Select a tube to begin." % difficulty_level
     _refresh()
 
@@ -166,18 +221,14 @@ func _pick(index: int) -> void:
         status.text = "Selection cleared."
         _refresh()
         return
-    var from: Array = tubes[selected]
-    var to: Array = tubes[index]
-    if to.size() >= CAPACITY or (not to.is_empty() and to.back() != from.back()):
+    if not SortRules.can_pour(tubes, selected, index):
         status.text = "You can only pour onto the same color or into an empty tube."
         selected = -1
         _refresh()
         return
     history.append(_snapshot())
     var source_index: int = selected
-    var moved_color: int = from.back()
-    while not from.is_empty() and from.back() == moved_color and to.size() < CAPACITY:
-        to.append(from.pop_back())
+    var moved_color: int = SortRules.pour(tubes, selected, index)
     moves += 1
     gameplay_sound.emit("pour")
     selected = -1
@@ -204,7 +255,7 @@ func _pick(index: int) -> void:
         completed = true
         var score: int = maxi(100, 1200 - moves * 20)
         status.text = "PUZZLE COMPLETE! Score: %d" % score
-        finished.emit("sort", score, {"moves": moves})
+        finished.emit("sort", score, {"moves": moves, "par": par_moves})
 
 func _play_pour_effect(source_index: int, target_index: int, color_id: int) -> void:
     pour_effect = PourEffect.new()
@@ -237,18 +288,10 @@ func _undo() -> void:
     _refresh()
 
 func _solved() -> bool:
-    for tube in tubes:
-        if tube.is_empty():
-            continue
-        if tube.size() != CAPACITY:
-            return false
-        for color_id in tube:
-            if color_id != tube[0]:
-                return false
-    return true
+    return SortRules.is_solved(tubes)
 
 func _refresh() -> void:
-    move_label.text = "MOVES: %d" % moves
+    move_label.text = "MOVES: %d" % moves if three_star_moves <= 0 else "MOVES: %d   •   3 STARS: %d OR FEWER" % [moves, three_star_moves]
     for i in range(buttons.size()):
         var button := buttons[i]
         button.add_theme_stylebox_override("normal", _tube_style(i == selected))

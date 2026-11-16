@@ -1,0 +1,4787 @@
+{
+ "schema": 1,
+ "game": "maze",
+ "level_count": 50,
+ "levels": [
+  {
+   "level": 1,
+   "tier": "Tutorial",
+   "objective": "Tutorial: take all 1 treasure, then reach the exit",
+   "params": {
+    "cols": 5,
+    "rows": 5,
+    "walls": [
+     11,
+     9,
+     3,
+     13,
+     3,
+     12,
+     6,
+     10,
+     9,
+     6,
+     9,
+     5,
+     6,
+     8,
+     3,
+     10,
+     9,
+     3,
+     14,
+     10,
+     12,
+     6,
+     12,
+     5,
+     6
+    ],
+    "start": [
+     3,
+     1
+    ],
+    "exit": [
+     0,
+     1
+    ],
+    "treasures": [
+     [
+      3,
+      2
+     ]
+    ],
+    "par": 19,
+    "solution": "DRDDLLULDLUURRUULDL"
+   },
+   "stars": {
+    "three_moves": 19,
+    "two_moves": 25
+   },
+   "rewards": {
+    "first_clear_coins": 17
+   },
+   "unlock": {
+    "requires_level": 0
+   }
+  },
+  {
+   "level": 2,
+   "tier": "Tutorial",
+   "objective": "Tutorial: take all 1 treasure, then reach the exit",
+   "params": {
+    "cols": 5,
+    "rows": 5,
+    "walls": [
+     13,
+     3,
+     13,
+     5,
+     3,
+     9,
+     6,
+     9,
+     5,
+     2,
+     10,
+     13,
+     2,
+     9,
+     6,
+     12,
+     5,
+     6,
+     12,
+     3,
+     13,
+     5,
+     5,
+     5,
+     6
+    ],
+    "start": [
+     2,
+     1
+    ],
+    "exit": [
+     0,
+     0
+    ],
+    "treasures": [
+     [
+      4,
+      4
+     ]
+    ],
+    "par": 23,
+    "solution": "RRDLDRDULURULLDDLLUURUL"
+   },
+   "stars": {
+    "three_moves": 23,
+    "two_moves": 30
+   },
+   "rewards": {
+    "first_clear_coins": 19
+   },
+   "unlock": {
+    "requires_level": 1
+   }
+  },
+  {
+   "level": 3,
+   "tier": "Tutorial",
+   "objective": "Tutorial: take all 1 treasure, then reach the exit",
+   "params": {
+    "cols": 5,
+    "rows": 5,
+    "walls": [
+     11,
+     13,
+     5,
+     1,
+     3,
+     12,
+     5,
+     3,
+     10,
+     10,
+     11,
+     9,
+     6,
+     10,
+     14,
+     8,
+     6,
+     13,
+     4,
+     3,
+     12,
+     5,
+     5,
+     5,
+     6
+    ],
+    "start": [
+     4,
+     1
+    ],
+    "exit": [
+     0,
+     0
+    ],
+    "treasures": [
+     [
+      4,
+      3
+     ]
+    ],
+    "par": 19,
+    "solution": "ULDDDRDLLLLURURULLU"
+   },
+   "stars": {
+    "three_moves": 19,
+    "two_moves": 25
+   },
+   "rewards": {
+    "first_clear_coins": 21
+   },
+   "unlock": {
+    "requires_level": 2
+   }
+  },
+  {
+   "level": 4,
+   "tier": "Tutorial",
+   "objective": "Tutorial: take all 1 treasure, then reach the exit",
+   "params": {
+    "cols": 5,
+    "rows": 5,
+    "walls": [
+     13,
+     5,
+     5,
+     5,
+     3,
+     9,
+     7,
+     9,
+     5,
+     6,
+     8,
+     5,
+     6,
+     9,
+     3,
+     10,
+     13,
+     1,
+     6,
+     10,
+     12,
+     5,
+     6,
+     13,
+     6
+    ],
+    "start": [
+     4,
+     1
+    ],
+    "exit": [
+     4,
+     3
+    ],
+    "treasures": [
+     [
+      0,
+      1
+     ]
+    ],
+    "par": 16,
+    "solution": "LLDLLUDDDRRURURD"
+   },
+   "stars": {
+    "three_moves": 16,
+    "two_moves": 21
+   },
+   "rewards": {
+    "first_clear_coins": 23
+   },
+   "unlock": {
+    "requires_level": 3
+   }
+  },
+  {
+   "level": 5,
+   "tier": "Tutorial",
+   "objective": "Tutorial: take all 1 treasure, then reach the exit",
+   "params": {
+    "cols": 5,
+    "rows": 5,
+    "walls": [
+     11,
+     9,
+     5,
+     5,
+     3,
+     10,
+     10,
+     13,
+     3,
+     10,
+     12,
+     6,
+     9,
+     6,
+     10,
+     9,
+     3,
+     8,
+     3,
+     10,
+     14,
+     12,
+     6,
+     12,
+     6
+    ],
+    "start": [
+     3,
+     0
+    ],
+    "exit": [
+     0,
+     4
+    ],
+    "treasures": [
+     [
+      2,
+      4
+     ]
+    ],
+    "par": 13,
+    "solution": "RDDDDLULDLULD"
+   },
+   "stars": {
+    "three_moves": 13,
+    "two_moves": 17
+   },
+   "rewards": {
+    "first_clear_coins": 25
+   },
+   "unlock": {
+    "requires_level": 4
+   }
+  },
+  {
+   "level": 6,
+   "tier": "Easy",
+   "objective": "Easy: take all 1 treasure, then reach the exit",
+   "params": {
+    "cols": 5,
+    "rows": 5,
+    "walls": [
+     11,
+     9,
+     3,
+     13,
+     3,
+     12,
+     6,
+     12,
+     5,
+     2,
+     9,
+     7,
+     9,
+     5,
+     6,
+     10,
+     9,
+     6,
+     9,
+     3,
+     12,
+     4,
+     5,
+     6,
+     14
+    ],
+    "start": [
+     0,
+     2
+    ],
+    "exit": [
+     0,
+     1
+    ],
+    "treasures": [
+     [
+      4,
+      0
+     ]
+    ],
+    "par": 17,
+    "solution": "DDRURURRUUDLLULDL"
+   },
+   "stars": {
+    "three_moves": 17,
+    "two_moves": 22
+   },
+   "rewards": {
+    "first_clear_coins": 27
+   },
+   "unlock": {
+    "requires_level": 5
+   }
+  },
+  {
+   "level": 7,
+   "tier": "Easy",
+   "objective": "Easy: take all 1 treasure, then reach the exit",
+   "params": {
+    "cols": 5,
+    "rows": 5,
+    "walls": [
+     11,
+     9,
+     5,
+     5,
+     3,
+     10,
+     12,
+     3,
+     9,
+     6,
+     12,
+     5,
+     6,
+     10,
+     11,
+     9,
+     1,
+     7,
+     12,
+     2,
+     14,
+     12,
+     5,
+     5,
+     6
+    ],
+    "start": [
+     4,
+     4
+    ],
+    "exit": [
+     0,
+     2
+    ],
+    "treasures": [
+     [
+      0,
+      4
+     ]
+    ],
+    "par": 26,
+    "solution": "LLLULDURDRRRULUURULLLDRDLL"
+   },
+   "stars": {
+    "three_moves": 26,
+    "two_moves": 34
+   },
+   "rewards": {
+    "first_clear_coins": 29
+   },
+   "unlock": {
+    "requires_level": 6
+   }
+  },
+  {
+   "level": 8,
+   "tier": "Easy",
+   "objective": "Easy: take all 2 treasures, then reach the exit",
+   "params": {
+    "cols": 6,
+    "rows": 6,
+    "walls": [
+     13,
+     5,
+     3,
+     9,
+     3,
+     11,
+     9,
+     7,
+     12,
+     6,
+     12,
+     2,
+     8,
+     1,
+     3,
+     9,
+     3,
+     10,
+     10,
+     10,
+     14,
+     10,
+     12,
+     6,
+     10,
+     12,
+     3,
+     12,
+     5,
+     3,
+     12,
+     7,
+     12,
+     5,
+     5,
+     6
+    ],
+    "start": [
+     1,
+     4
+    ],
+    "exit": [
+     2,
+     1
+    ],
+    "treasures": [
+     [
+      4,
+      4
+     ],
+     [
+      2,
+      4
+     ]
+    ],
+    "par": 20,
+    "solution": "RDRRRULLUURDRUULULDL"
+   },
+   "stars": {
+    "three_moves": 20,
+    "two_moves": 26
+   },
+   "rewards": {
+    "first_clear_coins": 31
+   },
+   "unlock": {
+    "requires_level": 7
+   }
+  },
+  {
+   "level": 9,
+   "tier": "Easy",
+   "objective": "Easy: take all 2 treasures, then reach the exit",
+   "params": {
+    "cols": 6,
+    "rows": 6,
+    "walls": [
+     13,
+     3,
+     13,
+     5,
+     5,
+     3,
+     9,
+     6,
+     9,
+     5,
+     5,
+     2,
+     10,
+     13,
+     2,
+     11,
+     9,
+     6,
+     12,
+     5,
+     6,
+     10,
+     10,
+     11,
+     9,
+     1,
+     5,
+     6,
+     12,
+     2,
+     14,
+     12,
+     5,
+     5,
+     5,
+     6
+    ],
+    "start": [
+     5,
+     3
+    ],
+    "exit": [
+     1,
+     0
+    ],
+    "treasures": [
+     [
+      3,
+      4
+     ],
+     [
+      5,
+      1
+     ]
+    ],
+    "par": 33,
+    "solution": "DDLLLLURRLLDRRRRULUURULLLDDLLUURU"
+   },
+   "stars": {
+    "three_moves": 33,
+    "two_moves": 43
+   },
+   "rewards": {
+    "first_clear_coins": 33
+   },
+   "unlock": {
+    "requires_level": 8
+   }
+  },
+  {
+   "level": 10,
+   "tier": "Easy",
+   "objective": "Easy: take all 2 treasures, then reach the exit",
+   "params": {
+    "cols": 6,
+    "rows": 6,
+    "walls": [
+     11,
+     13,
+     3,
+     9,
+     1,
+     3,
+     12,
+     3,
+     8,
+     6,
+     10,
+     10,
+     9,
+     6,
+     10,
+     11,
+     10,
+     14,
+     10,
+     13,
+     4,
+     2,
+     12,
+     3,
+     12,
+     5,
+     3,
+     12,
+     7,
+     10,
+     13,
+     5,
+     4,
+     5,
+     5,
+     6
+    ],
+    "start": [
+     2,
+     4
+    ],
+    "exit": [
+     1,
+     3
+    ],
+    "treasures": [
+     [
+      3,
+      4
+     ],
+     [
+      5,
+      1
+     ]
+    ],
+    "par": 24,
+    "solution": "DRRRUULUUURDULLDLDDRDULL"
+   },
+   "stars": {
+    "three_moves": 24,
+    "two_moves": 31
+   },
+   "rewards": {
+    "first_clear_coins": 85
+   },
+   "unlock": {
+    "requires_level": 9
+   }
+  },
+  {
+   "level": 11,
+   "tier": "Normal",
+   "objective": "Normal: take all 2 treasures, then reach the exit",
+   "params": {
+    "cols": 6,
+    "rows": 6,
+    "walls": [
+     13,
+     5,
+     5,
+     5,
+     5,
+     3,
+     9,
+     5,
+     5,
+     1,
+     7,
+     10,
+     10,
+     9,
+     3,
+     12,
+     5,
+     6,
+     12,
+     6,
+     10,
+     9,
+     5,
+     3,
+     11,
+     9,
+     6,
+     12,
+     7,
+     10,
+     12,
+     4,
+     5,
+     5,
+     5,
+     6
+    ],
+    "start": [
+     3,
+     4
+    ],
+    "exit": [
+     1,
+     0
+    ],
+    "treasures": [
+     [
+      2,
+      5
+     ],
+     [
+      3,
+      5
+     ]
+    ],
+    "par": 30,
+    "solution": "URRDDLLLLURUULDLUURRRDRRUULLLL"
+   },
+   "stars": {
+    "three_moves": 30,
+    "two_moves": 39
+   },
+   "rewards": {
+    "first_clear_coins": 37
+   },
+   "unlock": {
+    "requires_level": 10
+   }
+  },
+  {
+   "level": 12,
+   "tier": "Normal",
+   "objective": "Normal: take all 2 treasures, then reach the exit",
+   "params": {
+    "cols": 6,
+    "rows": 6,
+    "walls": [
+     11,
+     13,
+     1,
+     3,
+     9,
+     3,
+     10,
+     9,
+     6,
+     10,
+     10,
+     14,
+     10,
+     12,
+     3,
+     10,
+     12,
+     3,
+     12,
+     5,
+     6,
+     12,
+     5,
+     2,
+     9,
+     5,
+     5,
+     5,
+     7,
+     10,
+     12,
+     5,
+     5,
+     5,
+     5,
+     6
+    ],
+    "start": [
+     4,
+     5
+    ],
+    "exit": [
+     1,
+     3
+    ],
+    "treasures": [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      5
+     ]
+    ],
+    "par": 29,
+    "solution": "LLLLRRRRRUULLUUULDLDRDLLUUDDR"
+   },
+   "stars": {
+    "three_moves": 29,
+    "two_moves": 38
+   },
+   "rewards": {
+    "first_clear_coins": 39
+   },
+   "unlock": {
+    "requires_level": 11
+   }
+  },
+  {
+   "level": 13,
+   "tier": "Normal",
+   "objective": "Normal: take all 2 treasures, then reach the exit",
+   "params": {
+    "cols": 6,
+    "rows": 6,
+    "walls": [
+     13,
+     3,
+     9,
+     5,
+     5,
+     3,
+     11,
+     12,
+     6,
+     11,
+     9,
+     6,
+     8,
+     1,
+     3,
+     8,
+     6,
+     11,
+     10,
+     10,
+     14,
+     10,
+     9,
+     2,
+     10,
+     12,
+     3,
+     12,
+     6,
+     10,
+     12,
+     7,
+     12,
+     5,
+     5,
+     6
+    ],
+    "start": [
+     3,
+     3
+    ],
+    "exit": [
+     0,
+     3
+    ],
+    "treasures": [
+     [
+      5,
+      5
+     ],
+     [
+      0,
+      5
+     ]
+    ],
+    "par": 19,
+    "solution": "DRURDDLLLULUULDDDUU"
+   },
+   "stars": {
+    "three_moves": 19,
+    "two_moves": 25
+   },
+   "rewards": {
+    "first_clear_coins": 41
+   },
+   "unlock": {
+    "requires_level": 12
+   }
+  },
+  {
+   "level": 14,
+   "tier": "Normal",
+   "objective": "Normal: take all 2 treasures, then reach the exit",
+   "params": {
+    "cols": 6,
+    "rows": 6,
+    "walls": [
+     13,
+     3,
+     9,
+     7,
+     9,
+     3,
+     11,
+     10,
+     8,
+     5,
+     6,
+     10,
+     10,
+     10,
+     12,
+     1,
+     7,
+     10,
+     10,
+     12,
+     3,
+     10,
+     9,
+     6,
+     8,
+     3,
+     10,
+     14,
+     12,
+     3,
+     14,
+     12,
+     4,
+     5,
+     5,
+     6
+    ],
+    "start": [
+     5,
+     0
+    ],
+    "exit": [
+     1,
+     1
+    ],
+    "treasures": [
+     [
+      4,
+      3
+     ],
+     [
+      5,
+      5
+     ]
+    ],
+    "par": 15,
+    "solution": "DDDLDRDLLLUULUU"
+   },
+   "stars": {
+    "three_moves": 15,
+    "two_moves": 19
+   },
+   "rewards": {
+    "first_clear_coins": 43
+   },
+   "unlock": {
+    "requires_level": 13
+   }
+  },
+  {
+   "level": 15,
+   "tier": "Normal",
+   "objective": "Normal: take all 2 treasures, then reach the exit",
+   "params": {
+    "cols": 6,
+    "rows": 6,
+    "walls": [
+     11,
+     9,
+     3,
+     9,
+     3,
+     11,
+     10,
+     10,
+     8,
+     6,
+     10,
+     10,
+     12,
+     6,
+     8,
+     5,
+     6,
+     10,
+     9,
+     5,
+     6,
+     9,
+     5,
+     2,
+     12,
+     5,
+     5,
+     6,
+     11,
+     10,
+     13,
+     5,
+     5,
+     5,
+     4,
+     6
+    ],
+    "start": [
+     2,
+     2
+    ],
+    "exit": [
+     0,
+     5
+    ],
+    "treasures": [
+     [
+      4,
+      4
+     ],
+     [
+      4,
+      3
+     ]
+    ],
+    "par": 19,
+    "solution": "DLLDRRRURRDDLUDLLLL"
+   },
+   "stars": {
+    "three_moves": 19,
+    "two_moves": 25
+   },
+   "rewards": {
+    "first_clear_coins": 45
+   },
+   "unlock": {
+    "requires_level": 14
+   }
+  },
+  {
+   "level": 16,
+   "tier": "Normal",
+   "objective": "Normal: take all 2 treasures, then reach the exit",
+   "params": {
+    "cols": 6,
+    "rows": 6,
+    "walls": [
+     11,
+     13,
+     5,
+     1,
+     1,
+     7,
+     12,
+     5,
+     3,
+     8,
+     4,
+     3,
+     9,
+     5,
+     6,
+     12,
+     7,
+     10,
+     12,
+     3,
+     9,
+     1,
+     5,
+     2,
+     11,
+     10,
+     14,
+     10,
+     11,
+     10,
+     12,
+     4,
+     5,
+     6,
+     12,
+     6
+    ],
+    "start": [
+     3,
+     0
+    ],
+    "exit": [
+     0,
+     1
+    ],
+    "treasures": [
+     [
+      4,
+      0
+     ],
+     [
+      5,
+      1
+     ]
+    ],
+    "par": 20,
+    "solution": "RDRDDLLDDLLUULURRULL"
+   },
+   "stars": {
+    "three_moves": 20,
+    "two_moves": 26
+   },
+   "rewards": {
+    "first_clear_coins": 47
+   },
+   "unlock": {
+    "requires_level": 15
+   }
+  },
+  {
+   "level": 17,
+   "tier": "Normal",
+   "objective": "Normal: take all 2 treasures, then reach the exit",
+   "params": {
+    "cols": 6,
+    "rows": 6,
+    "walls": [
+     13,
+     3,
+     13,
+     5,
+     5,
+     3,
+     11,
+     12,
+     3,
+     9,
+     5,
+     2,
+     8,
+     3,
+     10,
+     12,
+     3,
+     10,
+     10,
+     12,
+     6,
+     9,
+     6,
+     10,
+     10,
+     9,
+     1,
+     6,
+     9,
+     6,
+     12,
+     6,
+     12,
+     5,
+     4,
+     7
+    ],
+    "start": [
+     3,
+     0
+    ],
+    "exit": [
+     2,
+     3
+    ],
+    "treasures": [
+     [
+      0,
+      3
+     ],
+     [
+      3,
+      2
+     ]
+    ],
+    "par": 20,
+    "solution": "RRDLLDRDLDLLDLUUURDR"
+   },
+   "stars": {
+    "three_moves": 20,
+    "two_moves": 26
+   },
+   "rewards": {
+    "first_clear_coins": 49
+   },
+   "unlock": {
+    "requires_level": 16
+   }
+  },
+  {
+   "level": 18,
+   "tier": "Normal",
+   "objective": "Normal: take all 2 treasures, then reach the exit",
+   "params": {
+    "cols": 6,
+    "rows": 6,
+    "walls": [
+     13,
+     5,
+     3,
+     9,
+     5,
+     3,
+     11,
+     9,
+     2,
+     10,
+     11,
+     10,
+     10,
+     10,
+     12,
+     2,
+     8,
+     6,
+     10,
+     12,
+     3,
+     10,
+     10,
+     11,
+     8,
+     3,
+     10,
+     10,
+     10,
+     10,
+     14,
+     12,
+     4,
+     6,
+     12,
+     6
+    ],
+    "start": [
+     0,
+     4
+    ],
+    "exit": [
+     4,
+     5
+    ],
+    "treasures": [
+     [
+      0,
+      2
+     ],
+     [
+      2,
+      2
+     ]
+    ],
+    "par": 23,
+    "solution": "UUDDRDRRUUULRUURRDDLDDD"
+   },
+   "stars": {
+    "three_moves": 23,
+    "two_moves": 30
+   },
+   "rewards": {
+    "first_clear_coins": 51
+   },
+   "unlock": {
+    "requires_level": 17
+   }
+  },
+  {
+   "level": 19,
+   "tier": "Normal",
+   "objective": "Normal: take all 2 treasures, then reach the exit",
+   "params": {
+    "cols": 6,
+    "rows": 6,
+    "walls": [
+     13,
+     3,
+     13,
+     1,
+     5,
+     3,
+     11,
+     12,
+     3,
+     14,
+     9,
+     6,
+     8,
+     7,
+     12,
+     3,
+     12,
+     3,
+     12,
+     5,
+     3,
+     12,
+     3,
+     10,
+     9,
+     5,
+     6,
+     9,
+     6,
+     10,
+     12,
+     5,
+     5,
+     4,
+     5,
+     6
+    ],
+    "start": [
+     4,
+     4
+    ],
+    "exit": [
+     1,
+     2
+    ],
+    "treasures": [
+     [
+      0,
+      4
+     ],
+     [
+      2,
+      2
+     ]
+    ],
+    "par": 21,
+    "solution": "ULULRDRDLDLLLURRULLUR"
+   },
+   "stars": {
+    "three_moves": 21,
+    "two_moves": 27
+   },
+   "rewards": {
+    "first_clear_coins": 53
+   },
+   "unlock": {
+    "requires_level": 18
+   }
+  },
+  {
+   "level": 20,
+   "tier": "Normal",
+   "objective": "Normal: take all 3 treasures, then reach the exit",
+   "params": {
+    "cols": 7,
+    "rows": 7,
+    "walls": [
+     13,
+     3,
+     13,
+     5,
+     1,
+     5,
+     3,
+     9,
+     6,
+     9,
+     5,
+     6,
+     9,
+     6,
+     12,
+     5,
+     6,
+     13,
+     3,
+     12,
+     3,
+     13,
+     1,
+     5,
+     3,
+     12,
+     3,
+     10,
+     9,
+     6,
+     13,
+     4,
+     5,
+     2,
+     10,
+     8,
+     5,
+     5,
+     5,
+     3,
+     14,
+     10,
+     12,
+     5,
+     5,
+     7,
+     12,
+     5,
+     6
+    ],
+    "start": [
+     4,
+     1
+    ],
+    "exit": [
+     5,
+     3
+    ],
+    "treasures": [
+     [
+      0,
+      6
+     ],
+     [
+      5,
+      2
+     ],
+     [
+      4,
+      2
+     ]
+    ],
+    "par": 33,
+    "solution": "URRDLDRDDDDLLULLLLDUURURRDRRULUDR"
+   },
+   "stars": {
+    "three_moves": 33,
+    "two_moves": 43
+   },
+   "rewards": {
+    "first_clear_coins": 105
+   },
+   "unlock": {
+    "requires_level": 19
+   }
+  },
+  {
+   "level": 21,
+   "tier": "Challenging",
+   "objective": "Challenging: take all 3 treasures, then reach the exit",
+   "params": {
+    "cols": 7,
+    "rows": 7,
+    "walls": [
+     11,
+     13,
+     1,
+     5,
+     5,
+     5,
+     3,
+     12,
+     3,
+     12,
+     5,
+     3,
+     11,
+     10,
+     11,
+     10,
+     9,
+     5,
+     6,
+     10,
+     10,
+     10,
+     10,
+     10,
+     13,
+     1,
+     4,
+     6,
+     8,
+     6,
+     12,
+     3,
+     10,
+     13,
+     3,
+     10,
+     9,
+     3,
+     10,
+     12,
+     3,
+     10,
+     12,
+     6,
+     12,
+     6,
+     13,
+     4,
+     6
+    ],
+    "start": [
+     5,
+     3
+    ],
+    "exit": [
+     0,
+     0
+    ],
+    "treasures": [
+     [
+      3,
+      3
+     ],
+     [
+      5,
+      0
+     ],
+     [
+      2,
+      0
+     ]
+    ],
+    "par": 36,
+    "solution": "LLRRRUUULLLLDRRDLLDDRDDLULDLUURUUULU"
+   },
+   "stars": {
+    "three_moves": 36,
+    "two_moves": 47
+   },
+   "rewards": {
+    "first_clear_coins": 57
+   },
+   "unlock": {
+    "requires_level": 20
+   }
+  },
+  {
+   "level": 22,
+   "tier": "Challenging",
+   "objective": "Challenging: take all 3 treasures, then reach the exit",
+   "params": {
+    "cols": 7,
+    "rows": 7,
+    "walls": [
+     11,
+     9,
+     3,
+     9,
+     3,
+     9,
+     3,
+     12,
+     6,
+     12,
+     6,
+     10,
+     14,
+     10,
+     13,
+     5,
+     5,
+     3,
+     12,
+     3,
+     10,
+     9,
+     5,
+     5,
+     4,
+     3,
+     12,
+     2,
+     10,
+     9,
+     5,
+     3,
+     10,
+     9,
+     2,
+     10,
+     12,
+     3,
+     10,
+     12,
+     6,
+     10,
+     12,
+     5,
+     6,
+     12,
+     5,
+     5,
+     6
+    ],
+    "start": [
+     5,
+     6
+    ],
+    "exit": [
+     2,
+     0
+    ],
+    "treasures": [
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      0,
+      5
+     ]
+    ],
+    "par": 35,
+    "solution": "LLUULLDRDLLUUURRRRDDRURULULUULDLULR"
+   },
+   "stars": {
+    "three_moves": 35,
+    "two_moves": 45
+   },
+   "rewards": {
+    "first_clear_coins": 59
+   },
+   "unlock": {
+    "requires_level": 21
+   }
+  },
+  {
+   "level": 23,
+   "tier": "Challenging",
+   "objective": "Challenging: take all 3 treasures, then reach the exit",
+   "params": {
+    "cols": 7,
+    "rows": 7,
+    "walls": [
+     13,
+     5,
+     3,
+     9,
+     5,
+     1,
+     3,
+     9,
+     3,
+     10,
+     10,
+     11,
+     10,
+     10,
+     10,
+     8,
+     6,
+     12,
+     6,
+     10,
+     14,
+     12,
+     4,
+     1,
+     5,
+     3,
+     8,
+     3,
+     13,
+     3,
+     8,
+     5,
+     6,
+     14,
+     10,
+     9,
+     6,
+     12,
+     3,
+     9,
+     5,
+     2,
+     12,
+     5,
+     5,
+     4,
+     6,
+     13,
+     6
+    ],
+    "start": [
+     1,
+     5
+    ],
+    "exit": [
+     3,
+     0
+    ],
+    "treasures": [
+     [
+      6,
+      5
+     ],
+     [
+      6,
+      0
+     ],
+     [
+      1,
+      4
+     ]
+    ],
+    "par": 21,
+    "solution": "UDLDRRRRURRUULUUURLLL"
+   },
+   "stars": {
+    "three_moves": 21,
+    "two_moves": 27
+   },
+   "rewards": {
+    "first_clear_coins": 61
+   },
+   "unlock": {
+    "requires_level": 22
+   }
+  },
+  {
+   "level": 24,
+   "tier": "Challenging",
+   "objective": "Challenging: take all 3 treasures, then reach the exit",
+   "params": {
+    "cols": 7,
+    "rows": 7,
+    "walls": [
+     11,
+     13,
+     1,
+     3,
+     9,
+     5,
+     7,
+     12,
+     3,
+     10,
+     10,
+     12,
+     5,
+     3,
+     11,
+     12,
+     6,
+     10,
+     9,
+     3,
+     10,
+     12,
+     3,
+     9,
+     6,
+     10,
+     10,
+     10,
+     9,
+     6,
+     10,
+     9,
+     6,
+     12,
+     2,
+     10,
+     9,
+     6,
+     10,
+     9,
+     7,
+     10,
+     12,
+     4,
+     5,
+     6,
+     12,
+     5,
+     6
+    ],
+    "start": [
+     1,
+     1
+    ],
+    "exit": [
+     4,
+     6
+    ],
+    "treasures": [
+     [
+      5,
+      1
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      3,
+      2
+     ]
+    ],
+    "par": 36,
+    "solution": "DRUURDDDLDDLDRRUURUURDDRUUULRDDDDDLL"
+   },
+   "stars": {
+    "three_moves": 36,
+    "two_moves": 47
+   },
+   "rewards": {
+    "first_clear_coins": 63
+   },
+   "unlock": {
+    "requires_level": 23
+   }
+  },
+  {
+   "level": 25,
+   "tier": "Challenging",
+   "objective": "Challenging: take all 3 treasures, then reach the exit",
+   "params": {
+    "cols": 7,
+    "rows": 7,
+    "walls": [
+     11,
+     9,
+     5,
+     5,
+     5,
+     5,
+     3,
+     10,
+     12,
+     5,
+     7,
+     9,
+     5,
+     2,
+     12,
+     5,
+     5,
+     5,
+     6,
+     9,
+     6,
+     9,
+     5,
+     3,
+     11,
+     9,
+     6,
+     11,
+     8,
+     1,
+     4,
+     6,
+     10,
+     9,
+     2,
+     10,
+     12,
+     5,
+     3,
+     10,
+     10,
+     10,
+     12,
+     5,
+     7,
+     12,
+     4,
+     6,
+     14
+    ],
+    "start": [
+     3,
+     3
+    ],
+    "exit": [
+     0,
+     1
+    ],
+    "treasures": [
+     [
+      1,
+      6
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      4,
+      4
+     ]
+    ],
+    "par": 31,
+    "solution": "DLLLDDRLUURDRRDRUUURURULLDLLLLU"
+   },
+   "stars": {
+    "three_moves": 31,
+    "two_moves": 40
+   },
+   "rewards": {
+    "first_clear_coins": 65
+   },
+   "unlock": {
+    "requires_level": 24
+   }
+  },
+  {
+   "level": 26,
+   "tier": "Challenging",
+   "objective": "Challenging: take all 3 treasures, then reach the exit",
+   "params": {
+    "cols": 7,
+    "rows": 7,
+    "walls": [
+     11,
+     9,
+     3,
+     9,
+     3,
+     9,
+     7,
+     10,
+     10,
+     10,
+     10,
+     10,
+     12,
+     3,
+     12,
+     6,
+     8,
+     6,
+     12,
+     5,
+     2,
+     9,
+     5,
+     0,
+     5,
+     7,
+     9,
+     6,
+     8,
+     7,
+     10,
+     9,
+     3,
+     12,
+     3,
+     10,
+     9,
+     6,
+     10,
+     12,
+     3,
+     10,
+     14,
+     12,
+     5,
+     4,
+     7,
+     12,
+     6
+    ],
+    "start": [
+     4,
+     1
+    ],
+    "exit": [
+     3,
+     6
+    ],
+    "treasures": [
+     [
+      4,
+      4
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    "par": 32,
+    "solution": "ULDDLUULDDLUDRUURDDDDDLDRRUURLDD"
+   },
+   "stars": {
+    "three_moves": 32,
+    "two_moves": 42
+   },
+   "rewards": {
+    "first_clear_coins": 67
+   },
+   "unlock": {
+    "requires_level": 25
+   }
+  },
+  {
+   "level": 27,
+   "tier": "Challenging",
+   "objective": "Challenging: take all 3 treasures, then reach the exit",
+   "params": {
+    "cols": 7,
+    "rows": 7,
+    "walls": [
+     13,
+     5,
+     5,
+     5,
+     5,
+     3,
+     11,
+     9,
+     1,
+     1,
+     5,
+     7,
+     12,
+     2,
+     14,
+     10,
+     10,
+     9,
+     5,
+     3,
+     10,
+     9,
+     6,
+     10,
+     10,
+     11,
+     12,
+     6,
+     10,
+     11,
+     10,
+     12,
+     4,
+     5,
+     3,
+     10,
+     12,
+     4,
+     5,
+     5,
+     7,
+     10,
+     12,
+     5,
+     5,
+     5,
+     5,
+     5,
+     6
+    ],
+    "start": [
+     0,
+     5
+    ],
+    "exit": [
+     3,
+     0
+    ],
+    "treasures": [
+     [
+      6,
+      3
+     ],
+     [
+      5,
+      5
+     ],
+     [
+      4,
+      5
+     ]
+    ],
+    "par": 50,
+    "solution": "UURUURDDDDRRRLLLUUUULDDLDDDRRRRRRUULLLUURRDRUULULL"
+   },
+   "stars": {
+    "three_moves": 50,
+    "two_moves": 65
+   },
+   "rewards": {
+    "first_clear_coins": 69
+   },
+   "unlock": {
+    "requires_level": 26
+   }
+  },
+  {
+   "level": 28,
+   "tier": "Challenging",
+   "objective": "Challenging: take all 3 treasures, then reach the exit",
+   "params": {
+    "cols": 7,
+    "rows": 7,
+    "walls": [
+     13,
+     5,
+     3,
+     13,
+     5,
+     1,
+     3,
+     13,
+     3,
+     12,
+     5,
+     5,
+     4,
+     2,
+     9,
+     2,
+     9,
+     5,
+     7,
+     9,
+     6,
+     10,
+     10,
+     12,
+     1,
+     1,
+     2,
+     11,
+     10,
+     12,
+     3,
+     14,
+     10,
+     12,
+     2,
+     10,
+     13,
+     4,
+     5,
+     6,
+     9,
+     6,
+     12,
+     5,
+     5,
+     5,
+     5,
+     4,
+     7
+    ],
+    "start": [
+     3,
+     6
+    ],
+    "exit": [
+     3,
+     1
+    ],
+    "treasures": [
+     [
+      2,
+      1
+     ],
+     [
+      6,
+      2
+     ],
+     [
+      2,
+      2
+     ]
+    ],
+    "par": 23,
+    "solution": "RRURULULLLUDRRRURULLLLR"
+   },
+   "stars": {
+    "three_moves": 23,
+    "two_moves": 30
+   },
+   "rewards": {
+    "first_clear_coins": 71
+   },
+   "unlock": {
+    "requires_level": 27
+   }
+  },
+  {
+   "level": 29,
+   "tier": "Challenging",
+   "objective": "Challenging: take all 3 treasures, then reach the exit",
+   "params": {
+    "cols": 7,
+    "rows": 7,
+    "walls": [
+     11,
+     13,
+     1,
+     1,
+     3,
+     13,
+     3,
+     12,
+     3,
+     14,
+     10,
+     12,
+     5,
+     6,
+     11,
+     12,
+     3,
+     8,
+     5,
+     5,
+     3,
+     8,
+     5,
+     6,
+     12,
+     7,
+     9,
+     6,
+     12,
+     5,
+     5,
+     5,
+     3,
+     12,
+     3,
+     11,
+     9,
+     1,
+     7,
+     12,
+     3,
+     10,
+     12,
+     6,
+     12,
+     5,
+     5,
+     4,
+     6
+    ],
+    "start": [
+     2,
+     4
+    ],
+    "exit": [
+     6,
+     0
+    ],
+    "treasures": [
+     [
+      2,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      3,
+      1
+     ]
+    ],
+    "par": 44,
+    "solution": "LLURRULULUDRDRDLLDRRRRDRDRUULURULLLUULRRDRRU"
+   },
+   "stars": {
+    "three_moves": 44,
+    "two_moves": 57
+   },
+   "rewards": {
+    "first_clear_coins": 73
+   },
+   "unlock": {
+    "requires_level": 28
+   }
+  },
+  {
+   "level": 30,
+   "tier": "Challenging",
+   "objective": "Challenging: take all 3 treasures, then reach the exit",
+   "params": {
+    "cols": 7,
+    "rows": 7,
+    "walls": [
+     11,
+     13,
+     1,
+     5,
+     1,
+     5,
+     3,
+     12,
+     3,
+     8,
+     7,
+     12,
+     3,
+     10,
+     11,
+     12,
+     2,
+     9,
+     5,
+     6,
+     10,
+     8,
+     3,
+     10,
+     8,
+     5,
+     3,
+     10,
+     10,
+     12,
+     6,
+     14,
+     9,
+     6,
+     10,
+     12,
+     5,
+     5,
+     3,
+     10,
+     9,
+     6,
+     13,
+     5,
+     5,
+     4,
+     6,
+     12,
+     7
+    ],
+    "start": [
+     6,
+     4
+    ],
+    "exit": [
+     3,
+     5
+    ],
+    "treasures": [
+     [
+      6,
+      3
+     ],
+     [
+      1,
+      6
+     ],
+     [
+      4,
+      6
+     ]
+    ],
+    "par": 24,
+    "solution": "UUUULLDRDLLDRRDLDDLLLRRU"
+   },
+   "stars": {
+    "three_moves": 24,
+    "two_moves": 31
+   },
+   "rewards": {
+    "first_clear_coins": 125
+   },
+   "unlock": {
+    "requires_level": 29
+   }
+  },
+  {
+   "level": 31,
+   "tier": "Hard",
+   "objective": "Hard: take all 3 treasures, then reach the exit",
+   "params": {
+    "cols": 7,
+    "rows": 7,
+    "walls": [
+     13,
+     5,
+     3,
+     11,
+     9,
+     1,
+     3,
+     9,
+     7,
+     10,
+     12,
+     6,
+     10,
+     10,
+     8,
+     3,
+     12,
+     5,
+     3,
+     10,
+     14,
+     10,
+     12,
+     3,
+     9,
+     6,
+     12,
+     3,
+     10,
+     11,
+     10,
+     12,
+     5,
+     5,
+     2,
+     12,
+     2,
+     12,
+     5,
+     5,
+     3,
+     10,
+     13,
+     4,
+     5,
+     5,
+     7,
+     12,
+     6
+    ],
+    "start": [
+     3,
+     6
+    ],
+    "exit": [
+     2,
+     1
+    ],
+    "treasures": [
+     [
+      6,
+      1
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      1,
+      4
+     ]
+    ],
+    "par": 44,
+    "solution": "LLUUDLUUURDRDDRRRDRUUULUUURDULDDDRDLLLURULLU"
+   },
+   "stars": {
+    "three_moves": 44,
+    "two_moves": 57
+   },
+   "rewards": {
+    "first_clear_coins": 77
+   },
+   "unlock": {
+    "requires_level": 30
+   }
+  },
+  {
+   "level": 32,
+   "tier": "Hard",
+   "objective": "Hard: take all 4 treasures, then reach the exit",
+   "params": {
+    "cols": 8,
+    "rows": 8,
+    "walls": [
+     11,
+     13,
+     3,
+     9,
+     5,
+     1,
+     1,
+     3,
+     12,
+     3,
+     8,
+     6,
+     9,
+     6,
+     12,
+     2,
+     11,
+     10,
+     14,
+     9,
+     6,
+     9,
+     5,
+     6,
+     10,
+     12,
+     5,
+     6,
+     11,
+     12,
+     3,
+     11,
+     8,
+     3,
+     11,
+     9,
+     0,
+     7,
+     10,
+     10,
+     10,
+     12,
+     6,
+     10,
+     12,
+     5,
+     6,
+     10,
+     10,
+     9,
+     3,
+     10,
+     13,
+     5,
+     1,
+     2,
+     12,
+     6,
+     12,
+     4,
+     5,
+     5,
+     6,
+     14
+    ],
+    "start": [
+     5,
+     6
+    ],
+    "exit": [
+     2,
+     2
+    ],
+    "treasures": [
+     [
+      0,
+      6
+     ],
+     [
+      0,
+      4
+     ],
+     [
+      0,
+      7
+     ],
+     [
+      3,
+      0
+     ]
+    ],
+    "par": 43,
+    "solution": "RDLLLLULDLUUUDDDRURDRUUURDRRUULURRUULLLLDLD"
+   },
+   "stars": {
+    "three_moves": 43,
+    "two_moves": 56
+   },
+   "rewards": {
+    "first_clear_coins": 79
+   },
+   "unlock": {
+    "requires_level": 31
+   }
+  },
+  {
+   "level": 33,
+   "tier": "Hard",
+   "objective": "Hard: take all 4 treasures, then reach the exit",
+   "params": {
+    "cols": 8,
+    "rows": 8,
+    "walls": [
+     11,
+     9,
+     5,
+     5,
+     1,
+     3,
+     9,
+     3,
+     10,
+     14,
+     9,
+     5,
+     6,
+     10,
+     14,
+     10,
+     12,
+     3,
+     8,
+     5,
+     3,
+     12,
+     5,
+     2,
+     9,
+     6,
+     14,
+     9,
+     6,
+     11,
+     9,
+     6,
+     10,
+     9,
+     3,
+     10,
+     9,
+     2,
+     10,
+     11,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     12,
+     2,
+     10,
+     10,
+     12,
+     6,
+     10,
+     8,
+     7,
+     10,
+     12,
+     6,
+     13,
+     5,
+     6,
+     12,
+     5,
+     6
+    ],
+    "start": [
+     2,
+     4
+    ],
+    "exit": [
+     2,
+     7
+    ],
+    "treasures": [
+     [
+      6,
+      4
+     ],
+     [
+      3,
+      6
+     ],
+     [
+      4,
+      7
+     ],
+     [
+      1,
+      5
+     ]
+    ],
+    "par": 41,
+    "solution": "LDURDDRUUURULLURRURDDRRDLDDRDDLLUUULDDDLL"
+   },
+   "stars": {
+    "three_moves": 41,
+    "two_moves": 53
+   },
+   "rewards": {
+    "first_clear_coins": 81
+   },
+   "unlock": {
+    "requires_level": 32
+   }
+  },
+  {
+   "level": 34,
+   "tier": "Hard",
+   "objective": "Hard: take all 4 treasures, then reach the exit",
+   "params": {
+    "cols": 8,
+    "rows": 8,
+    "walls": [
+     13,
+     5,
+     3,
+     9,
+     5,
+     5,
+     3,
+     11,
+     9,
+     7,
+     10,
+     8,
+     5,
+     3,
+     10,
+     10,
+     10,
+     9,
+     6,
+     12,
+     3,
+     10,
+     10,
+     10,
+     8,
+     6,
+     13,
+     5,
+     2,
+     10,
+     12,
+     2,
+     10,
+     9,
+     5,
+     3,
+     14,
+     12,
+     3,
+     10,
+     10,
+     10,
+     11,
+     10,
+     9,
+     3,
+     10,
+     14,
+     12,
+     6,
+     8,
+     6,
+     10,
+     8,
+     4,
+     3,
+     13,
+     5,
+     4,
+     5,
+     6,
+     12,
+     5,
+     6
+    ],
+    "start": [
+     0,
+     7
+    ],
+    "exit": [
+     7,
+     3
+    ],
+    "treasures": [
+     [
+      2,
+      4
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      7,
+      7
+     ],
+     [
+      1,
+      4
+     ]
+    ],
+    "par": 45,
+    "solution": "RRURUULLRRDDLDRRUURDDRRULUULUUULLDRLUURRRDDDR"
+   },
+   "stars": {
+    "three_moves": 45,
+    "two_moves": 59
+   },
+   "rewards": {
+    "first_clear_coins": 83
+   },
+   "unlock": {
+    "requires_level": 33
+   }
+  },
+  {
+   "level": 35,
+   "tier": "Hard",
+   "objective": "Hard: take all 4 treasures, then reach the exit",
+   "params": {
+    "cols": 8,
+    "rows": 8,
+    "walls": [
+     13,
+     5,
+     5,
+     5,
+     3,
+     9,
+     5,
+     3,
+     9,
+     3,
+     13,
+     3,
+     10,
+     8,
+     3,
+     10,
+     10,
+     12,
+     1,
+     2,
+     10,
+     10,
+     10,
+     10,
+     10,
+     11,
+     8,
+     6,
+     10,
+     14,
+     10,
+     14,
+     10,
+     8,
+     4,
+     7,
+     12,
+     3,
+     8,
+     3,
+     10,
+     10,
+     9,
+     5,
+     3,
+     10,
+     10,
+     10,
+     10,
+     14,
+     10,
+     11,
+     10,
+     10,
+     14,
+     10,
+     12,
+     5,
+     4,
+     6,
+     12,
+     4,
+     5,
+     6
+    ],
+    "start": [
+     3,
+     1
+    ],
+    "exit": [
+     5,
+     3
+    ],
+    "treasures": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      6
+     ],
+     [
+      2,
+      2
+     ],
+     [
+      6,
+      3
+     ]
+    ],
+    "par": 56,
+    "solution": "DLLULDDDDDDRRUURRDDRUUULUUUULLLLRRRRDDDDRDDDRRUUULUUULDD"
+   },
+   "stars": {
+    "three_moves": 56,
+    "two_moves": 73
+   },
+   "rewards": {
+    "first_clear_coins": 85
+   },
+   "unlock": {
+    "requires_level": 34
+   }
+  },
+  {
+   "level": 36,
+   "tier": "Hard",
+   "objective": "Hard: take all 4 treasures, then reach the exit",
+   "params": {
+    "cols": 8,
+    "rows": 8,
+    "walls": [
+     13,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     3,
+     9,
+     5,
+     5,
+     5,
+     5,
+     3,
+     9,
+     6,
+     10,
+     9,
+     5,
+     5,
+     3,
+     10,
+     12,
+     3,
+     8,
+     6,
+     9,
+     7,
+     10,
+     10,
+     9,
+     6,
+     10,
+     9,
+     2,
+     9,
+     4,
+     6,
+     12,
+     3,
+     10,
+     10,
+     10,
+     12,
+     3,
+     9,
+     5,
+     6,
+     12,
+     6,
+     10,
+     11,
+     12,
+     2,
+     9,
+     3,
+     13,
+     5,
+     4,
+     4,
+     5,
+     4,
+     6,
+     14
+    ],
+    "start": [
+     1,
+     0
+    ],
+    "exit": [
+     0,
+     1
+    ],
+    "treasures": [
+     [
+      4,
+      2
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      3,
+      0
+     ],
+     [
+      0,
+      5
+     ]
+    ],
+    "par": 36,
+    "solution": "RRRRRRDLDRDLDRDLLDLULURUULLLDLDDUUUU"
+   },
+   "stars": {
+    "three_moves": 36,
+    "two_moves": 47
+   },
+   "rewards": {
+    "first_clear_coins": 87
+   },
+   "unlock": {
+    "requires_level": 35
+   }
+  },
+  {
+   "level": 37,
+   "tier": "Hard",
+   "objective": "Hard: take all 4 treasures, then reach the exit",
+   "params": {
+    "cols": 8,
+    "rows": 8,
+    "walls": [
+     13,
+     3,
+     9,
+     5,
+     5,
+     5,
+     5,
+     7,
+     11,
+     10,
+     12,
+     1,
+     5,
+     5,
+     5,
+     3,
+     10,
+     12,
+     3,
+     8,
+     5,
+     7,
+     9,
+     2,
+     8,
+     3,
+     10,
+     14,
+     9,
+     5,
+     6,
+     10,
+     10,
+     14,
+     10,
+     9,
+     6,
+     11,
+     9,
+     6,
+     10,
+     9,
+     6,
+     12,
+     3,
+     10,
+     10,
+     11,
+     8,
+     6,
+     9,
+     5,
+     6,
+     10,
+     12,
+     2,
+     12,
+     5,
+     6,
+     13,
+     5,
+     4,
+     5,
+     6
+    ],
+    "start": [
+     1,
+     6
+    ],
+    "exit": [
+     4,
+     7
+    ],
+    "treasures": [
+     [
+      5,
+      5
+     ],
+     [
+      4,
+      6
+     ],
+     [
+      0,
+      5
+     ],
+     [
+      7,
+      4
+     ]
+    ],
+    "par": 32,
+    "solution": "LUDDRRURRULURURRURDDLDDRDLLUUDDL"
+   },
+   "stars": {
+    "three_moves": 32,
+    "two_moves": 42
+   },
+   "rewards": {
+    "first_clear_coins": 89
+   },
+   "unlock": {
+    "requires_level": 36
+   }
+  },
+  {
+   "level": 38,
+   "tier": "Hard",
+   "objective": "Hard: take all 4 treasures, then reach the exit",
+   "params": {
+    "cols": 8,
+    "rows": 8,
+    "walls": [
+     11,
+     9,
+     5,
+     3,
+     9,
+     5,
+     3,
+     11,
+     10,
+     10,
+     9,
+     6,
+     12,
+     3,
+     12,
+     6,
+     12,
+     6,
+     10,
+     9,
+     1,
+     4,
+     5,
+     3,
+     9,
+     7,
+     12,
+     6,
+     12,
+     5,
+     5,
+     2,
+     8,
+     1,
+     7,
+     9,
+     1,
+     3,
+     9,
+     6,
+     10,
+     12,
+     3,
+     10,
+     8,
+     6,
+     12,
+     3,
+     10,
+     11,
+     10,
+     10,
+     12,
+     5,
+     3,
+     10,
+     12,
+     6,
+     12,
+     4,
+     5,
+     7,
+     12,
+     6
+    ],
+    "start": [
+     3,
+     5
+    ],
+    "exit": [
+     1,
+     2
+    ],
+    "treasures": [
+     [
+      1,
+      3
+     ],
+     [
+      6,
+      3
+     ],
+     [
+      0,
+      5
+     ],
+     [
+      2,
+      5
+     ]
+    ],
+    "par": 51,
+    "solution": "DDLUULULURLDDURDRDDRUUURDDRRDRUULURULLLULDLUURULLDD"
+   },
+   "stars": {
+    "three_moves": 51,
+    "two_moves": 66
+   },
+   "rewards": {
+    "first_clear_coins": 91
+   },
+   "unlock": {
+    "requires_level": 37
+   }
+  },
+  {
+   "level": 39,
+   "tier": "Hard",
+   "objective": "Hard: take all 4 treasures, then reach the exit",
+   "params": {
+    "cols": 8,
+    "rows": 8,
+    "walls": [
+     13,
+     3,
+     9,
+     5,
+     3,
+     13,
+     5,
+     3,
+     11,
+     12,
+     4,
+     1,
+     6,
+     9,
+     5,
+     2,
+     8,
+     5,
+     3,
+     10,
+     9,
+     6,
+     11,
+     10,
+     10,
+     11,
+     10,
+     10,
+     12,
+     3,
+     8,
+     2,
+     10,
+     10,
+     10,
+     12,
+     3,
+     10,
+     12,
+     6,
+     12,
+     2,
+     12,
+     5,
+     6,
+     12,
+     1,
+     3,
+     9,
+     6,
+     13,
+     5,
+     1,
+     3,
+     14,
+     10,
+     12,
+     5,
+     5,
+     5,
+     6,
+     12,
+     5,
+     6
+    ],
+    "start": [
+     5,
+     5
+    ],
+    "exit": [
+     3,
+     0
+    ],
+    "treasures": [
+     [
+      6,
+      5
+     ],
+     [
+      5,
+      4
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      2,
+      7
+     ]
+    ],
+    "par": 37,
+    "solution": "UDRRDDLLULDLLLLURULUUURRDDDRRULUUULUR"
+   },
+   "stars": {
+    "three_moves": 37,
+    "two_moves": 48
+   },
+   "rewards": {
+    "first_clear_coins": 93
+   },
+   "unlock": {
+    "requires_level": 38
+   }
+  },
+  {
+   "level": 40,
+   "tier": "Hard",
+   "objective": "Hard: take all 4 treasures, then reach the exit",
+   "params": {
+    "cols": 8,
+    "rows": 8,
+    "walls": [
+     13,
+     3,
+     9,
+     5,
+     5,
+     5,
+     5,
+     3,
+     9,
+     6,
+     12,
+     3,
+     9,
+     5,
+     7,
+     10,
+     10,
+     9,
+     5,
+     6,
+     8,
+     3,
+     9,
+     6,
+     10,
+     8,
+     5,
+     3,
+     14,
+     12,
+     0,
+     3,
+     10,
+     10,
+     11,
+     12,
+     5,
+     3,
+     8,
+     6,
+     8,
+     4,
+     4,
+     7,
+     9,
+     6,
+     12,
+     3,
+     8,
+     3,
+     9,
+     3,
+     10,
+     11,
+     9,
+     6,
+     12,
+     4,
+     6,
+     12,
+     6,
+     12,
+     4,
+     7
+    ],
+    "start": [
+     0,
+     7
+    ],
+    "exit": [
+     4,
+     3
+    ],
+    "treasures": [
+     [
+      4,
+      7
+     ],
+     [
+      5,
+      1
+     ],
+     [
+      5,
+      3
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    "par": 50,
+    "solution": "RRURDRLULDLULUUUUURLDDDDRUUURRULURRRRRDDLDLULURLDD"
+   },
+   "stars": {
+    "three_moves": 50,
+    "two_moves": 65
+   },
+   "rewards": {
+    "first_clear_coins": 145
+   },
+   "unlock": {
+    "requires_level": 39
+   }
+  },
+  {
+   "level": 41,
+   "tier": "Expert",
+   "objective": "Expert: take all 4 treasures, then reach the exit",
+   "params": {
+    "cols": 8,
+    "rows": 8,
+    "walls": [
+     13,
+     5,
+     5,
+     3,
+     11,
+     9,
+     1,
+     7,
+     13,
+     1,
+     7,
+     10,
+     12,
+     6,
+     12,
+     3,
+     9,
+     6,
+     9,
+     4,
+     1,
+     1,
+     3,
+     10,
+     8,
+     5,
+     6,
+     11,
+     8,
+     2,
+     12,
+     2,
+     12,
+     5,
+     3,
+     12,
+     6,
+     10,
+     9,
+     2,
+     11,
+     9,
+     6,
+     9,
+     5,
+     2,
+     8,
+     6,
+     8,
+     6,
+     9,
+     6,
+     11,
+     8,
+     6,
+     11,
+     12,
+     5,
+     6,
+     13,
+     4,
+     4,
+     5,
+     6
+    ],
+    "start": [
+     4,
+     0
+    ],
+    "exit": [
+     2,
+     1
+    ],
+    "treasures": [
+     [
+      7,
+      3
+     ],
+     [
+      0,
+      5
+     ],
+     [
+      7,
+      4
+     ],
+     [
+      4,
+      2
+     ]
+    ],
+    "par": 39,
+    "solution": "DRURDRDDDULULLDRDDLLDLDLLUUDRURULLUURUR"
+   },
+   "stars": {
+    "three_moves": 39,
+    "two_moves": 51
+   },
+   "rewards": {
+    "first_clear_coins": 97
+   },
+   "unlock": {
+    "requires_level": 40
+   }
+  },
+  {
+   "level": 42,
+   "tier": "Expert",
+   "objective": "Expert: take all 4 treasures, then reach the exit",
+   "params": {
+    "cols": 8,
+    "rows": 8,
+    "walls": [
+     13,
+     1,
+     1,
+     5,
+     5,
+     3,
+     13,
+     3,
+     9,
+     6,
+     10,
+     13,
+     5,
+     4,
+     5,
+     2,
+     12,
+     3,
+     10,
+     9,
+     3,
+     9,
+     7,
+     10,
+     9,
+     6,
+     12,
+     6,
+     8,
+     2,
+     9,
+     6,
+     10,
+     9,
+     1,
+     5,
+     6,
+     8,
+     6,
+     11,
+     10,
+     14,
+     10,
+     9,
+     7,
+     10,
+     9,
+     6,
+     12,
+     1,
+     2,
+     8,
+     5,
+     6,
+     12,
+     3,
+     13,
+     4,
+     6,
+     12,
+     5,
+     5,
+     5,
+     6
+    ],
+    "start": [
+     0,
+     3
+    ],
+    "exit": [
+     5,
+     7
+    ],
+    "treasures": [
+     [
+      0,
+      4
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      2,
+      7
+     ],
+     [
+      3,
+      1
+     ]
+    ],
+    "par": 43,
+    "solution": "DDDRDRULLUUURULURULRRRRRDLLRRRRDDLDLDDLLDRR"
+   },
+   "stars": {
+    "three_moves": 43,
+    "two_moves": 56
+   },
+   "rewards": {
+    "first_clear_coins": 99
+   },
+   "unlock": {
+    "requires_level": 41
+   }
+  },
+  {
+   "level": 43,
+   "tier": "Expert",
+   "objective": "Expert: take all 4 treasures, then reach the exit",
+   "params": {
+    "cols": 8,
+    "rows": 8,
+    "walls": [
+     13,
+     5,
+     5,
+     5,
+     1,
+     5,
+     3,
+     11,
+     13,
+     5,
+     5,
+     5,
+     4,
+     3,
+     12,
+     2,
+     9,
+     5,
+     5,
+     3,
+     9,
+     2,
+     9,
+     6,
+     12,
+     3,
+     11,
+     12,
+     2,
+     14,
+     12,
+     3,
+     9,
+     6,
+     12,
+     5,
+     2,
+     9,
+     3,
+     10,
+     10,
+     9,
+     5,
+     5,
+     4,
+     6,
+     12,
+     6,
+     10,
+     12,
+     3,
+     9,
+     3,
+     9,
+     3,
+     11,
+     12,
+     5,
+     4,
+     6,
+     12,
+     6,
+     12,
+     6
+    ],
+    "start": [
+     2,
+     2
+    ],
+    "exit": [
+     5,
+     7
+    ],
+    "treasures": [
+     [
+      7,
+      6
+     ],
+     [
+      7,
+      1
+     ],
+     [
+      3,
+      5
+     ],
+     [
+      4,
+      3
+     ]
+    ],
+    "par": 44,
+    "solution": "RDRURULURRDRDLDRDDLULDLLLLDRDRURDRURDRUDLULD"
+   },
+   "stars": {
+    "three_moves": 44,
+    "two_moves": 57
+   },
+   "rewards": {
+    "first_clear_coins": 101
+   },
+   "unlock": {
+    "requires_level": 42
+   }
+  },
+  {
+   "level": 44,
+   "tier": "Expert",
+   "objective": "Expert: take all 5 treasures, then reach the exit",
+   "params": {
+    "cols": 9,
+    "rows": 9,
+    "walls": [
+     11,
+     9,
+     5,
+     3,
+     13,
+     5,
+     5,
+     5,
+     3,
+     10,
+     12,
+     3,
+     8,
+     3,
+     9,
+     5,
+     5,
+     2,
+     12,
+     5,
+     6,
+     8,
+     4,
+     4,
+     5,
+     3,
+     10,
+     9,
+     3,
+     11,
+     12,
+     3,
+     9,
+     5,
+     6,
+     14,
+     10,
+     12,
+     2,
+     11,
+     10,
+     12,
+     5,
+     1,
+     3,
+     10,
+     13,
+     4,
+     2,
+     12,
+     5,
+     3,
+     14,
+     10,
+     10,
+     9,
+     3,
+     14,
+     9,
+     3,
+     12,
+     5,
+     2,
+     10,
+     10,
+     12,
+     5,
+     6,
+     8,
+     5,
+     7,
+     10,
+     12,
+     4,
+     5,
+     5,
+     7,
+     12,
+     5,
+     5,
+     6
+    ],
+    "start": [
+     2,
+     5
+    ],
+    "exit": [
+     4,
+     0
+    ],
+    "treasures": [
+     [
+      4,
+      2
+     ],
+     [
+      7,
+      5
+     ],
+     [
+      2,
+      4
+     ],
+     [
+      4,
+      4
+     ],
+     [
+      1,
+      7
+     ]
+    ],
+    "par": 53,
+    "solution": "ULULDDDDDRUURDRRURDDRRRUUUULDURDDLLULLUULURRURRRULLLL"
+   },
+   "stars": {
+    "three_moves": 53,
+    "two_moves": 69
+   },
+   "rewards": {
+    "first_clear_coins": 103
+   },
+   "unlock": {
+    "requires_level": 43
+   }
+  },
+  {
+   "level": 45,
+   "tier": "Expert",
+   "objective": "Expert: take all 5 treasures, then reach the exit",
+   "params": {
+    "cols": 9,
+    "rows": 9,
+    "walls": [
+     13,
+     3,
+     9,
+     5,
+     5,
+     3,
+     9,
+     5,
+     3,
+     9,
+     6,
+     8,
+     5,
+     3,
+     10,
+     10,
+     11,
+     10,
+     12,
+     5,
+     4,
+     5,
+     6,
+     8,
+     2,
+     10,
+     10,
+     9,
+     5,
+     3,
+     9,
+     3,
+     10,
+     10,
+     10,
+     10,
+     10,
+     11,
+     10,
+     14,
+     10,
+     10,
+     10,
+     12,
+     2,
+     10,
+     10,
+     12,
+     5,
+     2,
+     10,
+     12,
+     3,
+     10,
+     10,
+     12,
+     1,
+     1,
+     6,
+     10,
+     9,
+     6,
+     10,
+     8,
+     5,
+     2,
+     12,
+     7,
+     10,
+     10,
+     11,
+     10,
+     12,
+     7,
+     12,
+     5,
+     5,
+     4,
+     6,
+     12,
+     6
+    ],
+    "start": [
+     0,
+     1
+    ],
+    "exit": [
+     1,
+     4
+    ],
+    "treasures": [
+     [
+      3,
+      5
+     ],
+     [
+      8,
+      4
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      8,
+      2
+     ],
+     [
+      6,
+      8
+     ]
+    ],
+    "par": 54,
+    "solution": "RLDRRUURRRDDRUURRDDDDUUUULLDDDDDRDLDDLLLLUURRULRDLLLUU"
+   },
+   "stars": {
+    "three_moves": 54,
+    "two_moves": 70
+   },
+   "rewards": {
+    "first_clear_coins": 105
+   },
+   "unlock": {
+    "requires_level": 44
+   }
+  },
+  {
+   "level": 46,
+   "tier": "Expert",
+   "objective": "Expert: take all 5 treasures, then reach the exit",
+   "params": {
+    "cols": 9,
+    "rows": 9,
+    "walls": [
+     11,
+     9,
+     5,
+     3,
+     13,
+     1,
+     3,
+     13,
+     3,
+     10,
+     10,
+     11,
+     12,
+     5,
+     6,
+     10,
+     9,
+     6,
+     12,
+     6,
+     8,
+     1,
+     5,
+     7,
+     10,
+     8,
+     3,
+     9,
+     5,
+     4,
+     4,
+     5,
+     5,
+     2,
+     10,
+     10,
+     10,
+     13,
+     1,
+     3,
+     9,
+     3,
+     12,
+     6,
+     10,
+     12,
+     5,
+     6,
+     12,
+     6,
+     12,
+     3,
+     9,
+     2,
+     9,
+     3,
+     9,
+     5,
+     5,
+     1,
+     4,
+     6,
+     10,
+     10,
+     14,
+     10,
+     9,
+     3,
+     12,
+     5,
+     5,
+     6,
+     12,
+     5,
+     4,
+     4,
+     4,
+     5,
+     5,
+     5,
+     7
+    ],
+    "start": [
+     7,
+     3
+    ],
+    "exit": [
+     8,
+     8
+    ],
+    "treasures": [
+     [
+      0,
+      5
+     ],
+     [
+      6,
+      1
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      3,
+      6
+     ]
+    ],
+    "par": 58,
+    "solution": "DLUUUULDLLULLRRDRRURDDDLLLURLDLLLDDRRURDRURDRDLLLLDDRRRRRR"
+   },
+   "stars": {
+    "three_moves": 58,
+    "two_moves": 75
+   },
+   "rewards": {
+    "first_clear_coins": 107
+   },
+   "unlock": {
+    "requires_level": 45
+   }
+  },
+  {
+   "level": 47,
+   "tier": "Expert",
+   "objective": "Expert: take all 5 treasures, then reach the exit",
+   "params": {
+    "cols": 9,
+    "rows": 9,
+    "walls": [
+     9,
+     5,
+     5,
+     1,
+     3,
+     13,
+     1,
+     3,
+     11,
+     12,
+     5,
+     3,
+     10,
+     12,
+     3,
+     10,
+     10,
+     10,
+     9,
+     7,
+     10,
+     10,
+     13,
+     4,
+     6,
+     10,
+     10,
+     12,
+     3,
+     10,
+     8,
+     5,
+     3,
+     11,
+     12,
+     2,
+     9,
+     0,
+     2,
+     12,
+     5,
+     2,
+     8,
+     5,
+     6,
+     8,
+     2,
+     12,
+     5,
+     5,
+     6,
+     12,
+     3,
+     11,
+     10,
+     8,
+     7,
+     9,
+     5,
+     5,
+     3,
+     12,
+     2,
+     10,
+     12,
+     5,
+     6,
+     13,
+     3,
+     12,
+     5,
+     6,
+     12,
+     5,
+     5,
+     5,
+     5,
+     4,
+     5,
+     5,
+     7
+    ],
+    "start": [
+     4,
+     5
+    ],
+    "exit": [
+     8,
+     4
+    ],
+    "treasures": [
+     [
+      3,
+      4
+     ],
+     [
+      5,
+      8
+     ],
+     [
+      8,
+      5
+     ],
+     [
+      6,
+      5
+     ],
+     [
+      6,
+      3
+     ]
+    ],
+    "par": 53,
+    "solution": "RULLRRDLLLULDLDDDRRRRRLLLLLUUURDDRRURRRDRRUUDLULUUDRR"
+   },
+   "stars": {
+    "three_moves": 53,
+    "two_moves": 69
+   },
+   "rewards": {
+    "first_clear_coins": 109
+   },
+   "unlock": {
+    "requires_level": 46
+   }
+  },
+  {
+   "level": 48,
+   "tier": "Expert",
+   "objective": "Expert: take all 5 treasures, then reach the exit",
+   "params": {
+    "cols": 9,
+    "rows": 9,
+    "walls": [
+     11,
+     11,
+     9,
+     5,
+     3,
+     9,
+     1,
+     5,
+     3,
+     10,
+     12,
+     4,
+     3,
+     10,
+     10,
+     12,
+     3,
+     10,
+     12,
+     5,
+     3,
+     14,
+     12,
+     6,
+     9,
+     2,
+     14,
+     9,
+     3,
+     12,
+     3,
+     9,
+     3,
+     12,
+     0,
+     3,
+     10,
+     8,
+     3,
+     10,
+     10,
+     12,
+     5,
+     2,
+     10,
+     10,
+     10,
+     14,
+     10,
+     8,
+     5,
+     3,
+     12,
+     2,
+     10,
+     10,
+     9,
+     4,
+     2,
+     9,
+     6,
+     9,
+     6,
+     10,
+     10,
+     12,
+     3,
+     8,
+     6,
+     11,
+     12,
+     3,
+     14,
+     12,
+     5,
+     4,
+     6,
+     13,
+     4,
+     5,
+     6
+    ],
+    "start": [
+     4,
+     7
+    ],
+    "exit": [
+     6,
+     7
+    ],
+    "treasures": [
+     [
+      8,
+      6
+     ],
+     [
+      4,
+      4
+     ],
+     [
+      2,
+      5
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      5,
+      0
+     ]
+    ],
+    "par": 52,
+    "solution": "DLLLUUUUUDRDULDDDDRRRUUUUURDRRUUULULRDRDDDDRDLDRDLLU"
+   },
+   "stars": {
+    "three_moves": 52,
+    "two_moves": 68
+   },
+   "rewards": {
+    "first_clear_coins": 111
+   },
+   "unlock": {
+    "requires_level": 47
+   }
+  },
+  {
+   "level": 49,
+   "tier": "Expert",
+   "objective": "Expert: take all 5 treasures, then reach the exit",
+   "params": {
+    "cols": 9,
+    "rows": 9,
+    "walls": [
+     13,
+     3,
+     13,
+     5,
+     1,
+     3,
+     13,
+     5,
+     3,
+     11,
+     12,
+     3,
+     9,
+     6,
+     12,
+     5,
+     3,
+     10,
+     12,
+     3,
+     12,
+     2,
+     9,
+     5,
+     3,
+     12,
+     2,
+     9,
+     4,
+     5,
+     4,
+     6,
+     9,
+     6,
+     9,
+     6,
+     8,
+     5,
+     5,
+     3,
+     11,
+     12,
+     3,
+     10,
+     11,
+     10,
+     11,
+     9,
+     6,
+     12,
+     5,
+     6,
+     10,
+     10,
+     8,
+     6,
+     10,
+     9,
+     1,
+     3,
+     9,
+     6,
+     10,
+     10,
+     9,
+     6,
+     10,
+     10,
+     12,
+     6,
+     9,
+     2,
+     14,
+     12,
+     5,
+     4,
+     4,
+     5,
+     5,
+     6,
+     14
+    ],
+    "start": [
+     3,
+     0
+    ],
+    "exit": [
+     6,
+     8
+    ],
+    "treasures": [
+     [
+      1,
+      5
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      3,
+      1
+     ],
+     [
+      5,
+      4
+     ],
+     [
+      3,
+      3
+     ]
+    ],
+    "par": 55,
+    "solution": "RDLDLULULRDRDRDRURRDLDURULLDLLLLDDDRUDLUURRRDLDDLDRRRRR"
+   },
+   "stars": {
+    "three_moves": 55,
+    "two_moves": 71
+   },
+   "rewards": {
+    "first_clear_coins": 113
+   },
+   "unlock": {
+    "requires_level": 48
+   }
+  },
+  {
+   "level": 50,
+   "tier": "Master",
+   "objective": "Master: take all 5 treasures, then reach the exit",
+   "params": {
+    "cols": 9,
+    "rows": 9,
+    "walls": [
+     13,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     3,
+     9,
+     3,
+     9,
+     5,
+     5,
+     5,
+     3,
+     9,
+     6,
+     10,
+     10,
+     10,
+     9,
+     7,
+     9,
+     6,
+     12,
+     3,
+     10,
+     8,
+     2,
+     12,
+     5,
+     4,
+     5,
+     5,
+     2,
+     10,
+     10,
+     8,
+     3,
+     9,
+     3,
+     9,
+     3,
+     10,
+     10,
+     10,
+     10,
+     12,
+     6,
+     8,
+     2,
+     12,
+     6,
+     10,
+     10,
+     10,
+     13,
+     3,
+     10,
+     10,
+     9,
+     3,
+     10,
+     14,
+     12,
+     5,
+     2,
+     12,
+     6,
+     12,
+     2,
+     12,
+     5,
+     5,
+     5,
+     4,
+     5,
+     5,
+     5,
+     6
+    ],
+    "start": [
+     5,
+     1
+    ],
+    "exit": [
+     2,
+     0
+    ],
+    "treasures": [
+     [
+      7,
+      5
+     ],
+     [
+      6,
+      8
+     ],
+     [
+      5,
+      0
+     ],
+     [
+      1,
+      6
+     ],
+     [
+      5,
+      6
+     ]
+    ],
+    "par": 56,
+    "solution": "LLLDDLDDDUUURDDDDRRDRRLLULLUUURDRURDDURURDRUUULURULLLLLL"
+   },
+   "stars": {
+    "three_moves": 56,
+    "two_moves": 73
+   },
+   "rewards": {
+    "first_clear_coins": 315
+   },
+   "unlock": {
+    "requires_level": 49
+   }
+  }
+ ]
+}

@@ -1,0 +1,7177 @@
+{
+ "schema": 1,
+ "game": "sort",
+ "level_count": 50,
+ "levels": [
+  {
+   "level": 1,
+   "tier": "Tutorial",
+   "objective": "Tutorial: sort 4 colours with 2 empty tubes (par 7 pours)",
+   "params": {
+    "colors": 4,
+    "empty": 2,
+    "layout": [
+     [
+      0,
+      1,
+      0,
+      1
+     ],
+     [
+      1,
+      0,
+      1,
+      0
+     ],
+     [
+      2,
+      2,
+      2,
+      2
+     ],
+     [
+      3,
+      3,
+      3,
+      3
+     ],
+     [],
+     []
+    ],
+    "par": 7,
+    "solution": [
+     [
+      0,
+      4
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      4
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      1,
+      4
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 8,
+    "two_moves": 12,
+    "three_needs_no_undo": 0
+   },
+   "rewards": {
+    "first_clear_coins": 17
+   },
+   "unlock": {
+    "requires_level": 0
+   }
+  },
+  {
+   "level": 2,
+   "tier": "Tutorial",
+   "objective": "Tutorial: sort 4 colours with 2 empty tubes (par 10 pours)",
+   "params": {
+    "colors": 4,
+    "empty": 2,
+    "layout": [
+     [
+      0,
+      1,
+      0,
+      1
+     ],
+     [
+      1,
+      2,
+      1,
+      2
+     ],
+     [
+      2,
+      0,
+      2,
+      0
+     ],
+     [
+      3,
+      3,
+      3,
+      3
+     ],
+     [],
+     []
+    ],
+    "par": 10,
+    "solution": [
+     [
+      0,
+      4
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      0,
+      4
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      4
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 12,
+    "two_moves": 16,
+    "three_needs_no_undo": 0
+   },
+   "rewards": {
+    "first_clear_coins": 19
+   },
+   "unlock": {
+    "requires_level": 1
+   }
+  },
+  {
+   "level": 3,
+   "tier": "Tutorial",
+   "objective": "Tutorial: sort 4 colours with 2 empty tubes (par 10 pours)",
+   "params": {
+    "colors": 4,
+    "empty": 2,
+    "layout": [
+     [
+      0,
+      1,
+      2,
+      0
+     ],
+     [
+      1,
+      2,
+      0,
+      1
+     ],
+     [
+      2,
+      0,
+      1,
+      2
+     ],
+     [
+      3,
+      3,
+      3,
+      3
+     ],
+     [],
+     []
+    ],
+    "par": 10,
+    "solution": [
+     [
+      0,
+      4
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      2,
+      4
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      4
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 12,
+    "two_moves": 16,
+    "three_needs_no_undo": 0
+   },
+   "rewards": {
+    "first_clear_coins": 21
+   },
+   "unlock": {
+    "requires_level": 2
+   }
+  },
+  {
+   "level": 4,
+   "tier": "Tutorial",
+   "objective": "Tutorial: sort 4 colours with 2 empty tubes (par 13 pours)",
+   "params": {
+    "colors": 4,
+    "empty": 2,
+    "layout": [
+     [
+      0,
+      1,
+      2,
+      3
+     ],
+     [
+      1,
+      2,
+      3,
+      0
+     ],
+     [
+      2,
+      3,
+      0,
+      1
+     ],
+     [
+      3,
+      0,
+      1,
+      2
+     ],
+     [],
+     []
+    ],
+    "par": 13,
+    "solution": [
+     [
+      0,
+      4
+     ],
+     [
+      3,
+      0
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      3,
+      0
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      2,
+      4
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      3,
+      0
+     ],
+     [
+      3,
+      4
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 16,
+    "two_moves": 21,
+    "three_needs_no_undo": 0
+   },
+   "rewards": {
+    "first_clear_coins": 23
+   },
+   "unlock": {
+    "requires_level": 3
+   }
+  },
+  {
+   "level": 5,
+   "tier": "Tutorial",
+   "objective": "Tutorial: sort 4 colours with 2 empty tubes (par 13 pours)",
+   "params": {
+    "colors": 4,
+    "empty": 2,
+    "layout": [
+     [
+      1,
+      1,
+      2,
+      3
+     ],
+     [
+      1,
+      0,
+      2,
+      3
+     ],
+     [
+      0,
+      2,
+      0,
+      2
+     ],
+     [
+      3,
+      0,
+      3,
+      1
+     ],
+     [],
+     []
+    ],
+    "par": 13,
+    "solution": [
+     [
+      0,
+      4
+     ],
+     [
+      0,
+      5
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      2,
+      5
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      3,
+      0
+     ],
+     [
+      3,
+      4
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      2,
+      5
+     ],
+     [
+      3,
+      2
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      3,
+      4
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 16,
+    "two_moves": 21,
+    "three_needs_no_undo": 0
+   },
+   "rewards": {
+    "first_clear_coins": 25
+   },
+   "unlock": {
+    "requires_level": 4
+   }
+  },
+  {
+   "level": 6,
+   "tier": "Easy",
+   "objective": "Easy: sort 4 colours with 2 empty tubes (par 12 pours)",
+   "params": {
+    "colors": 4,
+    "empty": 2,
+    "layout": [
+     [
+      3,
+      2,
+      1,
+      3
+     ],
+     [
+      1,
+      2,
+      2,
+      0
+     ],
+     [
+      0,
+      0,
+      3,
+      0
+     ],
+     [
+      2,
+      1,
+      3,
+      1
+     ],
+     [],
+     []
+    ],
+    "par": 12,
+    "solution": [
+     [
+      0,
+      4
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      2,
+      5
+     ],
+     [
+      2,
+      4
+     ],
+     [
+      3,
+      0
+     ],
+     [
+      3,
+      4
+     ],
+     [
+      0,
+      3
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      3,
+      1
+     ],
+     [
+      0,
+      3
+     ],
+     [
+      0,
+      4
+     ],
+     [
+      2,
+      5
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 14,
+    "two_moves": 20,
+    "three_needs_no_undo": 0
+   },
+   "rewards": {
+    "first_clear_coins": 27
+   },
+   "unlock": {
+    "requires_level": 5
+   }
+  },
+  {
+   "level": 7,
+   "tier": "Easy",
+   "objective": "Easy: sort 4 colours with 2 empty tubes (par 13 pours)",
+   "params": {
+    "colors": 4,
+    "empty": 2,
+    "layout": [
+     [
+      2,
+      3,
+      0,
+      0
+     ],
+     [
+      3,
+      2,
+      1,
+      3
+     ],
+     [
+      0,
+      2,
+      0,
+      1
+     ],
+     [
+      3,
+      1,
+      2,
+      1
+     ],
+     [],
+     []
+    ],
+    "par": 13,
+    "solution": [
+     [
+      0,
+      4
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      2,
+      5
+     ],
+     [
+      2,
+      4
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      3,
+      5
+     ],
+     [
+      3,
+      0
+     ],
+     [
+      3,
+      5
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      2,
+      4
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 16,
+    "two_moves": 21,
+    "three_needs_no_undo": 0
+   },
+   "rewards": {
+    "first_clear_coins": 29
+   },
+   "unlock": {
+    "requires_level": 6
+   }
+  },
+  {
+   "level": 8,
+   "tier": "Easy",
+   "objective": "Easy: sort 4 colours with 2 empty tubes (par 13 pours)",
+   "params": {
+    "colors": 4,
+    "empty": 2,
+    "layout": [
+     [
+      1,
+      3,
+      3,
+      2
+     ],
+     [
+      1,
+      0,
+      2,
+      0
+     ],
+     [
+      3,
+      0,
+      2,
+      1
+     ],
+     [
+      1,
+      0,
+      3,
+      2
+     ],
+     [],
+     []
+    ],
+    "par": 13,
+    "solution": [
+     [
+      0,
+      4
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      2,
+      4
+     ],
+     [
+      2,
+      5
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      3,
+      4
+     ],
+     [
+      3,
+      2
+     ],
+     [
+      3,
+      5
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      3
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 16,
+    "two_moves": 21,
+    "three_needs_no_undo": 0
+   },
+   "rewards": {
+    "first_clear_coins": 31
+   },
+   "unlock": {
+    "requires_level": 7
+   }
+  },
+  {
+   "level": 9,
+   "tier": "Easy",
+   "objective": "Easy: sort 4 colours with 2 empty tubes (par 13 pours)",
+   "params": {
+    "colors": 4,
+    "empty": 2,
+    "layout": [
+     [
+      2,
+      1,
+      3,
+      2
+     ],
+     [
+      0,
+      1,
+      3,
+      2
+     ],
+     [
+      2,
+      0,
+      3,
+      1
+     ],
+     [
+      3,
+      1,
+      0,
+      0
+     ],
+     [],
+     []
+    ],
+    "par": 13,
+    "solution": [
+     [
+      0,
+      4
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      2,
+      5
+     ],
+     [
+      3,
+      1
+     ],
+     [
+      3,
+      5
+     ],
+     [
+      0,
+      3
+     ],
+     [
+      0,
+      5
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      2,
+      4
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 16,
+    "two_moves": 21,
+    "three_needs_no_undo": 0
+   },
+   "rewards": {
+    "first_clear_coins": 33
+   },
+   "unlock": {
+    "requires_level": 8
+   }
+  },
+  {
+   "level": 10,
+   "tier": "Easy",
+   "objective": "Easy: sort 5 colours with 2 empty tubes (par 14 pours)",
+   "params": {
+    "colors": 5,
+    "empty": 2,
+    "layout": [
+     [
+      4,
+      0,
+      2,
+      0
+     ],
+     [
+      3,
+      0,
+      2,
+      2
+     ],
+     [
+      2,
+      3,
+      3,
+      1
+     ],
+     [
+      3,
+      1,
+      4,
+      4
+     ],
+     [
+      0,
+      1,
+      4,
+      1
+     ],
+     [],
+     []
+    ],
+    "par": 14,
+    "solution": [
+     [
+      1,
+      5
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      5
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      6
+     ],
+     [
+      3,
+      0
+     ],
+     [
+      3,
+      6
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      4,
+      6
+     ],
+     [
+      4,
+      0
+     ],
+     [
+      4,
+      6
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      2,
+      5
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 17,
+    "two_moves": 23,
+    "three_needs_no_undo": 0
+   },
+   "rewards": {
+    "first_clear_coins": 85
+   },
+   "unlock": {
+    "requires_level": 9
+   }
+  },
+  {
+   "level": 11,
+   "tier": "Normal",
+   "objective": "Normal: sort 5 colours with 2 empty tubes (par 14 pours)",
+   "params": {
+    "colors": 5,
+    "empty": 2,
+    "layout": [
+     [
+      3,
+      3,
+      4,
+      1
+     ],
+     [
+      4,
+      0,
+      2,
+      0
+     ],
+     [
+      3,
+      2,
+      2,
+      4
+     ],
+     [
+      3,
+      1,
+      1,
+      4
+     ],
+     [
+      2,
+      0,
+      1,
+      0
+     ],
+     [],
+     []
+    ],
+    "par": 14,
+    "solution": [
+     [
+      0,
+      5
+     ],
+     [
+      1,
+      6
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      6
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      3,
+      1
+     ],
+     [
+      3,
+      5
+     ],
+     [
+      4,
+      6
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      4,
+      6
+     ],
+     [
+      2,
+      4
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      2,
+      3
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 17,
+    "two_moves": 23,
+    "three_needs_no_undo": 0
+   },
+   "rewards": {
+    "first_clear_coins": 37
+   },
+   "unlock": {
+    "requires_level": 10
+   }
+  },
+  {
+   "level": 12,
+   "tier": "Normal",
+   "objective": "Normal: sort 5 colours with 2 empty tubes (par 15 pours)",
+   "params": {
+    "colors": 5,
+    "empty": 2,
+    "layout": [
+     [
+      0,
+      2,
+      2,
+      0
+     ],
+     [
+      2,
+      1,
+      1,
+      4
+     ],
+     [
+      2,
+      3,
+      0,
+      3
+     ],
+     [
+      3,
+      0,
+      3,
+      4
+     ],
+     [
+      4,
+      1,
+      4,
+      1
+     ],
+     [],
+     []
+    ],
+    "par": 15,
+    "solution": [
+     [
+      1,
+      5
+     ],
+     [
+      1,
+      6
+     ],
+     [
+      3,
+      5
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      3,
+      2
+     ],
+     [
+      3,
+      0
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      4,
+      6
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      4,
+      6
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      4,
+      5
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 18,
+    "two_moves": 24,
+    "three_needs_no_undo": 0
+   },
+   "rewards": {
+    "first_clear_coins": 39
+   },
+   "unlock": {
+    "requires_level": 11
+   }
+  },
+  {
+   "level": 13,
+   "tier": "Normal",
+   "objective": "Normal: sort 5 colours with 2 empty tubes (par 15 pours)",
+   "params": {
+    "colors": 5,
+    "empty": 2,
+    "layout": [
+     [
+      4,
+      0,
+      1,
+      4
+     ],
+     [
+      3,
+      4,
+      3,
+      2
+     ],
+     [
+      0,
+      3,
+      3,
+      0
+     ],
+     [
+      1,
+      1,
+      4,
+      2
+     ],
+     [
+      2,
+      1,
+      2,
+      0
+     ],
+     [],
+     []
+    ],
+    "par": 15,
+    "solution": [
+     [
+      0,
+      5
+     ],
+     [
+      1,
+      6
+     ],
+     [
+      3,
+      6
+     ],
+     [
+      3,
+      5
+     ],
+     [
+      0,
+      3
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      4,
+      6
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      0,
+      5
+     ],
+     [
+      4,
+      6
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 18,
+    "two_moves": 24,
+    "three_needs_no_undo": 0
+   },
+   "rewards": {
+    "first_clear_coins": 41
+   },
+   "unlock": {
+    "requires_level": 12
+   }
+  },
+  {
+   "level": 14,
+   "tier": "Normal",
+   "objective": "Normal: sort 5 colours with 2 empty tubes (par 16 pours)",
+   "params": {
+    "colors": 5,
+    "empty": 2,
+    "layout": [
+     [
+      3,
+      2,
+      1,
+      3
+     ],
+     [
+      1,
+      4,
+      1,
+      4
+     ],
+     [
+      3,
+      1,
+      0,
+      4
+     ],
+     [
+      0,
+      3,
+      2,
+      4
+     ],
+     [
+      0,
+      2,
+      2,
+      0
+     ],
+     [],
+     []
+    ],
+    "par": 16,
+    "solution": [
+     [
+      1,
+      5
+     ],
+     [
+      2,
+      5
+     ],
+     [
+      3,
+      5
+     ],
+     [
+      3,
+      6
+     ],
+     [
+      0,
+      3
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      6
+     ],
+     [
+      3,
+      0
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      4,
+      6
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      3,
+      4
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 19,
+    "two_moves": 26,
+    "three_needs_no_undo": 0
+   },
+   "rewards": {
+    "first_clear_coins": 43
+   },
+   "unlock": {
+    "requires_level": 13
+   }
+  },
+  {
+   "level": 15,
+   "tier": "Normal",
+   "objective": "Normal: sort 5 colours with 2 empty tubes (par 16 pours)",
+   "params": {
+    "colors": 5,
+    "empty": 2,
+    "layout": [
+     [
+      3,
+      1,
+      0,
+      3
+     ],
+     [
+      3,
+      4,
+      1,
+      2
+     ],
+     [
+      0,
+      2,
+      4,
+      0
+     ],
+     [
+      2,
+      2,
+      0,
+      1
+     ],
+     [
+      3,
+      4,
+      4,
+      1
+     ],
+     [],
+     []
+    ],
+    "par": 16,
+    "solution": [
+     [
+      1,
+      5
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      4,
+      6
+     ],
+     [
+      0,
+      4
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      2,
+      6
+     ],
+     [
+      2,
+      5
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      1,
+      6
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      3,
+      1
+     ],
+     [
+      3,
+      2
+     ],
+     [
+      0,
+      4
+     ],
+     [
+      3,
+      5
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 19,
+    "two_moves": 26,
+    "three_needs_no_undo": 0
+   },
+   "rewards": {
+    "first_clear_coins": 45
+   },
+   "unlock": {
+    "requires_level": 14
+   }
+  },
+  {
+   "level": 16,
+   "tier": "Normal",
+   "objective": "Normal: sort 6 colours with 2 empty tubes (par 17 pours)",
+   "params": {
+    "colors": 6,
+    "empty": 2,
+    "layout": [
+     [
+      3,
+      1,
+      5,
+      5
+     ],
+     [
+      2,
+      2,
+      4,
+      2
+     ],
+     [
+      5,
+      1,
+      3,
+      1
+     ],
+     [
+      0,
+      4,
+      4,
+      3
+     ],
+     [
+      1,
+      4,
+      0,
+      5
+     ],
+     [
+      3,
+      0,
+      0,
+      2
+     ],
+     [],
+     []
+    ],
+    "par": 17,
+    "solution": [
+     [
+      0,
+      6
+     ],
+     [
+      1,
+      7
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      3,
+      2
+     ],
+     [
+      4,
+      6
+     ],
+     [
+      5,
+      7
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      3,
+      4
+     ],
+     [
+      5,
+      3
+     ],
+     [
+      2,
+      5
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      0,
+      5
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      4,
+      0
+     ],
+     [
+      2,
+      4
+     ],
+     [
+      1,
+      7
+     ],
+     [
+      2,
+      6
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 20,
+    "two_moves": 28,
+    "three_needs_no_undo": 0
+   },
+   "rewards": {
+    "first_clear_coins": 47
+   },
+   "unlock": {
+    "requires_level": 15
+   }
+  },
+  {
+   "level": 17,
+   "tier": "Normal",
+   "objective": "Normal: sort 6 colours with 2 empty tubes (par 17 pours)",
+   "params": {
+    "colors": 6,
+    "empty": 2,
+    "layout": [
+     [
+      1,
+      1,
+      2,
+      2
+     ],
+     [
+      0,
+      4,
+      2,
+      0
+     ],
+     [
+      3,
+      5,
+      4,
+      1
+     ],
+     [
+      5,
+      2,
+      5,
+      4
+     ],
+     [
+      3,
+      4,
+      3,
+      1
+     ],
+     [
+      5,
+      0,
+      0,
+      3
+     ],
+     [],
+     []
+    ],
+    "par": 17,
+    "solution": [
+     [
+      0,
+      6
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      2,
+      7
+     ],
+     [
+      3,
+      7
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      4,
+      0
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      4,
+      7
+     ],
+     [
+      5,
+      2
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      1,
+      6
+     ],
+     [
+      1,
+      7
+     ],
+     [
+      5,
+      1
+     ],
+     [
+      3,
+      5
+     ],
+     [
+      3,
+      6
+     ],
+     [
+      2,
+      4
+     ],
+     [
+      3,
+      5
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 20,
+    "two_moves": 28,
+    "three_needs_no_undo": 0
+   },
+   "rewards": {
+    "first_clear_coins": 49
+   },
+   "unlock": {
+    "requires_level": 16
+   }
+  },
+  {
+   "level": 18,
+   "tier": "Normal",
+   "objective": "Normal: sort 6 colours with 2 empty tubes (par 18 pours)",
+   "params": {
+    "colors": 6,
+    "empty": 2,
+    "layout": [
+     [
+      0,
+      4,
+      0,
+      3
+     ],
+     [
+      2,
+      3,
+      1,
+      0
+     ],
+     [
+      4,
+      5,
+      5,
+      1
+     ],
+     [
+      4,
+      1,
+      5,
+      0
+     ],
+     [
+      3,
+      5,
+      3,
+      1
+     ],
+     [
+      4,
+      2,
+      2,
+      2
+     ],
+     [],
+     []
+    ],
+    "par": 18,
+    "solution": [
+     [
+      1,
+      6
+     ],
+     [
+      1,
+      7
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      6
+     ],
+     [
+      2,
+      7
+     ],
+     [
+      3,
+      6
+     ],
+     [
+      4,
+      7
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      5,
+      1
+     ],
+     [
+      0,
+      5
+     ],
+     [
+      0,
+      6
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      3,
+      0
+     ],
+     [
+      3,
+      7
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      3,
+      5
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 22,
+    "two_moves": 29,
+    "three_needs_no_undo": 0
+   },
+   "rewards": {
+    "first_clear_coins": 51
+   },
+   "unlock": {
+    "requires_level": 17
+   }
+  },
+  {
+   "level": 19,
+   "tier": "Normal",
+   "objective": "Normal: sort 6 colours with 2 empty tubes (par 18 pours)",
+   "params": {
+    "colors": 6,
+    "empty": 2,
+    "layout": [
+     [
+      2,
+      0,
+      3,
+      2
+     ],
+     [
+      1,
+      4,
+      1,
+      3
+     ],
+     [
+      0,
+      2,
+      0,
+      1
+     ],
+     [
+      3,
+      4,
+      5,
+      5
+     ],
+     [
+      5,
+      2,
+      0,
+      3
+     ],
+     [
+      1,
+      4,
+      4,
+      5
+     ],
+     [],
+     []
+    ],
+    "par": 18,
+    "solution": [
+     [
+      1,
+      6
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      4,
+      6
+     ],
+     [
+      2,
+      4
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      0,
+      6
+     ],
+     [
+      4,
+      0
+     ],
+     [
+      2,
+      4
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      4,
+      0
+     ],
+     [
+      3,
+      4
+     ],
+     [
+      3,
+      7
+     ],
+     [
+      5,
+      4
+     ],
+     [
+      5,
+      7
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      1,
+      7
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      3,
+      6
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 22,
+    "two_moves": 29,
+    "three_needs_no_undo": 0
+   },
+   "rewards": {
+    "first_clear_coins": 53
+   },
+   "unlock": {
+    "requires_level": 18
+   }
+  },
+  {
+   "level": 20,
+   "tier": "Normal",
+   "objective": "Normal: sort 6 colours with 2 empty tubes (par 19 pours)",
+   "params": {
+    "colors": 6,
+    "empty": 2,
+    "layout": [
+     [
+      2,
+      2,
+      4,
+      3
+     ],
+     [
+      5,
+      2,
+      1,
+      3
+     ],
+     [
+      0,
+      5,
+      1,
+      1
+     ],
+     [
+      0,
+      4,
+      1,
+      4
+     ],
+     [
+      5,
+      2,
+      3,
+      5
+     ],
+     [
+      0,
+      4,
+      3,
+      0
+     ],
+     [],
+     []
+    ],
+    "par": 19,
+    "solution": [
+     [
+      0,
+      6
+     ],
+     [
+      1,
+      6
+     ],
+     [
+      1,
+      7
+     ],
+     [
+      2,
+      7
+     ],
+     [
+      3,
+      0
+     ],
+     [
+      3,
+      7
+     ],
+     [
+      0,
+      3
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      4,
+      6
+     ],
+     [
+      4,
+      0
+     ],
+     [
+      5,
+      2
+     ],
+     [
+      5,
+      6
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      3,
+      1
+     ],
+     [
+      5,
+      1
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      3,
+      5
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 23,
+    "two_moves": 31,
+    "three_needs_no_undo": 0
+   },
+   "rewards": {
+    "first_clear_coins": 105
+   },
+   "unlock": {
+    "requires_level": 19
+   }
+  },
+  {
+   "level": 21,
+   "tier": "Challenging",
+   "objective": "Challenging: sort 6 colours with 2 empty tubes (par 19 pours)",
+   "params": {
+    "colors": 6,
+    "empty": 2,
+    "layout": [
+     [
+      5,
+      0,
+      4,
+      3
+     ],
+     [
+      5,
+      2,
+      0,
+      1
+     ],
+     [
+      4,
+      3,
+      5,
+      4
+     ],
+     [
+      1,
+      2,
+      1,
+      3
+     ],
+     [
+      0,
+      0,
+      2,
+      4
+     ],
+     [
+      2,
+      5,
+      3,
+      1
+     ],
+     [],
+     []
+    ],
+    "par": 19,
+    "solution": [
+     [
+      0,
+      6
+     ],
+     [
+      1,
+      7
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      3,
+      6
+     ],
+     [
+      3,
+      7
+     ],
+     [
+      5,
+      7
+     ],
+     [
+      5,
+      6
+     ],
+     [
+      2,
+      5
+     ],
+     [
+      2,
+      6
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      3,
+      4
+     ],
+     [
+      5,
+      0
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      3,
+      7
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 23,
+    "two_moves": 31,
+    "three_needs_no_undo": 0
+   },
+   "rewards": {
+    "first_clear_coins": 57
+   },
+   "unlock": {
+    "requires_level": 20
+   }
+  },
+  {
+   "level": 22,
+   "tier": "Challenging",
+   "objective": "Challenging: sort 6 colours with 2 empty tubes (par 19 pours)",
+   "params": {
+    "colors": 6,
+    "empty": 2,
+    "layout": [
+     [
+      2,
+      0,
+      3,
+      0
+     ],
+     [
+      5,
+      1,
+      5,
+      3
+     ],
+     [
+      4,
+      3,
+      4,
+      5
+     ],
+     [
+      4,
+      2,
+      4,
+      0
+     ],
+     [
+      0,
+      2,
+      2,
+      1
+     ],
+     [
+      3,
+      1,
+      1,
+      5
+     ],
+     [],
+     []
+    ],
+    "par": 19,
+    "solution": [
+     [
+      0,
+      6
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      1,
+      7
+     ],
+     [
+      2,
+      7
+     ],
+     [
+      3,
+      6
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      0,
+      6
+     ],
+     [
+      5,
+      7
+     ],
+     [
+      5,
+      1
+     ],
+     [
+      2,
+      5
+     ],
+     [
+      3,
+      2
+     ],
+     [
+      3,
+      0
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      4,
+      0
+     ],
+     [
+      1,
+      7
+     ],
+     [
+      4,
+      6
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 23,
+    "two_moves": 31,
+    "three_needs_no_undo": 0
+   },
+   "rewards": {
+    "first_clear_coins": 59
+   },
+   "unlock": {
+    "requires_level": 21
+   }
+  },
+  {
+   "level": 23,
+   "tier": "Challenging",
+   "objective": "Challenging: sort 7 colours with 2 empty tubes (par 21 pours)",
+   "params": {
+    "colors": 7,
+    "empty": 2,
+    "layout": [
+     [
+      3,
+      4,
+      6,
+      0
+     ],
+     [
+      6,
+      2,
+      2,
+      1
+     ],
+     [
+      2,
+      5,
+      5,
+      6
+     ],
+     [
+      5,
+      4,
+      5,
+      0
+     ],
+     [
+      3,
+      4,
+      3,
+      1
+     ],
+     [
+      0,
+      1,
+      0,
+      1
+     ],
+     [
+      4,
+      6,
+      3,
+      2
+     ],
+     [],
+     []
+    ],
+    "par": 21,
+    "solution": [
+     [
+      0,
+      7
+     ],
+     [
+      1,
+      8
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      3,
+      7
+     ],
+     [
+      3,
+      2
+     ],
+     [
+      4,
+      8
+     ],
+     [
+      5,
+      8
+     ],
+     [
+      5,
+      7
+     ],
+     [
+      5,
+      8
+     ],
+     [
+      6,
+      1
+     ],
+     [
+      4,
+      6
+     ],
+     [
+      3,
+      4
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      4
+     ],
+     [
+      6,
+      0
+     ],
+     [
+      6,
+      1
+     ],
+     [
+      4,
+      6
+     ],
+     [
+      0,
+      4
+     ],
+     [
+      5,
+      7
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 25,
+    "two_moves": 34,
+    "three_needs_no_undo": 0
+   },
+   "rewards": {
+    "first_clear_coins": 61
+   },
+   "unlock": {
+    "requires_level": 22
+   }
+  },
+  {
+   "level": 24,
+   "tier": "Challenging",
+   "objective": "Challenging: sort 7 colours with 2 empty tubes (par 21 pours)",
+   "params": {
+    "colors": 7,
+    "empty": 2,
+    "layout": [
+     [
+      0,
+      6,
+      0,
+      5
+     ],
+     [
+      1,
+      1,
+      6,
+      4
+     ],
+     [
+      0,
+      0,
+      5,
+      4
+     ],
+     [
+      3,
+      5,
+      5,
+      4
+     ],
+     [
+      3,
+      2,
+      3,
+      2
+     ],
+     [
+      2,
+      6,
+      1,
+      6
+     ],
+     [
+      3,
+      2,
+      1,
+      4
+     ],
+     [],
+     []
+    ],
+    "par": 21,
+    "solution": [
+     [
+      0,
+      7
+     ],
+     [
+      1,
+      8
+     ],
+     [
+      2,
+      8
+     ],
+     [
+      2,
+      7
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      3,
+      8
+     ],
+     [
+      3,
+      7
+     ],
+     [
+      5,
+      0
+     ],
+     [
+      5,
+      1
+     ],
+     [
+      6,
+      8
+     ],
+     [
+      6,
+      1
+     ],
+     [
+      4,
+      6
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      4,
+      6
+     ],
+     [
+      3,
+      4
+     ],
+     [
+      0,
+      3
+     ],
+     [
+      5,
+      3
+     ],
+     [
+      6,
+      5
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      4,
+      6
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 25,
+    "two_moves": 34,
+    "three_needs_no_undo": 0
+   },
+   "rewards": {
+    "first_clear_coins": 63
+   },
+   "unlock": {
+    "requires_level": 23
+   }
+  },
+  {
+   "level": 25,
+   "tier": "Challenging",
+   "objective": "Challenging: sort 7 colours with 2 empty tubes (par 22 pours)",
+   "params": {
+    "colors": 7,
+    "empty": 2,
+    "layout": [
+     [
+      6,
+      5,
+      4,
+      3
+     ],
+     [
+      5,
+      3,
+      0,
+      0
+     ],
+     [
+      5,
+      6,
+      2,
+      6
+     ],
+     [
+      2,
+      6,
+      1,
+      2
+     ],
+     [
+      4,
+      1,
+      3,
+      4
+     ],
+     [
+      1,
+      0,
+      3,
+      2
+     ],
+     [
+      4,
+      1,
+      5,
+      0
+     ],
+     [],
+     []
+    ],
+    "par": 22,
+    "solution": [
+     [
+      0,
+      7
+     ],
+     [
+      1,
+      8
+     ],
+     [
+      1,
+      7
+     ],
+     [
+      4,
+      0
+     ],
+     [
+      4,
+      7
+     ],
+     [
+      6,
+      8
+     ],
+     [
+      6,
+      1
+     ],
+     [
+      4,
+      6
+     ],
+     [
+      0,
+      4
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      3,
+      2
+     ],
+     [
+      3,
+      6
+     ],
+     [
+      3,
+      0
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      5,
+      3
+     ],
+     [
+      5,
+      7
+     ],
+     [
+      5,
+      8
+     ],
+     [
+      6,
+      5
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      4,
+      6
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 26,
+    "two_moves": 36,
+    "three_needs_no_undo": 0
+   },
+   "rewards": {
+    "first_clear_coins": 65
+   },
+   "unlock": {
+    "requires_level": 24
+   }
+  },
+  {
+   "level": 26,
+   "tier": "Challenging",
+   "objective": "Challenging: sort 7 colours with 2 empty tubes (par 22 pours)",
+   "params": {
+    "colors": 7,
+    "empty": 2,
+    "layout": [
+     [
+      3,
+      6,
+      6,
+      5
+     ],
+     [
+      0,
+      3,
+      1,
+      4
+     ],
+     [
+      2,
+      4,
+      2,
+      0
+     ],
+     [
+      2,
+      0,
+      5,
+      3
+     ],
+     [
+      1,
+      6,
+      1,
+      2
+     ],
+     [
+      6,
+      4,
+      4,
+      3
+     ],
+     [
+      5,
+      0,
+      5,
+      1
+     ],
+     [],
+     []
+    ],
+    "par": 22,
+    "solution": [
+     [
+      0,
+      7
+     ],
+     [
+      0,
+      8
+     ],
+     [
+      3,
+      0
+     ],
+     [
+      3,
+      7
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      5,
+      0
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      4,
+      8
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      3,
+      1
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      6,
+      4
+     ],
+     [
+      6,
+      7
+     ],
+     [
+      6,
+      1
+     ],
+     [
+      6,
+      7
+     ],
+     [
+      2,
+      6
+     ],
+     [
+      5,
+      6
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      5,
+      8
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 26,
+    "two_moves": 36,
+    "three_needs_no_undo": 0
+   },
+   "rewards": {
+    "first_clear_coins": 67
+   },
+   "unlock": {
+    "requires_level": 25
+   }
+  },
+  {
+   "level": 27,
+   "tier": "Challenging",
+   "objective": "Challenging: sort 7 colours with 2 empty tubes (par 21 pours)",
+   "params": {
+    "colors": 7,
+    "empty": 2,
+    "layout": [
+     [
+      0,
+      5,
+      4,
+      4
+     ],
+     [
+      5,
+      1,
+      2,
+      0
+     ],
+     [
+      6,
+      6,
+      3,
+      2
+     ],
+     [
+      5,
+      0,
+      2,
+      6
+     ],
+     [
+      3,
+      5,
+      2,
+      3
+     ],
+     [
+      4,
+      1,
+      6,
+      1
+     ],
+     [
+      1,
+      3,
+      4,
+      0
+     ],
+     [],
+     []
+    ],
+    "par": 21,
+    "solution": [
+     [
+      0,
+      7
+     ],
+     [
+      2,
+      8
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      4,
+      8
+     ],
+     [
+      0,
+      4
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      1,
+      8
+     ],
+     [
+      5,
+      1
+     ],
+     [
+      3,
+      5
+     ],
+     [
+      3,
+      8
+     ],
+     [
+      3,
+      0
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      2,
+      4
+     ],
+     [
+      5,
+      2
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      6,
+      0
+     ],
+     [
+      6,
+      7
+     ],
+     [
+      6,
+      4
+     ],
+     [
+      5,
+      6
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      5,
+      7
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 25,
+    "two_moves": 34,
+    "three_needs_no_undo": 0
+   },
+   "rewards": {
+    "first_clear_coins": 69
+   },
+   "unlock": {
+    "requires_level": 26
+   }
+  },
+  {
+   "level": 28,
+   "tier": "Challenging",
+   "objective": "Challenging: sort 7 colours with 2 empty tubes (par 21 pours)",
+   "params": {
+    "colors": 7,
+    "empty": 2,
+    "layout": [
+     [
+      6,
+      4,
+      5,
+      5
+     ],
+     [
+      6,
+      0,
+      2,
+      3
+     ],
+     [
+      2,
+      3,
+      4,
+      3
+     ],
+     [
+      2,
+      3,
+      1,
+      1
+     ],
+     [
+      1,
+      4,
+      6,
+      0
+     ],
+     [
+      5,
+      0,
+      6,
+      4
+     ],
+     [
+      0,
+      5,
+      2,
+      1
+     ],
+     [],
+     []
+    ],
+    "par": 21,
+    "solution": [
+     [
+      1,
+      7
+     ],
+     [
+      2,
+      7
+     ],
+     [
+      2,
+      8
+     ],
+     [
+      2,
+      7
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      5,
+      8
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      4,
+      8
+     ],
+     [
+      3,
+      4
+     ],
+     [
+      3,
+      7
+     ],
+     [
+      6,
+      4
+     ],
+     [
+      6,
+      2
+     ],
+     [
+      0,
+      6
+     ],
+     [
+      0,
+      8
+     ],
+     [
+      5,
+      0
+     ],
+     [
+      5,
+      1
+     ],
+     [
+      6,
+      5
+     ],
+     [
+      1,
+      6
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 25,
+    "two_moves": 34,
+    "three_needs_no_undo": 0
+   },
+   "rewards": {
+    "first_clear_coins": 71
+   },
+   "unlock": {
+    "requires_level": 27
+   }
+  },
+  {
+   "level": 29,
+   "tier": "Challenging",
+   "objective": "Challenging: sort 7 colours with 2 empty tubes (par 22 pours)",
+   "params": {
+    "colors": 7,
+    "empty": 2,
+    "layout": [
+     [
+      0,
+      5,
+      6,
+      5
+     ],
+     [
+      2,
+      6,
+      1,
+      3
+     ],
+     [
+      0,
+      1,
+      6,
+      1
+     ],
+     [
+      3,
+      4,
+      4,
+      2
+     ],
+     [
+      2,
+      3,
+      5,
+      5
+     ],
+     [
+      4,
+      2,
+      3,
+      4
+     ],
+     [
+      0,
+      6,
+      1,
+      0
+     ],
+     [],
+     []
+    ],
+    "par": 22,
+    "solution": [
+     [
+      0,
+      7
+     ],
+     [
+      0,
+      8
+     ],
+     [
+      0,
+      7
+     ],
+     [
+      4,
+      7
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      2,
+      8
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      8
+     ],
+     [
+      3,
+      1
+     ],
+     [
+      5,
+      3
+     ],
+     [
+      5,
+      4
+     ],
+     [
+      5,
+      1
+     ],
+     [
+      3,
+      5
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      6,
+      0
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      6,
+      1
+     ],
+     [
+      6,
+      8
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      2,
+      6
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 26,
+    "two_moves": 36,
+    "three_needs_no_undo": 0
+   },
+   "rewards": {
+    "first_clear_coins": 73
+   },
+   "unlock": {
+    "requires_level": 28
+   }
+  },
+  {
+   "level": 30,
+   "tier": "Challenging",
+   "objective": "Challenging: sort 7 colours with 2 empty tubes (par 23 pours)",
+   "params": {
+    "colors": 7,
+    "empty": 2,
+    "layout": [
+     [
+      5,
+      1,
+      3,
+      4
+     ],
+     [
+      1,
+      3,
+      6,
+      4
+     ],
+     [
+      2,
+      4,
+      6,
+      4
+     ],
+     [
+      1,
+      2,
+      6,
+      5
+     ],
+     [
+      2,
+      0,
+      3,
+      6
+     ],
+     [
+      5,
+      0,
+      5,
+      3
+     ],
+     [
+      0,
+      0,
+      1,
+      2
+     ],
+     [],
+     []
+    ],
+    "par": 23,
+    "solution": [
+     [
+      0,
+      7
+     ],
+     [
+      1,
+      7
+     ],
+     [
+      1,
+      8
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      7
+     ],
+     [
+      2,
+      8
+     ],
+     [
+      2,
+      7
+     ],
+     [
+      4,
+      8
+     ],
+     [
+      5,
+      1
+     ],
+     [
+      3,
+      5
+     ],
+     [
+      3,
+      8
+     ],
+     [
+      3,
+      2
+     ],
+     [
+      0,
+      3
+     ],
+     [
+      5,
+      0
+     ],
+     [
+      6,
+      2
+     ],
+     [
+      6,
+      3
+     ],
+     [
+      5,
+      6
+     ],
+     [
+      0,
+      5
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      4,
+      0
+     ],
+     [
+      4,
+      6
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      2,
+      4
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 28,
+    "two_moves": 37,
+    "three_needs_no_undo": 0
+   },
+   "rewards": {
+    "first_clear_coins": 125
+   },
+   "unlock": {
+    "requires_level": 29
+   }
+  },
+  {
+   "level": 31,
+   "tier": "Hard",
+   "objective": "Hard: sort 7 colours with 2 empty tubes (par 22 pours)",
+   "params": {
+    "colors": 7,
+    "empty": 2,
+    "layout": [
+     [
+      6,
+      1,
+      4,
+      1
+     ],
+     [
+      2,
+      6,
+      1,
+      0
+     ],
+     [
+      2,
+      5,
+      3,
+      4
+     ],
+     [
+      3,
+      4,
+      2,
+      6
+     ],
+     [
+      4,
+      5,
+      5,
+      6
+     ],
+     [
+      3,
+      1,
+      0,
+      5
+     ],
+     [
+      2,
+      0,
+      0,
+      3
+     ],
+     [],
+     []
+    ],
+    "par": 22,
+    "solution": [
+     [
+      0,
+      7
+     ],
+     [
+      1,
+      8
+     ],
+     [
+      1,
+      7
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      3,
+      1
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      5,
+      4
+     ],
+     [
+      5,
+      8
+     ],
+     [
+      5,
+      7
+     ],
+     [
+      2,
+      5
+     ],
+     [
+      6,
+      5
+     ],
+     [
+      6,
+      8
+     ],
+     [
+      3,
+      6
+     ],
+     [
+      0,
+      3
+     ],
+     [
+      0,
+      7
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      1,
+      6
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      3,
+      4
+     ],
+     [
+      2,
+      6
+     ],
+     [
+      3,
+      5
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 26,
+    "two_moves": 36,
+    "three_needs_no_undo": 0
+   },
+   "rewards": {
+    "first_clear_coins": 77
+   },
+   "unlock": {
+    "requires_level": 30
+   }
+  },
+  {
+   "level": 32,
+   "tier": "Hard",
+   "objective": "Hard: sort 8 colours with 2 empty tubes (par 22 pours)",
+   "params": {
+    "colors": 8,
+    "empty": 2,
+    "layout": [
+     [
+      5,
+      0,
+      0,
+      5
+     ],
+     [
+      6,
+      2,
+      6,
+      5
+     ],
+     [
+      7,
+      4,
+      4,
+      4
+     ],
+     [
+      1,
+      7,
+      7,
+      2
+     ],
+     [
+      4,
+      3,
+      2,
+      3
+     ],
+     [
+      6,
+      3,
+      3,
+      1
+     ],
+     [
+      0,
+      2,
+      5,
+      1
+     ],
+     [
+      7,
+      6,
+      0,
+      1
+     ],
+     [],
+     []
+    ],
+    "par": 22,
+    "solution": [
+     [
+      3,
+      8
+     ],
+     [
+      4,
+      9
+     ],
+     [
+      4,
+      8
+     ],
+     [
+      4,
+      9
+     ],
+     [
+      2,
+      4
+     ],
+     [
+      3,
+      2
+     ],
+     [
+      5,
+      3
+     ],
+     [
+      5,
+      9
+     ],
+     [
+      6,
+      3
+     ],
+     [
+      0,
+      6
+     ],
+     [
+      7,
+      3
+     ],
+     [
+      7,
+      0
+     ],
+     [
+      7,
+      5
+     ],
+     [
+      2,
+      7
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      1,
+      8
+     ],
+     [
+      6,
+      0
+     ],
+     [
+      6,
+      8
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      2,
+      6
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 26,
+    "two_moves": 36,
+    "three_needs_no_undo": 0
+   },
+   "rewards": {
+    "first_clear_coins": 79
+   },
+   "unlock": {
+    "requires_level": 31
+   }
+  },
+  {
+   "level": 33,
+   "tier": "Hard",
+   "objective": "Hard: sort 8 colours with 2 empty tubes (par 23 pours)",
+   "params": {
+    "colors": 8,
+    "empty": 2,
+    "layout": [
+     [
+      2,
+      5,
+      5,
+      1
+     ],
+     [
+      7,
+      0,
+      3,
+      1
+     ],
+     [
+      0,
+      3,
+      3,
+      6
+     ],
+     [
+      7,
+      0,
+      5,
+      4
+     ],
+     [
+      3,
+      1,
+      6,
+      1
+     ],
+     [
+      4,
+      2,
+      2,
+      6
+     ],
+     [
+      5,
+      7,
+      7,
+      4
+     ],
+     [
+      2,
+      6,
+      0,
+      4
+     ],
+     [],
+     []
+    ],
+    "par": 23,
+    "solution": [
+     [
+      0,
+      8
+     ],
+     [
+      1,
+      8
+     ],
+     [
+      3,
+      9
+     ],
+     [
+      3,
+      0
+     ],
+     [
+      4,
+      8
+     ],
+     [
+      2,
+      4
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      6,
+      9
+     ],
+     [
+      6,
+      1
+     ],
+     [
+      0,
+      6
+     ],
+     [
+      7,
+      9
+     ],
+     [
+      7,
+      3
+     ],
+     [
+      4,
+      7
+     ],
+     [
+      4,
+      8
+     ],
+     [
+      2,
+      4
+     ],
+     [
+      3,
+      2
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      5,
+      1
+     ],
+     [
+      5,
+      0
+     ],
+     [
+      7,
+      1
+     ],
+     [
+      0,
+      7
+     ],
+     [
+      5,
+      9
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 28,
+    "two_moves": 37,
+    "three_needs_no_undo": 0
+   },
+   "rewards": {
+    "first_clear_coins": 81
+   },
+   "unlock": {
+    "requires_level": 32
+   }
+  },
+  {
+   "level": 34,
+   "tier": "Hard",
+   "objective": "Hard: sort 8 colours with 2 empty tubes (par 23 pours)",
+   "params": {
+    "colors": 8,
+    "empty": 2,
+    "layout": [
+     [
+      6,
+      4,
+      5,
+      4
+     ],
+     [
+      5,
+      2,
+      2,
+      0
+     ],
+     [
+      0,
+      1,
+      4,
+      5
+     ],
+     [
+      1,
+      5,
+      0,
+      6
+     ],
+     [
+      3,
+      0,
+      4,
+      2
+     ],
+     [
+      6,
+      3,
+      1,
+      3
+     ],
+     [
+      2,
+      7,
+      7,
+      1
+     ],
+     [
+      3,
+      7,
+      7,
+      6
+     ],
+     [],
+     []
+    ],
+    "par": 23,
+    "solution": [
+     [
+      0,
+      8
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      2,
+      8
+     ],
+     [
+      6,
+      2
+     ],
+     [
+      6,
+      9
+     ],
+     [
+      4,
+      6
+     ],
+     [
+      4,
+      8
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      1,
+      6
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      8
+     ],
+     [
+      3,
+      0
+     ],
+     [
+      3,
+      4
+     ],
+     [
+      3,
+      1
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      5,
+      4
+     ],
+     [
+      5,
+      3
+     ],
+     [
+      5,
+      4
+     ],
+     [
+      7,
+      0
+     ],
+     [
+      7,
+      9
+     ],
+     [
+      0,
+      5
+     ],
+     [
+      4,
+      7
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 28,
+    "two_moves": 37,
+    "three_needs_no_undo": 0
+   },
+   "rewards": {
+    "first_clear_coins": 83
+   },
+   "unlock": {
+    "requires_level": 33
+   }
+  },
+  {
+   "level": 35,
+   "tier": "Hard",
+   "objective": "Hard: sort 8 colours with 2 empty tubes (par 24 pours)",
+   "params": {
+    "colors": 8,
+    "empty": 2,
+    "layout": [
+     [
+      4,
+      0,
+      2,
+      2
+     ],
+     [
+      2,
+      5,
+      5,
+      6
+     ],
+     [
+      7,
+      5,
+      7,
+      4
+     ],
+     [
+      1,
+      6,
+      0,
+      3
+     ],
+     [
+      3,
+      3,
+      7,
+      1
+     ],
+     [
+      0,
+      7,
+      4,
+      3
+     ],
+     [
+      2,
+      6,
+      1,
+      0
+     ],
+     [
+      5,
+      6,
+      4,
+      1
+     ],
+     [],
+     []
+    ],
+    "par": 24,
+    "solution": [
+     [
+      0,
+      8
+     ],
+     [
+      4,
+      9
+     ],
+     [
+      7,
+      9
+     ],
+     [
+      2,
+      7
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      3,
+      4
+     ],
+     [
+      0,
+      3
+     ],
+     [
+      5,
+      4
+     ],
+     [
+      5,
+      0
+     ],
+     [
+      2,
+      5
+     ],
+     [
+      7,
+      0
+     ],
+     [
+      1,
+      7
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      5,
+      2
+     ],
+     [
+      3,
+      5
+     ],
+     [
+      6,
+      5
+     ],
+     [
+      6,
+      9
+     ],
+     [
+      7,
+      3
+     ],
+     [
+      1,
+      7
+     ],
+     [
+      1,
+      8
+     ],
+     [
+      3,
+      1
+     ],
+     [
+      6,
+      1
+     ],
+     [
+      3,
+      9
+     ],
+     [
+      6,
+      8
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 29,
+    "two_moves": 39,
+    "three_needs_no_undo": 0
+   },
+   "rewards": {
+    "first_clear_coins": 85
+   },
+   "unlock": {
+    "requires_level": 34
+   }
+  },
+  {
+   "level": 36,
+   "tier": "Hard",
+   "objective": "Hard: sort 8 colours with 2 empty tubes (par 24 pours)",
+   "params": {
+    "colors": 8,
+    "empty": 2,
+    "layout": [
+     [
+      2,
+      5,
+      7,
+      4
+     ],
+     [
+      5,
+      2,
+      2,
+      2
+     ],
+     [
+      1,
+      0,
+      1,
+      1
+     ],
+     [
+      6,
+      3,
+      4,
+      6
+     ],
+     [
+      7,
+      4,
+      1,
+      4
+     ],
+     [
+      3,
+      3,
+      0,
+      5
+     ],
+     [
+      7,
+      5,
+      0,
+      6
+     ],
+     [
+      3,
+      7,
+      0,
+      6
+     ],
+     [],
+     []
+    ],
+    "par": 24,
+    "solution": [
+     [
+      2,
+      8
+     ],
+     [
+      3,
+      9
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      4,
+      8
+     ],
+     [
+      0,
+      4
+     ],
+     [
+      6,
+      9
+     ],
+     [
+      6,
+      2
+     ],
+     [
+      5,
+      6
+     ],
+     [
+      7,
+      9
+     ],
+     [
+      7,
+      2
+     ],
+     [
+      0,
+      7
+     ],
+     [
+      0,
+      6
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      6,
+      1
+     ],
+     [
+      6,
+      7
+     ],
+     [
+      3,
+      6
+     ],
+     [
+      4,
+      6
+     ],
+     [
+      7,
+      4
+     ],
+     [
+      3,
+      7
+     ],
+     [
+      3,
+      9
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      5,
+      3
+     ],
+     [
+      2,
+      8
+     ],
+     [
+      5,
+      7
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 29,
+    "two_moves": 39,
+    "three_needs_no_undo": 0
+   },
+   "rewards": {
+    "first_clear_coins": 87
+   },
+   "unlock": {
+    "requires_level": 35
+   }
+  },
+  {
+   "level": 37,
+   "tier": "Hard",
+   "objective": "Hard: sort 8 colours with 2 empty tubes (par 23 pours)",
+   "params": {
+    "colors": 8,
+    "empty": 2,
+    "layout": [
+     [
+      3,
+      3,
+      6,
+      2
+     ],
+     [
+      7,
+      0,
+      2,
+      2
+     ],
+     [
+      5,
+      0,
+      3,
+      4
+     ],
+     [
+      6,
+      6,
+      5,
+      3
+     ],
+     [
+      7,
+      1,
+      4,
+      5
+     ],
+     [
+      4,
+      0,
+      7,
+      0
+     ],
+     [
+      6,
+      7,
+      1,
+      2
+     ],
+     [
+      1,
+      4,
+      5,
+      1
+     ],
+     [],
+     []
+    ],
+    "par": 23,
+    "solution": [
+     [
+      0,
+      8
+     ],
+     [
+      1,
+      8
+     ],
+     [
+      1,
+      9
+     ],
+     [
+      5,
+      9
+     ],
+     [
+      5,
+      1
+     ],
+     [
+      5,
+      9
+     ],
+     [
+      2,
+      5
+     ],
+     [
+      3,
+      2
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      6,
+      8
+     ],
+     [
+      6,
+      4
+     ],
+     [
+      6,
+      1
+     ],
+     [
+      0,
+      6
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      2,
+      9
+     ],
+     [
+      3,
+      2
+     ],
+     [
+      7,
+      4
+     ],
+     [
+      7,
+      2
+     ],
+     [
+      7,
+      5
+     ],
+     [
+      4,
+      7
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      3,
+      6
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 28,
+    "two_moves": 37,
+    "three_needs_no_undo": 0
+   },
+   "rewards": {
+    "first_clear_coins": 89
+   },
+   "unlock": {
+    "requires_level": 36
+   }
+  },
+  {
+   "level": 38,
+   "tier": "Hard",
+   "objective": "Hard: sort 8 colours with 2 empty tubes (par 23 pours)",
+   "params": {
+    "colors": 8,
+    "empty": 2,
+    "layout": [
+     [
+      5,
+      0,
+      3,
+      5
+     ],
+     [
+      1,
+      3,
+      4,
+      3
+     ],
+     [
+      7,
+      4,
+      0,
+      4
+     ],
+     [
+      2,
+      1,
+      2,
+      6
+     ],
+     [
+      0,
+      0,
+      1,
+      1
+     ],
+     [
+      4,
+      7,
+      7,
+      3
+     ],
+     [
+      2,
+      5,
+      5,
+      6
+     ],
+     [
+      6,
+      2,
+      7,
+      6
+     ],
+     [],
+     []
+    ],
+    "par": 23,
+    "solution": [
+     [
+      1,
+      8
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      3,
+      9
+     ],
+     [
+      5,
+      8
+     ],
+     [
+      6,
+      9
+     ],
+     [
+      0,
+      6
+     ],
+     [
+      0,
+      8
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      6,
+      0
+     ],
+     [
+      3,
+      6
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      2,
+      4
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      8
+     ],
+     [
+      3,
+      1
+     ],
+     [
+      7,
+      9
+     ],
+     [
+      7,
+      5
+     ],
+     [
+      7,
+      3
+     ],
+     [
+      3,
+      6
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      5,
+      2
+     ],
+     [
+      3,
+      5
+     ],
+     [
+      7,
+      9
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 28,
+    "two_moves": 37,
+    "three_needs_no_undo": 0
+   },
+   "rewards": {
+    "first_clear_coins": 91
+   },
+   "unlock": {
+    "requires_level": 37
+   }
+  },
+  {
+   "level": 39,
+   "tier": "Hard",
+   "objective": "Hard: sort 8 colours with 2 empty tubes (par 25 pours)",
+   "params": {
+    "colors": 8,
+    "empty": 2,
+    "layout": [
+     [
+      7,
+      6,
+      6,
+      6
+     ],
+     [
+      1,
+      2,
+      5,
+      3
+     ],
+     [
+      1,
+      4,
+      7,
+      3
+     ],
+     [
+      0,
+      3,
+      4,
+      4
+     ],
+     [
+      7,
+      5,
+      4,
+      5
+     ],
+     [
+      1,
+      5,
+      2,
+      0
+     ],
+     [
+      2,
+      0,
+      3,
+      2
+     ],
+     [
+      7,
+      0,
+      1,
+      6
+     ],
+     [],
+     []
+    ],
+    "par": 25,
+    "solution": [
+     [
+      0,
+      8
+     ],
+     [
+      1,
+      9
+     ],
+     [
+      2,
+      9
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      3,
+      2
+     ],
+     [
+      3,
+      9
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      5,
+      3
+     ],
+     [
+      6,
+      5
+     ],
+     [
+      6,
+      9
+     ],
+     [
+      6,
+      3
+     ],
+     [
+      5,
+      6
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      1,
+      6
+     ],
+     [
+      7,
+      8
+     ],
+     [
+      7,
+      1
+     ],
+     [
+      7,
+      3
+     ],
+     [
+      0,
+      7
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      4,
+      0
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      5,
+      1
+     ],
+     [
+      2,
+      5
+     ],
+     [
+      4,
+      7
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 30,
+    "two_moves": 40,
+    "three_needs_no_undo": 0
+   },
+   "rewards": {
+    "first_clear_coins": 93
+   },
+   "unlock": {
+    "requires_level": 38
+   }
+  },
+  {
+   "level": 40,
+   "tier": "Hard",
+   "objective": "Hard: sort 8 colours with 2 empty tubes (par 25 pours)",
+   "params": {
+    "colors": 8,
+    "empty": 2,
+    "layout": [
+     [
+      2,
+      5,
+      4,
+      1
+     ],
+     [
+      7,
+      0,
+      3,
+      1
+     ],
+     [
+      2,
+      5,
+      3,
+      4
+     ],
+     [
+      7,
+      7,
+      0,
+      2
+     ],
+     [
+      1,
+      6,
+      7,
+      6
+     ],
+     [
+      3,
+      4,
+      0,
+      2
+     ],
+     [
+      0,
+      6,
+      4,
+      1
+     ],
+     [
+      6,
+      3,
+      5,
+      5
+     ],
+     [],
+     []
+    ],
+    "par": 25,
+    "solution": [
+     [
+      0,
+      8
+     ],
+     [
+      0,
+      9
+     ],
+     [
+      1,
+      8
+     ],
+     [
+      2,
+      9
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      3,
+      0
+     ],
+     [
+      5,
+      0
+     ],
+     [
+      3,
+      5
+     ],
+     [
+      6,
+      8
+     ],
+     [
+      6,
+      9
+     ],
+     [
+      4,
+      6
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      6,
+      4
+     ],
+     [
+      5,
+      6
+     ],
+     [
+      5,
+      9
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      1,
+      6
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      7,
+      1
+     ],
+     [
+      7,
+      5
+     ],
+     [
+      4,
+      7
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      4,
+      8
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 30,
+    "two_moves": 40,
+    "three_needs_no_undo": 0
+   },
+   "rewards": {
+    "first_clear_coins": 145
+   },
+   "unlock": {
+    "requires_level": 39
+   }
+  },
+  {
+   "level": 41,
+   "tier": "Expert",
+   "objective": "Expert: sort 8 colours with 1 empty tube (par 24 pours)",
+   "params": {
+    "colors": 8,
+    "empty": 1,
+    "layout": [
+     [
+      3,
+      1,
+      5,
+      2
+     ],
+     [
+      6,
+      3,
+      0,
+      4
+     ],
+     [
+      0,
+      3,
+      7,
+      7
+     ],
+     [
+      4,
+      6,
+      6,
+      0
+     ],
+     [
+      5,
+      1,
+      3,
+      2
+     ],
+     [
+      5,
+      1,
+      7,
+      6
+     ],
+     [
+      4,
+      2,
+      4,
+      5
+     ],
+     [
+      1,
+      0,
+      7,
+      2
+     ],
+     []
+    ],
+    "par": 24,
+    "solution": [
+     [
+      0,
+      8
+     ],
+     [
+      4,
+      8
+     ],
+     [
+      6,
+      0
+     ],
+     [
+      1,
+      6
+     ],
+     [
+      3,
+      1
+     ],
+     [
+      5,
+      3
+     ],
+     [
+      7,
+      8
+     ],
+     [
+      7,
+      5
+     ],
+     [
+      1,
+      7
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      3,
+      1
+     ],
+     [
+      6,
+      3
+     ],
+     [
+      6,
+      8
+     ],
+     [
+      3,
+      6
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      5,
+      3
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      0,
+      4
+     ],
+     [
+      0,
+      5
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      7,
+      2
+     ],
+     [
+      5,
+      7
+     ],
+     [
+      4,
+      5
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 29,
+    "two_moves": 39,
+    "three_needs_no_undo": 0
+   },
+   "rewards": {
+    "first_clear_coins": 97
+   },
+   "unlock": {
+    "requires_level": 40
+   }
+  },
+  {
+   "level": 42,
+   "tier": "Expert",
+   "objective": "Expert: sort 8 colours with 1 empty tube (par 24 pours)",
+   "params": {
+    "colors": 8,
+    "empty": 1,
+    "layout": [
+     [
+      2,
+      1,
+      1,
+      5
+     ],
+     [
+      0,
+      7,
+      1,
+      4
+     ],
+     [
+      0,
+      7,
+      0,
+      2
+     ],
+     [
+      6,
+      5,
+      7,
+      4
+     ],
+     [
+      6,
+      2,
+      5,
+      7
+     ],
+     [
+      3,
+      6,
+      4,
+      4
+     ],
+     [
+      3,
+      3,
+      2,
+      6
+     ],
+     [
+      5,
+      1,
+      3,
+      0
+     ],
+     []
+    ],
+    "par": 24,
+    "solution": [
+     [
+      1,
+      8
+     ],
+     [
+      3,
+      8
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      0,
+      4
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      3,
+      1
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      5,
+      8
+     ],
+     [
+      6,
+      5
+     ],
+     [
+      4,
+      6
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      0,
+      4
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      6,
+      0
+     ],
+     [
+      7,
+      2
+     ],
+     [
+      7,
+      6
+     ],
+     [
+      7,
+      4
+     ],
+     [
+      3,
+      7
+     ],
+     [
+      5,
+      3
+     ],
+     [
+      5,
+      6
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      2,
+      5
+     ],
+     [
+      1,
+      2
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 29,
+    "two_moves": 39,
+    "three_needs_no_undo": 0
+   },
+   "rewards": {
+    "first_clear_coins": 99
+   },
+   "unlock": {
+    "requires_level": 41
+   }
+  },
+  {
+   "level": 43,
+   "tier": "Expert",
+   "objective": "Expert: sort 8 colours with 1 empty tube (par 24 pours)",
+   "params": {
+    "colors": 8,
+    "empty": 1,
+    "layout": [
+     [
+      1,
+      6,
+      0,
+      3
+     ],
+     [
+      3,
+      5,
+      3,
+      4
+     ],
+     [
+      3,
+      0,
+      5,
+      4
+     ],
+     [
+      7,
+      2,
+      2,
+      7
+     ],
+     [
+      6,
+      2,
+      5,
+      7
+     ],
+     [
+      2,
+      1,
+      0,
+      6
+     ],
+     [
+      4,
+      7,
+      6,
+      4
+     ],
+     [
+      0,
+      1,
+      1,
+      5
+     ],
+     []
+    ],
+    "par": 24,
+    "solution": [
+     [
+      1,
+      8
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      8
+     ],
+     [
+      6,
+      8
+     ],
+     [
+      5,
+      6
+     ],
+     [
+      0,
+      5
+     ],
+     [
+      6,
+      0
+     ],
+     [
+      3,
+      6
+     ],
+     [
+      4,
+      6
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      3,
+      4
+     ],
+     [
+      6,
+      3
+     ],
+     [
+      6,
+      8
+     ],
+     [
+      2,
+      6
+     ],
+     [
+      5,
+      2
+     ],
+     [
+      7,
+      6
+     ],
+     [
+      5,
+      7
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      0,
+      4
+     ],
+     [
+      7,
+      0
+     ],
+     [
+      2,
+      7
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      6
+     ],
+     [
+      1,
+      2
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 29,
+    "two_moves": 39,
+    "three_needs_no_undo": 0
+   },
+   "rewards": {
+    "first_clear_coins": 101
+   },
+   "unlock": {
+    "requires_level": 42
+   }
+  },
+  {
+   "level": 44,
+   "tier": "Expert",
+   "objective": "Expert: sort 8 colours with 1 empty tube (par 24 pours)",
+   "params": {
+    "colors": 8,
+    "empty": 1,
+    "layout": [
+     [
+      1,
+      2,
+      6,
+      0
+     ],
+     [
+      4,
+      0,
+      1,
+      0
+     ],
+     [
+      2,
+      5,
+      4,
+      3
+     ],
+     [
+      0,
+      7,
+      7,
+      1
+     ],
+     [
+      7,
+      7,
+      2,
+      6
+     ],
+     [
+      3,
+      2,
+      1,
+      6
+     ],
+     [
+      3,
+      5,
+      6,
+      4
+     ],
+     [
+      5,
+      4,
+      3,
+      5
+     ],
+     []
+    ],
+    "par": 24,
+    "solution": [
+     [
+      0,
+      8
+     ],
+     [
+      1,
+      8
+     ],
+     [
+      5,
+      0
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      8,
+      1
+     ],
+     [
+      0,
+      8
+     ],
+     [
+      4,
+      8
+     ],
+     [
+      0,
+      4
+     ],
+     [
+      3,
+      0
+     ],
+     [
+      5,
+      0
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      3,
+      4
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      6,
+      1
+     ],
+     [
+      6,
+      8
+     ],
+     [
+      7,
+      6
+     ],
+     [
+      2,
+      7
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      2,
+      6
+     ],
+     [
+      5,
+      2
+     ],
+     [
+      7,
+      5
+     ],
+     [
+      7,
+      1
+     ],
+     [
+      6,
+      7
+     ],
+     [
+      5,
+      6
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 29,
+    "two_moves": 39,
+    "three_needs_no_undo": 0
+   },
+   "rewards": {
+    "first_clear_coins": 103
+   },
+   "unlock": {
+    "requires_level": 43
+   }
+  },
+  {
+   "level": 45,
+   "tier": "Expert",
+   "objective": "Expert: sort 8 colours with 1 empty tube (par 24 pours)",
+   "params": {
+    "colors": 8,
+    "empty": 1,
+    "layout": [
+     [
+      6,
+      5,
+      7,
+      6
+     ],
+     [
+      7,
+      4,
+      2,
+      1
+     ],
+     [
+      1,
+      4,
+      3,
+      3
+     ],
+     [
+      3,
+      0,
+      7,
+      4
+     ],
+     [
+      6,
+      1,
+      2,
+      0
+     ],
+     [
+      4,
+      6,
+      5,
+      7
+     ],
+     [
+      2,
+      3,
+      1,
+      0
+     ],
+     [
+      5,
+      2,
+      5,
+      0
+     ],
+     []
+    ],
+    "par": 24,
+    "solution": [
+     [
+      4,
+      8
+     ],
+     [
+      6,
+      8
+     ],
+     [
+      1,
+      6
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      3,
+      1
+     ],
+     [
+      5,
+      3
+     ],
+     [
+      7,
+      8
+     ],
+     [
+      7,
+      5
+     ],
+     [
+      4,
+      7
+     ],
+     [
+      6,
+      4
+     ],
+     [
+      2,
+      6
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      3,
+      1
+     ],
+     [
+      3,
+      8
+     ],
+     [
+      6,
+      3
+     ],
+     [
+      7,
+      6
+     ],
+     [
+      5,
+      7
+     ],
+     [
+      0,
+      5
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      7
+     ],
+     [
+      5,
+      0
+     ],
+     [
+      2,
+      5
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      0,
+      4
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 29,
+    "two_moves": 39,
+    "three_needs_no_undo": 0
+   },
+   "rewards": {
+    "first_clear_coins": 105
+   },
+   "unlock": {
+    "requires_level": 44
+   }
+  },
+  {
+   "level": 46,
+   "tier": "Expert",
+   "objective": "Expert: sort 8 colours with 1 empty tube (par 25 pours)",
+   "params": {
+    "colors": 8,
+    "empty": 1,
+    "layout": [
+     [
+      5,
+      3,
+      0,
+      5
+     ],
+     [
+      2,
+      1,
+      4,
+      7
+     ],
+     [
+      4,
+      3,
+      2,
+      5
+     ],
+     [
+      4,
+      1,
+      3,
+      4
+     ],
+     [
+      0,
+      3,
+      7,
+      1
+     ],
+     [
+      1,
+      5,
+      7,
+      7
+     ],
+     [
+      6,
+      2,
+      6,
+      2
+     ],
+     [
+      6,
+      0,
+      6,
+      0
+     ],
+     []
+    ],
+    "par": 25,
+    "solution": [
+     [
+      1,
+      8
+     ],
+     [
+      3,
+      1
+     ],
+     [
+      5,
+      8
+     ],
+     [
+      0,
+      5
+     ],
+     [
+      2,
+      5
+     ],
+     [
+      6,
+      2
+     ],
+     [
+      7,
+      0
+     ],
+     [
+      6,
+      7
+     ],
+     [
+      2,
+      6
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      4,
+      8
+     ],
+     [
+      3,
+      4
+     ],
+     [
+      3,
+      1
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      0,
+      4
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      5,
+      0
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      6,
+      1
+     ],
+     [
+      7,
+      6
+     ],
+     [
+      7,
+      4
+     ],
+     [
+      6,
+      7
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 30,
+    "two_moves": 40,
+    "three_needs_no_undo": 0
+   },
+   "rewards": {
+    "first_clear_coins": 107
+   },
+   "unlock": {
+    "requires_level": 45
+   }
+  },
+  {
+   "level": 47,
+   "tier": "Expert",
+   "objective": "Expert: sort 8 colours with 1 empty tube (par 25 pours)",
+   "params": {
+    "colors": 8,
+    "empty": 1,
+    "layout": [
+     [
+      6,
+      3,
+      1,
+      6
+     ],
+     [
+      0,
+      7,
+      3,
+      2
+     ],
+     [
+      4,
+      0,
+      0,
+      4
+     ],
+     [
+      1,
+      4,
+      1,
+      3
+     ],
+     [
+      0,
+      1,
+      2,
+      7
+     ],
+     [
+      3,
+      6,
+      2,
+      5
+     ],
+     [
+      5,
+      2,
+      4,
+      7
+     ],
+     [
+      5,
+      5,
+      6,
+      7
+     ],
+     []
+    ],
+    "par": 25,
+    "solution": [
+     [
+      4,
+      8
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      3,
+      1
+     ],
+     [
+      6,
+      8
+     ],
+     [
+      2,
+      6
+     ],
+     [
+      7,
+      8
+     ],
+     [
+      0,
+      7
+     ],
+     [
+      0,
+      3
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      1,
+      8
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      6,
+      2
+     ],
+     [
+      4,
+      6
+     ],
+     [
+      3,
+      4
+     ],
+     [
+      3,
+      2
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      6,
+      1
+     ],
+     [
+      5,
+      6
+     ],
+     [
+      5,
+      1
+     ],
+     [
+      7,
+      5
+     ],
+     [
+      6,
+      7
+     ],
+     [
+      0,
+      6
+     ],
+     [
+      5,
+      0
+     ],
+     [
+      5,
+      6
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 30,
+    "two_moves": 40,
+    "three_needs_no_undo": 0
+   },
+   "rewards": {
+    "first_clear_coins": 109
+   },
+   "unlock": {
+    "requires_level": 46
+   }
+  },
+  {
+   "level": 48,
+   "tier": "Expert",
+   "objective": "Expert: sort 8 colours with 1 empty tube (par 25 pours)",
+   "params": {
+    "colors": 8,
+    "empty": 1,
+    "layout": [
+     [
+      6,
+      3,
+      1,
+      4
+     ],
+     [
+      2,
+      2,
+      0,
+      7
+     ],
+     [
+      7,
+      6,
+      3,
+      2
+     ],
+     [
+      0,
+      5,
+      6,
+      1
+     ],
+     [
+      3,
+      4,
+      5,
+      7
+     ],
+     [
+      4,
+      7,
+      6,
+      2
+     ],
+     [
+      1,
+      0,
+      1,
+      3
+     ],
+     [
+      5,
+      4,
+      0,
+      5
+     ],
+     []
+    ],
+    "par": 25,
+    "solution": [
+     [
+      1,
+      8
+     ],
+     [
+      4,
+      8
+     ],
+     [
+      7,
+      4
+     ],
+     [
+      1,
+      7
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      5,
+      1
+     ],
+     [
+      6,
+      2
+     ],
+     [
+      3,
+      6
+     ],
+     [
+      5,
+      3
+     ],
+     [
+      8,
+      5
+     ],
+     [
+      6,
+      8
+     ],
+     [
+      7,
+      6
+     ],
+     [
+      0,
+      7
+     ],
+     [
+      0,
+      8
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      3,
+      2
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      4,
+      7
+     ],
+     [
+      0,
+      4
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      5,
+      2
+     ],
+     [
+      7,
+      5
+     ],
+     [
+      3,
+      7
+     ],
+     [
+      6,
+      3
+     ],
+     [
+      6,
+      8
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 30,
+    "two_moves": 40,
+    "three_needs_no_undo": 0
+   },
+   "rewards": {
+    "first_clear_coins": 111
+   },
+   "unlock": {
+    "requires_level": 47
+   }
+  },
+  {
+   "level": 49,
+   "tier": "Expert",
+   "objective": "Expert: sort 8 colours with 1 empty tube (par 25 pours)",
+   "params": {
+    "colors": 8,
+    "empty": 1,
+    "layout": [
+     [
+      4,
+      4,
+      1,
+      5
+     ],
+     [
+      7,
+      0,
+      6,
+      5
+     ],
+     [
+      1,
+      0,
+      5,
+      6
+     ],
+     [
+      7,
+      3,
+      0,
+      1
+     ],
+     [
+      7,
+      2,
+      6,
+      1
+     ],
+     [
+      2,
+      2,
+      3,
+      4
+     ],
+     [
+      3,
+      0,
+      7,
+      2
+     ],
+     [
+      3,
+      4,
+      5,
+      6
+     ],
+     []
+    ],
+    "par": 25,
+    "solution": [
+     [
+      0,
+      8
+     ],
+     [
+      1,
+      8
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      2,
+      8
+     ],
+     [
+      3,
+      0
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      5,
+      0
+     ],
+     [
+      7,
+      4
+     ],
+     [
+      7,
+      8
+     ],
+     [
+      7,
+      0
+     ],
+     [
+      7,
+      5
+     ],
+     [
+      1,
+      7
+     ],
+     [
+      3,
+      1
+     ],
+     [
+      4,
+      7
+     ],
+     [
+      5,
+      3
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      6,
+      5
+     ],
+     [
+      4,
+      6
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      6,
+      1
+     ],
+     [
+      6,
+      4
+     ],
+     [
+      3,
+      6
+     ],
+     [
+      1,
+      3
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 30,
+    "two_moves": 40,
+    "three_needs_no_undo": 0
+   },
+   "rewards": {
+    "first_clear_coins": 113
+   },
+   "unlock": {
+    "requires_level": 48
+   }
+  },
+  {
+   "level": 50,
+   "tier": "Master",
+   "objective": "Master: sort 8 colours with 1 empty tube (par 25 pours)",
+   "params": {
+    "colors": 8,
+    "empty": 1,
+    "layout": [
+     [
+      4,
+      5,
+      6,
+      0
+     ],
+     [
+      0,
+      2,
+      0,
+      6
+     ],
+     [
+      3,
+      0,
+      3,
+      7
+     ],
+     [
+      1,
+      2,
+      1,
+      4
+     ],
+     [
+      7,
+      1,
+      7,
+      4
+     ],
+     [
+      5,
+      5,
+      6,
+      5
+     ],
+     [
+      7,
+      3,
+      2,
+      3
+     ],
+     [
+      1,
+      6,
+      2,
+      4
+     ],
+     []
+    ],
+    "par": 25,
+    "solution": [
+     [
+      1,
+      8
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      8
+     ],
+     [
+      5,
+      0
+     ],
+     [
+      5,
+      8
+     ],
+     [
+      0,
+      5
+     ],
+     [
+      3,
+      0
+     ],
+     [
+      4,
+      0
+     ],
+     [
+      2,
+      4
+     ],
+     [
+      6,
+      2
+     ],
+     [
+      7,
+      0
+     ],
+     [
+      6,
+      7
+     ],
+     [
+      2,
+      6
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      7,
+      1
+     ],
+     [
+      7,
+      8
+     ],
+     [
+      7,
+      3
+     ],
+     [
+      1,
+      7
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      6,
+      2
+     ],
+     [
+      4,
+      6
+     ],
+     [
+      3,
+      4
+     ],
+     [
+      3,
+      7
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      4,
+      6
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 30,
+    "two_moves": 40,
+    "three_needs_no_undo": 0
+   },
+   "rewards": {
+    "first_clear_coins": 315
+   },
+   "unlock": {
+    "requires_level": 49
+   }
+  }
+ ]
+}

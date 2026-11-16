@@ -1,0 +1,25 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+QA_PASS isolated user-data directory
+QA_PASS the game is in the registry
+QA_PASS mender level data passes validation (50 levels)
+QA_PASS the game allows 50 levels and is a converted game
+QA_PASS level 1 is Tutorial, level 50 is Master and pays more
+QA_PASS the game builds and follows the game contract
+QA_PASS the game starts level 1 and is running
+QA_PASS the score ceiling and fall time follow the level numbers
+QA_PASS points and the tap hit-test
+QA_PASS level 1 starts with five shields and no big meteors
+QA_PASS a meteor appears
+QA_PASS tapping empty sky does nothing
+QA_PASS tapping a meteor mends it for 10
+QA_PASS a big meteor survives its first tap
+QA_PASS its second tap mends it for 25
+QA_PASS overlapping meteors: the lowest one is mended first
+QA_PASS a meteor that lands costs a shield
+QA_PASS losing the last shield ends the round with one result
+QA_PASS stars: goal = 2, the three-star score = 3, below the goal = 1
+QA_PASS the round also ends when time runs out
+QA_PASS level 50 has two shields and plenty of big meteors
+QA_PASS the game starts and runs on levels 1, 10, 25, 40 and 50
+QA_ALL_PASS newgame_mender

@@ -1,0 +1,73 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+QA_PASS gems level data passes validation (50 levels)
+QA_PASS Gem Blocks allows 50 levels
+QA_PASS level 50 starts fuller, offers the single gem less often and bigger shapes more often, with a higher goal than level 1
+QA_PASS level 1 goal and start gems never fall, 3 stars need more than the goal
+QA_PASS level 2 goal and start gems never fall, 3 stars need more than the goal
+QA_PASS level 3 goal and start gems never fall, 3 stars need more than the goal
+QA_PASS level 4 goal and start gems never fall, 3 stars need more than the goal
+QA_PASS level 5 goal and start gems never fall, 3 stars need more than the goal
+QA_PASS level 6 goal and start gems never fall, 3 stars need more than the goal
+QA_PASS level 7 goal and start gems never fall, 3 stars need more than the goal
+QA_PASS level 8 goal and start gems never fall, 3 stars need more than the goal
+QA_PASS level 9 goal and start gems never fall, 3 stars need more than the goal
+QA_PASS level 10 goal and start gems never fall, 3 stars need more than the goal
+QA_PASS level 11 goal and start gems never fall, 3 stars need more than the goal
+QA_PASS level 12 goal and start gems never fall, 3 stars need more than the goal
+QA_PASS level 13 goal and start gems never fall, 3 stars need more than the goal
+QA_PASS level 14 goal and start gems never fall, 3 stars need more than the goal
+QA_PASS level 15 goal and start gems never fall, 3 stars need more than the goal
+QA_PASS level 16 goal and start gems never fall, 3 stars need more than the goal
+QA_PASS level 17 goal and start gems never fall, 3 stars need more than the goal
+QA_PASS level 18 goal and start gems never fall, 3 stars need more than the goal
+QA_PASS level 19 goal and start gems never fall, 3 stars need more than the goal
+QA_PASS level 20 goal and start gems never fall, 3 stars need more than the goal
+QA_PASS level 21 goal and start gems never fall, 3 stars need more than the goal
+QA_PASS level 22 goal and start gems never fall, 3 stars need more than the goal
+QA_PASS level 23 goal and start gems never fall, 3 stars need more than the goal
+QA_PASS level 24 goal and start gems never fall, 3 stars need more than the goal
+QA_PASS level 25 goal and start gems never fall, 3 stars need more than the goal
+QA_PASS level 26 goal and start gems never fall, 3 stars need more than the goal
+QA_PASS level 27 goal and start gems never fall, 3 stars need more than the goal
+QA_PASS level 28 goal and start gems never fall, 3 stars need more than the goal
+QA_PASS level 29 goal and start gems never fall, 3 stars need more than the goal
+QA_PASS level 30 goal and start gems never fall, 3 stars need more than the goal
+QA_PASS level 31 goal and start gems never fall, 3 stars need more than the goal
+QA_PASS level 32 goal and start gems never fall, 3 stars need more than the goal
+QA_PASS level 33 goal and start gems never fall, 3 stars need more than the goal
+QA_PASS level 34 goal and start gems never fall, 3 stars need more than the goal
+QA_PASS level 35 goal and start gems never fall, 3 stars need more than the goal
+QA_PASS level 36 goal and start gems never fall, 3 stars need more than the goal
+QA_PASS level 37 goal and start gems never fall, 3 stars need more than the goal
+QA_PASS level 38 goal and start gems never fall, 3 stars need more than the goal
+QA_PASS level 39 goal and start gems never fall, 3 stars need more than the goal
+QA_PASS level 40 goal and start gems never fall, 3 stars need more than the goal
+QA_PASS level 41 goal and start gems never fall, 3 stars need more than the goal
+QA_PASS level 42 goal and start gems never fall, 3 stars need more than the goal
+QA_PASS level 43 goal and start gems never fall, 3 stars need more than the goal
+QA_PASS level 44 goal and start gems never fall, 3 stars need more than the goal
+QA_PASS level 45 goal and start gems never fall, 3 stars need more than the goal
+QA_PASS level 46 goal and start gems never fall, 3 stars need more than the goal
+QA_PASS level 47 goal and start gems never fall, 3 stars need more than the goal
+QA_PASS level 48 goal and start gems never fall, 3 stars need more than the goal
+QA_PASS level 49 goal and start gems never fall, 3 stars need more than the goal
+QA_PASS level 50 goal and start gems never fall, 3 stars need more than the goal
+QA_PASS goal gives 2 stars, the 3-star score gives 3, below the goal 1
+QA_PASS level 1 loads goal, 3-star score and the start board
+QA_PASS the HUD shows score / goal and the 3-star score
+QA_PASS placing the 1-cell gem scores 5
+QA_PASS completing a row clears it for +40
+QA_PASS a row and a column cleared together give +80
+QA_PASS a shape that does not fit is refused
+QA_PASS reaching the goal keeps the round going
+QA_PASS the 3-star score ends the round as cleared (3-argument signal)
+QA_PASS no legal move left after the goal ends the round as cleared
+QA_PASS no legal move left below the goal ends the round, not cleared
+QA_PASS with single_chance 1.0 every set contains the 1-cell gem
+QA_PASS with single_chance 0 and big_bias 1 every shape is a big one
+QA_PASS with single_chance 0 and big_bias 0 every shape is a small one (never the single)
+QA_PASS level 50 loads its crowded start board and settings
+QA_PASS level 50 offers a set with a legal move (re-rolled when needed)
+QA_PASS a level without data falls back to the original rules
+QA_ALL_PASS gems_levels

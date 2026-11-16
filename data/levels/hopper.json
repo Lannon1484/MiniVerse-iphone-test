@@ -1,0 +1,1407 @@
+{
+ "schema": 1,
+ "game": "hopper",
+ "level_count": 50,
+ "levels": [
+  {
+   "level": 1,
+   "tier": "Tutorial",
+   "objective": "Tutorial: climb to 110 points",
+   "params": {
+    "gap": 82.0,
+    "gap_jitter": 0.0,
+    "drift": 60.0,
+    "half": 49.0,
+    "mover_chance": 0.0,
+    "crumble_chance": 0.0,
+    "mover_amp": 50.0,
+    "mover_w": 1.0,
+    "star_chance": 0.55,
+    "star_value": 25
+   },
+   "goal_score": 110,
+   "stars": {
+    "two_score": 110,
+    "three_score": 150
+   },
+   "rewards": {
+    "first_clear_coins": 17
+   },
+   "unlock": {
+    "requires_level": 0
+   }
+  },
+  {
+   "level": 2,
+   "tier": "Tutorial",
+   "objective": "Tutorial: climb to 125 points",
+   "params": {
+    "gap": 82.4,
+    "gap_jitter": 0.0,
+    "drift": 61.1,
+    "half": 48.4,
+    "mover_chance": 0.0,
+    "crumble_chance": 0.0,
+    "mover_amp": 50.0,
+    "mover_w": 1.02,
+    "star_chance": 0.546,
+    "star_value": 25
+   },
+   "goal_score": 125,
+   "stars": {
+    "two_score": 125,
+    "three_score": 170
+   },
+   "rewards": {
+    "first_clear_coins": 19
+   },
+   "unlock": {
+    "requires_level": 1
+   }
+  },
+  {
+   "level": 3,
+   "tier": "Tutorial",
+   "objective": "Tutorial: climb to 140 points",
+   "params": {
+    "gap": 82.8,
+    "gap_jitter": 0.0,
+    "drift": 62.1,
+    "half": 47.8,
+    "mover_chance": 0.0,
+    "crumble_chance": 0.0,
+    "mover_amp": 50.0,
+    "mover_w": 1.05,
+    "star_chance": 0.542,
+    "star_value": 25
+   },
+   "goal_score": 140,
+   "stars": {
+    "two_score": 140,
+    "three_score": 190
+   },
+   "rewards": {
+    "first_clear_coins": 21
+   },
+   "unlock": {
+    "requires_level": 2
+   }
+  },
+  {
+   "level": 4,
+   "tier": "Tutorial",
+   "objective": "Tutorial: climb to 160 points",
+   "params": {
+    "gap": 83.2,
+    "gap_jitter": 0.0,
+    "drift": 63.2,
+    "half": 47.3,
+    "mover_chance": 0.0,
+    "crumble_chance": 0.0,
+    "mover_amp": 50.0,
+    "mover_w": 1.07,
+    "star_chance": 0.538,
+    "star_value": 25
+   },
+   "goal_score": 160,
+   "stars": {
+    "two_score": 160,
+    "three_score": 215
+   },
+   "rewards": {
+    "first_clear_coins": 23
+   },
+   "unlock": {
+    "requires_level": 3
+   }
+  },
+  {
+   "level": 5,
+   "tier": "Tutorial",
+   "objective": "Tutorial: climb to 175 points",
+   "params": {
+    "gap": 83.6,
+    "gap_jitter": 0.0,
+    "drift": 64.2,
+    "half": 46.7,
+    "mover_chance": 0.0,
+    "crumble_chance": 0.0,
+    "mover_amp": 50.0,
+    "mover_w": 1.1,
+    "star_chance": 0.534,
+    "star_value": 25
+   },
+   "goal_score": 175,
+   "stars": {
+    "two_score": 175,
+    "three_score": 235
+   },
+   "rewards": {
+    "first_clear_coins": 25
+   },
+   "unlock": {
+    "requires_level": 4
+   }
+  },
+  {
+   "level": 6,
+   "tier": "Easy",
+   "objective": "Easy: climb to 190 points",
+   "params": {
+    "gap": 84.0,
+    "gap_jitter": 0.0,
+    "drift": 65.3,
+    "half": 46.2,
+    "mover_chance": 0.0,
+    "crumble_chance": 0.0,
+    "mover_amp": 50.0,
+    "mover_w": 1.12,
+    "star_chance": 0.53,
+    "star_value": 25
+   },
+   "goal_score": 190,
+   "stars": {
+    "two_score": 190,
+    "three_score": 255
+   },
+   "rewards": {
+    "first_clear_coins": 27
+   },
+   "unlock": {
+    "requires_level": 5
+   }
+  },
+  {
+   "level": 7,
+   "tier": "Easy",
+   "objective": "Easy: climb to 205 points",
+   "params": {
+    "gap": 84.4,
+    "gap_jitter": 0.0,
+    "drift": 66.4,
+    "half": 45.8,
+    "mover_chance": 0.0,
+    "crumble_chance": 0.0,
+    "mover_amp": 50.0,
+    "mover_w": 1.15,
+    "star_chance": 0.526,
+    "star_value": 25
+   },
+   "goal_score": 205,
+   "stars": {
+    "two_score": 205,
+    "three_score": 275
+   },
+   "rewards": {
+    "first_clear_coins": 29
+   },
+   "unlock": {
+    "requires_level": 6
+   }
+  },
+  {
+   "level": 8,
+   "tier": "Easy",
+   "objective": "Easy: climb to 225 points",
+   "params": {
+    "gap": 84.9,
+    "gap_jitter": 0.0,
+    "drift": 67.4,
+    "half": 45.3,
+    "mover_chance": 0.0,
+    "crumble_chance": 0.0,
+    "mover_amp": 50.0,
+    "mover_w": 1.17,
+    "star_chance": 0.521,
+    "star_value": 25
+   },
+   "goal_score": 225,
+   "stars": {
+    "two_score": 225,
+    "three_score": 305
+   },
+   "rewards": {
+    "first_clear_coins": 31
+   },
+   "unlock": {
+    "requires_level": 7
+   }
+  },
+  {
+   "level": 9,
+   "tier": "Easy",
+   "objective": "Easy: climb to 240 points",
+   "params": {
+    "gap": 85.3,
+    "gap_jitter": 0.0,
+    "drift": 68.5,
+    "half": 44.8,
+    "mover_chance": 0.0,
+    "crumble_chance": 0.0,
+    "mover_amp": 50.0,
+    "mover_w": 1.2,
+    "star_chance": 0.517,
+    "star_value": 25
+   },
+   "goal_score": 240,
+   "stars": {
+    "two_score": 240,
+    "three_score": 325
+   },
+   "rewards": {
+    "first_clear_coins": 33
+   },
+   "unlock": {
+    "requires_level": 8
+   }
+  },
+  {
+   "level": 10,
+   "tier": "Easy",
+   "objective": "Easy: climb to 260 points",
+   "params": {
+    "gap": 85.7,
+    "gap_jitter": 0.0,
+    "drift": 69.6,
+    "half": 44.3,
+    "mover_chance": 0.0,
+    "crumble_chance": 0.0,
+    "mover_amp": 50.0,
+    "mover_w": 1.22,
+    "star_chance": 0.513,
+    "star_value": 25
+   },
+   "goal_score": 260,
+   "stars": {
+    "two_score": 260,
+    "three_score": 350
+   },
+   "rewards": {
+    "first_clear_coins": 85
+   },
+   "unlock": {
+    "requires_level": 9
+   }
+  },
+  {
+   "level": 11,
+   "tier": "Normal",
+   "objective": "Normal: climb to 275 points (moving platforms)",
+   "params": {
+    "gap": 86.1,
+    "gap_jitter": 0.1,
+    "drift": 70.6,
+    "half": 43.9,
+    "mover_chance": 0.05,
+    "crumble_chance": 0.0,
+    "mover_amp": 50.0,
+    "mover_w": 1.24,
+    "star_chance": 0.509,
+    "star_value": 25
+   },
+   "goal_score": 275,
+   "stars": {
+    "two_score": 275,
+    "three_score": 370
+   },
+   "rewards": {
+    "first_clear_coins": 37
+   },
+   "unlock": {
+    "requires_level": 10
+   }
+  },
+  {
+   "level": 12,
+   "tier": "Normal",
+   "objective": "Normal: climb to 295 points (moving platforms)",
+   "params": {
+    "gap": 86.5,
+    "gap_jitter": 0.2,
+    "drift": 71.7,
+    "half": 43.4,
+    "mover_chance": 0.056,
+    "crumble_chance": 0.0,
+    "mover_amp": 50.0,
+    "mover_w": 1.27,
+    "star_chance": 0.505,
+    "star_value": 25
+   },
+   "goal_score": 295,
+   "stars": {
+    "two_score": 295,
+    "three_score": 400
+   },
+   "rewards": {
+    "first_clear_coins": 39
+   },
+   "unlock": {
+    "requires_level": 11
+   }
+  },
+  {
+   "level": 13,
+   "tier": "Normal",
+   "objective": "Normal: climb to 310 points (moving platforms)",
+   "params": {
+    "gap": 86.9,
+    "gap_jitter": 0.4,
+    "drift": 72.7,
+    "half": 42.9,
+    "mover_chance": 0.062,
+    "crumble_chance": 0.0,
+    "mover_amp": 50.0,
+    "mover_w": 1.29,
+    "star_chance": 0.501,
+    "star_value": 25
+   },
+   "goal_score": 310,
+   "stars": {
+    "two_score": 310,
+    "three_score": 420
+   },
+   "rewards": {
+    "first_clear_coins": 41
+   },
+   "unlock": {
+    "requires_level": 12
+   }
+  },
+  {
+   "level": 14,
+   "tier": "Normal",
+   "objective": "Normal: climb to 330 points (moving platforms)",
+   "params": {
+    "gap": 87.3,
+    "gap_jitter": 0.5,
+    "drift": 73.8,
+    "half": 42.5,
+    "mover_chance": 0.068,
+    "crumble_chance": 0.0,
+    "mover_amp": 50.0,
+    "mover_w": 1.32,
+    "star_chance": 0.497,
+    "star_value": 25
+   },
+   "goal_score": 330,
+   "stars": {
+    "two_score": 330,
+    "three_score": 445
+   },
+   "rewards": {
+    "first_clear_coins": 43
+   },
+   "unlock": {
+    "requires_level": 13
+   }
+  },
+  {
+   "level": 15,
+   "tier": "Normal",
+   "objective": "Normal: climb to 345 points (moving platforms)",
+   "params": {
+    "gap": 87.7,
+    "gap_jitter": 0.6,
+    "drift": 74.9,
+    "half": 42.0,
+    "mover_chance": 0.074,
+    "crumble_chance": 0.0,
+    "mover_amp": 50.0,
+    "mover_w": 1.34,
+    "star_chance": 0.493,
+    "star_value": 25
+   },
+   "goal_score": 345,
+   "stars": {
+    "two_score": 345,
+    "three_score": 465
+   },
+   "rewards": {
+    "first_clear_coins": 45
+   },
+   "unlock": {
+    "requires_level": 14
+   }
+  },
+  {
+   "level": 16,
+   "tier": "Normal",
+   "objective": "Normal: climb to 365 points (moving platforms)",
+   "params": {
+    "gap": 88.1,
+    "gap_jitter": 0.8,
+    "drift": 75.9,
+    "half": 41.6,
+    "mover_chance": 0.079,
+    "crumble_chance": 0.0,
+    "mover_amp": 50.0,
+    "mover_w": 1.37,
+    "star_chance": 0.489,
+    "star_value": 25
+   },
+   "goal_score": 365,
+   "stars": {
+    "two_score": 365,
+    "three_score": 495
+   },
+   "rewards": {
+    "first_clear_coins": 47
+   },
+   "unlock": {
+    "requires_level": 15
+   }
+  },
+  {
+   "level": 17,
+   "tier": "Normal",
+   "objective": "Normal: climb to 385 points (moving platforms)",
+   "params": {
+    "gap": 88.5,
+    "gap_jitter": 0.9,
+    "drift": 77.0,
+    "half": 41.1,
+    "mover_chance": 0.085,
+    "crumble_chance": 0.0,
+    "mover_amp": 50.0,
+    "mover_w": 1.39,
+    "star_chance": 0.485,
+    "star_value": 25
+   },
+   "goal_score": 385,
+   "stars": {
+    "two_score": 385,
+    "three_score": 520
+   },
+   "rewards": {
+    "first_clear_coins": 49
+   },
+   "unlock": {
+    "requires_level": 16
+   }
+  },
+  {
+   "level": 18,
+   "tier": "Normal",
+   "objective": "Normal: climb to 400 points (moving platforms)",
+   "params": {
+    "gap": 88.9,
+    "gap_jitter": 1.0,
+    "drift": 78.0,
+    "half": 40.7,
+    "mover_chance": 0.091,
+    "crumble_chance": 0.0,
+    "mover_amp": 50.0,
+    "mover_w": 1.42,
+    "star_chance": 0.481,
+    "star_value": 25
+   },
+   "goal_score": 400,
+   "stars": {
+    "two_score": 400,
+    "three_score": 540
+   },
+   "rewards": {
+    "first_clear_coins": 51
+   },
+   "unlock": {
+    "requires_level": 17
+   }
+  },
+  {
+   "level": 19,
+   "tier": "Normal",
+   "objective": "Normal: climb to 420 points (moving platforms)",
+   "params": {
+    "gap": 89.3,
+    "gap_jitter": 1.1,
+    "drift": 79.1,
+    "half": 40.3,
+    "mover_chance": 0.097,
+    "crumble_chance": 0.0,
+    "mover_amp": 50.0,
+    "mover_w": 1.44,
+    "star_chance": 0.477,
+    "star_value": 25
+   },
+   "goal_score": 420,
+   "stars": {
+    "two_score": 420,
+    "three_score": 565
+   },
+   "rewards": {
+    "first_clear_coins": 53
+   },
+   "unlock": {
+    "requires_level": 18
+   }
+  },
+  {
+   "level": 20,
+   "tier": "Normal",
+   "objective": "Normal: climb to 440 points (moving platforms)",
+   "params": {
+    "gap": 89.8,
+    "gap_jitter": 1.2,
+    "drift": 80.2,
+    "half": 39.8,
+    "mover_chance": 0.103,
+    "crumble_chance": 0.0,
+    "mover_amp": 50.0,
+    "mover_w": 1.47,
+    "star_chance": 0.472,
+    "star_value": 25
+   },
+   "goal_score": 440,
+   "stars": {
+    "two_score": 440,
+    "three_score": 595
+   },
+   "rewards": {
+    "first_clear_coins": 105
+   },
+   "unlock": {
+    "requires_level": 19
+   }
+  },
+  {
+   "level": 21,
+   "tier": "Challenging",
+   "objective": "Challenging: climb to 460 points (moving platforms, crumbling platforms)",
+   "params": {
+    "gap": 90.2,
+    "gap_jitter": 1.4,
+    "drift": 81.2,
+    "half": 39.4,
+    "mover_chance": 0.109,
+    "crumble_chance": 0.04,
+    "mover_amp": 50.0,
+    "mover_w": 1.49,
+    "star_chance": 0.468,
+    "star_value": 25
+   },
+   "goal_score": 460,
+   "stars": {
+    "two_score": 460,
+    "three_score": 620
+   },
+   "rewards": {
+    "first_clear_coins": 57
+   },
+   "unlock": {
+    "requires_level": 20
+   }
+  },
+  {
+   "level": 22,
+   "tier": "Challenging",
+   "objective": "Challenging: climb to 475 points (moving platforms, crumbling platforms)",
+   "params": {
+    "gap": 90.6,
+    "gap_jitter": 1.5,
+    "drift": 82.3,
+    "half": 39.0,
+    "mover_chance": 0.115,
+    "crumble_chance": 0.046,
+    "mover_amp": 50.0,
+    "mover_w": 1.51,
+    "star_chance": 0.464,
+    "star_value": 25
+   },
+   "goal_score": 475,
+   "stars": {
+    "two_score": 475,
+    "three_score": 640
+   },
+   "rewards": {
+    "first_clear_coins": 59
+   },
+   "unlock": {
+    "requires_level": 21
+   }
+  },
+  {
+   "level": 23,
+   "tier": "Challenging",
+   "objective": "Challenging: climb to 495 points (moving platforms, crumbling platforms)",
+   "params": {
+    "gap": 91.0,
+    "gap_jitter": 1.6,
+    "drift": 83.3,
+    "half": 38.5,
+    "mover_chance": 0.121,
+    "crumble_chance": 0.052,
+    "mover_amp": 50.0,
+    "mover_w": 1.54,
+    "star_chance": 0.46,
+    "star_value": 25
+   },
+   "goal_score": 495,
+   "stars": {
+    "two_score": 495,
+    "three_score": 670
+   },
+   "rewards": {
+    "first_clear_coins": 61
+   },
+   "unlock": {
+    "requires_level": 22
+   }
+  },
+  {
+   "level": 24,
+   "tier": "Challenging",
+   "objective": "Challenging: climb to 515 points (moving platforms, crumbling platforms)",
+   "params": {
+    "gap": 91.4,
+    "gap_jitter": 1.8,
+    "drift": 84.4,
+    "half": 38.1,
+    "mover_chance": 0.127,
+    "crumble_chance": 0.059,
+    "mover_amp": 50.0,
+    "mover_w": 1.56,
+    "star_chance": 0.456,
+    "star_value": 25
+   },
+   "goal_score": 515,
+   "stars": {
+    "two_score": 515,
+    "three_score": 695
+   },
+   "rewards": {
+    "first_clear_coins": 63
+   },
+   "unlock": {
+    "requires_level": 23
+   }
+  },
+  {
+   "level": 25,
+   "tier": "Challenging",
+   "objective": "Challenging: climb to 535 points (moving platforms, crumbling platforms)",
+   "params": {
+    "gap": 91.8,
+    "gap_jitter": 1.9,
+    "drift": 85.5,
+    "half": 37.7,
+    "mover_chance": 0.133,
+    "crumble_chance": 0.065,
+    "mover_amp": 50.0,
+    "mover_w": 1.59,
+    "star_chance": 0.452,
+    "star_value": 25
+   },
+   "goal_score": 535,
+   "stars": {
+    "two_score": 535,
+    "three_score": 720
+   },
+   "rewards": {
+    "first_clear_coins": 65
+   },
+   "unlock": {
+    "requires_level": 24
+   }
+  },
+  {
+   "level": 26,
+   "tier": "Challenging",
+   "objective": "Challenging: climb to 555 points (moving platforms, crumbling platforms)",
+   "params": {
+    "gap": 92.2,
+    "gap_jitter": 2.0,
+    "drift": 86.5,
+    "half": 37.3,
+    "mover_chance": 0.138,
+    "crumble_chance": 0.071,
+    "mover_amp": 50.0,
+    "mover_w": 1.61,
+    "star_chance": 0.448,
+    "star_value": 25
+   },
+   "goal_score": 555,
+   "stars": {
+    "two_score": 555,
+    "three_score": 750
+   },
+   "rewards": {
+    "first_clear_coins": 67
+   },
+   "unlock": {
+    "requires_level": 25
+   }
+  },
+  {
+   "level": 27,
+   "tier": "Challenging",
+   "objective": "Challenging: climb to 575 points (moving platforms, crumbling platforms)",
+   "params": {
+    "gap": 92.6,
+    "gap_jitter": 2.1,
+    "drift": 87.6,
+    "half": 36.8,
+    "mover_chance": 0.144,
+    "crumble_chance": 0.077,
+    "mover_amp": 50.0,
+    "mover_w": 1.64,
+    "star_chance": 0.444,
+    "star_value": 25
+   },
+   "goal_score": 575,
+   "stars": {
+    "two_score": 575,
+    "three_score": 775
+   },
+   "rewards": {
+    "first_clear_coins": 69
+   },
+   "unlock": {
+    "requires_level": 26
+   }
+  },
+  {
+   "level": 28,
+   "tier": "Challenging",
+   "objective": "Challenging: climb to 595 points (moving platforms, crumbling platforms)",
+   "params": {
+    "gap": 93.0,
+    "gap_jitter": 2.2,
+    "drift": 88.7,
+    "half": 36.4,
+    "mover_chance": 0.15,
+    "crumble_chance": 0.083,
+    "mover_amp": 50.0,
+    "mover_w": 1.66,
+    "star_chance": 0.44,
+    "star_value": 25
+   },
+   "goal_score": 595,
+   "stars": {
+    "two_score": 595,
+    "three_score": 805
+   },
+   "rewards": {
+    "first_clear_coins": 71
+   },
+   "unlock": {
+    "requires_level": 27
+   }
+  },
+  {
+   "level": 29,
+   "tier": "Challenging",
+   "objective": "Challenging: climb to 615 points (moving platforms, crumbling platforms)",
+   "params": {
+    "gap": 93.4,
+    "gap_jitter": 2.4,
+    "drift": 89.7,
+    "half": 36.0,
+    "mover_chance": 0.156,
+    "crumble_chance": 0.09,
+    "mover_amp": 50.0,
+    "mover_w": 1.69,
+    "star_chance": 0.436,
+    "star_value": 25
+   },
+   "goal_score": 615,
+   "stars": {
+    "two_score": 615,
+    "three_score": 830
+   },
+   "rewards": {
+    "first_clear_coins": 73
+   },
+   "unlock": {
+    "requires_level": 28
+   }
+  },
+  {
+   "level": 30,
+   "tier": "Challenging",
+   "objective": "Challenging: climb to 635 points (moving platforms, crumbling platforms)",
+   "params": {
+    "gap": 93.8,
+    "gap_jitter": 2.5,
+    "drift": 90.8,
+    "half": 35.6,
+    "mover_chance": 0.162,
+    "crumble_chance": 0.096,
+    "mover_amp": 50.0,
+    "mover_w": 1.71,
+    "star_chance": 0.432,
+    "star_value": 25
+   },
+   "goal_score": 635,
+   "stars": {
+    "two_score": 635,
+    "three_score": 855
+   },
+   "rewards": {
+    "first_clear_coins": 125
+   },
+   "unlock": {
+    "requires_level": 29
+   }
+  },
+  {
+   "level": 31,
+   "tier": "Hard",
+   "objective": "Hard: climb to 655 points (moving platforms, crumbling platforms)",
+   "params": {
+    "gap": 94.2,
+    "gap_jitter": 2.6,
+    "drift": 91.8,
+    "half": 35.2,
+    "mover_chance": 0.168,
+    "crumble_chance": 0.102,
+    "mover_amp": 50.0,
+    "mover_w": 1.73,
+    "star_chance": 0.428,
+    "star_value": 25
+   },
+   "goal_score": 655,
+   "stars": {
+    "two_score": 655,
+    "three_score": 885
+   },
+   "rewards": {
+    "first_clear_coins": 77
+   },
+   "unlock": {
+    "requires_level": 30
+   }
+  },
+  {
+   "level": 32,
+   "tier": "Hard",
+   "objective": "Hard: climb to 675 points (moving platforms, crumbling platforms)",
+   "params": {
+    "gap": 94.7,
+    "gap_jitter": 2.8,
+    "drift": 92.9,
+    "half": 34.8,
+    "mover_chance": 0.174,
+    "crumble_chance": 0.108,
+    "mover_amp": 50.0,
+    "mover_w": 1.76,
+    "star_chance": 0.423,
+    "star_value": 25
+   },
+   "goal_score": 675,
+   "stars": {
+    "two_score": 675,
+    "three_score": 910
+   },
+   "rewards": {
+    "first_clear_coins": 79
+   },
+   "unlock": {
+    "requires_level": 31
+   }
+  },
+  {
+   "level": 33,
+   "tier": "Hard",
+   "objective": "Hard: climb to 695 points (moving platforms, crumbling platforms)",
+   "params": {
+    "gap": 95.1,
+    "gap_jitter": 2.9,
+    "drift": 94.0,
+    "half": 34.3,
+    "mover_chance": 0.18,
+    "crumble_chance": 0.114,
+    "mover_amp": 50.0,
+    "mover_w": 1.78,
+    "star_chance": 0.419,
+    "star_value": 25
+   },
+   "goal_score": 695,
+   "stars": {
+    "two_score": 695,
+    "three_score": 940
+   },
+   "rewards": {
+    "first_clear_coins": 81
+   },
+   "unlock": {
+    "requires_level": 32
+   }
+  },
+  {
+   "level": 34,
+   "tier": "Hard",
+   "objective": "Hard: climb to 715 points (moving platforms, crumbling platforms)",
+   "params": {
+    "gap": 95.5,
+    "gap_jitter": 3.0,
+    "drift": 95.0,
+    "half": 33.9,
+    "mover_chance": 0.186,
+    "crumble_chance": 0.121,
+    "mover_amp": 50.0,
+    "mover_w": 1.81,
+    "star_chance": 0.415,
+    "star_value": 25
+   },
+   "goal_score": 715,
+   "stars": {
+    "two_score": 715,
+    "three_score": 965
+   },
+   "rewards": {
+    "first_clear_coins": 83
+   },
+   "unlock": {
+    "requires_level": 33
+   }
+  },
+  {
+   "level": 35,
+   "tier": "Hard",
+   "objective": "Hard: climb to 740 points (moving platforms, crumbling platforms)",
+   "params": {
+    "gap": 95.9,
+    "gap_jitter": 3.1,
+    "drift": 96.1,
+    "half": 33.5,
+    "mover_chance": 0.192,
+    "crumble_chance": 0.127,
+    "mover_amp": 50.0,
+    "mover_w": 1.83,
+    "star_chance": 0.411,
+    "star_value": 25
+   },
+   "goal_score": 740,
+   "stars": {
+    "two_score": 740,
+    "three_score": 1000
+   },
+   "rewards": {
+    "first_clear_coins": 85
+   },
+   "unlock": {
+    "requires_level": 34
+   }
+  },
+  {
+   "level": 36,
+   "tier": "Hard",
+   "objective": "Hard: climb to 760 points (moving platforms, crumbling platforms)",
+   "params": {
+    "gap": 96.3,
+    "gap_jitter": 3.2,
+    "drift": 97.1,
+    "half": 33.1,
+    "mover_chance": 0.197,
+    "crumble_chance": 0.133,
+    "mover_amp": 50.0,
+    "mover_w": 1.86,
+    "star_chance": 0.407,
+    "star_value": 25
+   },
+   "goal_score": 760,
+   "stars": {
+    "two_score": 760,
+    "three_score": 1025
+   },
+   "rewards": {
+    "first_clear_coins": 87
+   },
+   "unlock": {
+    "requires_level": 35
+   }
+  },
+  {
+   "level": 37,
+   "tier": "Hard",
+   "objective": "Hard: climb to 780 points (moving platforms, crumbling platforms)",
+   "params": {
+    "gap": 96.7,
+    "gap_jitter": 3.4,
+    "drift": 98.2,
+    "half": 32.7,
+    "mover_chance": 0.203,
+    "crumble_chance": 0.139,
+    "mover_amp": 50.0,
+    "mover_w": 1.88,
+    "star_chance": 0.403,
+    "star_value": 25
+   },
+   "goal_score": 780,
+   "stars": {
+    "two_score": 780,
+    "three_score": 1055
+   },
+   "rewards": {
+    "first_clear_coins": 89
+   },
+   "unlock": {
+    "requires_level": 36
+   }
+  },
+  {
+   "level": 38,
+   "tier": "Hard",
+   "objective": "Hard: climb to 800 points (moving platforms, crumbling platforms)",
+   "params": {
+    "gap": 97.1,
+    "gap_jitter": 3.5,
+    "drift": 99.3,
+    "half": 32.3,
+    "mover_chance": 0.209,
+    "crumble_chance": 0.146,
+    "mover_amp": 50.0,
+    "mover_w": 1.91,
+    "star_chance": 0.399,
+    "star_value": 25
+   },
+   "goal_score": 800,
+   "stars": {
+    "two_score": 800,
+    "three_score": 1080
+   },
+   "rewards": {
+    "first_clear_coins": 91
+   },
+   "unlock": {
+    "requires_level": 37
+   }
+  },
+  {
+   "level": 39,
+   "tier": "Hard",
+   "objective": "Hard: climb to 825 points (moving platforms, crumbling platforms)",
+   "params": {
+    "gap": 97.5,
+    "gap_jitter": 3.6,
+    "drift": 100.3,
+    "half": 31.9,
+    "mover_chance": 0.215,
+    "crumble_chance": 0.152,
+    "mover_amp": 50.0,
+    "mover_w": 1.93,
+    "star_chance": 0.395,
+    "star_value": 25
+   },
+   "goal_score": 825,
+   "stars": {
+    "two_score": 825,
+    "three_score": 1115
+   },
+   "rewards": {
+    "first_clear_coins": 93
+   },
+   "unlock": {
+    "requires_level": 38
+   }
+  },
+  {
+   "level": 40,
+   "tier": "Hard",
+   "objective": "Hard: climb to 845 points (moving platforms, crumbling platforms)",
+   "params": {
+    "gap": 97.9,
+    "gap_jitter": 3.8,
+    "drift": 101.4,
+    "half": 31.5,
+    "mover_chance": 0.221,
+    "crumble_chance": 0.158,
+    "mover_amp": 50.0,
+    "mover_w": 1.96,
+    "star_chance": 0.391,
+    "star_value": 25
+   },
+   "goal_score": 845,
+   "stars": {
+    "two_score": 845,
+    "three_score": 1140
+   },
+   "rewards": {
+    "first_clear_coins": 145
+   },
+   "unlock": {
+    "requires_level": 39
+   }
+  },
+  {
+   "level": 41,
+   "tier": "Expert",
+   "objective": "Expert: climb to 865 points (moving platforms, crumbling platforms)",
+   "params": {
+    "gap": 98.3,
+    "gap_jitter": 3.9,
+    "drift": 102.4,
+    "half": 31.1,
+    "mover_chance": 0.227,
+    "crumble_chance": 0.164,
+    "mover_amp": 50.0,
+    "mover_w": 1.98,
+    "star_chance": 0.387,
+    "star_value": 25
+   },
+   "goal_score": 865,
+   "stars": {
+    "two_score": 865,
+    "three_score": 1170
+   },
+   "rewards": {
+    "first_clear_coins": 97
+   },
+   "unlock": {
+    "requires_level": 40
+   }
+  },
+  {
+   "level": 42,
+   "tier": "Expert",
+   "objective": "Expert: climb to 890 points (moving platforms, crumbling platforms)",
+   "params": {
+    "gap": 98.7,
+    "gap_jitter": 4.0,
+    "drift": 103.5,
+    "half": 30.7,
+    "mover_chance": 0.233,
+    "crumble_chance": 0.17,
+    "mover_amp": 50.0,
+    "mover_w": 2.0,
+    "star_chance": 0.383,
+    "star_value": 25
+   },
+   "goal_score": 890,
+   "stars": {
+    "two_score": 890,
+    "three_score": 1200
+   },
+   "rewards": {
+    "first_clear_coins": 99
+   },
+   "unlock": {
+    "requires_level": 41
+   }
+  },
+  {
+   "level": 43,
+   "tier": "Expert",
+   "objective": "Expert: climb to 910 points (moving platforms, crumbling platforms)",
+   "params": {
+    "gap": 99.1,
+    "gap_jitter": 4.1,
+    "drift": 104.6,
+    "half": 30.3,
+    "mover_chance": 0.239,
+    "crumble_chance": 0.177,
+    "mover_amp": 50.0,
+    "mover_w": 2.03,
+    "star_chance": 0.379,
+    "star_value": 25
+   },
+   "goal_score": 910,
+   "stars": {
+    "two_score": 910,
+    "three_score": 1230
+   },
+   "rewards": {
+    "first_clear_coins": 101
+   },
+   "unlock": {
+    "requires_level": 42
+   }
+  },
+  {
+   "level": 44,
+   "tier": "Expert",
+   "objective": "Expert: climb to 935 points (moving platforms, crumbling platforms)",
+   "params": {
+    "gap": 99.6,
+    "gap_jitter": 4.2,
+    "drift": 105.6,
+    "half": 29.9,
+    "mover_chance": 0.245,
+    "crumble_chance": 0.183,
+    "mover_amp": 50.0,
+    "mover_w": 2.05,
+    "star_chance": 0.374,
+    "star_value": 25
+   },
+   "goal_score": 935,
+   "stars": {
+    "two_score": 935,
+    "three_score": 1260
+   },
+   "rewards": {
+    "first_clear_coins": 103
+   },
+   "unlock": {
+    "requires_level": 43
+   }
+  },
+  {
+   "level": 45,
+   "tier": "Expert",
+   "objective": "Expert: climb to 955 points (moving platforms, crumbling platforms)",
+   "params": {
+    "gap": 100.0,
+    "gap_jitter": 4.4,
+    "drift": 106.7,
+    "half": 29.5,
+    "mover_chance": 0.251,
+    "crumble_chance": 0.189,
+    "mover_amp": 50.0,
+    "mover_w": 2.08,
+    "star_chance": 0.37,
+    "star_value": 25
+   },
+   "goal_score": 955,
+   "stars": {
+    "two_score": 955,
+    "three_score": 1290
+   },
+   "rewards": {
+    "first_clear_coins": 105
+   },
+   "unlock": {
+    "requires_level": 44
+   }
+  },
+  {
+   "level": 46,
+   "tier": "Expert",
+   "objective": "Expert: climb to 980 points (moving platforms, crumbling platforms)",
+   "params": {
+    "gap": 100.4,
+    "gap_jitter": 4.5,
+    "drift": 107.8,
+    "half": 29.1,
+    "mover_chance": 0.256,
+    "crumble_chance": 0.195,
+    "mover_amp": 50.0,
+    "mover_w": 2.1,
+    "star_chance": 0.366,
+    "star_value": 25
+   },
+   "goal_score": 980,
+   "stars": {
+    "two_score": 980,
+    "three_score": 1325
+   },
+   "rewards": {
+    "first_clear_coins": 107
+   },
+   "unlock": {
+    "requires_level": 45
+   }
+  },
+  {
+   "level": 47,
+   "tier": "Expert",
+   "objective": "Expert: climb to 1000 points (moving platforms, crumbling platforms)",
+   "params": {
+    "gap": 100.8,
+    "gap_jitter": 4.6,
+    "drift": 108.8,
+    "half": 28.7,
+    "mover_chance": 0.262,
+    "crumble_chance": 0.201,
+    "mover_amp": 50.0,
+    "mover_w": 2.13,
+    "star_chance": 0.362,
+    "star_value": 25
+   },
+   "goal_score": 1000,
+   "stars": {
+    "two_score": 1000,
+    "three_score": 1350
+   },
+   "rewards": {
+    "first_clear_coins": 109
+   },
+   "unlock": {
+    "requires_level": 46
+   }
+  },
+  {
+   "level": 48,
+   "tier": "Expert",
+   "objective": "Expert: climb to 1025 points (moving platforms, crumbling platforms)",
+   "params": {
+    "gap": 101.2,
+    "gap_jitter": 4.8,
+    "drift": 109.9,
+    "half": 28.3,
+    "mover_chance": 0.268,
+    "crumble_chance": 0.208,
+    "mover_amp": 50.0,
+    "mover_w": 2.15,
+    "star_chance": 0.358,
+    "star_value": 25
+   },
+   "goal_score": 1025,
+   "stars": {
+    "two_score": 1025,
+    "three_score": 1385
+   },
+   "rewards": {
+    "first_clear_coins": 111
+   },
+   "unlock": {
+    "requires_level": 47
+   }
+  },
+  {
+   "level": 49,
+   "tier": "Expert",
+   "objective": "Expert: climb to 1050 points (moving platforms, crumbling platforms)",
+   "params": {
+    "gap": 101.6,
+    "gap_jitter": 4.9,
+    "drift": 110.9,
+    "half": 27.9,
+    "mover_chance": 0.274,
+    "crumble_chance": 0.214,
+    "mover_amp": 50.0,
+    "mover_w": 2.18,
+    "star_chance": 0.354,
+    "star_value": 25
+   },
+   "goal_score": 1050,
+   "stars": {
+    "two_score": 1050,
+    "three_score": 1420
+   },
+   "rewards": {
+    "first_clear_coins": 113
+   },
+   "unlock": {
+    "requires_level": 48
+   }
+  },
+  {
+   "level": 50,
+   "tier": "Master",
+   "objective": "Master: climb to 1070 points (moving platforms, crumbling platforms)",
+   "params": {
+    "gap": 102.0,
+    "gap_jitter": 5.0,
+    "drift": 112.0,
+    "half": 27.5,
+    "mover_chance": 0.28,
+    "crumble_chance": 0.22,
+    "mover_amp": 50.0,
+    "mover_w": 2.2,
+    "star_chance": 0.35,
+    "star_value": 25
+   },
+   "goal_score": 1070,
+   "stars": {
+    "two_score": 1070,
+    "three_score": 1445
+   },
+   "rewards": {
+    "first_clear_coins": 315
+   },
+   "unlock": {
+    "requires_level": 49
+   }
+  }
+ ]
+}

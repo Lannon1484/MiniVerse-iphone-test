@@ -6,6 +6,7 @@ signal gameplay_sound(kind: String)
 
 const ROUND_SECONDS := 20.0
 const Difficulty = preload("res://scripts/difficulty.gd")
+const LevelData = preload("res://scripts/level_data.gd")
 var difficulty_level: int = 1
 const MOLE_IMAGE := preload("res://assets/whack/mole.png")
 const SNAKE_IMAGE := preload("res://assets/whack/snake.png")
@@ -16,11 +17,24 @@ const BASE := Color("#362060")
 
 var rng := RandomNumberGenerator.new()
 var slots: Array[Button] = []
+# Per-slot state so several moles can be up at once (max_active > 1). active_slot / active_decoy
+# mirror the first live slot for older tests and code.
+var slot_live: Array[bool] = []
+var slot_decoy: Array[bool] = []
+var slot_timer: Array[float] = []
 var active_slot := -1
 var active_decoy := false
+var round_seconds := ROUND_SECONDS
+var snake_chance := -1.0
+var visible_base := 0.0
+var visible_decay := 0.009
+var visible_min := 0.70
+var spawn_gap := 0.15
+var max_active := 1
+var snake_penalty := 25
+var data_rules := false
 var seconds_left := ROUND_SECONDS
 var next_spawn := 0.4
-var visible_for := 0.0
 var score := 0
 var combo := 0
 var hits := 0
@@ -110,21 +124,64 @@ func _style(color: Color) -> StyleBoxFlat:
     s.shadow_offset = Vector2(0, 4)
     return s
 
+# Level rules come from the whack level data file (res://data/levels/whack.json). Without it the original formulas apply.
+func _load_rules() -> void:
+    var cfg: Dictionary = LevelData.get_level("whack", difficulty_level)
+    var p: Dictionary = cfg.get("params", {})
+    data_rules = not p.is_empty()
+    if data_rules:
+        round_seconds = float(p.get("round_seconds", ROUND_SECONDS))
+        snake_chance = float(p.get("snake_chance", 0.0))
+        visible_base = float(p.get("visible_base", 1.4))
+        visible_decay = float(p.get("visible_decay", 0.009))
+        visible_min = float(p.get("visible_min", 0.70))
+        spawn_gap = float(p.get("spawn_gap", 0.15))
+        max_active = clampi(int(p.get("max_active", 1)), 1, 3)
+        snake_penalty = int(p.get("snake_penalty", 25))
+        return
+    var early_snakes := [0.0, 0.04, 0.07, 0.10, 0.13]
+    var first_five_visibility := [2.0, 1.85, 1.7, 1.55, 1.4]
+    round_seconds = ROUND_SECONDS
+    snake_chance = early_snakes[difficulty_level - 1] if difficulty_level <= 5 else minf(0.29, 0.13 + float(difficulty_level - 5) * 0.015)
+    visible_base = first_five_visibility[difficulty_level - 1] if difficulty_level <= 5 else 1.4 - float(difficulty_level - 5) * 0.05
+    visible_decay = 0.008 if difficulty_level <= 5 else 0.009
+    visible_min = 0.70
+    spawn_gap = 0.15
+    max_active = 1
+    snake_penalty = 25
+
 func _restart() -> void:
     difficulty_level = Difficulty.level("whack")
+    _load_rules()
     playing = true
-    seconds_left = ROUND_SECONDS
+    seconds_left = round_seconds
     next_spawn = 0.4
-    visible_for = 0.0
-    active_slot = -1
     score = 0
     combo = 0
     hits = 0
     misses = 0
     _clear_target()
     message_label.text = "Level %d: Whack moles, avoid snakes!" % difficulty_level
+    if max_active > 1:
+        message_label.text = "Level %d: up to %d moles at once. Avoid snakes!" % [difficulty_level, max_active]
     _update_labels()
     set_process(true)
+
+func _live_count() -> int:
+    var count := 0
+    for live in slot_live:
+        if live:
+            count += 1
+    return count
+
+func _refresh_primary() -> void:
+    active_slot = -1
+    active_decoy = false
+    for i in range(slot_live.size()):
+        if slot_live[i]:
+            active_slot = i
+            active_decoy = slot_decoy[i]
+            return
 
 func _process(delta: float) -> void:
     if not playing:
@@ -140,42 +197,61 @@ func _process(delta: float) -> void:
         # Reward handling and level advancement belong to the shared results screen.
         finished.emit("whack", score, {"hits": hits, "misses": misses})
         return
-    if active_slot >= 0:
-        visible_for -= delta
-        if visible_for <= 0.0:
-            if not active_decoy:
+    var cleared_now := false
+    for i in range(slot_live.size()):
+        if not slot_live[i]:
+            continue
+        slot_timer[i] -= delta
+        if slot_timer[i] <= 0.0:
+            if not slot_decoy[i]:
                 combo = 0
                 misses += 1
-            _clear_target()
-            next_spawn = 0.15
-    else:
+            _clear_slot(i)
+            _after_clear()
+            cleared_now = true
+    if not cleared_now and _live_count() < max_active:
         next_spawn -= delta
         if next_spawn <= 0.0:
             _spawn()
     _update_labels()
 
+# One mole: wait spawn_gap after it leaves. Several moles: keep any shorter pending wait.
+func _after_clear() -> void:
+    if max_active == 1:
+        next_spawn = spawn_gap
+    else:
+        next_spawn = minf(next_spawn, spawn_gap)
+
 func _spawn() -> void:
-    active_slot = rng.randi_range(0, 8)
-    var early_snakes := [0.0, 0.04, 0.07, 0.10, 0.13]
-    active_decoy = rng.randf() < (early_snakes[difficulty_level - 1] if difficulty_level <= 5 else minf(0.29, 0.13 + float(difficulty_level - 5) * 0.015))
-    var first_five_visibility := [2.0, 1.85, 1.7, 1.55, 1.4]
-    visible_for = maxf(0.70, first_five_visibility[difficulty_level - 1] - float(hits) * 0.008) if difficulty_level <= 5 else maxf(0.70, 1.4 - float(difficulty_level - 5) * 0.05 - float(hits) * 0.009)
-    var b := slots[active_slot]
+    var free: Array[int] = []
+    for i in range(slot_live.size()):
+        if not slot_live[i]:
+            free.append(i)
+    if free.is_empty():
+        return
+    var index: int = free[rng.randi_range(0, free.size() - 1)]
+    var decoy: bool = rng.randf() < snake_chance
+    slot_live[index] = true
+    slot_decoy[index] = decoy
+    slot_timer[index] = maxf(visible_min, visible_base - float(hits) * visible_decay)
+    next_spawn = spawn_gap
+    _refresh_primary()
+    var b := slots[index]
     b.text = ""
-    b.icon = SNAKE_IMAGE if active_decoy else MOLE_IMAGE
+    b.icon = SNAKE_IMAGE if decoy else MOLE_IMAGE
     b.add_theme_color_override("font_color", Color("#ffffff"))
-    b.add_theme_stylebox_override("normal", _style(BAD if active_decoy else GOOD))
-    b.add_theme_stylebox_override("hover", _style((BAD if active_decoy else GOOD).lightened(0.1)))
+    b.add_theme_stylebox_override("normal", _style(BAD if decoy else GOOD))
+    b.add_theme_stylebox_override("hover", _style((BAD if decoy else GOOD).lightened(0.1)))
 
 func _tap(index: int) -> void:
     if not playing:
         return
-    if index == active_slot:
-        if active_decoy:
+    if index >= 0 and index < slot_live.size() and slot_live[index]:
+        if slot_decoy[index]:
             gameplay_sound.emit("oops")
             combo = 0
-            score = maxi(0, score - 25)
-            message_label.text = "Oops! You hit a snake: -25"
+            score = maxi(0, score - snake_penalty)
+            message_label.text = "Oops! You hit a snake: -%d" % snake_penalty
             message_label.add_theme_color_override("font_color", Color("#ff8eb8"))
         else:
             gameplay_sound.emit("collect")
@@ -197,8 +273,8 @@ func _tap(index: int) -> void:
             slot_tween.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
             slot_tween.tween_property(hit_button, "scale", Vector2(1.10, 1.10), 0.09)
             slot_tween.tween_property(hit_button, "scale", Vector2.ONE, 0.17)
-        _clear_target()
-        next_spawn = 0.15
+        _clear_slot(index)
+        _after_clear()
     else:
         gameplay_sound.emit("oops")
         combo = 0
@@ -206,13 +282,28 @@ func _tap(index: int) -> void:
         message_label.text = "Empty hole! Keep looking."
     _update_labels()
 
+func _clear_slot(index: int) -> void:
+    slot_live[index] = false
+    slot_decoy[index] = false
+    slot_timer[index] = 0.0
+    var b := slots[index]
+    b.text = ""
+    b.icon = HOLE_IMAGE
+    b.add_theme_stylebox_override("normal", _style(BASE))
+    b.add_theme_stylebox_override("hover", _style(BASE.lightened(0.1)))
+    _refresh_primary()
+
 func _clear_target() -> void:
-    active_slot = -1
-    for b in slots:
-        b.text = ""
-        b.icon = HOLE_IMAGE
-        b.add_theme_stylebox_override("normal", _style(BASE))
-        b.add_theme_stylebox_override("hover", _style(BASE.lightened(0.1)))
+    if slot_live.size() != slots.size():
+        slot_live.clear()
+        slot_decoy.clear()
+        slot_timer.clear()
+        for i in range(slots.size()):
+            slot_live.append(false)
+            slot_decoy.append(false)
+            slot_timer.append(0.0)
+    for i in range(slots.size()):
+        _clear_slot(i)
 
 func _update_labels() -> void:
     level_label.text = "LEVEL %d" % difficulty_level

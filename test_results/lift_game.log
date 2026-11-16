@@ -1,0 +1,21 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+QA_PASS isolated user-data directory
+QA_PASS the game is in the registry
+QA_PASS lift level data passes validation (50 levels)
+QA_PASS the game allows 50 levels and is a converted game
+QA_PASS level 1 is Tutorial, level 50 is Master and pays more
+QA_PASS the game builds and follows the game contract
+QA_PASS the game starts level 1 and is running
+QA_PASS apex of one tap and the score ceiling
+QA_PASS the lantern fits a gap only when it is fully inside
+QA_PASS level 1 waits for the first tap
+QA_PASS nothing moves before the first tap
+QA_PASS a tap lifts the lantern and starts the flight
+QA_PASS flying through every gap clears the course for full score
+QA_PASS stars: goal = 2, the three-star score = 3, below the goal = 1
+QA_PASS hitting the ground ends the flight once, unfinished
+QA_PASS flying into a cloud gate ends the flight
+QA_PASS level 50 has many gates and narrow gaps
+QA_PASS the game starts and runs on levels 1, 10, 25, 40 and 50
+QA_ALL_PASS newgame_lift

@@ -1,0 +1,38 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+QA_PASS isolated user-data directory
+QA_PASS category row: fixed chips, known categories first, new ones alphabetically (["ALL", "NEW", "FAVORITES", "ARCADE", "PUZZLE", "REFLEX", "STRATEGY", "CARDS", "RPG"])
+QA_PASS NEW means the last five games
+QA_PASS NEWEST puts the latest game first
+QA_PASS NEW and FAVORITES filters
+QA_PASS a category filter keeps only that category (9 of 50)
+QA_PASS A-Z sorts by title
+QA_PASS MY PROGRESS: most levels cleared first, newest breaks ties
+QA_PASS MOST PLAYED: most rounds first
+QA_PASS search finds a title
+QA_PASS search matches description and category, ignoring case, all words must match
+QA_PASS filter and search combine; no match gives an empty list
+QA_PASS show-more paging: 12 at a time
+QA_PASS coming-soon count
+QA_PASS the sort button cycles through every mode
+QA_PASS picture exists: res://assets/lobby/library_banner.png
+QA_PASS picture exists: res://assets/lobby/tile_soon.png
+QA_PASS the library opens on the Games tab
+QA_PASS chips with counts and the sort button are shown
+QA_PASS the first page shows 12 game tiles
+QA_PASS the SHOW MORE button appears while games are hidden
+QA_PASS SHOW MORE reveals the next page
+QA_PASS the sort button switches to A-Z
+QA_PASS searching 'forge' leaves only Forge Master
+QA_PASS a search with no result shows NO MATCHES
+QA_PASS favoriting a game updates the FAVORITES chip and stays in the library
+QA_PASS the FAVORITES filter shows the favourite
+QA_PASS a game page shows the card, the progress and a back button
+QA_PASS favoriting on the game page stays on the game page
+QA_PASS back to the library clears the game page
+QA_PASS Difficulty.completed_map returns a dictionary
+QA_ALL_PASS library_screen
+WARNING: 1 RID of type "CanvasItem" was leaked.
+   at: _free_rids (servers/rendering/renderer_canvas_cull.cpp:2733)
+WARNING: 2 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

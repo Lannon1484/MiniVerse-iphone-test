@@ -1,11 +1,14 @@
 extends Control
+
+const FantasyObjects = preload("res://scripts/fantasy_arcade_objects.gd")
 # Bubble Burst: compact, touch-first column shooter. No external dependencies.
-signal finished(game_id: String, score: int)
+signal finished(game_id: String, score: int, extra: Dictionary)
 signal gameplay_sound(kind: String)
 const Difficulty = preload("res://scripts/difficulty.gd")
+const LevelData = preload("res://scripts/level_data.gd")
 const COLS := 7
 const ROWS := 9
-const PALETTE := [Color("#ff77b7"), Color("#65d9ff"), Color("#ffdb69"), Color("#9b83ff"), Color("#7ce6a3")]
+const PALETTE := [Color("#ff55cc"), Color("#43e9ff"), Color("#ffd15a"), Color("#a25be4"), Color("#42d77d")]
 var board: Array = []
 var rng := RandomNumberGenerator.new()
 var score := 0
@@ -13,6 +16,11 @@ var shots_left := 24
 var next_color := 0
 var running := false
 var goal := 90
+var three_score := 0           # 0 = original rules (the round ends at the goal)
+var colors := 5
+var push_every := 0
+var shots_taken := 0
+var level := 1
 var cells: Control
 var next_preview: TextureRect
 var status: Label
@@ -21,19 +29,39 @@ var column_buttons: HBoxContainer
 
 func start_game() -> void:
     rng.randomize()
-    var level: int = Difficulty.level("bubble")
-    var goals := [90, 120, 150, 180, 210]
-    goal = goals[level - 1] if level <= goals.size() else int(round(210.0 * (1.0 + 0.1 * float(level - 5))))
-    shots_left = 24 + mini(8, maxi(0, level - 1))
+    level = Difficulty.level("bubble")
     score = 0
     running = true
+    shots_taken = 0
+    three_score = 0
+    push_every = 0
     board.clear()
-    for row in range(ROWS):
-        var line: Array[int] = []
-        for col in range(COLS):
-            line.append(rng.randi_range(0, mini(PALETTE.size() - 1, 2 + level / 3)) if row < 3 else -1)
-        board.append(line)
-    next_color = _choose_useful_color(level)
+    var cfg: Dictionary = LevelData.get_level("bubble", level)
+    var params: Dictionary = cfg.get("params", {})
+    if params.has("layout"):
+        goal = int(cfg["goal_score"])
+        three_score = int((cfg.get("stars", {}) as Dictionary).get("three_score", 0))
+        colors = int(params["colors"])
+        shots_left = int(params["shots"])
+        push_every = int(params["push_every"])
+        var start_rows: Array = params["layout"]
+        for row in range(ROWS):
+            var line: Array[int] = []
+            for col in range(COLS):
+                line.append(int((start_rows[row] as Array)[col]) if row < start_rows.size() else -1)
+            board.append(line)
+        next_color = _choose_useful_color(level)
+    else:
+        var goals := [90, 120, 150, 180, 210]
+        goal = goals[level - 1] if level <= goals.size() else int(round(210.0 * (1.0 + 0.1 * float(level - 5))))
+        colors = mini(PALETTE.size(), 3 + level / 3)
+        shots_left = 24 + mini(8, maxi(0, level - 1))
+        for row in range(ROWS):
+            var line: Array[int] = []
+            for col in range(COLS):
+                line.append(rng.randi_range(0, mini(PALETTE.size() - 1, 2 + level / 3)) if row < 3 else -1)
+            board.append(line)
+        next_color = _choose_useful_color(level)
     _build_ui()
     _refresh()
 
@@ -114,18 +142,9 @@ func _build_ui() -> void:
         button.size_flags_stretch_ratio = 1.0
         button.add_theme_font_size_override("font_size", 22)
         button.add_theme_color_override("font_color", Color("#fff4c6"))
-        var style := StyleBoxFlat.new()
-        style.bg_color = Color("#6941ad")
-        style.border_color = Color("#ffd978")
-        style.set_border_width_all(2)
-        style.set_corner_radius_all(10)
-        button.add_theme_stylebox_override("normal", style)
-        var hover_style := style.duplicate()
-        hover_style.bg_color = Color("#9460d2")
-        button.add_theme_stylebox_override("hover", hover_style)
-        var pressed_style := style.duplicate()
-        pressed_style.bg_color = Color("#aa70e2")
-        button.add_theme_stylebox_override("pressed", pressed_style)
+        button.add_theme_stylebox_override("normal", FantasyObjects.action_button(false))
+        button.add_theme_stylebox_override("hover", FantasyObjects.surface(Color("#8855c5")))
+        button.add_theme_stylebox_override("pressed", FantasyObjects.surface(Color("#287bff")))
         button.pressed.connect(_shoot.bind(col))
         column_buttons.add_child(button)
 
@@ -133,6 +152,8 @@ func _refresh() -> void:
     if not is_instance_valid(cells):
         return
     status.text = "SCORE %d / %d    •    SHOTS %d" % [score, goal, shots_left]
+    if push_every > 0:
+        status.text += "    •    NEW ROW IN %d" % (push_every - shots_taken % push_every)
     cells.set("board_data", board)
     cells.queue_redraw()
     next_preview.modulate = PALETTE[next_color]
@@ -162,6 +183,7 @@ func _shoot(col: int) -> void:
         return
     board[landing][col] = next_color
     shots_left -= 1
+    shots_taken += 1
     var group: Array[Vector2i] = _connected(landing, col, next_color)
     if group.size() >= 3:
         for cell in group:
@@ -171,12 +193,22 @@ func _shoot(col: int) -> void:
         _drop_floating()
     else:
         gameplay_sound.emit("pour")
-    var level: int = Difficulty.level("bubble")
+    # Level rounds: a new row drops in from the ceiling every push_every shots.
+    if push_every > 0 and shots_taken % push_every == 0 and shots_left > 0 and not _bottom_occupied():
+        _push_row()
     next_color = _choose_useful_color(level)
-    if score >= goal or shots_left <= 0 or _bottom_occupied():
+    var target: int = three_score if three_score > 0 else goal
+    if score >= target or shots_left <= 0 or _bottom_occupied():
         _end_round()
     else:
         _refresh()
+
+func _push_row() -> void:
+    board.pop_back()
+    var line: Array[int] = []
+    for col in range(COLS):
+        line.append(rng.randi_range(0, colors - 1))
+    board.push_front(line)
 
 # Favor colors already on the board so shots can create real matches.
 # A fully empty board still uses the level's unlocked palette.
@@ -188,7 +220,7 @@ func _choose_useful_color(level: int) -> int:
             if color_id >= 0 and not available.has(color_id):
                 available.append(color_id)
     if available.is_empty():
-        return rng.randi_range(0, mini(PALETTE.size() - 1, 2 + level / 3))
+        return rng.randi_range(0, colors - 1)
     return available[rng.randi_range(0, available.size() - 1)]
 
 func _connected(start_row: int, start_col: int, kind: int) -> Array[Vector2i]:
@@ -241,4 +273,4 @@ func _bottom_occupied() -> bool:
 func _end_round() -> void:
     running = false
     _refresh()
-    finished.emit("bubble", score)
+    finished.emit("bubble", score, {"goal": goal, "completed": score >= goal, "shots_left": shots_left})

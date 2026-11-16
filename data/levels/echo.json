@@ -1,0 +1,1832 @@
+{
+ "schema": 1,
+ "game": "echo",
+ "level_count": 50,
+ "levels": [
+  {
+   "level": 1,
+   "tier": "Tutorial",
+   "objective": "Tutorial: 4 tiles, repeat a 3-step pattern with 4 lives",
+   "params": {
+    "tiles": 4,
+    "cols": 2,
+    "rows": 2,
+    "rounds": 3,
+    "sequence": [
+     1,
+     1,
+     0
+    ],
+    "show_time": 0.9,
+    "gap": 0.5,
+    "lives": 4,
+    "reverse": 0
+   },
+   "stars": {
+    "three_moves": 0,
+    "two_moves": 3
+   },
+   "rewards": {
+    "first_clear_coins": 17
+   },
+   "unlock": {
+    "requires_level": 0
+   }
+  },
+  {
+   "level": 2,
+   "tier": "Tutorial",
+   "objective": "Tutorial: 4 tiles, repeat a 3-step pattern with 4 lives",
+   "params": {
+    "tiles": 4,
+    "cols": 2,
+    "rows": 2,
+    "rounds": 3,
+    "sequence": [
+     1,
+     3,
+     3
+    ],
+    "show_time": 0.89,
+    "gap": 0.49,
+    "lives": 4,
+    "reverse": 0
+   },
+   "stars": {
+    "three_moves": 0,
+    "two_moves": 3
+   },
+   "rewards": {
+    "first_clear_coins": 19
+   },
+   "unlock": {
+    "requires_level": 1
+   }
+  },
+  {
+   "level": 3,
+   "tier": "Tutorial",
+   "objective": "Tutorial: 4 tiles, repeat a 4-step pattern with 4 lives",
+   "params": {
+    "tiles": 4,
+    "cols": 2,
+    "rows": 2,
+    "rounds": 4,
+    "sequence": [
+     2,
+     2,
+     1,
+     0
+    ],
+    "show_time": 0.88,
+    "gap": 0.49,
+    "lives": 4,
+    "reverse": 0
+   },
+   "stars": {
+    "three_moves": 0,
+    "two_moves": 3
+   },
+   "rewards": {
+    "first_clear_coins": 21
+   },
+   "unlock": {
+    "requires_level": 2
+   }
+  },
+  {
+   "level": 4,
+   "tier": "Tutorial",
+   "objective": "Tutorial: 4 tiles, repeat a 4-step pattern with 4 lives",
+   "params": {
+    "tiles": 4,
+    "cols": 2,
+    "rows": 2,
+    "rounds": 4,
+    "sequence": [
+     1,
+     0,
+     0,
+     1
+    ],
+    "show_time": 0.86,
+    "gap": 0.48,
+    "lives": 4,
+    "reverse": 0
+   },
+   "stars": {
+    "three_moves": 0,
+    "two_moves": 3
+   },
+   "rewards": {
+    "first_clear_coins": 23
+   },
+   "unlock": {
+    "requires_level": 3
+   }
+  },
+  {
+   "level": 5,
+   "tier": "Tutorial",
+   "objective": "Tutorial: 4 tiles, repeat a 4-step pattern with 4 lives",
+   "params": {
+    "tiles": 4,
+    "cols": 2,
+    "rows": 2,
+    "rounds": 4,
+    "sequence": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "show_time": 0.85,
+    "gap": 0.47,
+    "lives": 4,
+    "reverse": 0
+   },
+   "stars": {
+    "three_moves": 0,
+    "two_moves": 3
+   },
+   "rewards": {
+    "first_clear_coins": 25
+   },
+   "unlock": {
+    "requires_level": 4
+   }
+  },
+  {
+   "level": 6,
+   "tier": "Easy",
+   "objective": "Easy: 4 tiles, repeat a 4-step pattern with 4 lives",
+   "params": {
+    "tiles": 4,
+    "cols": 2,
+    "rows": 2,
+    "rounds": 4,
+    "sequence": [
+     3,
+     1,
+     2,
+     1
+    ],
+    "show_time": 0.84,
+    "gap": 0.46,
+    "lives": 4,
+    "reverse": 0
+   },
+   "stars": {
+    "three_moves": 0,
+    "two_moves": 3
+   },
+   "rewards": {
+    "first_clear_coins": 27
+   },
+   "unlock": {
+    "requires_level": 5
+   }
+  },
+  {
+   "level": 7,
+   "tier": "Easy",
+   "objective": "Easy: 4 tiles, repeat a 5-step pattern with 4 lives",
+   "params": {
+    "tiles": 4,
+    "cols": 2,
+    "rows": 2,
+    "rounds": 5,
+    "sequence": [
+     1,
+     3,
+     2,
+     2,
+     1
+    ],
+    "show_time": 0.83,
+    "gap": 0.46,
+    "lives": 4,
+    "reverse": 0
+   },
+   "stars": {
+    "three_moves": 0,
+    "two_moves": 3
+   },
+   "rewards": {
+    "first_clear_coins": 29
+   },
+   "unlock": {
+    "requires_level": 6
+   }
+  },
+  {
+   "level": 8,
+   "tier": "Easy",
+   "objective": "Easy: 4 tiles, repeat a 5-step pattern with 4 lives",
+   "params": {
+    "tiles": 4,
+    "cols": 2,
+    "rows": 2,
+    "rounds": 5,
+    "sequence": [
+     0,
+     1,
+     0,
+     3,
+     1
+    ],
+    "show_time": 0.81,
+    "gap": 0.45,
+    "lives": 4,
+    "reverse": 0
+   },
+   "stars": {
+    "three_moves": 0,
+    "two_moves": 3
+   },
+   "rewards": {
+    "first_clear_coins": 31
+   },
+   "unlock": {
+    "requires_level": 7
+   }
+  },
+  {
+   "level": 9,
+   "tier": "Easy",
+   "objective": "Easy: 4 tiles, repeat a 5-step pattern with 4 lives",
+   "params": {
+    "tiles": 4,
+    "cols": 2,
+    "rows": 2,
+    "rounds": 5,
+    "sequence": [
+     2,
+     0,
+     2,
+     1,
+     1
+    ],
+    "show_time": 0.8,
+    "gap": 0.44,
+    "lives": 4,
+    "reverse": 0
+   },
+   "stars": {
+    "three_moves": 0,
+    "two_moves": 3
+   },
+   "rewards": {
+    "first_clear_coins": 33
+   },
+   "unlock": {
+    "requires_level": 8
+   }
+  },
+  {
+   "level": 10,
+   "tier": "Easy",
+   "objective": "Easy: 4 tiles, repeat a 5-step pattern with 4 lives",
+   "params": {
+    "tiles": 4,
+    "cols": 2,
+    "rows": 2,
+    "rounds": 5,
+    "sequence": [
+     1,
+     1,
+     3,
+     0,
+     2
+    ],
+    "show_time": 0.79,
+    "gap": 0.44,
+    "lives": 4,
+    "reverse": 0
+   },
+   "stars": {
+    "three_moves": 0,
+    "two_moves": 3
+   },
+   "rewards": {
+    "first_clear_coins": 85
+   },
+   "unlock": {
+    "requires_level": 9
+   }
+  },
+  {
+   "level": 11,
+   "tier": "Normal",
+   "objective": "Normal: 4 tiles, repeat a 6-step pattern with 3 lives",
+   "params": {
+    "tiles": 4,
+    "cols": 2,
+    "rows": 2,
+    "rounds": 6,
+    "sequence": [
+     2,
+     3,
+     2,
+     1,
+     0,
+     3
+    ],
+    "show_time": 0.78,
+    "gap": 0.43,
+    "lives": 3,
+    "reverse": 0
+   },
+   "stars": {
+    "three_moves": 0,
+    "two_moves": 2
+   },
+   "rewards": {
+    "first_clear_coins": 37
+   },
+   "unlock": {
+    "requires_level": 10
+   }
+  },
+  {
+   "level": 12,
+   "tier": "Normal",
+   "objective": "Normal: 4 tiles, repeat a 6-step pattern with 3 lives",
+   "params": {
+    "tiles": 4,
+    "cols": 2,
+    "rows": 2,
+    "rounds": 6,
+    "sequence": [
+     1,
+     3,
+     1,
+     2,
+     1,
+     1
+    ],
+    "show_time": 0.77,
+    "gap": 0.42,
+    "lives": 3,
+    "reverse": 0
+   },
+   "stars": {
+    "three_moves": 0,
+    "two_moves": 2
+   },
+   "rewards": {
+    "first_clear_coins": 39
+   },
+   "unlock": {
+    "requires_level": 11
+   }
+  },
+  {
+   "level": 13,
+   "tier": "Normal",
+   "objective": "Normal: 6 tiles, repeat a 6-step pattern with 3 lives",
+   "params": {
+    "tiles": 6,
+    "cols": 3,
+    "rows": 2,
+    "rounds": 6,
+    "sequence": [
+     2,
+     0,
+     3,
+     5,
+     4,
+     3
+    ],
+    "show_time": 0.75,
+    "gap": 0.41,
+    "lives": 3,
+    "reverse": 0
+   },
+   "stars": {
+    "three_moves": 0,
+    "two_moves": 2
+   },
+   "rewards": {
+    "first_clear_coins": 41
+   },
+   "unlock": {
+    "requires_level": 12
+   }
+  },
+  {
+   "level": 14,
+   "tier": "Normal",
+   "objective": "Normal: 6 tiles, repeat a 6-step pattern with 3 lives",
+   "params": {
+    "tiles": 6,
+    "cols": 3,
+    "rows": 2,
+    "rounds": 6,
+    "sequence": [
+     1,
+     0,
+     5,
+     2,
+     4,
+     3
+    ],
+    "show_time": 0.74,
+    "gap": 0.41,
+    "lives": 3,
+    "reverse": 0
+   },
+   "stars": {
+    "three_moves": 0,
+    "two_moves": 2
+   },
+   "rewards": {
+    "first_clear_coins": 43
+   },
+   "unlock": {
+    "requires_level": 13
+   }
+  },
+  {
+   "level": 15,
+   "tier": "Normal",
+   "objective": "Normal: 6 tiles, repeat a 7-step pattern with 3 lives",
+   "params": {
+    "tiles": 6,
+    "cols": 3,
+    "rows": 2,
+    "rounds": 7,
+    "sequence": [
+     3,
+     0,
+     5,
+     2,
+     1,
+     5,
+     0
+    ],
+    "show_time": 0.73,
+    "gap": 0.4,
+    "lives": 3,
+    "reverse": 0
+   },
+   "stars": {
+    "three_moves": 0,
+    "two_moves": 2
+   },
+   "rewards": {
+    "first_clear_coins": 45
+   },
+   "unlock": {
+    "requires_level": 14
+   }
+  },
+  {
+   "level": 16,
+   "tier": "Normal",
+   "objective": "Normal: 6 tiles, repeat a 7-step pattern with 3 lives",
+   "params": {
+    "tiles": 6,
+    "cols": 3,
+    "rows": 2,
+    "rounds": 7,
+    "sequence": [
+     4,
+     5,
+     4,
+     4,
+     2,
+     0,
+     1
+    ],
+    "show_time": 0.72,
+    "gap": 0.39,
+    "lives": 3,
+    "reverse": 0
+   },
+   "stars": {
+    "three_moves": 0,
+    "two_moves": 2
+   },
+   "rewards": {
+    "first_clear_coins": 47
+   },
+   "unlock": {
+    "requires_level": 15
+   }
+  },
+  {
+   "level": 17,
+   "tier": "Normal",
+   "objective": "Normal: 6 tiles, repeat a 7-step pattern with 3 lives",
+   "params": {
+    "tiles": 6,
+    "cols": 3,
+    "rows": 2,
+    "rounds": 7,
+    "sequence": [
+     3,
+     5,
+     3,
+     2,
+     1,
+     2,
+     5
+    ],
+    "show_time": 0.7,
+    "gap": 0.39,
+    "lives": 3,
+    "reverse": 0
+   },
+   "stars": {
+    "three_moves": 0,
+    "two_moves": 2
+   },
+   "rewards": {
+    "first_clear_coins": 49
+   },
+   "unlock": {
+    "requires_level": 16
+   }
+  },
+  {
+   "level": 18,
+   "tier": "Normal",
+   "objective": "Normal: 6 tiles, repeat a 8-step pattern with 3 lives",
+   "params": {
+    "tiles": 6,
+    "cols": 3,
+    "rows": 2,
+    "rounds": 8,
+    "sequence": [
+     4,
+     0,
+     2,
+     0,
+     2,
+     4,
+     0,
+     2
+    ],
+    "show_time": 0.69,
+    "gap": 0.38,
+    "lives": 3,
+    "reverse": 0
+   },
+   "stars": {
+    "three_moves": 0,
+    "two_moves": 2
+   },
+   "rewards": {
+    "first_clear_coins": 51
+   },
+   "unlock": {
+    "requires_level": 17
+   }
+  },
+  {
+   "level": 19,
+   "tier": "Normal",
+   "objective": "Normal: 6 tiles, repeat a 8-step pattern with 3 lives",
+   "params": {
+    "tiles": 6,
+    "cols": 3,
+    "rows": 2,
+    "rounds": 8,
+    "sequence": [
+     2,
+     0,
+     3,
+     3,
+     2,
+     1,
+     5,
+     1
+    ],
+    "show_time": 0.68,
+    "gap": 0.37,
+    "lives": 3,
+    "reverse": 0
+   },
+   "stars": {
+    "three_moves": 0,
+    "two_moves": 2
+   },
+   "rewards": {
+    "first_clear_coins": 53
+   },
+   "unlock": {
+    "requires_level": 18
+   }
+  },
+  {
+   "level": 20,
+   "tier": "Normal",
+   "objective": "Normal: 6 tiles, repeat a 8-step pattern with 3 lives",
+   "params": {
+    "tiles": 6,
+    "cols": 3,
+    "rows": 2,
+    "rounds": 8,
+    "sequence": [
+     0,
+     0,
+     2,
+     4,
+     1,
+     3,
+     1,
+     1
+    ],
+    "show_time": 0.67,
+    "gap": 0.36,
+    "lives": 3,
+    "reverse": 0
+   },
+   "stars": {
+    "three_moves": 0,
+    "two_moves": 2
+   },
+   "rewards": {
+    "first_clear_coins": 105
+   },
+   "unlock": {
+    "requires_level": 19
+   }
+  },
+  {
+   "level": 21,
+   "tier": "Challenging",
+   "objective": "Challenging: 6 tiles, repeat a 8-step pattern with 3 lives",
+   "params": {
+    "tiles": 6,
+    "cols": 3,
+    "rows": 2,
+    "rounds": 8,
+    "sequence": [
+     5,
+     2,
+     4,
+     3,
+     0,
+     3,
+     1,
+     0
+    ],
+    "show_time": 0.66,
+    "gap": 0.36,
+    "lives": 3,
+    "reverse": 0
+   },
+   "stars": {
+    "three_moves": 0,
+    "two_moves": 2
+   },
+   "rewards": {
+    "first_clear_coins": 57
+   },
+   "unlock": {
+    "requires_level": 20
+   }
+  },
+  {
+   "level": 22,
+   "tier": "Challenging",
+   "objective": "Challenging: 6 tiles, repeat a 9-step pattern with 3 lives",
+   "params": {
+    "tiles": 6,
+    "cols": 3,
+    "rows": 2,
+    "rounds": 9,
+    "sequence": [
+     0,
+     1,
+     2,
+     5,
+     5,
+     0,
+     0,
+     2,
+     0
+    ],
+    "show_time": 0.64,
+    "gap": 0.35,
+    "lives": 3,
+    "reverse": 0
+   },
+   "stars": {
+    "three_moves": 0,
+    "two_moves": 2
+   },
+   "rewards": {
+    "first_clear_coins": 59
+   },
+   "unlock": {
+    "requires_level": 21
+   }
+  },
+  {
+   "level": 23,
+   "tier": "Challenging",
+   "objective": "Challenging: 6 tiles, repeat a 9-step pattern with 3 lives",
+   "params": {
+    "tiles": 6,
+    "cols": 3,
+    "rows": 2,
+    "rounds": 9,
+    "sequence": [
+     5,
+     1,
+     0,
+     4,
+     0,
+     2,
+     3,
+     4,
+     3
+    ],
+    "show_time": 0.63,
+    "gap": 0.34,
+    "lives": 3,
+    "reverse": 0
+   },
+   "stars": {
+    "three_moves": 0,
+    "two_moves": 2
+   },
+   "rewards": {
+    "first_clear_coins": 61
+   },
+   "unlock": {
+    "requires_level": 22
+   }
+  },
+  {
+   "level": 24,
+   "tier": "Challenging",
+   "objective": "Challenging: 6 tiles, repeat a 9-step pattern with 3 lives",
+   "params": {
+    "tiles": 6,
+    "cols": 3,
+    "rows": 2,
+    "rounds": 9,
+    "sequence": [
+     4,
+     4,
+     5,
+     4,
+     3,
+     3,
+     1,
+     1,
+     2
+    ],
+    "show_time": 0.62,
+    "gap": 0.34,
+    "lives": 3,
+    "reverse": 0
+   },
+   "stars": {
+    "three_moves": 0,
+    "two_moves": 2
+   },
+   "rewards": {
+    "first_clear_coins": 63
+   },
+   "unlock": {
+    "requires_level": 23
+   }
+  },
+  {
+   "level": 25,
+   "tier": "Challenging",
+   "objective": "Challenging: 6 tiles, repeat a 9-step pattern with 3 lives",
+   "params": {
+    "tiles": 6,
+    "cols": 3,
+    "rows": 2,
+    "rounds": 9,
+    "sequence": [
+     4,
+     3,
+     4,
+     1,
+     2,
+     0,
+     1,
+     3,
+     1
+    ],
+    "show_time": 0.61,
+    "gap": 0.33,
+    "lives": 3,
+    "reverse": 0
+   },
+   "stars": {
+    "three_moves": 0,
+    "two_moves": 2
+   },
+   "rewards": {
+    "first_clear_coins": 65
+   },
+   "unlock": {
+    "requires_level": 24
+   }
+  },
+  {
+   "level": 26,
+   "tier": "Challenging",
+   "objective": "Challenging: 6 tiles, repeat a 10-step pattern with 3 lives",
+   "params": {
+    "tiles": 6,
+    "cols": 3,
+    "rows": 2,
+    "rounds": 10,
+    "sequence": [
+     3,
+     3,
+     0,
+     3,
+     2,
+     1,
+     3,
+     4,
+     3,
+     3
+    ],
+    "show_time": 0.59,
+    "gap": 0.32,
+    "lives": 3,
+    "reverse": 0
+   },
+   "stars": {
+    "three_moves": 0,
+    "two_moves": 2
+   },
+   "rewards": {
+    "first_clear_coins": 67
+   },
+   "unlock": {
+    "requires_level": 25
+   }
+  },
+  {
+   "level": 27,
+   "tier": "Challenging",
+   "objective": "Challenging: 6 tiles, repeat a 10-step pattern with 3 lives",
+   "params": {
+    "tiles": 6,
+    "cols": 3,
+    "rows": 2,
+    "rounds": 10,
+    "sequence": [
+     3,
+     4,
+     0,
+     2,
+     0,
+     2,
+     5,
+     4,
+     2,
+     5
+    ],
+    "show_time": 0.58,
+    "gap": 0.31,
+    "lives": 3,
+    "reverse": 0
+   },
+   "stars": {
+    "three_moves": 0,
+    "two_moves": 2
+   },
+   "rewards": {
+    "first_clear_coins": 69
+   },
+   "unlock": {
+    "requires_level": 26
+   }
+  },
+  {
+   "level": 28,
+   "tier": "Challenging",
+   "objective": "Challenging: 6 tiles, repeat a 10-step pattern with 3 lives",
+   "params": {
+    "tiles": 6,
+    "cols": 3,
+    "rows": 2,
+    "rounds": 10,
+    "sequence": [
+     0,
+     3,
+     5,
+     4,
+     4,
+     2,
+     2,
+     5,
+     1,
+     3
+    ],
+    "show_time": 0.57,
+    "gap": 0.31,
+    "lives": 3,
+    "reverse": 0
+   },
+   "stars": {
+    "three_moves": 0,
+    "two_moves": 2
+   },
+   "rewards": {
+    "first_clear_coins": 71
+   },
+   "unlock": {
+    "requires_level": 27
+   }
+  },
+  {
+   "level": 29,
+   "tier": "Challenging",
+   "objective": "Challenging: 9 tiles, repeat a 10-step pattern with 3 lives",
+   "params": {
+    "tiles": 9,
+    "cols": 3,
+    "rows": 3,
+    "rounds": 10,
+    "sequence": [
+     5,
+     3,
+     8,
+     2,
+     6,
+     3,
+     7,
+     2,
+     0,
+     5
+    ],
+    "show_time": 0.56,
+    "gap": 0.3,
+    "lives": 3,
+    "reverse": 0
+   },
+   "stars": {
+    "three_moves": 0,
+    "two_moves": 2
+   },
+   "rewards": {
+    "first_clear_coins": 73
+   },
+   "unlock": {
+    "requires_level": 28
+   }
+  },
+  {
+   "level": 30,
+   "tier": "Challenging",
+   "objective": "Challenging: 9 tiles, repeat a 11-step pattern with 3 lives",
+   "params": {
+    "tiles": 9,
+    "cols": 3,
+    "rows": 3,
+    "rounds": 11,
+    "sequence": [
+     6,
+     0,
+     6,
+     8,
+     3,
+     7,
+     4,
+     8,
+     0,
+     2,
+     3
+    ],
+    "show_time": 0.54,
+    "gap": 0.29,
+    "lives": 3,
+    "reverse": 0
+   },
+   "stars": {
+    "three_moves": 0,
+    "two_moves": 2
+   },
+   "rewards": {
+    "first_clear_coins": 125
+   },
+   "unlock": {
+    "requires_level": 29
+   }
+  },
+  {
+   "level": 31,
+   "tier": "Hard",
+   "objective": "Hard: 9 tiles, repeat a 11-step pattern in reverse with 2 lives",
+   "params": {
+    "tiles": 9,
+    "cols": 3,
+    "rows": 3,
+    "rounds": 11,
+    "sequence": [
+     6,
+     2,
+     6,
+     3,
+     6,
+     4,
+     8,
+     7,
+     4,
+     3,
+     2
+    ],
+    "show_time": 0.53,
+    "gap": 0.29,
+    "lives": 2,
+    "reverse": 1
+   },
+   "stars": {
+    "three_moves": 0,
+    "two_moves": 1
+   },
+   "rewards": {
+    "first_clear_coins": 77
+   },
+   "unlock": {
+    "requires_level": 30
+   }
+  },
+  {
+   "level": 32,
+   "tier": "Hard",
+   "objective": "Hard: 9 tiles, repeat a 11-step pattern in reverse with 2 lives",
+   "params": {
+    "tiles": 9,
+    "cols": 3,
+    "rows": 3,
+    "rounds": 11,
+    "sequence": [
+     1,
+     7,
+     6,
+     0,
+     4,
+     5,
+     0,
+     5,
+     4,
+     0,
+     1
+    ],
+    "show_time": 0.52,
+    "gap": 0.28,
+    "lives": 2,
+    "reverse": 1
+   },
+   "stars": {
+    "three_moves": 0,
+    "two_moves": 1
+   },
+   "rewards": {
+    "first_clear_coins": 79
+   },
+   "unlock": {
+    "requires_level": 31
+   }
+  },
+  {
+   "level": 33,
+   "tier": "Hard",
+   "objective": "Hard: 9 tiles, repeat a 11-step pattern in reverse with 2 lives",
+   "params": {
+    "tiles": 9,
+    "cols": 3,
+    "rows": 3,
+    "rounds": 11,
+    "sequence": [
+     6,
+     8,
+     6,
+     7,
+     0,
+     2,
+     5,
+     3,
+     4,
+     0,
+     8
+    ],
+    "show_time": 0.51,
+    "gap": 0.27,
+    "lives": 2,
+    "reverse": 1
+   },
+   "stars": {
+    "three_moves": 0,
+    "two_moves": 1
+   },
+   "rewards": {
+    "first_clear_coins": 81
+   },
+   "unlock": {
+    "requires_level": 32
+   }
+  },
+  {
+   "level": 34,
+   "tier": "Hard",
+   "objective": "Hard: 9 tiles, repeat a 12-step pattern in reverse with 2 lives",
+   "params": {
+    "tiles": 9,
+    "cols": 3,
+    "rows": 3,
+    "rounds": 12,
+    "sequence": [
+     1,
+     6,
+     7,
+     2,
+     8,
+     6,
+     6,
+     1,
+     3,
+     3,
+     1,
+     2
+    ],
+    "show_time": 0.5,
+    "gap": 0.26,
+    "lives": 2,
+    "reverse": 1
+   },
+   "stars": {
+    "three_moves": 0,
+    "two_moves": 1
+   },
+   "rewards": {
+    "first_clear_coins": 83
+   },
+   "unlock": {
+    "requires_level": 33
+   }
+  },
+  {
+   "level": 35,
+   "tier": "Hard",
+   "objective": "Hard: 9 tiles, repeat a 12-step pattern in reverse with 2 lives",
+   "params": {
+    "tiles": 9,
+    "cols": 3,
+    "rows": 3,
+    "rounds": 12,
+    "sequence": [
+     6,
+     4,
+     1,
+     0,
+     7,
+     3,
+     0,
+     5,
+     0,
+     0,
+     5,
+     4
+    ],
+    "show_time": 0.48,
+    "gap": 0.26,
+    "lives": 2,
+    "reverse": 1
+   },
+   "stars": {
+    "three_moves": 0,
+    "two_moves": 1
+   },
+   "rewards": {
+    "first_clear_coins": 85
+   },
+   "unlock": {
+    "requires_level": 34
+   }
+  },
+  {
+   "level": 36,
+   "tier": "Hard",
+   "objective": "Hard: 9 tiles, repeat a 12-step pattern in reverse with 2 lives",
+   "params": {
+    "tiles": 9,
+    "cols": 3,
+    "rows": 3,
+    "rounds": 12,
+    "sequence": [
+     2,
+     6,
+     4,
+     8,
+     8,
+     3,
+     4,
+     5,
+     1,
+     1,
+     5,
+     1
+    ],
+    "show_time": 0.47,
+    "gap": 0.25,
+    "lives": 2,
+    "reverse": 1
+   },
+   "stars": {
+    "three_moves": 0,
+    "two_moves": 1
+   },
+   "rewards": {
+    "first_clear_coins": 87
+   },
+   "unlock": {
+    "requires_level": 35
+   }
+  },
+  {
+   "level": 37,
+   "tier": "Hard",
+   "objective": "Hard: 9 tiles, repeat a 13-step pattern in reverse with 2 lives",
+   "params": {
+    "tiles": 9,
+    "cols": 3,
+    "rows": 3,
+    "rounds": 13,
+    "sequence": [
+     6,
+     5,
+     1,
+     0,
+     4,
+     7,
+     7,
+     3,
+     5,
+     3,
+     5,
+     0,
+     2
+    ],
+    "show_time": 0.46,
+    "gap": 0.24,
+    "lives": 2,
+    "reverse": 1
+   },
+   "stars": {
+    "three_moves": 0,
+    "two_moves": 1
+   },
+   "rewards": {
+    "first_clear_coins": 89
+   },
+   "unlock": {
+    "requires_level": 36
+   }
+  },
+  {
+   "level": 38,
+   "tier": "Hard",
+   "objective": "Hard: 9 tiles, repeat a 13-step pattern in reverse with 2 lives",
+   "params": {
+    "tiles": 9,
+    "cols": 3,
+    "rows": 3,
+    "rounds": 13,
+    "sequence": [
+     6,
+     0,
+     6,
+     5,
+     2,
+     3,
+     2,
+     2,
+     7,
+     4,
+     1,
+     1,
+     7
+    ],
+    "show_time": 0.45,
+    "gap": 0.24,
+    "lives": 2,
+    "reverse": 1
+   },
+   "stars": {
+    "three_moves": 0,
+    "two_moves": 1
+   },
+   "rewards": {
+    "first_clear_coins": 91
+   },
+   "unlock": {
+    "requires_level": 37
+   }
+  },
+  {
+   "level": 39,
+   "tier": "Hard",
+   "objective": "Hard: 9 tiles, repeat a 13-step pattern in reverse with 2 lives",
+   "params": {
+    "tiles": 9,
+    "cols": 3,
+    "rows": 3,
+    "rounds": 13,
+    "sequence": [
+     0,
+     4,
+     0,
+     4,
+     1,
+     3,
+     3,
+     1,
+     8,
+     6,
+     8,
+     6,
+     4
+    ],
+    "show_time": 0.43,
+    "gap": 0.23,
+    "lives": 2,
+    "reverse": 1
+   },
+   "stars": {
+    "three_moves": 0,
+    "two_moves": 1
+   },
+   "rewards": {
+    "first_clear_coins": 93
+   },
+   "unlock": {
+    "requires_level": 38
+   }
+  },
+  {
+   "level": 40,
+   "tier": "Hard",
+   "objective": "Hard: 9 tiles, repeat a 13-step pattern in reverse with 2 lives",
+   "params": {
+    "tiles": 9,
+    "cols": 3,
+    "rows": 3,
+    "rounds": 13,
+    "sequence": [
+     8,
+     4,
+     7,
+     0,
+     8,
+     7,
+     8,
+     5,
+     6,
+     7,
+     4,
+     1,
+     2
+    ],
+    "show_time": 0.42,
+    "gap": 0.22,
+    "lives": 2,
+    "reverse": 1
+   },
+   "stars": {
+    "three_moves": 0,
+    "two_moves": 1
+   },
+   "rewards": {
+    "first_clear_coins": 145
+   },
+   "unlock": {
+    "requires_level": 39
+   }
+  },
+  {
+   "level": 41,
+   "tier": "Expert",
+   "objective": "Expert: 9 tiles, repeat a 14-step pattern in reverse with 2 lives",
+   "params": {
+    "tiles": 9,
+    "cols": 3,
+    "rows": 3,
+    "rounds": 14,
+    "sequence": [
+     0,
+     2,
+     3,
+     0,
+     7,
+     0,
+     1,
+     2,
+     4,
+     4,
+     2,
+     0,
+     7,
+     7
+    ],
+    "show_time": 0.41,
+    "gap": 0.21,
+    "lives": 2,
+    "reverse": 1
+   },
+   "stars": {
+    "three_moves": 0,
+    "two_moves": 1
+   },
+   "rewards": {
+    "first_clear_coins": 97
+   },
+   "unlock": {
+    "requires_level": 40
+   }
+  },
+  {
+   "level": 42,
+   "tier": "Expert",
+   "objective": "Expert: 9 tiles, repeat a 14-step pattern in reverse with 2 lives",
+   "params": {
+    "tiles": 9,
+    "cols": 3,
+    "rows": 3,
+    "rounds": 14,
+    "sequence": [
+     5,
+     7,
+     8,
+     1,
+     5,
+     4,
+     0,
+     5,
+     3,
+     6,
+     0,
+     8,
+     1,
+     1
+    ],
+    "show_time": 0.4,
+    "gap": 0.21,
+    "lives": 2,
+    "reverse": 1
+   },
+   "stars": {
+    "three_moves": 0,
+    "two_moves": 1
+   },
+   "rewards": {
+    "first_clear_coins": 99
+   },
+   "unlock": {
+    "requires_level": 41
+   }
+  },
+  {
+   "level": 43,
+   "tier": "Expert",
+   "objective": "Expert: 9 tiles, repeat a 14-step pattern in reverse with 2 lives",
+   "params": {
+    "tiles": 9,
+    "cols": 3,
+    "rows": 3,
+    "rounds": 14,
+    "sequence": [
+     8,
+     6,
+     5,
+     6,
+     0,
+     2,
+     3,
+     7,
+     2,
+     7,
+     1,
+     3,
+     2,
+     8
+    ],
+    "show_time": 0.39,
+    "gap": 0.2,
+    "lives": 2,
+    "reverse": 1
+   },
+   "stars": {
+    "three_moves": 0,
+    "two_moves": 1
+   },
+   "rewards": {
+    "first_clear_coins": 101
+   },
+   "unlock": {
+    "requires_level": 42
+   }
+  },
+  {
+   "level": 44,
+   "tier": "Expert",
+   "objective": "Expert: 9 tiles, repeat a 14-step pattern in reverse with 2 lives",
+   "params": {
+    "tiles": 9,
+    "cols": 3,
+    "rows": 3,
+    "rounds": 14,
+    "sequence": [
+     6,
+     7,
+     0,
+     8,
+     8,
+     1,
+     0,
+     0,
+     2,
+     2,
+     6,
+     5,
+     8,
+     6
+    ],
+    "show_time": 0.37,
+    "gap": 0.19,
+    "lives": 2,
+    "reverse": 1
+   },
+   "stars": {
+    "three_moves": 0,
+    "two_moves": 1
+   },
+   "rewards": {
+    "first_clear_coins": 103
+   },
+   "unlock": {
+    "requires_level": 43
+   }
+  },
+  {
+   "level": 45,
+   "tier": "Expert",
+   "objective": "Expert: 9 tiles, repeat a 15-step pattern in reverse with 2 lives",
+   "params": {
+    "tiles": 9,
+    "cols": 3,
+    "rows": 3,
+    "rounds": 15,
+    "sequence": [
+     1,
+     4,
+     6,
+     8,
+     4,
+     1,
+     1,
+     5,
+     5,
+     6,
+     4,
+     3,
+     3,
+     8,
+     0
+    ],
+    "show_time": 0.36,
+    "gap": 0.19,
+    "lives": 2,
+    "reverse": 1
+   },
+   "stars": {
+    "three_moves": 0,
+    "two_moves": 1
+   },
+   "rewards": {
+    "first_clear_coins": 105
+   },
+   "unlock": {
+    "requires_level": 44
+   }
+  },
+  {
+   "level": 46,
+   "tier": "Expert",
+   "objective": "Expert: 9 tiles, repeat a 15-step pattern in reverse with 2 lives",
+   "params": {
+    "tiles": 9,
+    "cols": 3,
+    "rows": 3,
+    "rounds": 15,
+    "sequence": [
+     7,
+     3,
+     3,
+     7,
+     2,
+     3,
+     1,
+     2,
+     7,
+     6,
+     1,
+     4,
+     6,
+     0,
+     7
+    ],
+    "show_time": 0.35,
+    "gap": 0.18,
+    "lives": 2,
+    "reverse": 1
+   },
+   "stars": {
+    "three_moves": 0,
+    "two_moves": 1
+   },
+   "rewards": {
+    "first_clear_coins": 107
+   },
+   "unlock": {
+    "requires_level": 45
+   }
+  },
+  {
+   "level": 47,
+   "tier": "Expert",
+   "objective": "Expert: 9 tiles, repeat a 15-step pattern in reverse with 2 lives",
+   "params": {
+    "tiles": 9,
+    "cols": 3,
+    "rows": 3,
+    "rounds": 15,
+    "sequence": [
+     5,
+     3,
+     7,
+     7,
+     4,
+     1,
+     8,
+     4,
+     5,
+     6,
+     8,
+     6,
+     3,
+     2,
+     2
+    ],
+    "show_time": 0.34,
+    "gap": 0.17,
+    "lives": 2,
+    "reverse": 1
+   },
+   "stars": {
+    "three_moves": 0,
+    "two_moves": 1
+   },
+   "rewards": {
+    "first_clear_coins": 109
+   },
+   "unlock": {
+    "requires_level": 46
+   }
+  },
+  {
+   "level": 48,
+   "tier": "Expert",
+   "objective": "Expert: 9 tiles, repeat a 15-step pattern in reverse with 2 lives",
+   "params": {
+    "tiles": 9,
+    "cols": 3,
+    "rows": 3,
+    "rounds": 15,
+    "sequence": [
+     1,
+     4,
+     8,
+     7,
+     4,
+     7,
+     4,
+     3,
+     6,
+     6,
+     8,
+     8,
+     5,
+     5,
+     7
+    ],
+    "show_time": 0.32,
+    "gap": 0.16,
+    "lives": 2,
+    "reverse": 1
+   },
+   "stars": {
+    "three_moves": 0,
+    "two_moves": 1
+   },
+   "rewards": {
+    "first_clear_coins": 111
+   },
+   "unlock": {
+    "requires_level": 47
+   }
+  },
+  {
+   "level": 49,
+   "tier": "Expert",
+   "objective": "Expert: 9 tiles, repeat a 16-step pattern in reverse with 2 lives",
+   "params": {
+    "tiles": 9,
+    "cols": 3,
+    "rows": 3,
+    "rounds": 16,
+    "sequence": [
+     0,
+     8,
+     6,
+     7,
+     7,
+     5,
+     6,
+     8,
+     0,
+     2,
+     4,
+     3,
+     3,
+     1,
+     3,
+     3
+    ],
+    "show_time": 0.31,
+    "gap": 0.16,
+    "lives": 2,
+    "reverse": 1
+   },
+   "stars": {
+    "three_moves": 0,
+    "two_moves": 1
+   },
+   "rewards": {
+    "first_clear_coins": 113
+   },
+   "unlock": {
+    "requires_level": 48
+   }
+  },
+  {
+   "level": 50,
+   "tier": "Master",
+   "objective": "Master: 9 tiles, repeat a 16-step pattern in reverse with 2 lives",
+   "params": {
+    "tiles": 9,
+    "cols": 3,
+    "rows": 3,
+    "rounds": 16,
+    "sequence": [
+     6,
+     6,
+     3,
+     5,
+     3,
+     6,
+     0,
+     4,
+     2,
+     8,
+     2,
+     6,
+     1,
+     2,
+     2,
+     0
+    ],
+    "show_time": 0.3,
+    "gap": 0.15,
+    "lives": 2,
+    "reverse": 1
+   },
+   "stars": {
+    "three_moves": 0,
+    "two_moves": 1
+   },
+   "rewards": {
+    "first_clear_coins": 315
+   },
+   "unlock": {
+    "requires_level": 49
+   }
+  }
+ ]
+}

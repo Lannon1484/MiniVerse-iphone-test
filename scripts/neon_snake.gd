@@ -1,10 +1,12 @@
 extends Control
+const FantasyObjects = preload("res://scripts/fantasy_arcade_objects.gd")
 const GameplayPop = preload("res://scripts/gameplay_pop.gd")
 
 signal finished(game_id: String, score: int, extra: Dictionary)
 
 const GRID_SIZE := 15
 const Difficulty = preload("res://scripts/difficulty.gd")
+const LevelData = preload("res://scripts/level_data.gd")
 var difficulty_level: int = 1
 const SKY := Color("#1b1045")
 const AQUA := Color("#7af7d3")
@@ -12,6 +14,8 @@ const GOLD := Color("#ffe28c")
 const PINK := Color("#ff88d6")
 
 var snake: Array[Vector2i] = []
+# Where each segment was one move ago; the board slides from there to `snake` so the snake glides instead of jumping cell to cell.
+var prev_snake: Array[Vector2i] = []
 var direction: Vector2i = Vector2i.RIGHT
 var next_direction: Vector2i = Vector2i.RIGHT
 var food: Vector2i = Vector2i(9, 7)
@@ -23,6 +27,15 @@ var touch_start: Vector2 = Vector2.ZERO
 var swipe_anchor: Vector2 = Vector2.ZERO
 var touch_active: bool = false
 var queued_turns: Array[Vector2i] = []
+# Level data (Phase 28). goal = stars to eat to clear the level; the run goes on until a crash or three_eaten (perfect run).
+# goal 0 means the level has no data and the original endless rules apply.
+var stones: Array[Vector2i] = []
+var goal: int = 0
+var three_eaten: int = 0
+var step_start: float = 0.30
+var step_min: float = 0.115
+var speed_gain: float = 0.0035
+var goal_reached: bool = false
 var rng := RandomNumberGenerator.new()
 var score_label: Label
 var hint_label: Label
@@ -76,6 +89,7 @@ func _build_ui() -> void:
     _add_control(controls, Vector2i.DOWN)
     _add_control(controls, Vector2i.RIGHT)
     var restart := Button.new()
+    FantasyObjects.style_button(restart, false)
     restart.text = "↻  NEW RUN"
     restart.custom_minimum_size.y = 46
     restart.pressed.connect(_restart)
@@ -89,6 +103,7 @@ func _add_spacer(parent: GridContainer) -> void:
 
 func _add_control(parent: GridContainer, heading: Vector2i) -> void:
     var b := Button.new()
+    FantasyObjects.style_button(b, true)
     # Draw arrows as vector geometry rather than font glyphs. This avoids
     # missing-character squares and makes them clear on iPhone Safari.
     b.custom_minimum_size = Vector2(0, 88)
@@ -135,10 +150,15 @@ class DirectionArrow extends Control:
 
 func _restart() -> void:
     difficulty_level = Difficulty.level("snake")
+    _load_level()
     snake.clear()
     snake.append(Vector2i(6, 7))
     snake.append(Vector2i(5, 7))
     snake.append(Vector2i(4, 7))
+    prev_snake = snake.duplicate()
+    if board != null:
+        board.t = 1.0
+        board.old_food = Vector2i(-1, -1)
     direction = Vector2i.RIGHT
     next_direction = direction
     score = 0
@@ -147,21 +167,48 @@ func _restart() -> void:
     queued_turns.clear()
     touch_active = false
     playing = true
+    goal_reached = false
     _spawn_food()
-    hint_label.text = "LEVEL %d  |  Swipe to turn and collect stars!" % difficulty_level
+    if goal > 0:
+        hint_label.text = "LEVEL %d  |  Eat %d stars to clear it!" % [difficulty_level, goal]
+    else:
+        hint_label.text = "LEVEL %d  |  Swipe to turn and collect stars!" % difficulty_level
     _refresh()
     set_process(true)
+
+# Reads this level's rules. Without level data the original speed curve is used and nothing else changes.
+func _load_level() -> void:
+    stones.clear()
+    goal = 0
+    three_eaten = 0
+    var cfg: Dictionary = LevelData.get_level("snake", difficulty_level)
+    var params: Dictionary = cfg.get("params", {})
+    if params.has("goal"):
+        goal = int(params["goal"])
+        three_eaten = int(params.get("three_eaten", goal))
+        step_start = float(params.get("step_start", 0.30))
+        step_min = float(params.get("step_min", 0.115))
+        speed_gain = float(params.get("speed_gain", 0.0035))
+        for cell in params.get("stones", []):
+            stones.append(Vector2i(int(cell[0]), int(cell[1])))
+    else:
+        step_start = maxf(0.155, 0.30 - float(difficulty_level - 1) * 0.016)
+        step_min = 0.115
+        speed_gain = 0.0035
+
+func _step_time() -> float:
+    return maxf(step_min, step_start - float(eaten) * speed_gain)
 
 func _process(delta: float) -> void:
     if not playing:
         return
     accumulator += minf(delta, 0.1)
     if board != null:
+        board.t = clampf(accumulator / maxf(0.001, _step_time()), 0.0, 1.0)
         board.queue_redraw()
     # Beginner levels leave more time to plan each turn. Speed grows
     # gradually with collected stars and the unlocked level.
-    var starting_step: float = maxf(0.155, 0.30 - float(difficulty_level - 1) * 0.016)
-    var step_time: float = maxf(0.115, starting_step - float(eaten) * 0.0035)
+    var step_time: float = _step_time()
     if accumulator >= step_time:
         accumulator -= step_time
         _step()
@@ -171,7 +218,7 @@ func _step() -> void:
         next_direction = queued_turns.pop_front()
     direction = next_direction
     var head: Vector2i = snake[0] + direction
-    if head.x < 0 or head.y < 0 or head.x >= GRID_SIZE or head.y >= GRID_SIZE:
+    if head.x < 0 or head.y < 0 or head.x >= GRID_SIZE or head.y >= GRID_SIZE or stones.has(head):
         _end_run()
         return
     var eating: bool = head == food
@@ -180,11 +227,21 @@ func _step() -> void:
         if head == snake[i]:
             _end_run()
             return
+    prev_snake = snake.duplicate()
+    board.t = 0.0
+    board.old_food = food if eating else Vector2i(-1, -1)
     snake.insert(0, head)
     if eating:
         eaten += 1
         score += 10 + mini(eaten, 20)
         GameplayPop.celebrate(hint_label, "SNACK!  %d EATEN" % eaten, GOLD)
+        if goal > 0 and eaten >= goal and not goal_reached:
+            goal_reached = true
+            GameplayPop.celebrate(hint_label, "LEVEL CLEARED!  Keep going for 3 stars", GOLD)
+        if goal > 0 and eaten >= three_eaten:
+            _refresh()
+            _end_run()
+            return
         if snake.size() >= GRID_SIZE * GRID_SIZE:
             _end_run()
             return
@@ -198,7 +255,7 @@ func _spawn_food() -> void:
     for y in range(GRID_SIZE):
         for x in range(GRID_SIZE):
             var candidate := Vector2i(x, y)
-            if not snake.has(candidate):
+            if not snake.has(candidate) and not stones.has(candidate):
                 open.append(candidate)
     if not open.is_empty():
         food = open[rng.randi_range(0, open.size() - 1)]
@@ -255,8 +312,13 @@ func _unhandled_key_input(event: InputEvent) -> void:
         KEY_RIGHT, KEY_D: _steer(Vector2i.RIGHT)
 
 func _refresh() -> void:
-    score_label.text = "SCORE  %d     STARS  %d" % [score, eaten]
+    if goal > 0:
+        score_label.text = "SCORE  %d     STARS  %d / %d" % [score, eaten, goal]
+    else:
+        score_label.text = "SCORE  %d     STARS  %d" % [score, eaten]
+    board.stones = stones
     board.snake = snake.duplicate()
+    board.prev_snake = prev_snake
     board.food = food
     board.queue_redraw()
 
@@ -264,12 +326,26 @@ func _end_run() -> void:
     if not playing:
         return
     playing = false
+    board.t = 1.0
+    board.queue_redraw()
     hint_label.text = "Run complete! Tap NEW RUN to try again."
-    finished.emit("snake", score, {"stars": eaten})
+    finished.emit("snake", score, {"stars": eaten, "goal": goal, "completed": goal == 0 or eaten >= goal})
 
 class SnakeBoard extends Control:
     var snake: Array[Vector2i] = []
     var food: Vector2i = Vector2i(9, 7)
+    var stones: Array[Vector2i] = []
+    var prev_snake: Array[Vector2i] = []
+    var t: float = 1.0                          # 0 = segments at prev_snake, 1 = at snake
+    var old_food: Vector2i = Vector2i(-1, -1)   # the star just eaten, shown until the head reaches it
+
+    func _star_points(center: Vector2, cell: float, scale: float) -> PackedVector2Array:
+        var pts := PackedVector2Array()
+        for i in range(10):
+            var angle: float = -PI / 2.0 + float(i) * PI / 5.0
+            var radius: float = cell * (0.48 if i % 2 == 0 else 0.22) * scale
+            pts.append(center + Vector2(cos(angle), sin(angle)) * radius)
+        return pts
 
     func _draw() -> void:
         var side: float = minf(size.x, size.y) - 8.0
@@ -283,6 +359,11 @@ class SnakeBoard extends Control:
             var offset: float = float(i) * cell
             draw_line(origin + Vector2(offset, 0), origin + Vector2(offset, side), Color("#536a9a", 0.24), 1.0)
             draw_line(origin + Vector2(0, offset), origin + Vector2(side, offset), Color("#536a9a", 0.24), 1.0)
+        for rock in stones:
+            var rect := Rect2(origin + Vector2(rock) * cell + Vector2.ONE * cell * 0.06, Vector2.ONE * cell * 0.88)
+            draw_rect(rect, Color("#59507d"), true)
+            draw_rect(rect, Color("#b9aee6"), false, 2.0)
+            draw_line(rect.position + rect.size * Vector2(0.2, 0.3), rect.position + rect.size * Vector2(0.5, 0.2), Color("#d9d2f5", 0.7), 2.0)
         var center: Vector2 = origin + (Vector2(food) + Vector2(0.5, 0.5)) * cell
         var star_points := PackedVector2Array()
         for i in range(10):
@@ -292,11 +373,25 @@ class SnakeBoard extends Control:
         var pulse: float = 0.5 + 0.5 * sin(float(Time.get_ticks_msec()) * 0.007)
         draw_circle(center, cell * (0.45 + 0.14 * pulse), Color("#ffd369", 0.15 + 0.18 * pulse))
         draw_colored_polygon(star_points, Color("#ffda68"))
+        if old_food.x >= 0 and t < 1.0:
+            var shrink: float = 1.0 - smoothstep(0.55, 1.0, t)
+            draw_colored_polygon(_star_points(origin + (Vector2(old_food) + Vector2(0.5, 0.5)) * cell, cell, shrink), Color("#ffda68", shrink))
+        # Each segment glides from where it was to where it is now.
+        var points: Array[Vector2] = []
+        for i in range(snake.size()):
+            var from_cell: Vector2i = prev_snake[mini(i, prev_snake.size() - 1)] if not prev_snake.is_empty() else snake[i]
+            var blend: Vector2 = Vector2(from_cell).lerp(Vector2(snake[i]), t)
+            points.append(origin + blend * cell + Vector2.ONE * cell * 0.5)
+        var body_color := Color("#52e5c7")
+        for i in range(points.size() - 1):
+            draw_line(points[i], points[i + 1], Color("#08152e", 0.7), cell * 0.78 + 2.0, true)
+        for i in range(points.size() - 1):
+            draw_line(points[i], points[i + 1], body_color, cell * 0.72, true)
         for i in range(snake.size() - 1, -1, -1):
-            var pos: Vector2 = origin + Vector2(snake[i]) * cell + Vector2.ONE * cell * 0.5
+            var pos: Vector2 = points[i]
             var radius: float = cell * (0.45 if i == 0 else 0.39)
             draw_circle(pos + Vector2(0, cell * 0.07), radius, Color("#08152e", 0.7))
-            draw_circle(pos, radius, Color("#9affcb") if i == 0 else Color("#52e5c7"))
+            draw_circle(pos, radius, Color("#9affcb") if i == 0 else body_color)
             draw_arc(pos, radius, 0.0, TAU, 24, Color("#fff1a8", 0.9), 2.5)
             if i == 0:
                 draw_circle(pos + Vector2(-cell * 0.14, -cell * 0.10), cell * 0.075, Color("#122c4e"))

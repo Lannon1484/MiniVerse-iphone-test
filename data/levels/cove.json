@@ -1,0 +1,5307 @@
+{
+ "schema": 1,
+ "game": "cove",
+ "level_count": 50,
+ "levels": [
+  {
+   "level": 1,
+   "tier": "Tutorial",
+   "objective": "Tutorial: sink 20 points' worth of 5 ships with 10 shots",
+   "params": {
+    "ships": [
+     {
+      "t": 1.13,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 36,
+      "hw": 36.0,
+      "v": 10
+     },
+     {
+      "t": 6.93,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 44,
+      "hw": 36.0,
+      "v": 10
+     },
+     {
+      "t": 12.35,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 37,
+      "hw": 36.0,
+      "v": 10
+     },
+     {
+      "t": 18.09,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 37,
+      "hw": 36.0,
+      "v": 10
+     },
+     {
+      "t": 23.96,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 35,
+      "hw": 36.0,
+      "v": 10
+     }
+    ],
+    "shots": 10,
+    "round_s": 40
+   },
+   "goal_score": 20,
+   "stars": {
+    "two_score": 20,
+    "three_score": 35
+   },
+   "rewards": {
+    "first_clear_coins": 17
+   },
+   "unlock": {
+    "requires_level": 0
+   }
+  },
+  {
+   "level": 2,
+   "tier": "Tutorial",
+   "objective": "Tutorial: sink 20 points' worth of 5 ships with 10 shots",
+   "params": {
+    "ships": [
+     {
+      "t": 1.26,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 40,
+      "hw": 36.0,
+      "v": 10
+     },
+     {
+      "t": 6.75,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 47,
+      "hw": 36.0,
+      "v": 10
+     },
+     {
+      "t": 12.57,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 44,
+      "hw": 36.0,
+      "v": 10
+     },
+     {
+      "t": 18.09,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 43,
+      "hw": 36.0,
+      "v": 10
+     },
+     {
+      "t": 23.55,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 37,
+      "hw": 36.0,
+      "v": 10
+     }
+    ],
+    "shots": 10,
+    "round_s": 40
+   },
+   "goal_score": 20,
+   "stars": {
+    "two_score": 20,
+    "three_score": 35
+   },
+   "rewards": {
+    "first_clear_coins": 19
+   },
+   "unlock": {
+    "requires_level": 1
+   }
+  },
+  {
+   "level": 3,
+   "tier": "Tutorial",
+   "objective": "Tutorial: sink 20 points' worth of 5 ships with 10 shots",
+   "params": {
+    "ships": [
+     {
+      "t": 1.05,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 39,
+      "hw": 35.0,
+      "v": 10
+     },
+     {
+      "t": 6.87,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 37,
+      "hw": 35.0,
+      "v": 10
+     },
+     {
+      "t": 12.76,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 41,
+      "hw": 35.0,
+      "v": 10
+     },
+     {
+      "t": 18.28,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 43,
+      "hw": 35.0,
+      "v": 10
+     },
+     {
+      "t": 24.03,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 43,
+      "hw": 35.0,
+      "v": 10
+     }
+    ],
+    "shots": 10,
+    "round_s": 41
+   },
+   "goal_score": 20,
+   "stars": {
+    "two_score": 20,
+    "three_score": 35
+   },
+   "rewards": {
+    "first_clear_coins": 21
+   },
+   "unlock": {
+    "requires_level": 2
+   }
+  },
+  {
+   "level": 4,
+   "tier": "Tutorial",
+   "objective": "Tutorial: sink 25 points' worth of 6 ships with 12 shots",
+   "params": {
+    "ships": [
+     {
+      "t": 1.47,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 44,
+      "hw": 35.0,
+      "v": 10
+     },
+     {
+      "t": 6.35,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 44,
+      "hw": 35.0,
+      "v": 10
+     },
+     {
+      "t": 10.99,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 49,
+      "hw": 35.0,
+      "v": 10
+     },
+     {
+      "t": 15.51,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 45,
+      "hw": 35.0,
+      "v": 10
+     },
+     {
+      "t": 20.72,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 45,
+      "hw": 35.0,
+      "v": 10
+     },
+     {
+      "t": 25.31,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 47,
+      "hw": 35.0,
+      "v": 10
+     }
+    ],
+    "shots": 12,
+    "round_s": 41
+   },
+   "goal_score": 25,
+   "stars": {
+    "two_score": 25,
+    "three_score": 45
+   },
+   "rewards": {
+    "first_clear_coins": 23
+   },
+   "unlock": {
+    "requires_level": 3
+   }
+  },
+  {
+   "level": 5,
+   "tier": "Tutorial",
+   "objective": "Tutorial: sink 25 points' worth of 6 ships with 12 shots",
+   "params": {
+    "ships": [
+     {
+      "t": 1.22,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 47,
+      "hw": 35.0,
+      "v": 10
+     },
+     {
+      "t": 5.92,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 46,
+      "hw": 35.0,
+      "v": 10
+     },
+     {
+      "t": 10.98,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 40,
+      "hw": 35.0,
+      "v": 10
+     },
+     {
+      "t": 16.02,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 49,
+      "hw": 35.0,
+      "v": 10
+     },
+     {
+      "t": 20.61,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 48,
+      "hw": 35.0,
+      "v": 10
+     },
+     {
+      "t": 25.63,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 44,
+      "hw": 35.0,
+      "v": 10
+     }
+    ],
+    "shots": 12,
+    "round_s": 42
+   },
+   "goal_score": 25,
+   "stars": {
+    "two_score": 25,
+    "three_score": 45
+   },
+   "rewards": {
+    "first_clear_coins": 25
+   },
+   "unlock": {
+    "requires_level": 4
+   }
+  },
+  {
+   "level": 6,
+   "tier": "Easy",
+   "objective": "Easy: sink 25 points' worth of 6 ships with 12 shots",
+   "params": {
+    "ships": [
+     {
+      "t": 1.16,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 48,
+      "hw": 35.0,
+      "v": 10
+     },
+     {
+      "t": 6.37,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 46,
+      "hw": 35.0,
+      "v": 10
+     },
+     {
+      "t": 11.09,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 43,
+      "hw": 35.0,
+      "v": 10
+     },
+     {
+      "t": 15.96,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 52,
+      "hw": 35.0,
+      "v": 10
+     },
+     {
+      "t": 20.87,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 40,
+      "hw": 35.0,
+      "v": 10
+     },
+     {
+      "t": 25.59,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 49,
+      "hw": 35.0,
+      "v": 10
+     }
+    ],
+    "shots": 12,
+    "round_s": 42
+   },
+   "goal_score": 25,
+   "stars": {
+    "two_score": 25,
+    "three_score": 45
+   },
+   "rewards": {
+    "first_clear_coins": 27
+   },
+   "unlock": {
+    "requires_level": 5
+   }
+  },
+  {
+   "level": 7,
+   "tier": "Easy",
+   "objective": "Easy: sink 25 points' worth of 6 ships with 12 shots",
+   "params": {
+    "ships": [
+     {
+      "t": 1.29,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 44,
+      "hw": 34.0,
+      "v": 10
+     },
+     {
+      "t": 6.26,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 42,
+      "hw": 34.0,
+      "v": 10
+     },
+     {
+      "t": 11.33,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 54,
+      "hw": 34.0,
+      "v": 10
+     },
+     {
+      "t": 15.95,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 42,
+      "hw": 34.0,
+      "v": 10
+     },
+     {
+      "t": 21.08,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 43,
+      "hw": 34.0,
+      "v": 10
+     },
+     {
+      "t": 25.74,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 43,
+      "hw": 34.0,
+      "v": 10
+     }
+    ],
+    "shots": 12,
+    "round_s": 42
+   },
+   "goal_score": 25,
+   "stars": {
+    "two_score": 25,
+    "three_score": 45
+   },
+   "rewards": {
+    "first_clear_coins": 29
+   },
+   "unlock": {
+    "requires_level": 6
+   }
+  },
+  {
+   "level": 8,
+   "tier": "Easy",
+   "objective": "Easy: sink 35 points' worth of 7 ships with 14 shots",
+   "params": {
+    "ships": [
+     {
+      "t": 1.13,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 44,
+      "hw": 34.0,
+      "v": 10
+     },
+     {
+      "t": 5.49,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 47,
+      "hw": 34.0,
+      "v": 10
+     },
+     {
+      "t": 9.64,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 53,
+      "hw": 34.0,
+      "v": 10
+     },
+     {
+      "t": 14.35,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 42,
+      "hw": 34.0,
+      "v": 10
+     },
+     {
+      "t": 18.64,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 50,
+      "hw": 34.0,
+      "v": 10
+     },
+     {
+      "t": 22.7,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 54,
+      "hw": 34.0,
+      "v": 25
+     },
+     {
+      "t": 27.26,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 50,
+      "hw": 34.0,
+      "v": 10
+     }
+    ],
+    "shots": 14,
+    "round_s": 43
+   },
+   "goal_score": 35,
+   "stars": {
+    "two_score": 35,
+    "three_score": 65
+   },
+   "rewards": {
+    "first_clear_coins": 31
+   },
+   "unlock": {
+    "requires_level": 7
+   }
+  },
+  {
+   "level": 9,
+   "tier": "Easy",
+   "objective": "Easy: sink 35 points' worth of 7 ships with 14 shots",
+   "params": {
+    "ships": [
+     {
+      "t": 1.47,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 52,
+      "hw": 34.0,
+      "v": 10
+     },
+     {
+      "t": 5.89,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 48,
+      "hw": 34.0,
+      "v": 10
+     },
+     {
+      "t": 9.71,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 53,
+      "hw": 34.0,
+      "v": 10
+     },
+     {
+      "t": 13.96,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 53,
+      "hw": 34.0,
+      "v": 10
+     },
+     {
+      "t": 18.32,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 44,
+      "hw": 34.0,
+      "v": 10
+     },
+     {
+      "t": 22.7,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 56,
+      "hw": 34.0,
+      "v": 25
+     },
+     {
+      "t": 27.25,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 47,
+      "hw": 34.0,
+      "v": 10
+     }
+    ],
+    "shots": 14,
+    "round_s": 43
+   },
+   "goal_score": 35,
+   "stars": {
+    "two_score": 35,
+    "three_score": 65
+   },
+   "rewards": {
+    "first_clear_coins": 33
+   },
+   "unlock": {
+    "requires_level": 8
+   }
+  },
+  {
+   "level": 10,
+   "tier": "Easy",
+   "objective": "Easy: sink 45 points' worth of 7 ships with 14 shots",
+   "params": {
+    "ships": [
+     {
+      "t": 1.48,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 59,
+      "hw": 33.0,
+      "v": 10
+     },
+     {
+      "t": 5.41,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 48,
+      "hw": 33.0,
+      "v": 10
+     },
+     {
+      "t": 10.1,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 58,
+      "hw": 33.0,
+      "v": 10
+     },
+     {
+      "t": 14.49,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 52,
+      "hw": 33.0,
+      "v": 10
+     },
+     {
+      "t": 19.2,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 47,
+      "hw": 33.0,
+      "v": 25
+     },
+     {
+      "t": 23.13,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 58,
+      "hw": 33.0,
+      "v": 10
+     },
+     {
+      "t": 27.79,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 49,
+      "hw": 33.0,
+      "v": 25
+     }
+    ],
+    "shots": 14,
+    "round_s": 44
+   },
+   "goal_score": 45,
+   "stars": {
+    "two_score": 45,
+    "three_score": 75
+   },
+   "rewards": {
+    "first_clear_coins": 85
+   },
+   "unlock": {
+    "requires_level": 9
+   }
+  },
+  {
+   "level": 11,
+   "tier": "Normal",
+   "objective": "Normal: sink 45 points' worth of 7 ships with 14 shots",
+   "params": {
+    "ships": [
+     {
+      "t": 1.25,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 54,
+      "hw": 33.0,
+      "v": 10
+     },
+     {
+      "t": 5.44,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 51,
+      "hw": 33.0,
+      "v": 10
+     },
+     {
+      "t": 10.39,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 48,
+      "hw": 33.0,
+      "v": 25
+     },
+     {
+      "t": 14.55,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 54,
+      "hw": 33.0,
+      "v": 10
+     },
+     {
+      "t": 19.05,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 49,
+      "hw": 33.0,
+      "v": 10
+     },
+     {
+      "t": 23.47,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 58,
+      "hw": 33.0,
+      "v": 10
+     },
+     {
+      "t": 27.49,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 50,
+      "hw": 33.0,
+      "v": 25
+     }
+    ],
+    "shots": 14,
+    "round_s": 44
+   },
+   "goal_score": 45,
+   "stars": {
+    "two_score": 45,
+    "three_score": 75
+   },
+   "rewards": {
+    "first_clear_coins": 37
+   },
+   "unlock": {
+    "requires_level": 10
+   }
+  },
+  {
+   "level": 12,
+   "tier": "Normal",
+   "objective": "Normal: sink 45 points' worth of 7 ships with 14 shots",
+   "params": {
+    "ships": [
+     {
+      "t": 1.24,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 60,
+      "hw": 33.0,
+      "v": 25
+     },
+     {
+      "t": 5.8,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 58,
+      "hw": 33.0,
+      "v": 25
+     },
+     {
+      "t": 10.16,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 46,
+      "hw": 33.0,
+      "v": 10
+     },
+     {
+      "t": 14.4,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 55,
+      "hw": 33.0,
+      "v": 10
+     },
+     {
+      "t": 18.83,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 54,
+      "hw": 33.0,
+      "v": 10
+     },
+     {
+      "t": 23.42,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 58,
+      "hw": 33.0,
+      "v": 10
+     },
+     {
+      "t": 27.54,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 58,
+      "hw": 33.0,
+      "v": 10
+     }
+    ],
+    "shots": 14,
+    "round_s": 44
+   },
+   "goal_score": 45,
+   "stars": {
+    "two_score": 45,
+    "three_score": 75
+   },
+   "rewards": {
+    "first_clear_coins": 39
+   },
+   "unlock": {
+    "requires_level": 11
+   }
+  },
+  {
+   "level": 13,
+   "tier": "Normal",
+   "objective": "Normal: sink 40 points' worth of 8 ships with 15 shots",
+   "params": {
+    "ships": [
+     {
+      "t": 1.25,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 54,
+      "hw": 33.0,
+      "v": 10
+     },
+     {
+      "t": 5.44,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 62,
+      "hw": 33.0,
+      "v": 10
+     },
+     {
+      "t": 9.39,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 57,
+      "hw": 33.0,
+      "v": 10
+     },
+     {
+      "t": 13.1,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 48,
+      "hw": 33.0,
+      "v": 10
+     },
+     {
+      "t": 16.8,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 50,
+      "hw": 33.0,
+      "v": 25
+     },
+     {
+      "t": 20.79,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 47,
+      "hw": 33.0,
+      "v": 10
+     },
+     {
+      "t": 25.17,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 55,
+      "hw": 33.0,
+      "v": 10
+     },
+     {
+      "t": 29.01,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 58,
+      "hw": 33.0,
+      "v": 10
+     }
+    ],
+    "shots": 15,
+    "round_s": 45
+   },
+   "goal_score": 40,
+   "stars": {
+    "two_score": 40,
+    "three_score": 75
+   },
+   "rewards": {
+    "first_clear_coins": 41
+   },
+   "unlock": {
+    "requires_level": 12
+   }
+  },
+  {
+   "level": 14,
+   "tier": "Normal",
+   "objective": "Normal: sink 50 points' worth of 8 ships with 15 shots",
+   "params": {
+    "ships": [
+     {
+      "t": 1.46,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 55,
+      "hw": 32.0,
+      "v": 10
+     },
+     {
+      "t": 4.94,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 56,
+      "hw": 32.0,
+      "v": 10
+     },
+     {
+      "t": 9.25,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 57,
+      "hw": 32.0,
+      "v": 25
+     },
+     {
+      "t": 13.12,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 57,
+      "hw": 32.0,
+      "v": 10
+     },
+     {
+      "t": 16.98,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 53,
+      "hw": 32.0,
+      "v": 10
+     },
+     {
+      "t": 20.93,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 62,
+      "hw": 32.0,
+      "v": 10
+     },
+     {
+      "t": 25.01,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 49,
+      "hw": 32.0,
+      "v": 25
+     },
+     {
+      "t": 29.14,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 55,
+      "hw": 32.0,
+      "v": 10
+     }
+    ],
+    "shots": 15,
+    "round_s": 45
+   },
+   "goal_score": 50,
+   "stars": {
+    "two_score": 50,
+    "three_score": 85
+   },
+   "rewards": {
+    "first_clear_coins": 43
+   },
+   "unlock": {
+    "requires_level": 13
+   }
+  },
+  {
+   "level": 15,
+   "tier": "Normal",
+   "objective": "Normal: sink 45 points' worth of 8 ships with 15 shots",
+   "params": {
+    "ships": [
+     {
+      "t": 1.37,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 65,
+      "hw": 32.0,
+      "v": 10
+     },
+     {
+      "t": 5.17,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 59,
+      "hw": 32.0,
+      "v": 10
+     },
+     {
+      "t": 9.54,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 49,
+      "hw": 32.0,
+      "v": 25
+     },
+     {
+      "t": 13.18,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 49,
+      "hw": 32.0,
+      "v": 10
+     },
+     {
+      "t": 17.59,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 63,
+      "hw": 32.0,
+      "v": 10
+     },
+     {
+      "t": 21.47,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 55,
+      "hw": 32.0,
+      "v": 10
+     },
+     {
+      "t": 25.36,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 56,
+      "hw": 32.0,
+      "v": 10
+     },
+     {
+      "t": 29.74,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 57,
+      "hw": 32.0,
+      "v": 10
+     }
+    ],
+    "shots": 15,
+    "round_s": 46
+   },
+   "goal_score": 45,
+   "stars": {
+    "two_score": 45,
+    "three_score": 75
+   },
+   "rewards": {
+    "first_clear_coins": 45
+   },
+   "unlock": {
+    "requires_level": 14
+   }
+  },
+  {
+   "level": 16,
+   "tier": "Normal",
+   "objective": "Normal: sink 50 points' worth of 8 ships with 15 shots",
+   "params": {
+    "ships": [
+     {
+      "t": 1.09,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 63,
+      "hw": 32.0,
+      "v": 25
+     },
+     {
+      "t": 5.47,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 54,
+      "hw": 32.0,
+      "v": 10
+     },
+     {
+      "t": 9.46,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 66,
+      "hw": 32.0,
+      "v": 10
+     },
+     {
+      "t": 13.39,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 51,
+      "hw": 32.0,
+      "v": 10
+     },
+     {
+      "t": 17.35,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 64,
+      "hw": 32.0,
+      "v": 10
+     },
+     {
+      "t": 21.13,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 66,
+      "hw": 32.0,
+      "v": 25
+     },
+     {
+      "t": 25.65,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 64,
+      "hw": 32.0,
+      "v": 10
+     },
+     {
+      "t": 29.3,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 52,
+      "hw": 32.0,
+      "v": 10
+     }
+    ],
+    "shots": 15,
+    "round_s": 46
+   },
+   "goal_score": 50,
+   "stars": {
+    "two_score": 50,
+    "three_score": 85
+   },
+   "rewards": {
+    "first_clear_coins": 47
+   },
+   "unlock": {
+    "requires_level": 15
+   }
+  },
+  {
+   "level": 17,
+   "tier": "Normal",
+   "objective": "Normal: sink 50 points' worth of 9 ships with 17 shots",
+   "params": {
+    "ships": [
+     {
+      "t": 1.34,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 52,
+      "hw": 31.0,
+      "v": 10
+     },
+     {
+      "t": 4.98,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 66,
+      "hw": 31.0,
+      "v": 25
+     },
+     {
+      "t": 8.52,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 60,
+      "hw": 31.0,
+      "v": 10
+     },
+     {
+      "t": 12.28,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 65,
+      "hw": 31.0,
+      "v": 10
+     },
+     {
+      "t": 16.17,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 69,
+      "hw": 31.0,
+      "v": 10
+     },
+     {
+      "t": 19.85,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 56,
+      "hw": 31.0,
+      "v": 10
+     },
+     {
+      "t": 23.36,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 63,
+      "hw": 31.0,
+      "v": 10
+     },
+     {
+      "t": 26.73,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 55,
+      "hw": 31.0,
+      "v": 10
+     },
+     {
+      "t": 30.34,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 56,
+      "hw": 31.0,
+      "v": 10
+     }
+    ],
+    "shots": 17,
+    "round_s": 47
+   },
+   "goal_score": 50,
+   "stars": {
+    "two_score": 50,
+    "three_score": 80
+   },
+   "rewards": {
+    "first_clear_coins": 49
+   },
+   "unlock": {
+    "requires_level": 16
+   }
+  },
+  {
+   "level": 18,
+   "tier": "Normal",
+   "objective": "Normal: sink 60 points' worth of 9 ships with 17 shots",
+   "params": {
+    "ships": [
+     {
+      "t": 1.19,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 62,
+      "hw": 31.0,
+      "v": 10
+     },
+     {
+      "t": 4.7,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 52,
+      "hw": 31.0,
+      "v": 10
+     },
+     {
+      "t": 8.55,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 60,
+      "hw": 31.0,
+      "v": 25
+     },
+     {
+      "t": 12.17,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 56,
+      "hw": 31.0,
+      "v": 10
+     },
+     {
+      "t": 15.91,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 60,
+      "hw": 31.0,
+      "v": 10
+     },
+     {
+      "t": 19.82,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 59,
+      "hw": 31.0,
+      "v": 10
+     },
+     {
+      "t": 23.32,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 65,
+      "hw": 31.0,
+      "v": 25
+     },
+     {
+      "t": 26.62,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 56,
+      "hw": 31.0,
+      "v": 10
+     },
+     {
+      "t": 30.31,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 67,
+      "hw": 31.0,
+      "v": 10
+     }
+    ],
+    "shots": 17,
+    "round_s": 47
+   },
+   "goal_score": 60,
+   "stars": {
+    "two_score": 60,
+    "three_score": 95
+   },
+   "rewards": {
+    "first_clear_coins": 51
+   },
+   "unlock": {
+    "requires_level": 17
+   }
+  },
+  {
+   "level": 19,
+   "tier": "Normal",
+   "objective": "Normal: sink 75 points' worth of 9 ships with 17 shots",
+   "params": {
+    "ships": [
+     {
+      "t": 1.49,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 66,
+      "hw": 31.0,
+      "v": 25
+     },
+     {
+      "t": 4.95,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 60,
+      "hw": 31.0,
+      "v": 25
+     },
+     {
+      "t": 8.31,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 53,
+      "hw": 31.0,
+      "v": 10
+     },
+     {
+      "t": 12.13,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 59,
+      "hw": 31.0,
+      "v": 10
+     },
+     {
+      "t": 15.88,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 57,
+      "hw": 31.0,
+      "v": 25
+     },
+     {
+      "t": 19.56,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 58,
+      "hw": 31.0,
+      "v": 10
+     },
+     {
+      "t": 23.24,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 59,
+      "hw": 31.0,
+      "v": 10
+     },
+     {
+      "t": 26.6,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 54,
+      "hw": 31.0,
+      "v": 25
+     },
+     {
+      "t": 30.56,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 61,
+      "hw": 31.0,
+      "v": 10
+     }
+    ],
+    "shots": 17,
+    "round_s": 47
+   },
+   "goal_score": 75,
+   "stars": {
+    "two_score": 75,
+    "three_score": 120
+   },
+   "rewards": {
+    "first_clear_coins": 53
+   },
+   "unlock": {
+    "requires_level": 18
+   }
+  },
+  {
+   "level": 20,
+   "tier": "Normal",
+   "objective": "Normal: sink 65 points' worth of 9 ships with 16 shots",
+   "params": {
+    "ships": [
+     {
+      "t": 1.37,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 62,
+      "hw": 31.0,
+      "v": 10
+     },
+     {
+      "t": 5.3,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 60,
+      "hw": 31.0,
+      "v": 25
+     },
+     {
+      "t": 8.52,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 66,
+      "hw": 31.0,
+      "v": 10
+     },
+     {
+      "t": 12.7,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 54,
+      "hw": 31.0,
+      "v": 10
+     },
+     {
+      "t": 16.22,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 70,
+      "hw": 31.0,
+      "v": 10
+     },
+     {
+      "t": 19.93,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 67,
+      "hw": 31.0,
+      "v": 10
+     },
+     {
+      "t": 23.73,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 60,
+      "hw": 31.0,
+      "v": 10
+     },
+     {
+      "t": 27.27,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 55,
+      "hw": 31.0,
+      "v": 25
+     },
+     {
+      "t": 30.96,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 61,
+      "hw": 31.0,
+      "v": 25
+     }
+    ],
+    "shots": 16,
+    "round_s": 48
+   },
+   "goal_score": 65,
+   "stars": {
+    "two_score": 65,
+    "three_score": 110
+   },
+   "rewards": {
+    "first_clear_coins": 105
+   },
+   "unlock": {
+    "requires_level": 19
+   }
+  },
+  {
+   "level": 21,
+   "tier": "Challenging",
+   "objective": "Challenging: sink 60 points' worth of 9 ships with 16 shots",
+   "params": {
+    "ships": [
+     {
+      "t": 1.03,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 68,
+      "hw": 30.0,
+      "v": 10
+     },
+     {
+      "t": 5.15,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 68,
+      "hw": 30.0,
+      "v": 10
+     },
+     {
+      "t": 8.59,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 57,
+      "hw": 30.0,
+      "v": 10
+     },
+     {
+      "t": 12.74,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 72,
+      "hw": 30.0,
+      "v": 10
+     },
+     {
+      "t": 16.26,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 55,
+      "hw": 30.0,
+      "v": 25
+     },
+     {
+      "t": 19.81,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 62,
+      "hw": 30.0,
+      "v": 25
+     },
+     {
+      "t": 23.7,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 66,
+      "hw": 30.0,
+      "v": 10
+     },
+     {
+      "t": 27.62,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 73,
+      "hw": 30.0,
+      "v": 10
+     },
+     {
+      "t": 30.91,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 57,
+      "hw": 30.0,
+      "v": 10
+     }
+    ],
+    "shots": 16,
+    "round_s": 48
+   },
+   "goal_score": 60,
+   "stars": {
+    "two_score": 60,
+    "three_score": 95
+   },
+   "rewards": {
+    "first_clear_coins": 57
+   },
+   "unlock": {
+    "requires_level": 20
+   }
+  },
+  {
+   "level": 22,
+   "tier": "Challenging",
+   "objective": "Challenging: sink 50 points' worth of 10 ships with 18 shots",
+   "params": {
+    "ships": [
+     {
+      "t": 1.23,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 69,
+      "hw": 30.0,
+      "v": 10
+     },
+     {
+      "t": 4.8,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 76,
+      "hw": 30.0,
+      "v": 10
+     },
+     {
+      "t": 8.46,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 67,
+      "hw": 30.0,
+      "v": 10
+     },
+     {
+      "t": 11.81,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 57,
+      "hw": 30.0,
+      "v": 10
+     },
+     {
+      "t": 14.96,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 66,
+      "hw": 30.0,
+      "v": 10
+     },
+     {
+      "t": 18.32,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 66,
+      "hw": 30.0,
+      "v": 10
+     },
+     {
+      "t": 21.64,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 75,
+      "hw": 30.0,
+      "v": 10
+     },
+     {
+      "t": 25.61,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 56,
+      "hw": 30.0,
+      "v": 10
+     },
+     {
+      "t": 28.75,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 73,
+      "hw": 30.0,
+      "v": 10
+     },
+     {
+      "t": 32.01,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 73,
+      "hw": 30.0,
+      "v": 10
+     }
+    ],
+    "shots": 18,
+    "round_s": 49
+   },
+   "goal_score": 50,
+   "stars": {
+    "two_score": 50,
+    "three_score": 80
+   },
+   "rewards": {
+    "first_clear_coins": 59
+   },
+   "unlock": {
+    "requires_level": 21
+   }
+  },
+  {
+   "level": 23,
+   "tier": "Challenging",
+   "objective": "Challenging: sink 75 points' worth of 10 ships with 18 shots",
+   "params": {
+    "ships": [
+     {
+      "t": 1.02,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 60,
+      "hw": 30.0,
+      "v": 10
+     },
+     {
+      "t": 4.94,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 71,
+      "hw": 30.0,
+      "v": 10
+     },
+     {
+      "t": 7.88,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 65,
+      "hw": 30.0,
+      "v": 25
+     },
+     {
+      "t": 11.82,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 74,
+      "hw": 30.0,
+      "v": 25
+     },
+     {
+      "t": 14.86,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 62,
+      "hw": 30.0,
+      "v": 10
+     },
+     {
+      "t": 18.69,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 59,
+      "hw": 30.0,
+      "v": 10
+     },
+     {
+      "t": 22.16,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 75,
+      "hw": 30.0,
+      "v": 25
+     },
+     {
+      "t": 25.09,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 70,
+      "hw": 30.0,
+      "v": 10
+     },
+     {
+      "t": 28.89,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 68,
+      "hw": 30.0,
+      "v": 10
+     },
+     {
+      "t": 32.35,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 58,
+      "hw": 30.0,
+      "v": 10
+     }
+    ],
+    "shots": 18,
+    "round_s": 49
+   },
+   "goal_score": 75,
+   "stars": {
+    "two_score": 75,
+    "three_score": 115
+   },
+   "rewards": {
+    "first_clear_coins": 61
+   },
+   "unlock": {
+    "requires_level": 22
+   }
+  },
+  {
+   "level": 24,
+   "tier": "Challenging",
+   "objective": "Challenging: sink 60 points' worth of 10 ships with 18 shots",
+   "params": {
+    "ships": [
+     {
+      "t": 1.09,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 68,
+      "hw": 29.0,
+      "v": 10
+     },
+     {
+      "t": 4.64,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 61,
+      "hw": 29.0,
+      "v": 10
+     },
+     {
+      "t": 7.9,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 59,
+      "hw": 29.0,
+      "v": 25
+     },
+     {
+      "t": 11.78,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 59,
+      "hw": 29.0,
+      "v": 10
+     },
+     {
+      "t": 15.3,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 67,
+      "hw": 29.0,
+      "v": 10
+     },
+     {
+      "t": 18.7,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 61,
+      "hw": 29.0,
+      "v": 10
+     },
+     {
+      "t": 21.76,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 71,
+      "hw": 29.0,
+      "v": 10
+     },
+     {
+      "t": 25.6,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 58,
+      "hw": 29.0,
+      "v": 10
+     },
+     {
+      "t": 28.88,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 74,
+      "hw": 29.0,
+      "v": 10
+     },
+     {
+      "t": 32.28,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 66,
+      "hw": 29.0,
+      "v": 10
+     }
+    ],
+    "shots": 18,
+    "round_s": 49
+   },
+   "goal_score": 60,
+   "stars": {
+    "two_score": 60,
+    "three_score": 95
+   },
+   "rewards": {
+    "first_clear_coins": 63
+   },
+   "unlock": {
+    "requires_level": 23
+   }
+  },
+  {
+   "level": 25,
+   "tier": "Challenging",
+   "objective": "Challenging: sink 60 points' worth of 10 ships with 18 shots",
+   "params": {
+    "ships": [
+     {
+      "t": 1.54,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 73,
+      "hw": 29.0,
+      "v": 10
+     },
+     {
+      "t": 4.55,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 78,
+      "hw": 29.0,
+      "v": 25
+     },
+     {
+      "t": 8.04,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 79,
+      "hw": 29.0,
+      "v": 10
+     },
+     {
+      "t": 11.59,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 61,
+      "hw": 29.0,
+      "v": 10
+     },
+     {
+      "t": 15.42,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 74,
+      "hw": 29.0,
+      "v": 10
+     },
+     {
+      "t": 18.86,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 66,
+      "hw": 29.0,
+      "v": 10
+     },
+     {
+      "t": 22.59,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 70,
+      "hw": 29.0,
+      "v": 10
+     },
+     {
+      "t": 25.95,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 78,
+      "hw": 29.0,
+      "v": 10
+     },
+     {
+      "t": 29.21,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 70,
+      "hw": 29.0,
+      "v": 10
+     },
+     {
+      "t": 32.89,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 69,
+      "hw": 29.0,
+      "v": 10
+     }
+    ],
+    "shots": 18,
+    "round_s": 50
+   },
+   "goal_score": 60,
+   "stars": {
+    "two_score": 60,
+    "three_score": 95
+   },
+   "rewards": {
+    "first_clear_coins": 65
+   },
+   "unlock": {
+    "requires_level": 24
+   }
+  },
+  {
+   "level": 26,
+   "tier": "Challenging",
+   "objective": "Challenging: sink 85 points' worth of 11 ships with 19 shots",
+   "params": {
+    "ships": [
+     {
+      "t": 1.05,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 77,
+      "hw": 29.0,
+      "v": 10
+     },
+     {
+      "t": 4.25,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 65,
+      "hw": 29.0,
+      "v": 25
+     },
+     {
+      "t": 7.68,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 61,
+      "hw": 29.0,
+      "v": 10
+     },
+     {
+      "t": 10.82,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 77,
+      "hw": 29.0,
+      "v": 25
+     },
+     {
+      "t": 14.14,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 79,
+      "hw": 29.0,
+      "v": 25
+     },
+     {
+      "t": 17.33,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 74,
+      "hw": 29.0,
+      "v": 10
+     },
+     {
+      "t": 20.25,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 78,
+      "hw": 29.0,
+      "v": 10
+     },
+     {
+      "t": 23.42,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 82,
+      "hw": 29.0,
+      "v": 10
+     },
+     {
+      "t": 26.9,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 66,
+      "hw": 29.0,
+      "v": 10
+     },
+     {
+      "t": 29.88,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 62,
+      "hw": 29.0,
+      "v": 10
+     },
+     {
+      "t": 32.91,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 63,
+      "hw": 29.0,
+      "v": 10
+     }
+    ],
+    "shots": 19,
+    "round_s": 50
+   },
+   "goal_score": 85,
+   "stars": {
+    "two_score": 85,
+    "three_score": 125
+   },
+   "rewards": {
+    "first_clear_coins": 67
+   },
+   "unlock": {
+    "requires_level": 25
+   }
+  },
+  {
+   "level": 27,
+   "tier": "Challenging",
+   "objective": "Challenging: sink 75 points' worth of 11 ships with 19 shots",
+   "params": {
+    "ships": [
+     {
+      "t": 1.22,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 74,
+      "hw": 29.0,
+      "v": 10
+     },
+     {
+      "t": 4.29,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 70,
+      "hw": 29.0,
+      "v": 25
+     },
+     {
+      "t": 7.91,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 82,
+      "hw": 29.0,
+      "v": 10
+     },
+     {
+      "t": 11.33,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 65,
+      "hw": 29.0,
+      "v": 10
+     },
+     {
+      "t": 14.56,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 81,
+      "hw": 29.0,
+      "v": 10
+     },
+     {
+      "t": 17.6,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 71,
+      "hw": 29.0,
+      "v": 10
+     },
+     {
+      "t": 20.98,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 78,
+      "hw": 29.0,
+      "v": 10
+     },
+     {
+      "t": 24.21,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 73,
+      "hw": 29.0,
+      "v": 10
+     },
+     {
+      "t": 27.22,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 83,
+      "hw": 29.0,
+      "v": 25
+     },
+     {
+      "t": 30.76,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 74,
+      "hw": 29.0,
+      "v": 10
+     },
+     {
+      "t": 33.78,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 75,
+      "hw": 29.0,
+      "v": 10
+     }
+    ],
+    "shots": 19,
+    "round_s": 51
+   },
+   "goal_score": 75,
+   "stars": {
+    "two_score": 75,
+    "three_score": 115
+   },
+   "rewards": {
+    "first_clear_coins": 69
+   },
+   "unlock": {
+    "requires_level": 26
+   }
+  },
+  {
+   "level": 28,
+   "tier": "Challenging",
+   "objective": "Challenging: sink 85 points' worth of 11 ships with 19 shots",
+   "params": {
+    "ships": [
+     {
+      "t": 1.52,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 66,
+      "hw": 28.0,
+      "v": 10
+     },
+     {
+      "t": 4.48,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 83,
+      "hw": 28.0,
+      "v": 25
+     },
+     {
+      "t": 7.58,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 76,
+      "hw": 28.0,
+      "v": 10
+     },
+     {
+      "t": 10.9,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 75,
+      "hw": 28.0,
+      "v": 10
+     },
+     {
+      "t": 14.0,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 65,
+      "hw": 28.0,
+      "v": 10
+     },
+     {
+      "t": 17.36,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 78,
+      "hw": 28.0,
+      "v": 10
+     },
+     {
+      "t": 20.54,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 64,
+      "hw": 28.0,
+      "v": 10
+     },
+     {
+      "t": 24.0,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 79,
+      "hw": 28.0,
+      "v": 10
+     },
+     {
+      "t": 27.05,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 63,
+      "hw": 28.0,
+      "v": 25
+     },
+     {
+      "t": 30.34,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 77,
+      "hw": 28.0,
+      "v": 25
+     },
+     {
+      "t": 33.68,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 64,
+      "hw": 28.0,
+      "v": 10
+     }
+    ],
+    "shots": 19,
+    "round_s": 51
+   },
+   "goal_score": 85,
+   "stars": {
+    "two_score": 85,
+    "three_score": 130
+   },
+   "rewards": {
+    "first_clear_coins": 71
+   },
+   "unlock": {
+    "requires_level": 27
+   }
+  },
+  {
+   "level": 29,
+   "tier": "Challenging",
+   "objective": "Challenging: sink 70 points' worth of 11 ships with 19 shots",
+   "params": {
+    "ships": [
+     {
+      "t": 1.0,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 69,
+      "hw": 28.0,
+      "v": 10
+     },
+     {
+      "t": 4.35,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 65,
+      "hw": 28.0,
+      "v": 25
+     },
+     {
+      "t": 7.61,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 66,
+      "hw": 28.0,
+      "v": 10
+     },
+     {
+      "t": 10.74,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 82,
+      "hw": 28.0,
+      "v": 10
+     },
+     {
+      "t": 14.06,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 75,
+      "hw": 28.0,
+      "v": 10
+     },
+     {
+      "t": 17.6,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 68,
+      "hw": 28.0,
+      "v": 10
+     },
+     {
+      "t": 20.7,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 72,
+      "hw": 28.0,
+      "v": 10
+     },
+     {
+      "t": 24.15,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 81,
+      "hw": 28.0,
+      "v": 10
+     },
+     {
+      "t": 27.42,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 68,
+      "hw": 28.0,
+      "v": 10
+     },
+     {
+      "t": 30.26,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 67,
+      "hw": 28.0,
+      "v": 10
+     },
+     {
+      "t": 33.56,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 72,
+      "hw": 28.0,
+      "v": 10
+     }
+    ],
+    "shots": 19,
+    "round_s": 51
+   },
+   "goal_score": 70,
+   "stars": {
+    "two_score": 70,
+    "three_score": 105
+   },
+   "rewards": {
+    "first_clear_coins": 73
+   },
+   "unlock": {
+    "requires_level": 28
+   }
+  },
+  {
+   "level": 30,
+   "tier": "Challenging",
+   "objective": "Challenging: sink 95 points' worth of 12 ships with 20 shots",
+   "params": {
+    "ships": [
+     {
+      "t": 1.27,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 84,
+      "hw": 28.0,
+      "v": 25
+     },
+     {
+      "t": 4.18,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 71,
+      "hw": 28.0,
+      "v": 10
+     },
+     {
+      "t": 7.35,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 76,
+      "hw": 28.0,
+      "v": 25
+     },
+     {
+      "t": 10.1,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 84,
+      "hw": 28.0,
+      "v": 10
+     },
+     {
+      "t": 13.29,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 81,
+      "hw": 28.0,
+      "v": 10
+     },
+     {
+      "t": 16.5,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 85,
+      "hw": 28.0,
+      "v": 25
+     },
+     {
+      "t": 19.51,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 75,
+      "hw": 28.0,
+      "v": 10
+     },
+     {
+      "t": 22.76,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 67,
+      "hw": 28.0,
+      "v": 10
+     },
+     {
+      "t": 25.82,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 84,
+      "hw": 28.0,
+      "v": 10
+     },
+     {
+      "t": 28.5,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 73,
+      "hw": 28.0,
+      "v": 10
+     },
+     {
+      "t": 31.86,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 67,
+      "hw": 28.0,
+      "v": 10
+     },
+     {
+      "t": 34.41,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 66,
+      "hw": 28.0,
+      "v": 10
+     }
+    ],
+    "shots": 20,
+    "round_s": 52
+   },
+   "goal_score": 95,
+   "stars": {
+    "two_score": 95,
+    "three_score": 140
+   },
+   "rewards": {
+    "first_clear_coins": 125
+   },
+   "unlock": {
+    "requires_level": 29
+   }
+  },
+  {
+   "level": 31,
+   "tier": "Hard",
+   "objective": "Hard: sink 70 points' worth of 12 ships with 20 shots",
+   "params": {
+    "ships": [
+     {
+      "t": 1.53,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 86,
+      "hw": 27.0,
+      "v": 10
+     },
+     {
+      "t": 4.56,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 88,
+      "hw": 27.0,
+      "v": 10
+     },
+     {
+      "t": 7.52,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 68,
+      "hw": 27.0,
+      "v": 10
+     },
+     {
+      "t": 10.27,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 84,
+      "hw": 27.0,
+      "v": 10
+     },
+     {
+      "t": 13.33,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 73,
+      "hw": 27.0,
+      "v": 10
+     },
+     {
+      "t": 16.17,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 73,
+      "hw": 27.0,
+      "v": 10
+     },
+     {
+      "t": 19.24,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 79,
+      "hw": 27.0,
+      "v": 10
+     },
+     {
+      "t": 22.46,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 79,
+      "hw": 27.0,
+      "v": 10
+     },
+     {
+      "t": 25.62,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 68,
+      "hw": 27.0,
+      "v": 10
+     },
+     {
+      "t": 28.45,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 87,
+      "hw": 27.0,
+      "v": 10
+     },
+     {
+      "t": 31.87,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 70,
+      "hw": 27.0,
+      "v": 10
+     },
+     {
+      "t": 34.61,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 83,
+      "hw": 27.0,
+      "v": 10
+     }
+    ],
+    "shots": 20,
+    "round_s": 52
+   },
+   "goal_score": 70,
+   "stars": {
+    "two_score": 70,
+    "three_score": 100
+   },
+   "rewards": {
+    "first_clear_coins": 77
+   },
+   "unlock": {
+    "requires_level": 30
+   }
+  },
+  {
+   "level": 32,
+   "tier": "Hard",
+   "objective": "Hard: sink 75 points' worth of 12 ships with 20 shots",
+   "params": {
+    "ships": [
+     {
+      "t": 1.35,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 77,
+      "hw": 27.0,
+      "v": 10
+     },
+     {
+      "t": 4.27,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 78,
+      "hw": 27.0,
+      "v": 10
+     },
+     {
+      "t": 7.32,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 86,
+      "hw": 27.0,
+      "v": 10
+     },
+     {
+      "t": 10.78,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 81,
+      "hw": 27.0,
+      "v": 10
+     },
+     {
+      "t": 13.56,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 84,
+      "hw": 27.0,
+      "v": 10
+     },
+     {
+      "t": 16.79,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 70,
+      "hw": 27.0,
+      "v": 10
+     },
+     {
+      "t": 19.79,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 76,
+      "hw": 27.0,
+      "v": 10
+     },
+     {
+      "t": 23.13,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 86,
+      "hw": 27.0,
+      "v": 25
+     },
+     {
+      "t": 25.79,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 85,
+      "hw": 27.0,
+      "v": 10
+     },
+     {
+      "t": 29.26,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 71,
+      "hw": 27.0,
+      "v": 10
+     },
+     {
+      "t": 32.4,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 69,
+      "hw": 27.0,
+      "v": 10
+     },
+     {
+      "t": 35.12,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 90,
+      "hw": 27.0,
+      "v": 10
+     }
+    ],
+    "shots": 20,
+    "round_s": 53
+   },
+   "goal_score": 75,
+   "stars": {
+    "two_score": 75,
+    "three_score": 115
+   },
+   "rewards": {
+    "first_clear_coins": 79
+   },
+   "unlock": {
+    "requires_level": 31
+   }
+  },
+  {
+   "level": 33,
+   "tier": "Hard",
+   "objective": "Hard: sink 85 points' worth of 12 ships with 20 shots",
+   "params": {
+    "ships": [
+     {
+      "t": 1.34,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 76,
+      "hw": 27.0,
+      "v": 10
+     },
+     {
+      "t": 4.26,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 86,
+      "hw": 27.0,
+      "v": 25
+     },
+     {
+      "t": 7.67,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 71,
+      "hw": 27.0,
+      "v": 10
+     },
+     {
+      "t": 10.5,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 74,
+      "hw": 27.0,
+      "v": 10
+     },
+     {
+      "t": 13.9,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 84,
+      "hw": 27.0,
+      "v": 10
+     },
+     {
+      "t": 16.55,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 85,
+      "hw": 27.0,
+      "v": 10
+     },
+     {
+      "t": 19.85,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 86,
+      "hw": 27.0,
+      "v": 10
+     },
+     {
+      "t": 23.03,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 80,
+      "hw": 27.0,
+      "v": 25
+     },
+     {
+      "t": 25.78,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 84,
+      "hw": 27.0,
+      "v": 10
+     },
+     {
+      "t": 29.14,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 71,
+      "hw": 27.0,
+      "v": 10
+     },
+     {
+      "t": 32.44,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 78,
+      "hw": 27.0,
+      "v": 10
+     },
+     {
+      "t": 35.03,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 89,
+      "hw": 27.0,
+      "v": 10
+     }
+    ],
+    "shots": 20,
+    "round_s": 53
+   },
+   "goal_score": 85,
+   "stars": {
+    "two_score": 85,
+    "three_score": 125
+   },
+   "rewards": {
+    "first_clear_coins": 81
+   },
+   "unlock": {
+    "requires_level": 32
+   }
+  },
+  {
+   "level": 34,
+   "tier": "Hard",
+   "objective": "Hard: sink 80 points' worth of 12 ships with 20 shots",
+   "params": {
+    "ships": [
+     {
+      "t": 1.04,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 68,
+      "hw": 27.0,
+      "v": 10
+     },
+     {
+      "t": 4.16,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 74,
+      "hw": 27.0,
+      "v": 10
+     },
+     {
+      "t": 7.5,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 82,
+      "hw": 27.0,
+      "v": 10
+     },
+     {
+      "t": 10.4,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 85,
+      "hw": 27.0,
+      "v": 10
+     },
+     {
+      "t": 13.67,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 71,
+      "hw": 27.0,
+      "v": 10
+     },
+     {
+      "t": 16.85,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 83,
+      "hw": 27.0,
+      "v": 10
+     },
+     {
+      "t": 20.15,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 82,
+      "hw": 27.0,
+      "v": 10
+     },
+     {
+      "t": 22.97,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 75,
+      "hw": 27.0,
+      "v": 10
+     },
+     {
+      "t": 25.9,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 79,
+      "hw": 27.0,
+      "v": 10
+     },
+     {
+      "t": 29.07,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 71,
+      "hw": 27.0,
+      "v": 25
+     },
+     {
+      "t": 31.98,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 83,
+      "hw": 27.0,
+      "v": 10
+     },
+     {
+      "t": 35.2,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 87,
+      "hw": 27.0,
+      "v": 10
+     }
+    ],
+    "shots": 20,
+    "round_s": 53
+   },
+   "goal_score": 80,
+   "stars": {
+    "two_score": 80,
+    "three_score": 115
+   },
+   "rewards": {
+    "first_clear_coins": 83
+   },
+   "unlock": {
+    "requires_level": 33
+   }
+  },
+  {
+   "level": 35,
+   "tier": "Hard",
+   "objective": "Hard: sink 115 points' worth of 13 ships with 21 shots",
+   "params": {
+    "ships": [
+     {
+      "t": 1.46,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 86,
+      "hw": 26.0,
+      "v": 10
+     },
+     {
+      "t": 4.32,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 83,
+      "hw": 26.0,
+      "v": 10
+     },
+     {
+      "t": 7.05,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 72,
+      "hw": 26.0,
+      "v": 10
+     },
+     {
+      "t": 10.13,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 85,
+      "hw": 26.0,
+      "v": 10
+     },
+     {
+      "t": 12.74,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 82,
+      "hw": 26.0,
+      "v": 10
+     },
+     {
+      "t": 15.71,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 76,
+      "hw": 26.0,
+      "v": 25
+     },
+     {
+      "t": 18.53,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 74,
+      "hw": 26.0,
+      "v": 25
+     },
+     {
+      "t": 21.72,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 91,
+      "hw": 26.0,
+      "v": 10
+     },
+     {
+      "t": 24.68,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 80,
+      "hw": 26.0,
+      "v": 10
+     },
+     {
+      "t": 27.71,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 87,
+      "hw": 26.0,
+      "v": 25
+     },
+     {
+      "t": 30.66,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 94,
+      "hw": 26.0,
+      "v": 10
+     },
+     {
+      "t": 33.07,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 91,
+      "hw": 26.0,
+      "v": 10
+     },
+     {
+      "t": 36.37,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 91,
+      "hw": 26.0,
+      "v": 25
+     }
+    ],
+    "shots": 21,
+    "round_s": 54
+   },
+   "goal_score": 115,
+   "stars": {
+    "two_score": 115,
+    "three_score": 160
+   },
+   "rewards": {
+    "first_clear_coins": 85
+   },
+   "unlock": {
+    "requires_level": 34
+   }
+  },
+  {
+   "level": 36,
+   "tier": "Hard",
+   "objective": "Hard: sink 85 points' worth of 13 ships with 21 shots",
+   "params": {
+    "ships": [
+     {
+      "t": 1.47,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 77,
+      "hw": 26.0,
+      "v": 10
+     },
+     {
+      "t": 4.27,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 73,
+      "hw": 26.0,
+      "v": 10
+     },
+     {
+      "t": 7.22,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 86,
+      "hw": 26.0,
+      "v": 10
+     },
+     {
+      "t": 10.12,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 94,
+      "hw": 26.0,
+      "v": 10
+     },
+     {
+      "t": 12.94,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 95,
+      "hw": 26.0,
+      "v": 10
+     },
+     {
+      "t": 15.76,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 89,
+      "hw": 26.0,
+      "v": 10
+     },
+     {
+      "t": 18.65,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 94,
+      "hw": 26.0,
+      "v": 25
+     },
+     {
+      "t": 21.62,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 82,
+      "hw": 26.0,
+      "v": 10
+     },
+     {
+      "t": 24.63,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 76,
+      "hw": 26.0,
+      "v": 10
+     },
+     {
+      "t": 27.58,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 84,
+      "hw": 26.0,
+      "v": 10
+     },
+     {
+      "t": 30.23,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 72,
+      "hw": 26.0,
+      "v": 10
+     },
+     {
+      "t": 33.48,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 94,
+      "hw": 26.0,
+      "v": 10
+     },
+     {
+      "t": 36.01,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 83,
+      "hw": 26.0,
+      "v": 10
+     }
+    ],
+    "shots": 21,
+    "round_s": 54
+   },
+   "goal_score": 85,
+   "stars": {
+    "two_score": 85,
+    "three_score": 125
+   },
+   "rewards": {
+    "first_clear_coins": 87
+   },
+   "unlock": {
+    "requires_level": 35
+   }
+  },
+  {
+   "level": 37,
+   "tier": "Hard",
+   "objective": "Hard: sink 95 points' worth of 13 ships with 21 shots",
+   "params": {
+    "ships": [
+     {
+      "t": 1.3,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 78,
+      "hw": 26.0,
+      "v": 10
+     },
+     {
+      "t": 4.47,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 76,
+      "hw": 26.0,
+      "v": 25
+     },
+     {
+      "t": 6.98,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 78,
+      "hw": 26.0,
+      "v": 25
+     },
+     {
+      "t": 10.06,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 79,
+      "hw": 26.0,
+      "v": 10
+     },
+     {
+      "t": 13.07,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 74,
+      "hw": 26.0,
+      "v": 10
+     },
+     {
+      "t": 16.36,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 88,
+      "hw": 26.0,
+      "v": 10
+     },
+     {
+      "t": 18.85,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 90,
+      "hw": 26.0,
+      "v": 10
+     },
+     {
+      "t": 21.87,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 89,
+      "hw": 26.0,
+      "v": 10
+     },
+     {
+      "t": 24.77,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 97,
+      "hw": 26.0,
+      "v": 10
+     },
+     {
+      "t": 28.14,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 76,
+      "hw": 26.0,
+      "v": 10
+     },
+     {
+      "t": 31.04,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 94,
+      "hw": 26.0,
+      "v": 10
+     },
+     {
+      "t": 33.97,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 83,
+      "hw": 26.0,
+      "v": 10
+     },
+     {
+      "t": 36.55,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 74,
+      "hw": 26.0,
+      "v": 10
+     }
+    ],
+    "shots": 21,
+    "round_s": 55
+   },
+   "goal_score": 95,
+   "stars": {
+    "two_score": 95,
+    "three_score": 135
+   },
+   "rewards": {
+    "first_clear_coins": 89
+   },
+   "unlock": {
+    "requires_level": 36
+   }
+  },
+  {
+   "level": 38,
+   "tier": "Hard",
+   "objective": "Hard: sink 100 points' worth of 13 ships with 21 shots",
+   "params": {
+    "ships": [
+     {
+      "t": 1.31,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 94,
+      "hw": 25.0,
+      "v": 10
+     },
+     {
+      "t": 4.06,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 96,
+      "hw": 25.0,
+      "v": 10
+     },
+     {
+      "t": 7.48,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 95,
+      "hw": 25.0,
+      "v": 10
+     },
+     {
+      "t": 10.14,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 96,
+      "hw": 25.0,
+      "v": 10
+     },
+     {
+      "t": 13.2,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 85,
+      "hw": 25.0,
+      "v": 10
+     },
+     {
+      "t": 16.35,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 95,
+      "hw": 25.0,
+      "v": 10
+     },
+     {
+      "t": 18.85,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 80,
+      "hw": 25.0,
+      "v": 25
+     },
+     {
+      "t": 22.1,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 93,
+      "hw": 25.0,
+      "v": 10
+     },
+     {
+      "t": 24.97,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 77,
+      "hw": 25.0,
+      "v": 25
+     },
+     {
+      "t": 27.8,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 96,
+      "hw": 25.0,
+      "v": 10
+     },
+     {
+      "t": 30.84,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 75,
+      "hw": 25.0,
+      "v": 10
+     },
+     {
+      "t": 34.07,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 82,
+      "hw": 25.0,
+      "v": 10
+     },
+     {
+      "t": 36.61,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 92,
+      "hw": 25.0,
+      "v": 10
+     }
+    ],
+    "shots": 21,
+    "round_s": 55
+   },
+   "goal_score": 100,
+   "stars": {
+    "two_score": 100,
+    "three_score": 140
+   },
+   "rewards": {
+    "first_clear_coins": 91
+   },
+   "unlock": {
+    "requires_level": 37
+   }
+  },
+  {
+   "level": 39,
+   "tier": "Hard",
+   "objective": "Hard: sink 95 points' worth of 14 ships with 22 shots",
+   "params": {
+    "ships": [
+     {
+      "t": 1.43,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 96,
+      "hw": 25.0,
+      "v": 10
+     },
+     {
+      "t": 4.09,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 97,
+      "hw": 25.0,
+      "v": 25
+     },
+     {
+      "t": 7.08,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 100,
+      "hw": 25.0,
+      "v": 10
+     },
+     {
+      "t": 9.87,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 89,
+      "hw": 25.0,
+      "v": 10
+     },
+     {
+      "t": 12.3,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 95,
+      "hw": 25.0,
+      "v": 10
+     },
+     {
+      "t": 15.44,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 79,
+      "hw": 25.0,
+      "v": 10
+     },
+     {
+      "t": 18.2,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 88,
+      "hw": 25.0,
+      "v": 10
+     },
+     {
+      "t": 20.68,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 90,
+      "hw": 25.0,
+      "v": 10
+     },
+     {
+      "t": 23.5,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 78,
+      "hw": 25.0,
+      "v": 10
+     },
+     {
+      "t": 26.52,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 82,
+      "hw": 25.0,
+      "v": 10
+     },
+     {
+      "t": 29.21,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 88,
+      "hw": 25.0,
+      "v": 10
+     },
+     {
+      "t": 32.0,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 100,
+      "hw": 25.0,
+      "v": 10
+     },
+     {
+      "t": 34.63,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 77,
+      "hw": 25.0,
+      "v": 10
+     },
+     {
+      "t": 37.78,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 78,
+      "hw": 25.0,
+      "v": 10
+     }
+    ],
+    "shots": 22,
+    "round_s": 56
+   },
+   "goal_score": 95,
+   "stars": {
+    "two_score": 95,
+    "three_score": 135
+   },
+   "rewards": {
+    "first_clear_coins": 93
+   },
+   "unlock": {
+    "requires_level": 38
+   }
+  },
+  {
+   "level": 40,
+   "tier": "Hard",
+   "objective": "Hard: sink 85 points' worth of 14 ships with 22 shots",
+   "params": {
+    "ships": [
+     {
+      "t": 1.48,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 76,
+      "hw": 25.0,
+      "v": 10
+     },
+     {
+      "t": 3.91,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 77,
+      "hw": 25.0,
+      "v": 10
+     },
+     {
+      "t": 6.84,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 93,
+      "hw": 25.0,
+      "v": 10
+     },
+     {
+      "t": 9.92,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 95,
+      "hw": 25.0,
+      "v": 10
+     },
+     {
+      "t": 12.76,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 82,
+      "hw": 25.0,
+      "v": 10
+     },
+     {
+      "t": 15.59,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 92,
+      "hw": 25.0,
+      "v": 10
+     },
+     {
+      "t": 18.12,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 97,
+      "hw": 25.0,
+      "v": 10
+     },
+     {
+      "t": 21.15,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 86,
+      "hw": 25.0,
+      "v": 10
+     },
+     {
+      "t": 23.79,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 89,
+      "hw": 25.0,
+      "v": 10
+     },
+     {
+      "t": 26.68,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 101,
+      "hw": 25.0,
+      "v": 10
+     },
+     {
+      "t": 29.37,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 89,
+      "hw": 25.0,
+      "v": 10
+     },
+     {
+      "t": 32.24,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 98,
+      "hw": 25.0,
+      "v": 10
+     },
+     {
+      "t": 34.92,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 84,
+      "hw": 25.0,
+      "v": 10
+     },
+     {
+      "t": 37.59,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 75,
+      "hw": 25.0,
+      "v": 10
+     }
+    ],
+    "shots": 22,
+    "round_s": 56
+   },
+   "goal_score": 85,
+   "stars": {
+    "two_score": 85,
+    "three_score": 120
+   },
+   "rewards": {
+    "first_clear_coins": 145
+   },
+   "unlock": {
+    "requires_level": 39
+   }
+  },
+  {
+   "level": 41,
+   "tier": "Expert",
+   "objective": "Expert: sink 105 points' worth of 14 ships with 22 shots",
+   "params": {
+    "ships": [
+     {
+      "t": 1.35,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 79,
+      "hw": 25.0,
+      "v": 25
+     },
+     {
+      "t": 4.18,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 96,
+      "hw": 25.0,
+      "v": 10
+     },
+     {
+      "t": 7.01,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 76,
+      "hw": 25.0,
+      "v": 25
+     },
+     {
+      "t": 9.79,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 85,
+      "hw": 25.0,
+      "v": 10
+     },
+     {
+      "t": 12.52,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 80,
+      "hw": 25.0,
+      "v": 10
+     },
+     {
+      "t": 15.3,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 81,
+      "hw": 25.0,
+      "v": 10
+     },
+     {
+      "t": 18.15,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 88,
+      "hw": 25.0,
+      "v": 10
+     },
+     {
+      "t": 21.12,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 94,
+      "hw": 25.0,
+      "v": 10
+     },
+     {
+      "t": 23.77,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 93,
+      "hw": 25.0,
+      "v": 10
+     },
+     {
+      "t": 26.45,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 81,
+      "hw": 25.0,
+      "v": 10
+     },
+     {
+      "t": 29.08,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 101,
+      "hw": 25.0,
+      "v": 10
+     },
+     {
+      "t": 31.96,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 101,
+      "hw": 25.0,
+      "v": 10
+     },
+     {
+      "t": 34.86,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 79,
+      "hw": 25.0,
+      "v": 10
+     },
+     {
+      "t": 37.49,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 101,
+      "hw": 25.0,
+      "v": 10
+     }
+    ],
+    "shots": 22,
+    "round_s": 56
+   },
+   "goal_score": 105,
+   "stars": {
+    "two_score": 105,
+    "three_score": 150
+   },
+   "rewards": {
+    "first_clear_coins": 97
+   },
+   "unlock": {
+    "requires_level": 40
+   }
+  },
+  {
+   "level": 42,
+   "tier": "Expert",
+   "objective": "Expert: sink 110 points' worth of 14 ships with 21 shots",
+   "params": {
+    "ships": [
+     {
+      "t": 1.48,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 78,
+      "hw": 24.0,
+      "v": 25
+     },
+     {
+      "t": 3.9,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 81,
+      "hw": 24.0,
+      "v": 10
+     },
+     {
+      "t": 7.2,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 81,
+      "hw": 24.0,
+      "v": 10
+     },
+     {
+      "t": 9.67,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 83,
+      "hw": 24.0,
+      "v": 25
+     },
+     {
+      "t": 12.5,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 102,
+      "hw": 24.0,
+      "v": 10
+     },
+     {
+      "t": 15.61,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 102,
+      "hw": 24.0,
+      "v": 10
+     },
+     {
+      "t": 18.1,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 94,
+      "hw": 24.0,
+      "v": 10
+     },
+     {
+      "t": 21.13,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 89,
+      "hw": 24.0,
+      "v": 10
+     },
+     {
+      "t": 23.93,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 80,
+      "hw": 24.0,
+      "v": 10
+     },
+     {
+      "t": 26.71,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 93,
+      "hw": 24.0,
+      "v": 10
+     },
+     {
+      "t": 30.1,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 89,
+      "hw": 24.0,
+      "v": 10
+     },
+     {
+      "t": 32.51,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 98,
+      "hw": 24.0,
+      "v": 10
+     },
+     {
+      "t": 35.3,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 86,
+      "hw": 24.0,
+      "v": 10
+     },
+     {
+      "t": 38.06,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 90,
+      "hw": 24.0,
+      "v": 10
+     }
+    ],
+    "shots": 21,
+    "round_s": 57
+   },
+   "goal_score": 110,
+   "stars": {
+    "two_score": 110,
+    "three_score": 150
+   },
+   "rewards": {
+    "first_clear_coins": 99
+   },
+   "unlock": {
+    "requires_level": 41
+   }
+  },
+  {
+   "level": 43,
+   "tier": "Expert",
+   "objective": "Expert: sink 90 points' worth of 14 ships with 21 shots",
+   "params": {
+    "ships": [
+     {
+      "t": 1.11,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 101,
+      "hw": 24.0,
+      "v": 10
+     },
+     {
+      "t": 4.04,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 95,
+      "hw": 24.0,
+      "v": 10
+     },
+     {
+      "t": 7.12,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 88,
+      "hw": 24.0,
+      "v": 10
+     },
+     {
+      "t": 9.61,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 80,
+      "hw": 24.0,
+      "v": 10
+     },
+     {
+      "t": 12.71,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 101,
+      "hw": 24.0,
+      "v": 10
+     },
+     {
+      "t": 15.61,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 94,
+      "hw": 24.0,
+      "v": 10
+     },
+     {
+      "t": 18.68,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 102,
+      "hw": 24.0,
+      "v": 10
+     },
+     {
+      "t": 21.18,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 79,
+      "hw": 24.0,
+      "v": 10
+     },
+     {
+      "t": 23.92,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 92,
+      "hw": 24.0,
+      "v": 10
+     },
+     {
+      "t": 27.06,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 96,
+      "hw": 24.0,
+      "v": 10
+     },
+     {
+      "t": 29.89,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 93,
+      "hw": 24.0,
+      "v": 10
+     },
+     {
+      "t": 32.66,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 79,
+      "hw": 24.0,
+      "v": 10
+     },
+     {
+      "t": 35.4,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 103,
+      "hw": 24.0,
+      "v": 10
+     },
+     {
+      "t": 38.06,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 82,
+      "hw": 24.0,
+      "v": 10
+     }
+    ],
+    "shots": 21,
+    "round_s": 57
+   },
+   "goal_score": 90,
+   "stars": {
+    "two_score": 90,
+    "three_score": 125
+   },
+   "rewards": {
+    "first_clear_coins": 101
+   },
+   "unlock": {
+    "requires_level": 42
+   }
+  },
+  {
+   "level": 44,
+   "tier": "Expert",
+   "objective": "Expert: sink 145 points' worth of 15 ships with 23 shots",
+   "params": {
+    "ships": [
+     {
+      "t": 1.46,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 86,
+      "hw": 24.0,
+      "v": 10
+     },
+     {
+      "t": 3.98,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 84,
+      "hw": 24.0,
+      "v": 10
+     },
+     {
+      "t": 6.66,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 87,
+      "hw": 24.0,
+      "v": 25
+     },
+     {
+      "t": 9.66,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 98,
+      "hw": 24.0,
+      "v": 25
+     },
+     {
+      "t": 12.32,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 102,
+      "hw": 24.0,
+      "v": 10
+     },
+     {
+      "t": 14.75,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 82,
+      "hw": 24.0,
+      "v": 10
+     },
+     {
+      "t": 17.62,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 107,
+      "hw": 24.0,
+      "v": 25
+     },
+     {
+      "t": 20.0,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 87,
+      "hw": 24.0,
+      "v": 25
+     },
+     {
+      "t": 22.83,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 98,
+      "hw": 24.0,
+      "v": 10
+     },
+     {
+      "t": 25.38,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 88,
+      "hw": 24.0,
+      "v": 10
+     },
+     {
+      "t": 28.13,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 98,
+      "hw": 24.0,
+      "v": 25
+     },
+     {
+      "t": 31.02,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 99,
+      "hw": 24.0,
+      "v": 10
+     },
+     {
+      "t": 33.65,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 88,
+      "hw": 24.0,
+      "v": 10
+     },
+     {
+      "t": 36.52,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 95,
+      "hw": 24.0,
+      "v": 10
+     },
+     {
+      "t": 39.18,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 85,
+      "hw": 24.0,
+      "v": 10
+     }
+    ],
+    "shots": 23,
+    "round_s": 58
+   },
+   "goal_score": 145,
+   "stars": {
+    "two_score": 145,
+    "three_score": 200
+   },
+   "rewards": {
+    "first_clear_coins": 103
+   },
+   "unlock": {
+    "requires_level": 43
+   }
+  },
+  {
+   "level": 45,
+   "tier": "Expert",
+   "objective": "Expert: sink 130 points' worth of 15 ships with 22 shots",
+   "params": {
+    "ships": [
+     {
+      "t": 1.38,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 102,
+      "hw": 23.0,
+      "v": 10
+     },
+     {
+      "t": 3.98,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 105,
+      "hw": 23.0,
+      "v": 10
+     },
+     {
+      "t": 6.49,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 85,
+      "hw": 23.0,
+      "v": 10
+     },
+     {
+      "t": 9.12,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 101,
+      "hw": 23.0,
+      "v": 25
+     },
+     {
+      "t": 11.86,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 104,
+      "hw": 23.0,
+      "v": 10
+     },
+     {
+      "t": 15.04,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 81,
+      "hw": 23.0,
+      "v": 10
+     },
+     {
+      "t": 17.62,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 99,
+      "hw": 23.0,
+      "v": 10
+     },
+     {
+      "t": 20.08,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 87,
+      "hw": 23.0,
+      "v": 25
+     },
+     {
+      "t": 23.19,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 88,
+      "hw": 23.0,
+      "v": 10
+     },
+     {
+      "t": 25.58,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 88,
+      "hw": 23.0,
+      "v": 10
+     },
+     {
+      "t": 28.27,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 105,
+      "hw": 23.0,
+      "v": 10
+     },
+     {
+      "t": 31.26,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 83,
+      "hw": 23.0,
+      "v": 10
+     },
+     {
+      "t": 33.69,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 87,
+      "hw": 23.0,
+      "v": 10
+     },
+     {
+      "t": 36.4,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 86,
+      "hw": 23.0,
+      "v": 25
+     },
+     {
+      "t": 39.3,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 83,
+      "hw": 23.0,
+      "v": 10
+     }
+    ],
+    "shots": 22,
+    "round_s": 58
+   },
+   "goal_score": 130,
+   "stars": {
+    "two_score": 130,
+    "three_score": 175
+   },
+   "rewards": {
+    "first_clear_coins": 105
+   },
+   "unlock": {
+    "requires_level": 44
+   }
+  },
+  {
+   "level": 46,
+   "tier": "Expert",
+   "objective": "Expert: sink 110 points' worth of 15 ships with 22 shots",
+   "params": {
+    "ships": [
+     {
+      "t": 1.55,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 85,
+      "hw": 23.0,
+      "v": 10
+     },
+     {
+      "t": 3.97,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 81,
+      "hw": 23.0,
+      "v": 25
+     },
+     {
+      "t": 6.71,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 106,
+      "hw": 23.0,
+      "v": 10
+     },
+     {
+      "t": 9.41,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 103,
+      "hw": 23.0,
+      "v": 10
+     },
+     {
+      "t": 12.03,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 91,
+      "hw": 23.0,
+      "v": 10
+     },
+     {
+      "t": 14.83,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 86,
+      "hw": 23.0,
+      "v": 10
+     },
+     {
+      "t": 17.31,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 100,
+      "hw": 23.0,
+      "v": 10
+     },
+     {
+      "t": 19.99,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 92,
+      "hw": 23.0,
+      "v": 10
+     },
+     {
+      "t": 22.98,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 108,
+      "hw": 23.0,
+      "v": 10
+     },
+     {
+      "t": 25.37,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 102,
+      "hw": 23.0,
+      "v": 10
+     },
+     {
+      "t": 28.26,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 88,
+      "hw": 23.0,
+      "v": 10
+     },
+     {
+      "t": 30.92,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 83,
+      "hw": 23.0,
+      "v": 10
+     },
+     {
+      "t": 33.81,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 103,
+      "hw": 23.0,
+      "v": 10
+     },
+     {
+      "t": 36.62,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 92,
+      "hw": 23.0,
+      "v": 10
+     },
+     {
+      "t": 38.91,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 93,
+      "hw": 23.0,
+      "v": 10
+     }
+    ],
+    "shots": 22,
+    "round_s": 58
+   },
+   "goal_score": 110,
+   "stars": {
+    "two_score": 110,
+    "three_score": 145
+   },
+   "rewards": {
+    "first_clear_coins": 107
+   },
+   "unlock": {
+    "requires_level": 45
+   }
+  },
+  {
+   "level": 47,
+   "tier": "Expert",
+   "objective": "Expert: sink 130 points' worth of 15 ships with 22 shots",
+   "params": {
+    "ships": [
+     {
+      "t": 1.09,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 102,
+      "hw": 23.0,
+      "v": 10
+     },
+     {
+      "t": 4.23,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 90,
+      "hw": 23.0,
+      "v": 10
+     },
+     {
+      "t": 6.92,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 103,
+      "hw": 23.0,
+      "v": 10
+     },
+     {
+      "t": 9.83,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 94,
+      "hw": 23.0,
+      "v": 25
+     },
+     {
+      "t": 12.49,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 93,
+      "hw": 23.0,
+      "v": 10
+     },
+     {
+      "t": 14.93,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 106,
+      "hw": 23.0,
+      "v": 10
+     },
+     {
+      "t": 18.02,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 91,
+      "hw": 23.0,
+      "v": 25
+     },
+     {
+      "t": 20.83,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 93,
+      "hw": 23.0,
+      "v": 10
+     },
+     {
+      "t": 23.09,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 87,
+      "hw": 23.0,
+      "v": 10
+     },
+     {
+      "t": 25.9,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 84,
+      "hw": 23.0,
+      "v": 10
+     },
+     {
+      "t": 28.79,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 98,
+      "hw": 23.0,
+      "v": 10
+     },
+     {
+      "t": 31.87,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 110,
+      "hw": 23.0,
+      "v": 10
+     },
+     {
+      "t": 34.6,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 87,
+      "hw": 23.0,
+      "v": 10
+     },
+     {
+      "t": 37.2,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 89,
+      "hw": 23.0,
+      "v": 10
+     },
+     {
+      "t": 39.68,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 99,
+      "hw": 23.0,
+      "v": 25
+     }
+    ],
+    "shots": 22,
+    "round_s": 59
+   },
+   "goal_score": 130,
+   "stars": {
+    "two_score": 130,
+    "three_score": 175
+   },
+   "rewards": {
+    "first_clear_coins": 109
+   },
+   "unlock": {
+    "requires_level": 46
+   }
+  },
+  {
+   "level": 48,
+   "tier": "Expert",
+   "objective": "Expert: sink 170 points' worth of 16 ships with 23 shots",
+   "params": {
+    "ships": [
+     {
+      "t": 1.48,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 97,
+      "hw": 23.0,
+      "v": 25
+     },
+     {
+      "t": 3.81,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 94,
+      "hw": 23.0,
+      "v": 10
+     },
+     {
+      "t": 6.6,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 98,
+      "hw": 23.0,
+      "v": 10
+     },
+     {
+      "t": 8.75,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 100,
+      "hw": 23.0,
+      "v": 25
+     },
+     {
+      "t": 11.78,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 112,
+      "hw": 23.0,
+      "v": 10
+     },
+     {
+      "t": 14.34,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 84,
+      "hw": 23.0,
+      "v": 10
+     },
+     {
+      "t": 16.83,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 90,
+      "hw": 23.0,
+      "v": 10
+     },
+     {
+      "t": 19.33,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 105,
+      "hw": 23.0,
+      "v": 10
+     },
+     {
+      "t": 22.19,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 86,
+      "hw": 23.0,
+      "v": 25
+     },
+     {
+      "t": 24.68,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 90,
+      "hw": 23.0,
+      "v": 25
+     },
+     {
+      "t": 27.19,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 96,
+      "hw": 23.0,
+      "v": 25
+     },
+     {
+      "t": 29.49,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 104,
+      "hw": 23.0,
+      "v": 10
+     },
+     {
+      "t": 32.38,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 94,
+      "hw": 23.0,
+      "v": 10
+     },
+     {
+      "t": 34.96,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 95,
+      "hw": 23.0,
+      "v": 25
+     },
+     {
+      "t": 37.6,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 101,
+      "hw": 23.0,
+      "v": 10
+     },
+     {
+      "t": 40.31,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 97,
+      "hw": 23.0,
+      "v": 10
+     }
+    ],
+    "shots": 23,
+    "round_s": 59
+   },
+   "goal_score": 170,
+   "stars": {
+    "two_score": 170,
+    "three_score": 225
+   },
+   "rewards": {
+    "first_clear_coins": 111
+   },
+   "unlock": {
+    "requires_level": 47
+   }
+  },
+  {
+   "level": 49,
+   "tier": "Expert",
+   "objective": "Expert: sink 150 points' worth of 16 ships with 23 shots",
+   "params": {
+    "ships": [
+     {
+      "t": 1.47,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 100,
+      "hw": 22.0,
+      "v": 25
+     },
+     {
+      "t": 4.21,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 85,
+      "hw": 22.0,
+      "v": 10
+     },
+     {
+      "t": 6.4,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 86,
+      "hw": 22.0,
+      "v": 10
+     },
+     {
+      "t": 9.08,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 97,
+      "hw": 22.0,
+      "v": 10
+     },
+     {
+      "t": 11.73,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 91,
+      "hw": 22.0,
+      "v": 10
+     },
+     {
+      "t": 14.16,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 92,
+      "hw": 22.0,
+      "v": 10
+     },
+     {
+      "t": 17.01,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 89,
+      "hw": 22.0,
+      "v": 10
+     },
+     {
+      "t": 19.93,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 98,
+      "hw": 22.0,
+      "v": 10
+     },
+     {
+      "t": 22.35,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 109,
+      "hw": 22.0,
+      "v": 10
+     },
+     {
+      "t": 24.83,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 89,
+      "hw": 22.0,
+      "v": 25
+     },
+     {
+      "t": 27.58,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 106,
+      "hw": 22.0,
+      "v": 10
+     },
+     {
+      "t": 29.9,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 103,
+      "hw": 22.0,
+      "v": 10
+     },
+     {
+      "t": 32.5,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 104,
+      "hw": 22.0,
+      "v": 25
+     },
+     {
+      "t": 35.35,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 87,
+      "hw": 22.0,
+      "v": 10
+     },
+     {
+      "t": 38.32,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 88,
+      "hw": 22.0,
+      "v": 25
+     },
+     {
+      "t": 40.76,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 86,
+      "hw": 22.0,
+      "v": 10
+     }
+    ],
+    "shots": 23,
+    "round_s": 60
+   },
+   "goal_score": 150,
+   "stars": {
+    "two_score": 150,
+    "three_score": 200
+   },
+   "rewards": {
+    "first_clear_coins": 113
+   },
+   "unlock": {
+    "requires_level": 48
+   }
+  },
+  {
+   "level": 50,
+   "tier": "Master",
+   "objective": "Master: sink 150 points' worth of 16 ships with 23 shots",
+   "params": {
+    "ships": [
+     {
+      "t": 1.46,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 109,
+      "hw": 22.0,
+      "v": 10
+     },
+     {
+      "t": 3.67,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 100,
+      "hw": 22.0,
+      "v": 10
+     },
+     {
+      "t": 6.56,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 92,
+      "hw": 22.0,
+      "v": 25
+     },
+     {
+      "t": 9.26,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 107,
+      "hw": 22.0,
+      "v": 10
+     },
+     {
+      "t": 11.72,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 97,
+      "hw": 22.0,
+      "v": 10
+     },
+     {
+      "t": 14.38,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 90,
+      "hw": 22.0,
+      "v": 10
+     },
+     {
+      "t": 17.01,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 112,
+      "hw": 22.0,
+      "v": 10
+     },
+     {
+      "t": 19.64,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 102,
+      "hw": 22.0,
+      "v": 10
+     },
+     {
+      "t": 22.02,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 113,
+      "hw": 22.0,
+      "v": 25
+     },
+     {
+      "t": 24.72,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 103,
+      "hw": 22.0,
+      "v": 10
+     },
+     {
+      "t": 27.74,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 94,
+      "hw": 22.0,
+      "v": 10
+     },
+     {
+      "t": 30.08,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 113,
+      "hw": 22.0,
+      "v": 10
+     },
+     {
+      "t": 32.6,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 85,
+      "hw": 22.0,
+      "v": 25
+     },
+     {
+      "t": 35.47,
+      "lane": 1,
+      "dir": 1.0,
+      "speed": 108,
+      "hw": 22.0,
+      "v": 25
+     },
+     {
+      "t": 38.19,
+      "lane": 2,
+      "dir": -1.0,
+      "speed": 102,
+      "hw": 22.0,
+      "v": 10
+     },
+     {
+      "t": 40.59,
+      "lane": 0,
+      "dir": -1.0,
+      "speed": 87,
+      "hw": 22.0,
+      "v": 10
+     }
+    ],
+    "shots": 23,
+    "round_s": 60
+   },
+   "goal_score": 150,
+   "stars": {
+    "two_score": 150,
+    "three_score": 200
+   },
+   "rewards": {
+    "first_clear_coins": 315
+   },
+   "unlock": {
+    "requires_level": 49
+   }
+  }
+ ]
+}

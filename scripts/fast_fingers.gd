@@ -5,10 +5,23 @@ const TARGET_PICTURE = preload("res://assets/lobby/fantasy_fast_target.png")
 signal finished(game_id: String, score: int, extra: Dictionary)
 signal gameplay_sound(kind: String)
 const Difficulty = preload("res://scripts/difficulty.gd")
+const LevelData = preload("res://scripts/level_data.gd")
 var difficulty_level: int = 1
 var time_left := 20.0
 var score := 0
 var combo := 0
+var hits := 0
+var misses := 0
+# Level rules (res://data/levels/fast.json). Without that file the original formulas apply.
+var round_seconds := 20.0
+var base_target_size := 84.0
+var lifetime := 0.0            # seconds a target stays before it vanishes (0 = never)
+var decoy_chance := 0.0
+var decoy_penalty := 0
+var move_speed := 0.0          # pixels per second, 0 = stationary targets
+var target_age := 0.0
+var target_velocity := Vector2.ZERO
+var decoy: Button
 var running := false
 var area: Control
 var target: Button
@@ -20,8 +33,8 @@ var rng := RandomNumberGenerator.new()
 func start_game():
     rng.randomize()
     difficulty_level = Difficulty.level("fast")
-    var round_times := [27.0, 25.0, 24.0, 22.0, 21.0]
-    time_left = round_times[mini(difficulty_level, 5) - 1] if difficulty_level <= 5 else 20.0
+    _load_rules()
+    time_left = round_seconds
     var root := VBoxContainer.new()
     root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
     root.add_theme_constant_override("separation", 12)
@@ -34,6 +47,12 @@ func start_game():
     root.add_child(title)
     var desc := Label.new()
     desc.text = "Level %d: Hit the targets! %d seconds to score." % [difficulty_level, ceili(time_left)]
+    if lifetime > 0.0:
+        desc.text += " Targets vanish quickly!"
+    if decoy_chance > 0.0:
+        desc.text += " Never tap the red X."
+    if move_speed > 0.0:
+        desc.text += " Targets drift."
     desc.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     desc.add_theme_color_override("font_color", Color("#aeb8df"))
     desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -59,6 +78,25 @@ func start_game():
     running = true
     _spawn()
 
+func _load_rules() -> void:
+    var early_sizes := [124.0, 112.0, 101.0, 92.0, 84.0]
+    var round_times := [27.0, 25.0, 24.0, 22.0, 21.0]
+    round_seconds = round_times[difficulty_level - 1] if difficulty_level <= 5 else 20.0
+    base_target_size = early_sizes[difficulty_level - 1] if difficulty_level <= 5 else maxf(68.0, 84.0 - float(difficulty_level - 5) * 1.5)
+    lifetime = 0.0
+    decoy_chance = 0.0
+    decoy_penalty = 0
+    move_speed = 0.0
+    var p: Dictionary = LevelData.get_level("fast", difficulty_level).get("params", {})
+    if p.is_empty():
+        return
+    round_seconds = float(p.get("round_seconds", round_seconds))
+    base_target_size = float(p.get("target_size", base_target_size))
+    lifetime = float(p.get("lifetime", 0.0))
+    decoy_chance = float(p.get("decoy_chance", 0.0))
+    decoy_penalty = int(p.get("decoy_penalty", 0))
+    move_speed = float(p.get("move_speed", 0.0))
+
 func _stat(t: String) -> Label:
     var l := Label.new()
     l.text = t
@@ -76,17 +114,95 @@ func _process(delta):
     if time_left <= 0:
         running = false
         if is_instance_valid(target): target.hide()
-        finished.emit("fast",score,{"combo":combo})
+        if is_instance_valid(decoy): decoy.hide()
+        finished.emit("fast",score,{"combo":combo,"hits":hits,"misses":misses})
+        return
+    if is_instance_valid(target):
+        target_age += delta
+        if move_speed > 0.0:
+            _move_target(delta)
+        if lifetime > 0.0 and target_age >= lifetime:
+            _target_expired()
+
+func _move_target(delta: float) -> void:
+    var limit := Vector2(maxf(0.0, area.size.x - base_target_size), maxf(0.0, area.size.y - base_target_size))
+    var next := target.position + target_velocity * delta
+    if next.x < 0.0 or next.x > limit.x:
+        target_velocity.x = -target_velocity.x
+        next.x = clampf(next.x, 0.0, limit.x)
+    if next.y < 0.0 or next.y > limit.y:
+        target_velocity.y = -target_velocity.y
+        next.y = clampf(next.y, 0.0, limit.y)
+    target.position = next
+
+# A target that vanishes unhit counts as a miss and breaks the combo.
+func _target_expired() -> void:
+    gameplay_sound.emit("oops")
+    combo = 0
+    misses += 1
+    combo_label.text = "COMBO x0"
+    combo_label.add_theme_color_override("font_color", Color("#e8ecff"))
+    _spawn()
+
+func _spawn_decoy() -> void:
+    decoy = Button.new()
+    decoy.text = "X"
+    decoy.custom_minimum_size = Vector2(base_target_size, base_target_size)
+    decoy.add_theme_font_size_override("font_size", 32)
+    decoy.add_theme_color_override("font_color", Color("#ffffff"))
+    decoy.add_theme_stylebox_override("normal", _round(Color("#9b1c4b")))
+    decoy.add_theme_stylebox_override("hover", _round(Color("#c2255f")))
+    decoy.add_theme_stylebox_override("pressed", _round(Color("#6d1235")))
+    area.add_child(decoy)
+    var best := Vector2.ZERO
+    for attempt in range(8):
+        best = Vector2(rng.randf_range(0, maxf(0, area.size.x - base_target_size)), rng.randf_range(0, maxf(0, area.size.y - base_target_size)))
+        if best.distance_to(target.position) >= base_target_size * 1.1:
+            break
+    decoy.position = best
+    decoy.pressed.connect(_decoy_hit)
+
+func _decoy_hit() -> void:
+    if not running:
+        return
+    gameplay_sound.emit("oops")
+    combo = 0
+    misses += 1
+    score = maxi(0, score - decoy_penalty)
+    score_label.text = "SCORE %d" % score
+    combo_label.text = "COMBO x0"
+    combo_label.add_theme_color_override("font_color", Color("#e8ecff"))
+    if is_instance_valid(decoy):
+        var at: Vector2 = decoy.position + decoy.size * 0.5
+        decoy.queue_free()
+        _floating_text(at, "-%d" % decoy_penalty, Color("#ff8eb8"))
+    decoy = null
+
+func _floating_text(at: Vector2, text: String, color: Color) -> void:
+    var popup := Label.new()
+    popup.text = text
+    popup.position = at - Vector2(22, 24)
+    popup.add_theme_font_size_override("font_size", 22)
+    popup.add_theme_color_override("font_color", color)
+    popup.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    area.add_child(popup)
+    var tween := create_tween()
+    tween.set_parallel(true)
+    tween.tween_property(popup, "position", popup.position - Vector2(0, 42), 0.48).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+    tween.tween_property(popup, "modulate:a", 0.0, 0.48)
+    tween.chain().tween_callback(popup.queue_free)
 
 func _spawn():
     if is_instance_valid(target): target.queue_free()
+    if is_instance_valid(decoy): decoy.queue_free()
+    decoy = null
+    target_age = 0.0
     target = Button.new()
     target.text = ""
     target.icon = TARGET_PICTURE
     target.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
     target.expand_icon = true
-    var early_sizes := [124.0, 112.0, 101.0, 92.0, 84.0]
-    var target_size: float = early_sizes[difficulty_level - 1] if difficulty_level <= 5 else maxf(68.0, 84.0 - float(difficulty_level - 5) * 1.5)
+    var target_size: float = base_target_size
     target.custom_minimum_size = Vector2(target_size, target_size)
     target.add_theme_font_size_override("font_size",32)
     target.add_theme_color_override("font_color", Color("#17172b"))
@@ -101,6 +217,11 @@ func _spawn():
     appear.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
     appear.tween_property(target, "scale", Vector2.ONE, 0.18)
     target.pressed.connect(_hit)
+    if move_speed > 0.0:
+        var angle: float = rng.randf() * TAU
+        target_velocity = Vector2(cos(angle), sin(angle)) * move_speed
+    if decoy_chance > 0.0 and rng.randf() < decoy_chance:
+        _spawn_decoy()
 
 func _round(c: Color) -> StyleBoxFlat:
     var s := StyleBoxFlat.new()
@@ -115,6 +236,7 @@ func _hit():
     _floating_score(hit_position, 10 + mini(combo, 10) * 2)
     _hit_sparkles(hit_position)
     combo += 1
+    hits += 1
     score += 10 + mini(combo-1,10)*2
     score_label.text = "SCORE %d" % score
     combo_label.text = "COMBO x%d" % combo

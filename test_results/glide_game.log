@@ -1,0 +1,24 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+QA_PASS isolated user-data directory
+QA_PASS the game is in the registry
+QA_PASS glide level data passes validation (50 levels)
+QA_PASS the game allows 50 levels and is a converted game
+QA_PASS level 1 is Tutorial, level 50 is Master and pays more
+QA_PASS the game builds and follows the game contract
+QA_PASS the game starts level 1 and is running
+QA_PASS the penguin slides to the edge
+QA_PASS a slide against the edge goes nowhere
+QA_PASS a rock stops the slide in front of it
+QA_PASS the goal stops the slide and wins
+QA_PASS the shortest route is found, or -1 when walled in
+QA_PASS all 50 stored solutions reach the fish at the true shortest length
+QA_PASS level 1 starts at the start cell with its par
+QA_PASS unknown directions are ignored
+QA_PASS a slide moves the penguin and counts
+QA_PASS RESET puts the penguin back
+QA_PASS playing the stored route wins at par for 500 points
+QA_PASS stars: par = 3, a few extra slides = 2, many = 1
+QA_PASS level 50 is a 10x10 board with rocks
+QA_PASS the game starts on levels 1, 8, 16, 27, 38 and 50
+QA_ALL_PASS newgame_glide

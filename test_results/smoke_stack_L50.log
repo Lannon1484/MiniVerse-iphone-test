@@ -1,0 +1,4 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+QA_BEGIN game=stack level=50
+QA_PASS game=stack level=50 children=1

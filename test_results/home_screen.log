@@ -1,0 +1,21 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+QA_PASS isolated user-data directory
+QA_PASS the home screen is built
+QA_PASS home has the random game and daily challenge buttons
+QA_PASS home has the daily challenge card and quick access
+QA_PASS the hero scene and the header logo picture are shown
+QA_PASS three illustrated shortcut tiles (games, earn, shop) and no recent tiles yet
+QA_PASS a shortcut tile has its picture and a sensible height
+QA_PASS a shortcut tile has its picture and a sensible height
+QA_PASS a shortcut tile has its picture and a sensible height
+QA_PASS no recent games: a hint card is shown
+QA_PASS two recent games add two tiles (3 shortcuts + 2)
+QA_PASS recent tiles show the game name and level
+QA_PASS every game has a card picture and a recent-games tile picture
+QA_PASS the daily card shows that the bonus was claimed
+QA_ALL_PASS home_screen
+WARNING: 1 RID of type "CanvasItem" was leaked.
+   at: _free_rids (servers/rendering/renderer_canvas_cull.cpp:2733)
+WARNING: 2 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

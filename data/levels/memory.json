@@ -1,0 +1,1157 @@
+{
+ "schema": 1,
+ "game": "memory",
+ "level_count": 50,
+ "levels": [
+  {
+   "level": 1,
+   "tier": "Tutorial",
+   "objective": "Find all 3 pairs",
+   "params": {
+    "pairs": 3,
+    "preview_seconds": 5.0,
+    "flip_back_seconds": 0.75,
+    "move_limit": 0,
+    "time_limit_seconds": 0,
+    "shuffle_every_mistakes": 0
+   },
+   "stars": {
+    "three_moves": 6,
+    "two_moves": 8
+   },
+   "rewards": {
+    "first_clear_coins": 17
+   },
+   "unlock": {
+    "requires_level": 0
+   }
+  },
+  {
+   "level": 2,
+   "tier": "Tutorial",
+   "objective": "Find all 4 pairs",
+   "params": {
+    "pairs": 4,
+    "preview_seconds": 4.65,
+    "flip_back_seconds": 0.75,
+    "move_limit": 0,
+    "time_limit_seconds": 0,
+    "shuffle_every_mistakes": 0
+   },
+   "stars": {
+    "three_moves": 8,
+    "two_moves": 11
+   },
+   "rewards": {
+    "first_clear_coins": 19
+   },
+   "unlock": {
+    "requires_level": 1
+   }
+  },
+  {
+   "level": 3,
+   "tier": "Tutorial",
+   "objective": "Find all 5 pairs",
+   "params": {
+    "pairs": 5,
+    "preview_seconds": 4.3,
+    "flip_back_seconds": 0.75,
+    "move_limit": 0,
+    "time_limit_seconds": 0,
+    "shuffle_every_mistakes": 0
+   },
+   "stars": {
+    "three_moves": 10,
+    "two_moves": 13
+   },
+   "rewards": {
+    "first_clear_coins": 21
+   },
+   "unlock": {
+    "requires_level": 2
+   }
+  },
+  {
+   "level": 4,
+   "tier": "Tutorial",
+   "objective": "Find all 6 pairs",
+   "params": {
+    "pairs": 6,
+    "preview_seconds": 3.95,
+    "flip_back_seconds": 0.75,
+    "move_limit": 0,
+    "time_limit_seconds": 0,
+    "shuffle_every_mistakes": 0
+   },
+   "stars": {
+    "three_moves": 12,
+    "two_moves": 15
+   },
+   "rewards": {
+    "first_clear_coins": 23
+   },
+   "unlock": {
+    "requires_level": 3
+   }
+  },
+  {
+   "level": 5,
+   "tier": "Tutorial",
+   "objective": "Find all 7 pairs",
+   "params": {
+    "pairs": 7,
+    "preview_seconds": 3.6,
+    "flip_back_seconds": 0.75,
+    "move_limit": 0,
+    "time_limit_seconds": 0,
+    "shuffle_every_mistakes": 0
+   },
+   "stars": {
+    "three_moves": 14,
+    "two_moves": 18
+   },
+   "rewards": {
+    "first_clear_coins": 25
+   },
+   "unlock": {
+    "requires_level": 4
+   }
+  },
+  {
+   "level": 6,
+   "tier": "Easy",
+   "objective": "Find all 8 pairs",
+   "params": {
+    "pairs": 8,
+    "preview_seconds": 3.25,
+    "flip_back_seconds": 0.75,
+    "move_limit": 0,
+    "time_limit_seconds": 0,
+    "shuffle_every_mistakes": 0
+   },
+   "stars": {
+    "three_moves": 16,
+    "two_moves": 19
+   },
+   "rewards": {
+    "first_clear_coins": 27
+   },
+   "unlock": {
+    "requires_level": 5
+   }
+  },
+  {
+   "level": 7,
+   "tier": "Easy",
+   "objective": "Find all 8 pairs",
+   "params": {
+    "pairs": 8,
+    "preview_seconds": 2.9000000000000004,
+    "flip_back_seconds": 0.75,
+    "move_limit": 0,
+    "time_limit_seconds": 0,
+    "shuffle_every_mistakes": 0
+   },
+   "stars": {
+    "three_moves": 16,
+    "two_moves": 19
+   },
+   "rewards": {
+    "first_clear_coins": 29
+   },
+   "unlock": {
+    "requires_level": 6
+   }
+  },
+  {
+   "level": 8,
+   "tier": "Easy",
+   "objective": "Find all 8 pairs",
+   "params": {
+    "pairs": 8,
+    "preview_seconds": 2.5500000000000003,
+    "flip_back_seconds": 0.75,
+    "move_limit": 0,
+    "time_limit_seconds": 0,
+    "shuffle_every_mistakes": 0
+   },
+   "stars": {
+    "three_moves": 16,
+    "two_moves": 18
+   },
+   "rewards": {
+    "first_clear_coins": 31
+   },
+   "unlock": {
+    "requires_level": 7
+   }
+  },
+  {
+   "level": 9,
+   "tier": "Easy",
+   "objective": "Find all 8 pairs",
+   "params": {
+    "pairs": 8,
+    "preview_seconds": 2.5,
+    "flip_back_seconds": 0.75,
+    "move_limit": 0,
+    "time_limit_seconds": 0,
+    "shuffle_every_mistakes": 0
+   },
+   "stars": {
+    "three_moves": 16,
+    "two_moves": 18
+   },
+   "rewards": {
+    "first_clear_coins": 33
+   },
+   "unlock": {
+    "requires_level": 8
+   }
+  },
+  {
+   "level": 10,
+   "tier": "Easy",
+   "objective": "Find all 8 pairs",
+   "params": {
+    "pairs": 8,
+    "preview_seconds": 2.5,
+    "flip_back_seconds": 0.75,
+    "move_limit": 0,
+    "time_limit_seconds": 0,
+    "shuffle_every_mistakes": 0
+   },
+   "stars": {
+    "three_moves": 15,
+    "two_moves": 17
+   },
+   "rewards": {
+    "first_clear_coins": 85
+   },
+   "unlock": {
+    "requires_level": 9
+   }
+  },
+  {
+   "level": 11,
+   "tier": "Normal",
+   "objective": "Find all 8 pairs in 24 moves",
+   "params": {
+    "pairs": 8,
+    "preview_seconds": 2.5,
+    "flip_back_seconds": 0.75,
+    "move_limit": 24,
+    "time_limit_seconds": 0,
+    "shuffle_every_mistakes": 0
+   },
+   "stars": {
+    "three_moves": 15,
+    "two_moves": 17
+   },
+   "rewards": {
+    "first_clear_coins": 37
+   },
+   "unlock": {
+    "requires_level": 10
+   }
+  },
+  {
+   "level": 12,
+   "tier": "Normal",
+   "objective": "Find all 8 pairs in 24 moves",
+   "params": {
+    "pairs": 8,
+    "preview_seconds": 2.5,
+    "flip_back_seconds": 0.75,
+    "move_limit": 24,
+    "time_limit_seconds": 0,
+    "shuffle_every_mistakes": 0
+   },
+   "stars": {
+    "three_moves": 15,
+    "two_moves": 17
+   },
+   "rewards": {
+    "first_clear_coins": 39
+   },
+   "unlock": {
+    "requires_level": 11
+   }
+  },
+  {
+   "level": 13,
+   "tier": "Normal",
+   "objective": "Find all 8 pairs in 24 moves",
+   "params": {
+    "pairs": 8,
+    "preview_seconds": 2.5,
+    "flip_back_seconds": 0.75,
+    "move_limit": 24,
+    "time_limit_seconds": 0,
+    "shuffle_every_mistakes": 0
+   },
+   "stars": {
+    "three_moves": 15,
+    "two_moves": 17
+   },
+   "rewards": {
+    "first_clear_coins": 41
+   },
+   "unlock": {
+    "requires_level": 12
+   }
+  },
+  {
+   "level": 14,
+   "tier": "Normal",
+   "objective": "Find all 8 pairs in 23 moves",
+   "params": {
+    "pairs": 8,
+    "preview_seconds": 2.5,
+    "flip_back_seconds": 0.7,
+    "move_limit": 23,
+    "time_limit_seconds": 0,
+    "shuffle_every_mistakes": 0
+   },
+   "stars": {
+    "three_moves": 15,
+    "two_moves": 17
+   },
+   "rewards": {
+    "first_clear_coins": 43
+   },
+   "unlock": {
+    "requires_level": 13
+   }
+  },
+  {
+   "level": 15,
+   "tier": "Normal",
+   "objective": "Find all 8 pairs in 23 moves",
+   "params": {
+    "pairs": 8,
+    "preview_seconds": 2.5,
+    "flip_back_seconds": 0.7,
+    "move_limit": 23,
+    "time_limit_seconds": 0,
+    "shuffle_every_mistakes": 0
+   },
+   "stars": {
+    "three_moves": 15,
+    "two_moves": 17
+   },
+   "rewards": {
+    "first_clear_coins": 45
+   },
+   "unlock": {
+    "requires_level": 14
+   }
+  },
+  {
+   "level": 16,
+   "tier": "Normal",
+   "objective": "Find all 8 pairs in 23 moves",
+   "params": {
+    "pairs": 8,
+    "preview_seconds": 2.25,
+    "flip_back_seconds": 0.7,
+    "move_limit": 23,
+    "time_limit_seconds": 0,
+    "shuffle_every_mistakes": 0
+   },
+   "stars": {
+    "three_moves": 15,
+    "two_moves": 17
+   },
+   "rewards": {
+    "first_clear_coins": 47
+   },
+   "unlock": {
+    "requires_level": 15
+   }
+  },
+  {
+   "level": 17,
+   "tier": "Normal",
+   "objective": "Find all 8 pairs in 23 moves",
+   "params": {
+    "pairs": 8,
+    "preview_seconds": 2.25,
+    "flip_back_seconds": 0.7,
+    "move_limit": 23,
+    "time_limit_seconds": 0,
+    "shuffle_every_mistakes": 0
+   },
+   "stars": {
+    "three_moves": 14,
+    "two_moves": 17
+   },
+   "rewards": {
+    "first_clear_coins": 49
+   },
+   "unlock": {
+    "requires_level": 16
+   }
+  },
+  {
+   "level": 18,
+   "tier": "Normal",
+   "objective": "Find all 8 pairs in 23 moves",
+   "params": {
+    "pairs": 8,
+    "preview_seconds": 2.25,
+    "flip_back_seconds": 0.7,
+    "move_limit": 23,
+    "time_limit_seconds": 0,
+    "shuffle_every_mistakes": 0
+   },
+   "stars": {
+    "three_moves": 14,
+    "two_moves": 17
+   },
+   "rewards": {
+    "first_clear_coins": 51
+   },
+   "unlock": {
+    "requires_level": 17
+   }
+  },
+  {
+   "level": 19,
+   "tier": "Normal",
+   "objective": "Find all 8 pairs in 23 moves",
+   "params": {
+    "pairs": 8,
+    "preview_seconds": 2.25,
+    "flip_back_seconds": 0.65,
+    "move_limit": 23,
+    "time_limit_seconds": 0,
+    "shuffle_every_mistakes": 0
+   },
+   "stars": {
+    "three_moves": 14,
+    "two_moves": 17
+   },
+   "rewards": {
+    "first_clear_coins": 53
+   },
+   "unlock": {
+    "requires_level": 18
+   }
+  },
+  {
+   "level": 20,
+   "tier": "Normal",
+   "objective": "Find all 8 pairs in 22 moves",
+   "params": {
+    "pairs": 8,
+    "preview_seconds": 2.25,
+    "flip_back_seconds": 0.65,
+    "move_limit": 22,
+    "time_limit_seconds": 0,
+    "shuffle_every_mistakes": 0
+   },
+   "stars": {
+    "three_moves": 14,
+    "two_moves": 17
+   },
+   "rewards": {
+    "first_clear_coins": 105
+   },
+   "unlock": {
+    "requires_level": 19
+   }
+  },
+  {
+   "level": 21,
+   "tier": "Challenging",
+   "objective": "Find all 8 pairs in 22 moves within 80s",
+   "params": {
+    "pairs": 8,
+    "preview_seconds": 2.25,
+    "flip_back_seconds": 0.65,
+    "move_limit": 22,
+    "time_limit_seconds": 80,
+    "shuffle_every_mistakes": 0
+   },
+   "stars": {
+    "three_moves": 14,
+    "two_moves": 17
+   },
+   "rewards": {
+    "first_clear_coins": 57
+   },
+   "unlock": {
+    "requires_level": 20
+   }
+  },
+  {
+   "level": 22,
+   "tier": "Challenging",
+   "objective": "Find all 8 pairs in 22 moves within 80s",
+   "params": {
+    "pairs": 8,
+    "preview_seconds": 2.25,
+    "flip_back_seconds": 0.65,
+    "move_limit": 22,
+    "time_limit_seconds": 80,
+    "shuffle_every_mistakes": 0
+   },
+   "stars": {
+    "three_moves": 14,
+    "two_moves": 16
+   },
+   "rewards": {
+    "first_clear_coins": 59
+   },
+   "unlock": {
+    "requires_level": 21
+   }
+  },
+  {
+   "level": 23,
+   "tier": "Challenging",
+   "objective": "Find all 8 pairs in 22 moves within 80s",
+   "params": {
+    "pairs": 8,
+    "preview_seconds": 2.25,
+    "flip_back_seconds": 0.65,
+    "move_limit": 22,
+    "time_limit_seconds": 80,
+    "shuffle_every_mistakes": 0
+   },
+   "stars": {
+    "three_moves": 14,
+    "two_moves": 16
+   },
+   "rewards": {
+    "first_clear_coins": 61
+   },
+   "unlock": {
+    "requires_level": 22
+   }
+  },
+  {
+   "level": 24,
+   "tier": "Challenging",
+   "objective": "Find all 8 pairs in 22 moves within 80s",
+   "params": {
+    "pairs": 8,
+    "preview_seconds": 2.25,
+    "flip_back_seconds": 0.6,
+    "move_limit": 22,
+    "time_limit_seconds": 80,
+    "shuffle_every_mistakes": 0
+   },
+   "stars": {
+    "three_moves": 14,
+    "two_moves": 16
+   },
+   "rewards": {
+    "first_clear_coins": 63
+   },
+   "unlock": {
+    "requires_level": 23
+   }
+  },
+  {
+   "level": 25,
+   "tier": "Challenging",
+   "objective": "Find all 8 pairs in 21 moves within 75s",
+   "params": {
+    "pairs": 8,
+    "preview_seconds": 2.25,
+    "flip_back_seconds": 0.6,
+    "move_limit": 21,
+    "time_limit_seconds": 75,
+    "shuffle_every_mistakes": 0
+   },
+   "stars": {
+    "three_moves": 14,
+    "two_moves": 16
+   },
+   "rewards": {
+    "first_clear_coins": 65
+   },
+   "unlock": {
+    "requires_level": 24
+   }
+  },
+  {
+   "level": 26,
+   "tier": "Challenging",
+   "objective": "Find all 8 pairs in 21 moves within 75s",
+   "params": {
+    "pairs": 8,
+    "preview_seconds": 2.0,
+    "flip_back_seconds": 0.6,
+    "move_limit": 21,
+    "time_limit_seconds": 75,
+    "shuffle_every_mistakes": 0
+   },
+   "stars": {
+    "three_moves": 14,
+    "two_moves": 16
+   },
+   "rewards": {
+    "first_clear_coins": 67
+   },
+   "unlock": {
+    "requires_level": 25
+   }
+  },
+  {
+   "level": 27,
+   "tier": "Challenging",
+   "objective": "Find all 8 pairs in 21 moves within 75s",
+   "params": {
+    "pairs": 8,
+    "preview_seconds": 2.0,
+    "flip_back_seconds": 0.6,
+    "move_limit": 21,
+    "time_limit_seconds": 75,
+    "shuffle_every_mistakes": 0
+   },
+   "stars": {
+    "three_moves": 14,
+    "two_moves": 16
+   },
+   "rewards": {
+    "first_clear_coins": 69
+   },
+   "unlock": {
+    "requires_level": 26
+   }
+  },
+  {
+   "level": 28,
+   "tier": "Challenging",
+   "objective": "Find all 8 pairs in 21 moves within 75s",
+   "params": {
+    "pairs": 8,
+    "preview_seconds": 2.0,
+    "flip_back_seconds": 0.6,
+    "move_limit": 21,
+    "time_limit_seconds": 75,
+    "shuffle_every_mistakes": 0
+   },
+   "stars": {
+    "three_moves": 14,
+    "two_moves": 16
+   },
+   "rewards": {
+    "first_clear_coins": 71
+   },
+   "unlock": {
+    "requires_level": 27
+   }
+  },
+  {
+   "level": 29,
+   "tier": "Challenging",
+   "objective": "Find all 8 pairs in 21 moves within 70s",
+   "params": {
+    "pairs": 8,
+    "preview_seconds": 2.0,
+    "flip_back_seconds": 0.55,
+    "move_limit": 21,
+    "time_limit_seconds": 70,
+    "shuffle_every_mistakes": 0
+   },
+   "stars": {
+    "three_moves": 14,
+    "two_moves": 16
+   },
+   "rewards": {
+    "first_clear_coins": 73
+   },
+   "unlock": {
+    "requires_level": 28
+   }
+  },
+  {
+   "level": 30,
+   "tier": "Challenging",
+   "objective": "Find all 8 pairs in 21 moves within 70s",
+   "params": {
+    "pairs": 8,
+    "preview_seconds": 2.0,
+    "flip_back_seconds": 0.55,
+    "move_limit": 21,
+    "time_limit_seconds": 70,
+    "shuffle_every_mistakes": 0
+   },
+   "stars": {
+    "three_moves": 14,
+    "two_moves": 16
+   },
+   "rewards": {
+    "first_clear_coins": 125
+   },
+   "unlock": {
+    "requires_level": 29
+   }
+  },
+  {
+   "level": 31,
+   "tier": "Hard",
+   "objective": "Find all 8 pairs in 22 moves within 75s (cards reshuffle every 6 mistakes)",
+   "params": {
+    "pairs": 8,
+    "preview_seconds": 2.0,
+    "flip_back_seconds": 0.55,
+    "move_limit": 22,
+    "time_limit_seconds": 75,
+    "shuffle_every_mistakes": 6
+   },
+   "stars": {
+    "three_moves": 14,
+    "two_moves": 16
+   },
+   "rewards": {
+    "first_clear_coins": 77
+   },
+   "unlock": {
+    "requires_level": 30
+   }
+  },
+  {
+   "level": 32,
+   "tier": "Hard",
+   "objective": "Find all 8 pairs in 22 moves within 75s (cards reshuffle every 6 mistakes)",
+   "params": {
+    "pairs": 8,
+    "preview_seconds": 2.0,
+    "flip_back_seconds": 0.55,
+    "move_limit": 22,
+    "time_limit_seconds": 75,
+    "shuffle_every_mistakes": 6
+   },
+   "stars": {
+    "three_moves": 14,
+    "two_moves": 16
+   },
+   "rewards": {
+    "first_clear_coins": 79
+   },
+   "unlock": {
+    "requires_level": 31
+   }
+  },
+  {
+   "level": 33,
+   "tier": "Hard",
+   "objective": "Find all 8 pairs in 22 moves within 75s (cards reshuffle every 6 mistakes)",
+   "params": {
+    "pairs": 8,
+    "preview_seconds": 2.0,
+    "flip_back_seconds": 0.5,
+    "move_limit": 22,
+    "time_limit_seconds": 75,
+    "shuffle_every_mistakes": 6
+   },
+   "stars": {
+    "three_moves": 14,
+    "two_moves": 16
+   },
+   "rewards": {
+    "first_clear_coins": 81
+   },
+   "unlock": {
+    "requires_level": 32
+   }
+  },
+  {
+   "level": 34,
+   "tier": "Hard",
+   "objective": "Find all 8 pairs in 22 moves within 70s (cards reshuffle every 6 mistakes)",
+   "params": {
+    "pairs": 8,
+    "preview_seconds": 2.0,
+    "flip_back_seconds": 0.5,
+    "move_limit": 22,
+    "time_limit_seconds": 70,
+    "shuffle_every_mistakes": 6
+   },
+   "stars": {
+    "three_moves": 14,
+    "two_moves": 15
+   },
+   "rewards": {
+    "first_clear_coins": 83
+   },
+   "unlock": {
+    "requires_level": 33
+   }
+  },
+  {
+   "level": 35,
+   "tier": "Hard",
+   "objective": "Find all 8 pairs in 22 moves within 70s (cards reshuffle every 6 mistakes)",
+   "params": {
+    "pairs": 8,
+    "preview_seconds": 2.0,
+    "flip_back_seconds": 0.5,
+    "move_limit": 22,
+    "time_limit_seconds": 70,
+    "shuffle_every_mistakes": 6
+   },
+   "stars": {
+    "three_moves": 14,
+    "two_moves": 15
+   },
+   "rewards": {
+    "first_clear_coins": 85
+   },
+   "unlock": {
+    "requires_level": 34
+   }
+  },
+  {
+   "level": 36,
+   "tier": "Hard",
+   "objective": "Find all 8 pairs in 22 moves within 70s (cards reshuffle every 6 mistakes)",
+   "params": {
+    "pairs": 8,
+    "preview_seconds": 1.75,
+    "flip_back_seconds": 0.5,
+    "move_limit": 22,
+    "time_limit_seconds": 70,
+    "shuffle_every_mistakes": 6
+   },
+   "stars": {
+    "three_moves": 14,
+    "two_moves": 15
+   },
+   "rewards": {
+    "first_clear_coins": 87
+   },
+   "unlock": {
+    "requires_level": 35
+   }
+  },
+  {
+   "level": 37,
+   "tier": "Hard",
+   "objective": "Find all 8 pairs in 22 moves within 70s (cards reshuffle every 5 mistakes)",
+   "params": {
+    "pairs": 8,
+    "preview_seconds": 1.75,
+    "flip_back_seconds": 0.5,
+    "move_limit": 22,
+    "time_limit_seconds": 70,
+    "shuffle_every_mistakes": 5
+   },
+   "stars": {
+    "three_moves": 15,
+    "two_moves": 19
+   },
+   "rewards": {
+    "first_clear_coins": 89
+   },
+   "unlock": {
+    "requires_level": 36
+   }
+  },
+  {
+   "level": 38,
+   "tier": "Hard",
+   "objective": "Find all 8 pairs in 22 moves within 70s (cards reshuffle every 5 mistakes)",
+   "params": {
+    "pairs": 8,
+    "preview_seconds": 1.75,
+    "flip_back_seconds": 0.45,
+    "move_limit": 22,
+    "time_limit_seconds": 70,
+    "shuffle_every_mistakes": 5
+   },
+   "stars": {
+    "three_moves": 14,
+    "two_moves": 19
+   },
+   "rewards": {
+    "first_clear_coins": 91
+   },
+   "unlock": {
+    "requires_level": 37
+   }
+  },
+  {
+   "level": 39,
+   "tier": "Hard",
+   "objective": "Find all 8 pairs in 22 moves within 70s (cards reshuffle every 5 mistakes)",
+   "params": {
+    "pairs": 8,
+    "preview_seconds": 1.75,
+    "flip_back_seconds": 0.45,
+    "move_limit": 22,
+    "time_limit_seconds": 70,
+    "shuffle_every_mistakes": 5
+   },
+   "stars": {
+    "three_moves": 14,
+    "two_moves": 18
+   },
+   "rewards": {
+    "first_clear_coins": 93
+   },
+   "unlock": {
+    "requires_level": 38
+   }
+  },
+  {
+   "level": 40,
+   "tier": "Hard",
+   "objective": "Find all 8 pairs in 22 moves within 65s (cards reshuffle every 5 mistakes)",
+   "params": {
+    "pairs": 8,
+    "preview_seconds": 1.75,
+    "flip_back_seconds": 0.45,
+    "move_limit": 22,
+    "time_limit_seconds": 65,
+    "shuffle_every_mistakes": 5
+   },
+   "stars": {
+    "three_moves": 14,
+    "two_moves": 18
+   },
+   "rewards": {
+    "first_clear_coins": 145
+   },
+   "unlock": {
+    "requires_level": 39
+   }
+  },
+  {
+   "level": 41,
+   "tier": "Expert",
+   "objective": "Find all 8 pairs in 22 moves within 65s (cards reshuffle every 5 mistakes)",
+   "params": {
+    "pairs": 8,
+    "preview_seconds": 1.75,
+    "flip_back_seconds": 0.45,
+    "move_limit": 22,
+    "time_limit_seconds": 65,
+    "shuffle_every_mistakes": 5
+   },
+   "stars": {
+    "three_moves": 14,
+    "two_moves": 18
+   },
+   "rewards": {
+    "first_clear_coins": 97
+   },
+   "unlock": {
+    "requires_level": 40
+   }
+  },
+  {
+   "level": 42,
+   "tier": "Expert",
+   "objective": "Find all 8 pairs in 21 moves within 65s (cards reshuffle every 5 mistakes)",
+   "params": {
+    "pairs": 8,
+    "preview_seconds": 1.75,
+    "flip_back_seconds": 0.45,
+    "move_limit": 21,
+    "time_limit_seconds": 65,
+    "shuffle_every_mistakes": 5
+   },
+   "stars": {
+    "three_moves": 14,
+    "two_moves": 18
+   },
+   "rewards": {
+    "first_clear_coins": 99
+   },
+   "unlock": {
+    "requires_level": 41
+   }
+  },
+  {
+   "level": 43,
+   "tier": "Expert",
+   "objective": "Find all 8 pairs in 27 moves within 80s (cards reshuffle every 4 mistakes)",
+   "params": {
+    "pairs": 8,
+    "preview_seconds": 1.75,
+    "flip_back_seconds": 0.4,
+    "move_limit": 27,
+    "time_limit_seconds": 80,
+    "shuffle_every_mistakes": 4
+   },
+   "stars": {
+    "three_moves": 16,
+    "two_moves": 21
+   },
+   "rewards": {
+    "first_clear_coins": 101
+   },
+   "unlock": {
+    "requires_level": 42
+   }
+  },
+  {
+   "level": 44,
+   "tier": "Expert",
+   "objective": "Find all 8 pairs in 27 moves within 80s (cards reshuffle every 4 mistakes)",
+   "params": {
+    "pairs": 8,
+    "preview_seconds": 1.75,
+    "flip_back_seconds": 0.4,
+    "move_limit": 27,
+    "time_limit_seconds": 80,
+    "shuffle_every_mistakes": 4
+   },
+   "stars": {
+    "three_moves": 16,
+    "two_moves": 21
+   },
+   "rewards": {
+    "first_clear_coins": 103
+   },
+   "unlock": {
+    "requires_level": 43
+   }
+  },
+  {
+   "level": 45,
+   "tier": "Expert",
+   "objective": "Find all 8 pairs in 27 moves within 75s (cards reshuffle every 4 mistakes)",
+   "params": {
+    "pairs": 8,
+    "preview_seconds": 1.75,
+    "flip_back_seconds": 0.4,
+    "move_limit": 27,
+    "time_limit_seconds": 75,
+    "shuffle_every_mistakes": 4
+   },
+   "stars": {
+    "three_moves": 16,
+    "two_moves": 21
+   },
+   "rewards": {
+    "first_clear_coins": 105
+   },
+   "unlock": {
+    "requires_level": 44
+   }
+  },
+  {
+   "level": 46,
+   "tier": "Expert",
+   "objective": "Find all 8 pairs in 27 moves within 75s (cards reshuffle every 4 mistakes)",
+   "params": {
+    "pairs": 8,
+    "preview_seconds": 1.5,
+    "flip_back_seconds": 0.4,
+    "move_limit": 27,
+    "time_limit_seconds": 75,
+    "shuffle_every_mistakes": 4
+   },
+   "stars": {
+    "three_moves": 16,
+    "two_moves": 21
+   },
+   "rewards": {
+    "first_clear_coins": 107
+   },
+   "unlock": {
+    "requires_level": 45
+   }
+  },
+  {
+   "level": 47,
+   "tier": "Expert",
+   "objective": "Find all 8 pairs in 27 moves within 75s (cards reshuffle every 4 mistakes)",
+   "params": {
+    "pairs": 8,
+    "preview_seconds": 1.5,
+    "flip_back_seconds": 0.4,
+    "move_limit": 27,
+    "time_limit_seconds": 75,
+    "shuffle_every_mistakes": 4
+   },
+   "stars": {
+    "three_moves": 16,
+    "two_moves": 21
+   },
+   "rewards": {
+    "first_clear_coins": 109
+   },
+   "unlock": {
+    "requires_level": 46
+   }
+  },
+  {
+   "level": 48,
+   "tier": "Expert",
+   "objective": "Find all 8 pairs in 26 moves within 70s (cards reshuffle every 4 mistakes)",
+   "params": {
+    "pairs": 8,
+    "preview_seconds": 1.5,
+    "flip_back_seconds": 0.35,
+    "move_limit": 26,
+    "time_limit_seconds": 70,
+    "shuffle_every_mistakes": 4
+   },
+   "stars": {
+    "three_moves": 16,
+    "two_moves": 21
+   },
+   "rewards": {
+    "first_clear_coins": 111
+   },
+   "unlock": {
+    "requires_level": 47
+   }
+  },
+  {
+   "level": 49,
+   "tier": "Expert",
+   "objective": "Find all 8 pairs in 26 moves within 70s (cards reshuffle every 4 mistakes)",
+   "params": {
+    "pairs": 8,
+    "preview_seconds": 1.5,
+    "flip_back_seconds": 0.35,
+    "move_limit": 26,
+    "time_limit_seconds": 70,
+    "shuffle_every_mistakes": 4
+   },
+   "stars": {
+    "three_moves": 16,
+    "two_moves": 21
+   },
+   "rewards": {
+    "first_clear_coins": 113
+   },
+   "unlock": {
+    "requires_level": 48
+   }
+  },
+  {
+   "level": 50,
+   "tier": "Master",
+   "objective": "Find all 8 pairs in 37 moves within 100s (cards reshuffle every 3 mistakes)",
+   "params": {
+    "pairs": 8,
+    "preview_seconds": 1.5,
+    "flip_back_seconds": 0.35,
+    "move_limit": 37,
+    "time_limit_seconds": 100,
+    "shuffle_every_mistakes": 3
+   },
+   "stars": {
+    "three_moves": 20,
+    "two_moves": 27
+   },
+   "rewards": {
+    "first_clear_coins": 315
+   },
+   "unlock": {
+    "requires_level": 49
+   }
+  }
+ ]
+}

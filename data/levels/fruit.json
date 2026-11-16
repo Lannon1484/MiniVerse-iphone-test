@@ -1,0 +1,1557 @@
+{
+ "schema": 1,
+ "game": "fruit",
+ "level_count": 50,
+ "levels": [
+  {
+   "level": 1,
+   "tier": "Tutorial",
+   "objective": "Tutorial: score 175 points",
+   "params": {
+    "round_length": 30,
+    "spawn_start": 0.9,
+    "spawn_min": 0.7,
+    "spawn_decay": 0.008,
+    "speed_start": 150.0,
+    "speed_gain": 3.0,
+    "bomb_start": 0.06,
+    "bomb_max": 0.12,
+    "bomb_ramp": 0.002,
+    "catch_half": 0.13,
+    "gold_chance": 0.0,
+    "gold_value": 30,
+    "sway_chance": 0.0
+   },
+   "goal_score": 175,
+   "stars": {
+    "two_score": 175,
+    "three_score": 315
+   },
+   "rewards": {
+    "first_clear_coins": 17
+   },
+   "unlock": {
+    "requires_level": 0
+   }
+  },
+  {
+   "level": 2,
+   "tier": "Tutorial",
+   "objective": "Tutorial: score 185 points",
+   "params": {
+    "round_length": 30,
+    "spawn_start": 0.881,
+    "spawn_min": 0.68,
+    "spawn_decay": 0.0081,
+    "speed_start": 158.8,
+    "speed_gain": 3.18,
+    "bomb_start": 0.067,
+    "bomb_max": 0.13,
+    "bomb_ramp": 0.0021,
+    "catch_half": 0.1279,
+    "gold_chance": 0.0,
+    "gold_value": 30,
+    "sway_chance": 0.0
+   },
+   "goal_score": 185,
+   "stars": {
+    "two_score": 185,
+    "three_score": 320
+   },
+   "rewards": {
+    "first_clear_coins": 19
+   },
+   "unlock": {
+    "requires_level": 1
+   }
+  },
+  {
+   "level": 3,
+   "tier": "Tutorial",
+   "objective": "Tutorial: score 195 points",
+   "params": {
+    "round_length": 31,
+    "spawn_start": 0.866,
+    "spawn_min": 0.664,
+    "spawn_decay": 0.0083,
+    "speed_start": 165.8,
+    "speed_gain": 3.33,
+    "bomb_start": 0.073,
+    "bomb_max": 0.138,
+    "bomb_ramp": 0.0022,
+    "catch_half": 0.1262,
+    "gold_chance": 0.0,
+    "gold_value": 30,
+    "sway_chance": 0.0
+   },
+   "goal_score": 195,
+   "stars": {
+    "two_score": 195,
+    "three_score": 325
+   },
+   "rewards": {
+    "first_clear_coins": 21
+   },
+   "unlock": {
+    "requires_level": 2
+   }
+  },
+  {
+   "level": 4,
+   "tier": "Tutorial",
+   "objective": "Tutorial: score 205 points",
+   "params": {
+    "round_length": 31,
+    "spawn_start": 0.852,
+    "spawn_min": 0.65,
+    "spawn_decay": 0.0084,
+    "speed_start": 172.3,
+    "speed_gain": 3.47,
+    "bomb_start": 0.079,
+    "bomb_max": 0.146,
+    "bomb_ramp": 0.0023,
+    "catch_half": 0.1246,
+    "gold_chance": 0.0,
+    "gold_value": 30,
+    "sway_chance": 0.0
+   },
+   "goal_score": 205,
+   "stars": {
+    "two_score": 205,
+    "three_score": 340
+   },
+   "rewards": {
+    "first_clear_coins": 23
+   },
+   "unlock": {
+    "requires_level": 3
+   }
+  },
+  {
+   "level": 5,
+   "tier": "Tutorial",
+   "objective": "Tutorial: score 215 points",
+   "params": {
+    "round_length": 32,
+    "spawn_start": 0.838,
+    "spawn_min": 0.636,
+    "spawn_decay": 0.0085,
+    "speed_start": 178.5,
+    "speed_gain": 3.59,
+    "bomb_start": 0.084,
+    "bomb_max": 0.153,
+    "bomb_ramp": 0.0024,
+    "catch_half": 0.1231,
+    "gold_chance": 0.0,
+    "gold_value": 30,
+    "sway_chance": 0.0
+   },
+   "goal_score": 215,
+   "stars": {
+    "two_score": 215,
+    "three_score": 355
+   },
+   "rewards": {
+    "first_clear_coins": 25
+   },
+   "unlock": {
+    "requires_level": 4
+   }
+  },
+  {
+   "level": 6,
+   "tier": "Easy",
+   "objective": "Easy: score 225 points (golden fruit)",
+   "params": {
+    "round_length": 32,
+    "spawn_start": 0.825,
+    "spawn_min": 0.622,
+    "spawn_decay": 0.0086,
+    "speed_start": 184.5,
+    "speed_gain": 3.72,
+    "bomb_start": 0.089,
+    "bomb_max": 0.16,
+    "bomb_ramp": 0.0024,
+    "catch_half": 0.1217,
+    "gold_chance": 0.04,
+    "gold_value": 30,
+    "sway_chance": 0.0
+   },
+   "goal_score": 225,
+   "stars": {
+    "two_score": 225,
+    "three_score": 370
+   },
+   "rewards": {
+    "first_clear_coins": 27
+   },
+   "unlock": {
+    "requires_level": 5
+   }
+  },
+  {
+   "level": 7,
+   "tier": "Easy",
+   "objective": "Easy: score 235 points (golden fruit)",
+   "params": {
+    "round_length": 32,
+    "spawn_start": 0.813,
+    "spawn_min": 0.609,
+    "spawn_decay": 0.0087,
+    "speed_start": 190.3,
+    "speed_gain": 3.84,
+    "bomb_start": 0.094,
+    "bomb_max": 0.167,
+    "bomb_ramp": 0.0025,
+    "catch_half": 0.1203,
+    "gold_chance": 0.043,
+    "gold_value": 30,
+    "sway_chance": 0.0
+   },
+   "goal_score": 235,
+   "stars": {
+    "two_score": 235,
+    "three_score": 385
+   },
+   "rewards": {
+    "first_clear_coins": 29
+   },
+   "unlock": {
+    "requires_level": 6
+   }
+  },
+  {
+   "level": 8,
+   "tier": "Easy",
+   "objective": "Easy: score 245 points (golden fruit)",
+   "params": {
+    "round_length": 33,
+    "spawn_start": 0.801,
+    "spawn_min": 0.597,
+    "spawn_decay": 0.0088,
+    "speed_start": 195.9,
+    "speed_gain": 3.96,
+    "bomb_start": 0.098,
+    "bomb_max": 0.174,
+    "bomb_ramp": 0.0026,
+    "catch_half": 0.1189,
+    "gold_chance": 0.045,
+    "gold_value": 30,
+    "sway_chance": 0.0
+   },
+   "goal_score": 245,
+   "stars": {
+    "two_score": 245,
+    "three_score": 405
+   },
+   "rewards": {
+    "first_clear_coins": 31
+   },
+   "unlock": {
+    "requires_level": 7
+   }
+  },
+  {
+   "level": 9,
+   "tier": "Easy",
+   "objective": "Easy: score 260 points (golden fruit)",
+   "params": {
+    "round_length": 33,
+    "spawn_start": 0.789,
+    "spawn_min": 0.584,
+    "spawn_decay": 0.0089,
+    "speed_start": 201.4,
+    "speed_gain": 4.07,
+    "bomb_start": 0.103,
+    "bomb_max": 0.18,
+    "bomb_ramp": 0.0026,
+    "catch_half": 0.1176,
+    "gold_chance": 0.048,
+    "gold_value": 30,
+    "sway_chance": 0.0
+   },
+   "goal_score": 260,
+   "stars": {
+    "two_score": 260,
+    "three_score": 415
+   },
+   "rewards": {
+    "first_clear_coins": 33
+   },
+   "unlock": {
+    "requires_level": 8
+   }
+  },
+  {
+   "level": 10,
+   "tier": "Easy",
+   "objective": "Easy: score 270 points (golden fruit)",
+   "params": {
+    "round_length": 34,
+    "spawn_start": 0.777,
+    "spawn_min": 0.572,
+    "spawn_decay": 0.0089,
+    "speed_start": 206.8,
+    "speed_gain": 4.18,
+    "bomb_start": 0.107,
+    "bomb_max": 0.186,
+    "bomb_ramp": 0.0027,
+    "catch_half": 0.1163,
+    "gold_chance": 0.05,
+    "gold_value": 30,
+    "sway_chance": 0.0
+   },
+   "goal_score": 270,
+   "stars": {
+    "two_score": 270,
+    "three_score": 430
+   },
+   "rewards": {
+    "first_clear_coins": 85
+   },
+   "unlock": {
+    "requires_level": 9
+   }
+  },
+  {
+   "level": 11,
+   "tier": "Normal",
+   "objective": "Normal: score 280 points (golden fruit)",
+   "params": {
+    "round_length": 34,
+    "spawn_start": 0.765,
+    "spawn_min": 0.56,
+    "spawn_decay": 0.009,
+    "speed_start": 212.2,
+    "speed_gain": 4.3,
+    "bomb_start": 0.112,
+    "bomb_max": 0.193,
+    "bomb_ramp": 0.0028,
+    "catch_half": 0.115,
+    "gold_chance": 0.052,
+    "gold_value": 30,
+    "sway_chance": 0.0
+   },
+   "goal_score": 280,
+   "stars": {
+    "two_score": 280,
+    "three_score": 445
+   },
+   "rewards": {
+    "first_clear_coins": 37
+   },
+   "unlock": {
+    "requires_level": 10
+   }
+  },
+  {
+   "level": 12,
+   "tier": "Normal",
+   "objective": "Normal: score 295 points (golden fruit)",
+   "params": {
+    "round_length": 34,
+    "spawn_start": 0.754,
+    "spawn_min": 0.548,
+    "spawn_decay": 0.0091,
+    "speed_start": 217.4,
+    "speed_gain": 4.4,
+    "bomb_start": 0.116,
+    "bomb_max": 0.199,
+    "bomb_ramp": 0.0028,
+    "catch_half": 0.1137,
+    "gold_chance": 0.055,
+    "gold_value": 30,
+    "sway_chance": 0.0
+   },
+   "goal_score": 295,
+   "stars": {
+    "two_score": 295,
+    "three_score": 460
+   },
+   "rewards": {
+    "first_clear_coins": 39
+   },
+   "unlock": {
+    "requires_level": 11
+   }
+  },
+  {
+   "level": 13,
+   "tier": "Normal",
+   "objective": "Normal: score 305 points (golden fruit)",
+   "params": {
+    "round_length": 35,
+    "spawn_start": 0.743,
+    "spawn_min": 0.537,
+    "spawn_decay": 0.0092,
+    "speed_start": 222.6,
+    "speed_gain": 4.51,
+    "bomb_start": 0.12,
+    "bomb_max": 0.205,
+    "bomb_ramp": 0.0029,
+    "catch_half": 0.1125,
+    "gold_chance": 0.057,
+    "gold_value": 30,
+    "sway_chance": 0.0
+   },
+   "goal_score": 305,
+   "stars": {
+    "two_score": 305,
+    "three_score": 475
+   },
+   "rewards": {
+    "first_clear_coins": 41
+   },
+   "unlock": {
+    "requires_level": 12
+   }
+  },
+  {
+   "level": 14,
+   "tier": "Normal",
+   "objective": "Normal: score 320 points (golden fruit)",
+   "params": {
+    "round_length": 35,
+    "spawn_start": 0.732,
+    "spawn_min": 0.525,
+    "spawn_decay": 0.0093,
+    "speed_start": 227.7,
+    "speed_gain": 4.62,
+    "bomb_start": 0.125,
+    "bomb_max": 0.211,
+    "bomb_ramp": 0.003,
+    "catch_half": 0.1112,
+    "gold_chance": 0.06,
+    "gold_value": 30,
+    "sway_chance": 0.0
+   },
+   "goal_score": 320,
+   "stars": {
+    "two_score": 320,
+    "three_score": 490
+   },
+   "rewards": {
+    "first_clear_coins": 43
+   },
+   "unlock": {
+    "requires_level": 13
+   }
+  },
+  {
+   "level": 15,
+   "tier": "Normal",
+   "objective": "Normal: score 335 points (golden fruit)",
+   "params": {
+    "round_length": 36,
+    "spawn_start": 0.721,
+    "spawn_min": 0.514,
+    "spawn_decay": 0.0094,
+    "speed_start": 232.7,
+    "speed_gain": 4.72,
+    "bomb_start": 0.129,
+    "bomb_max": 0.217,
+    "bomb_ramp": 0.003,
+    "catch_half": 0.11,
+    "gold_chance": 0.062,
+    "gold_value": 30,
+    "sway_chance": 0.0
+   },
+   "goal_score": 335,
+   "stars": {
+    "two_score": 335,
+    "three_score": 510
+   },
+   "rewards": {
+    "first_clear_coins": 45
+   },
+   "unlock": {
+    "requires_level": 14
+   }
+  },
+  {
+   "level": 16,
+   "tier": "Normal",
+   "objective": "Normal: score 350 points (golden fruit, swaying fruit)",
+   "params": {
+    "round_length": 36,
+    "spawn_start": 0.71,
+    "spawn_min": 0.503,
+    "spawn_decay": 0.0095,
+    "speed_start": 237.7,
+    "speed_gain": 4.83,
+    "bomb_start": 0.133,
+    "bomb_max": 0.222,
+    "bomb_ramp": 0.0031,
+    "catch_half": 0.1088,
+    "gold_chance": 0.065,
+    "gold_value": 30,
+    "sway_chance": 0.1
+   },
+   "goal_score": 350,
+   "stars": {
+    "two_score": 350,
+    "three_score": 525
+   },
+   "rewards": {
+    "first_clear_coins": 47
+   },
+   "unlock": {
+    "requires_level": 15
+   }
+  },
+  {
+   "level": 17,
+   "tier": "Normal",
+   "objective": "Normal: score 360 points (golden fruit, swaying fruit)",
+   "params": {
+    "round_length": 37,
+    "spawn_start": 0.699,
+    "spawn_min": 0.491,
+    "spawn_decay": 0.0095,
+    "speed_start": 242.7,
+    "speed_gain": 4.93,
+    "bomb_start": 0.137,
+    "bomb_max": 0.228,
+    "bomb_ramp": 0.0032,
+    "catch_half": 0.1076,
+    "gold_chance": 0.068,
+    "gold_value": 30,
+    "sway_chance": 0.118
+   },
+   "goal_score": 360,
+   "stars": {
+    "two_score": 360,
+    "three_score": 540
+   },
+   "rewards": {
+    "first_clear_coins": 49
+   },
+   "unlock": {
+    "requires_level": 16
+   }
+  },
+  {
+   "level": 18,
+   "tier": "Normal",
+   "objective": "Normal: score 380 points (golden fruit, swaying fruit)",
+   "params": {
+    "round_length": 37,
+    "spawn_start": 0.689,
+    "spawn_min": 0.48,
+    "spawn_decay": 0.0096,
+    "speed_start": 247.6,
+    "speed_gain": 5.03,
+    "bomb_start": 0.141,
+    "bomb_max": 0.234,
+    "bomb_ramp": 0.0032,
+    "catch_half": 0.1064,
+    "gold_chance": 0.07,
+    "gold_value": 30,
+    "sway_chance": 0.135
+   },
+   "goal_score": 380,
+   "stars": {
+    "two_score": 380,
+    "three_score": 560
+   },
+   "rewards": {
+    "first_clear_coins": 51
+   },
+   "unlock": {
+    "requires_level": 17
+   }
+  },
+  {
+   "level": 19,
+   "tier": "Normal",
+   "objective": "Normal: score 395 points (golden fruit, swaying fruit)",
+   "params": {
+    "round_length": 37,
+    "spawn_start": 0.678,
+    "spawn_min": 0.469,
+    "spawn_decay": 0.0097,
+    "speed_start": 252.5,
+    "speed_gain": 5.13,
+    "bomb_start": 0.145,
+    "bomb_max": 0.24,
+    "bomb_ramp": 0.0033,
+    "catch_half": 0.1052,
+    "gold_chance": 0.073,
+    "gold_value": 30,
+    "sway_chance": 0.153
+   },
+   "goal_score": 395,
+   "stars": {
+    "two_score": 395,
+    "three_score": 575
+   },
+   "rewards": {
+    "first_clear_coins": 53
+   },
+   "unlock": {
+    "requires_level": 18
+   }
+  },
+  {
+   "level": 20,
+   "tier": "Normal",
+   "objective": "Normal: score 410 points (golden fruit, swaying fruit)",
+   "params": {
+    "round_length": 38,
+    "spawn_start": 0.668,
+    "spawn_min": 0.459,
+    "spawn_decay": 0.0098,
+    "speed_start": 257.3,
+    "speed_gain": 5.23,
+    "bomb_start": 0.149,
+    "bomb_max": 0.245,
+    "bomb_ramp": 0.0033,
+    "catch_half": 0.1041,
+    "gold_chance": 0.075,
+    "gold_value": 30,
+    "sway_chance": 0.171
+   },
+   "goal_score": 410,
+   "stars": {
+    "two_score": 410,
+    "three_score": 590
+   },
+   "rewards": {
+    "first_clear_coins": 105
+   },
+   "unlock": {
+    "requires_level": 19
+   }
+  },
+  {
+   "level": 21,
+   "tier": "Challenging",
+   "objective": "Challenging: score 425 points (golden fruit, swaying fruit)",
+   "params": {
+    "round_length": 38,
+    "spawn_start": 0.657,
+    "spawn_min": 0.448,
+    "spawn_decay": 0.0099,
+    "speed_start": 262.1,
+    "speed_gain": 5.33,
+    "bomb_start": 0.153,
+    "bomb_max": 0.251,
+    "bomb_ramp": 0.0034,
+    "catch_half": 0.1029,
+    "gold_chance": 0.077,
+    "gold_value": 30,
+    "sway_chance": 0.188
+   },
+   "goal_score": 425,
+   "stars": {
+    "two_score": 425,
+    "three_score": 610
+   },
+   "rewards": {
+    "first_clear_coins": 57
+   },
+   "unlock": {
+    "requires_level": 20
+   }
+  },
+  {
+   "level": 22,
+   "tier": "Challenging",
+   "objective": "Challenging: score 450 points (golden fruit, swaying fruit)",
+   "params": {
+    "round_length": 39,
+    "spawn_start": 0.647,
+    "spawn_min": 0.437,
+    "spawn_decay": 0.0099,
+    "speed_start": 266.8,
+    "speed_gain": 5.43,
+    "bomb_start": 0.157,
+    "bomb_max": 0.256,
+    "bomb_ramp": 0.0035,
+    "catch_half": 0.1018,
+    "gold_chance": 0.08,
+    "gold_value": 30,
+    "sway_chance": 0.206
+   },
+   "goal_score": 450,
+   "stars": {
+    "two_score": 450,
+    "three_score": 635
+   },
+   "rewards": {
+    "first_clear_coins": 59
+   },
+   "unlock": {
+    "requires_level": 21
+   }
+  },
+  {
+   "level": 23,
+   "tier": "Challenging",
+   "objective": "Challenging: score 465 points (golden fruit, swaying fruit)",
+   "params": {
+    "round_length": 39,
+    "spawn_start": 0.637,
+    "spawn_min": 0.427,
+    "spawn_decay": 0.01,
+    "speed_start": 271.5,
+    "speed_gain": 5.53,
+    "bomb_start": 0.161,
+    "bomb_max": 0.262,
+    "bomb_ramp": 0.0035,
+    "catch_half": 0.1006,
+    "gold_chance": 0.082,
+    "gold_value": 30,
+    "sway_chance": 0.224
+   },
+   "goal_score": 465,
+   "stars": {
+    "two_score": 465,
+    "three_score": 650
+   },
+   "rewards": {
+    "first_clear_coins": 61
+   },
+   "unlock": {
+    "requires_level": 22
+   }
+  },
+  {
+   "level": 24,
+   "tier": "Challenging",
+   "objective": "Challenging: score 490 points (golden fruit, swaying fruit)",
+   "params": {
+    "round_length": 39,
+    "spawn_start": 0.627,
+    "spawn_min": 0.416,
+    "spawn_decay": 0.0101,
+    "speed_start": 276.2,
+    "speed_gain": 5.63,
+    "bomb_start": 0.165,
+    "bomb_max": 0.267,
+    "bomb_ramp": 0.0036,
+    "catch_half": 0.0995,
+    "gold_chance": 0.085,
+    "gold_value": 30,
+    "sway_chance": 0.241
+   },
+   "goal_score": 490,
+   "stars": {
+    "two_score": 490,
+    "three_score": 675
+   },
+   "rewards": {
+    "first_clear_coins": 63
+   },
+   "unlock": {
+    "requires_level": 23
+   }
+  },
+  {
+   "level": 25,
+   "tier": "Challenging",
+   "objective": "Challenging: score 510 points (golden fruit, swaying fruit)",
+   "params": {
+    "round_length": 40,
+    "spawn_start": 0.617,
+    "spawn_min": 0.406,
+    "spawn_decay": 0.0102,
+    "speed_start": 280.8,
+    "speed_gain": 5.73,
+    "bomb_start": 0.169,
+    "bomb_max": 0.273,
+    "bomb_ramp": 0.0036,
+    "catch_half": 0.0984,
+    "gold_chance": 0.087,
+    "gold_value": 30,
+    "sway_chance": 0.259
+   },
+   "goal_score": 510,
+   "stars": {
+    "two_score": 510,
+    "three_score": 700
+   },
+   "rewards": {
+    "first_clear_coins": 65
+   },
+   "unlock": {
+    "requires_level": 24
+   }
+  },
+  {
+   "level": 26,
+   "tier": "Challenging",
+   "objective": "Challenging: score 530 points (golden fruit, swaying fruit)",
+   "params": {
+    "round_length": 40,
+    "spawn_start": 0.607,
+    "spawn_min": 0.395,
+    "spawn_decay": 0.0103,
+    "speed_start": 285.5,
+    "speed_gain": 5.82,
+    "bomb_start": 0.173,
+    "bomb_max": 0.278,
+    "bomb_ramp": 0.0037,
+    "catch_half": 0.0973,
+    "gold_chance": 0.09,
+    "gold_value": 30,
+    "sway_chance": 0.276
+   },
+   "goal_score": 530,
+   "stars": {
+    "two_score": 530,
+    "three_score": 720
+   },
+   "rewards": {
+    "first_clear_coins": 67
+   },
+   "unlock": {
+    "requires_level": 25
+   }
+  },
+  {
+   "level": 27,
+   "tier": "Challenging",
+   "objective": "Challenging: score 555 points (golden fruit, swaying fruit)",
+   "params": {
+    "round_length": 41,
+    "spawn_start": 0.597,
+    "spawn_min": 0.385,
+    "spawn_decay": 0.0103,
+    "speed_start": 290.0,
+    "speed_gain": 5.92,
+    "bomb_start": 0.177,
+    "bomb_max": 0.283,
+    "bomb_ramp": 0.0038,
+    "catch_half": 0.0962,
+    "gold_chance": 0.092,
+    "gold_value": 30,
+    "sway_chance": 0.294
+   },
+   "goal_score": 555,
+   "stars": {
+    "two_score": 555,
+    "three_score": 745
+   },
+   "rewards": {
+    "first_clear_coins": 69
+   },
+   "unlock": {
+    "requires_level": 26
+   }
+  },
+  {
+   "level": 28,
+   "tier": "Challenging",
+   "objective": "Challenging: score 580 points (golden fruit, swaying fruit)",
+   "params": {
+    "round_length": 41,
+    "spawn_start": 0.587,
+    "spawn_min": 0.375,
+    "spawn_decay": 0.0104,
+    "speed_start": 294.6,
+    "speed_gain": 6.01,
+    "bomb_start": 0.181,
+    "bomb_max": 0.289,
+    "bomb_ramp": 0.0038,
+    "catch_half": 0.0951,
+    "gold_chance": 0.095,
+    "gold_value": 30,
+    "sway_chance": 0.312
+   },
+   "goal_score": 580,
+   "stars": {
+    "two_score": 580,
+    "three_score": 765
+   },
+   "rewards": {
+    "first_clear_coins": 71
+   },
+   "unlock": {
+    "requires_level": 27
+   }
+  },
+  {
+   "level": 29,
+   "tier": "Challenging",
+   "objective": "Challenging: score 600 points (golden fruit, swaying fruit)",
+   "params": {
+    "round_length": 41,
+    "spawn_start": 0.577,
+    "spawn_min": 0.364,
+    "spawn_decay": 0.0105,
+    "speed_start": 299.2,
+    "speed_gain": 6.11,
+    "bomb_start": 0.184,
+    "bomb_max": 0.294,
+    "bomb_ramp": 0.0039,
+    "catch_half": 0.094,
+    "gold_chance": 0.097,
+    "gold_value": 30,
+    "sway_chance": 0.329
+   },
+   "goal_score": 600,
+   "stars": {
+    "two_score": 600,
+    "three_score": 785
+   },
+   "rewards": {
+    "first_clear_coins": 73
+   },
+   "unlock": {
+    "requires_level": 28
+   }
+  },
+  {
+   "level": 30,
+   "tier": "Challenging",
+   "objective": "Challenging: score 620 points (golden fruit, swaying fruit)",
+   "params": {
+    "round_length": 42,
+    "spawn_start": 0.567,
+    "spawn_min": 0.354,
+    "spawn_decay": 0.0106,
+    "speed_start": 303.7,
+    "speed_gain": 6.2,
+    "bomb_start": 0.188,
+    "bomb_max": 0.299,
+    "bomb_ramp": 0.0039,
+    "catch_half": 0.0929,
+    "gold_chance": 0.1,
+    "gold_value": 30,
+    "sway_chance": 0.347
+   },
+   "goal_score": 620,
+   "stars": {
+    "two_score": 620,
+    "three_score": 805
+   },
+   "rewards": {
+    "first_clear_coins": 125
+   },
+   "unlock": {
+    "requires_level": 29
+   }
+  },
+  {
+   "level": 31,
+   "tier": "Hard",
+   "objective": "Hard: score 655 points (golden fruit, swaying fruit)",
+   "params": {
+    "round_length": 42,
+    "spawn_start": 0.557,
+    "spawn_min": 0.344,
+    "spawn_decay": 0.0106,
+    "speed_start": 308.2,
+    "speed_gain": 6.3,
+    "bomb_start": 0.192,
+    "bomb_max": 0.305,
+    "bomb_ramp": 0.004,
+    "catch_half": 0.0918,
+    "gold_chance": 0.103,
+    "gold_value": 30,
+    "sway_chance": 0.365
+   },
+   "goal_score": 655,
+   "stars": {
+    "two_score": 655,
+    "three_score": 840
+   },
+   "rewards": {
+    "first_clear_coins": 77
+   },
+   "unlock": {
+    "requires_level": 30
+   }
+  },
+  {
+   "level": 32,
+   "tier": "Hard",
+   "objective": "Hard: score 675 points (golden fruit, swaying fruit)",
+   "params": {
+    "round_length": 43,
+    "spawn_start": 0.548,
+    "spawn_min": 0.334,
+    "spawn_decay": 0.0107,
+    "speed_start": 312.6,
+    "speed_gain": 6.39,
+    "bomb_start": 0.196,
+    "bomb_max": 0.31,
+    "bomb_ramp": 0.004,
+    "catch_half": 0.0907,
+    "gold_chance": 0.105,
+    "gold_value": 30,
+    "sway_chance": 0.382
+   },
+   "goal_score": 675,
+   "stars": {
+    "two_score": 675,
+    "three_score": 860
+   },
+   "rewards": {
+    "first_clear_coins": 79
+   },
+   "unlock": {
+    "requires_level": 31
+   }
+  },
+  {
+   "level": 33,
+   "tier": "Hard",
+   "objective": "Hard: score 705 points (golden fruit, swaying fruit)",
+   "params": {
+    "round_length": 43,
+    "spawn_start": 0.538,
+    "spawn_min": 0.324,
+    "spawn_decay": 0.0108,
+    "speed_start": 317.1,
+    "speed_gain": 6.48,
+    "bomb_start": 0.199,
+    "bomb_max": 0.315,
+    "bomb_ramp": 0.0041,
+    "catch_half": 0.0896,
+    "gold_chance": 0.107,
+    "gold_value": 30,
+    "sway_chance": 0.4
+   },
+   "goal_score": 705,
+   "stars": {
+    "two_score": 705,
+    "three_score": 890
+   },
+   "rewards": {
+    "first_clear_coins": 81
+   },
+   "unlock": {
+    "requires_level": 32
+   }
+  },
+  {
+   "level": 34,
+   "tier": "Hard",
+   "objective": "Hard: score 740 points (golden fruit, swaying fruit)",
+   "params": {
+    "round_length": 43,
+    "spawn_start": 0.528,
+    "spawn_min": 0.314,
+    "spawn_decay": 0.0109,
+    "speed_start": 321.5,
+    "speed_gain": 6.57,
+    "bomb_start": 0.203,
+    "bomb_max": 0.32,
+    "bomb_ramp": 0.0041,
+    "catch_half": 0.0886,
+    "gold_chance": 0.11,
+    "gold_value": 30,
+    "sway_chance": 0.418
+   },
+   "goal_score": 740,
+   "stars": {
+    "two_score": 740,
+    "three_score": 930
+   },
+   "rewards": {
+    "first_clear_coins": 83
+   },
+   "unlock": {
+    "requires_level": 33
+   }
+  },
+  {
+   "level": 35,
+   "tier": "Hard",
+   "objective": "Hard: score 780 points (golden fruit, swaying fruit)",
+   "params": {
+    "round_length": 44,
+    "spawn_start": 0.519,
+    "spawn_min": 0.304,
+    "spawn_decay": 0.0109,
+    "speed_start": 325.9,
+    "speed_gain": 6.66,
+    "bomb_start": 0.207,
+    "bomb_max": 0.325,
+    "bomb_ramp": 0.0042,
+    "catch_half": 0.0875,
+    "gold_chance": 0.112,
+    "gold_value": 30,
+    "sway_chance": 0.435
+   },
+   "goal_score": 780,
+   "stars": {
+    "two_score": 780,
+    "three_score": 970
+   },
+   "rewards": {
+    "first_clear_coins": 85
+   },
+   "unlock": {
+    "requires_level": 34
+   }
+  },
+  {
+   "level": 36,
+   "tier": "Hard",
+   "objective": "Hard: score 805 points (golden fruit, swaying fruit)",
+   "params": {
+    "round_length": 44,
+    "spawn_start": 0.509,
+    "spawn_min": 0.294,
+    "spawn_decay": 0.011,
+    "speed_start": 330.3,
+    "speed_gain": 6.76,
+    "bomb_start": 0.21,
+    "bomb_max": 0.33,
+    "bomb_ramp": 0.0043,
+    "catch_half": 0.0864,
+    "gold_chance": 0.115,
+    "gold_value": 30,
+    "sway_chance": 0.453
+   },
+   "goal_score": 805,
+   "stars": {
+    "two_score": 805,
+    "three_score": 1000
+   },
+   "rewards": {
+    "first_clear_coins": 87
+   },
+   "unlock": {
+    "requires_level": 35
+   }
+  },
+  {
+   "level": 37,
+   "tier": "Hard",
+   "objective": "Hard: score 820 points (golden fruit, swaying fruit)",
+   "params": {
+    "round_length": 45,
+    "spawn_start": 0.5,
+    "spawn_min": 0.284,
+    "spawn_decay": 0.0111,
+    "speed_start": 334.7,
+    "speed_gain": 6.85,
+    "bomb_start": 0.214,
+    "bomb_max": 0.335,
+    "bomb_ramp": 0.0043,
+    "catch_half": 0.0854,
+    "gold_chance": 0.117,
+    "gold_value": 30,
+    "sway_chance": 0.471
+   },
+   "goal_score": 820,
+   "stars": {
+    "two_score": 820,
+    "three_score": 1050
+   },
+   "rewards": {
+    "first_clear_coins": 89
+   },
+   "unlock": {
+    "requires_level": 36
+   }
+  },
+  {
+   "level": 38,
+   "tier": "Hard",
+   "objective": "Hard: score 840 points (golden fruit, swaying fruit)",
+   "params": {
+    "round_length": 45,
+    "spawn_start": 0.49,
+    "spawn_min": 0.275,
+    "spawn_decay": 0.0112,
+    "speed_start": 339.0,
+    "speed_gain": 6.94,
+    "bomb_start": 0.218,
+    "bomb_max": 0.341,
+    "bomb_ramp": 0.0044,
+    "catch_half": 0.0843,
+    "gold_chance": 0.12,
+    "gold_value": 30,
+    "sway_chance": 0.488
+   },
+   "goal_score": 840,
+   "stars": {
+    "two_score": 840,
+    "three_score": 1095
+   },
+   "rewards": {
+    "first_clear_coins": 91
+   },
+   "unlock": {
+    "requires_level": 37
+   }
+  },
+  {
+   "level": 39,
+   "tier": "Hard",
+   "objective": "Hard: score 850 points (golden fruit, swaying fruit)",
+   "params": {
+    "round_length": 46,
+    "spawn_start": 0.481,
+    "spawn_min": 0.265,
+    "spawn_decay": 0.0112,
+    "speed_start": 343.4,
+    "speed_gain": 7.03,
+    "bomb_start": 0.221,
+    "bomb_max": 0.346,
+    "bomb_ramp": 0.0044,
+    "catch_half": 0.0833,
+    "gold_chance": 0.122,
+    "gold_value": 30,
+    "sway_chance": 0.506
+   },
+   "goal_score": 850,
+   "stars": {
+    "two_score": 850,
+    "three_score": 1130
+   },
+   "rewards": {
+    "first_clear_coins": 93
+   },
+   "unlock": {
+    "requires_level": 38
+   }
+  },
+  {
+   "level": 40,
+   "tier": "Hard",
+   "objective": "Hard: score 860 points (golden fruit, swaying fruit)",
+   "params": {
+    "round_length": 46,
+    "spawn_start": 0.472,
+    "spawn_min": 0.255,
+    "spawn_decay": 0.0113,
+    "speed_start": 347.7,
+    "speed_gain": 7.12,
+    "bomb_start": 0.225,
+    "bomb_max": 0.351,
+    "bomb_ramp": 0.0045,
+    "catch_half": 0.0822,
+    "gold_chance": 0.125,
+    "gold_value": 30,
+    "sway_chance": 0.524
+   },
+   "goal_score": 860,
+   "stars": {
+    "two_score": 860,
+    "three_score": 1170
+   },
+   "rewards": {
+    "first_clear_coins": 145
+   },
+   "unlock": {
+    "requires_level": 39
+   }
+  },
+  {
+   "level": 41,
+   "tier": "Expert",
+   "objective": "Expert: score 870 points (golden fruit, swaying fruit)",
+   "params": {
+    "round_length": 46,
+    "spawn_start": 0.462,
+    "spawn_min": 0.246,
+    "spawn_decay": 0.0114,
+    "speed_start": 352.0,
+    "speed_gain": 7.21,
+    "bomb_start": 0.228,
+    "bomb_max": 0.356,
+    "bomb_ramp": 0.0045,
+    "catch_half": 0.0812,
+    "gold_chance": 0.127,
+    "gold_value": 30,
+    "sway_chance": 0.541
+   },
+   "goal_score": 870,
+   "stars": {
+    "two_score": 870,
+    "three_score": 1225
+   },
+   "rewards": {
+    "first_clear_coins": 97
+   },
+   "unlock": {
+    "requires_level": 40
+   }
+  },
+  {
+   "level": 42,
+   "tier": "Expert",
+   "objective": "Expert: score 880 points (golden fruit, swaying fruit)",
+   "params": {
+    "round_length": 47,
+    "spawn_start": 0.453,
+    "spawn_min": 0.236,
+    "spawn_decay": 0.0114,
+    "speed_start": 356.3,
+    "speed_gain": 7.3,
+    "bomb_start": 0.232,
+    "bomb_max": 0.361,
+    "bomb_ramp": 0.0046,
+    "catch_half": 0.0802,
+    "gold_chance": 0.13,
+    "gold_value": 30,
+    "sway_chance": 0.559
+   },
+   "goal_score": 880,
+   "stars": {
+    "two_score": 880,
+    "three_score": 1265
+   },
+   "rewards": {
+    "first_clear_coins": 99
+   },
+   "unlock": {
+    "requires_level": 41
+   }
+  },
+  {
+   "level": 43,
+   "tier": "Expert",
+   "objective": "Expert: score 890 points (golden fruit, swaying fruit)",
+   "params": {
+    "round_length": 47,
+    "spawn_start": 0.444,
+    "spawn_min": 0.226,
+    "spawn_decay": 0.0115,
+    "speed_start": 360.5,
+    "speed_gain": 7.39,
+    "bomb_start": 0.235,
+    "bomb_max": 0.366,
+    "bomb_ramp": 0.0046,
+    "catch_half": 0.0791,
+    "gold_chance": 0.133,
+    "gold_value": 30,
+    "sway_chance": 0.576
+   },
+   "goal_score": 890,
+   "stars": {
+    "two_score": 890,
+    "three_score": 1310
+   },
+   "rewards": {
+    "first_clear_coins": 101
+   },
+   "unlock": {
+    "requires_level": 42
+   }
+  },
+  {
+   "level": 44,
+   "tier": "Expert",
+   "objective": "Expert: score 900 points (golden fruit, swaying fruit)",
+   "params": {
+    "round_length": 48,
+    "spawn_start": 0.435,
+    "spawn_min": 0.217,
+    "spawn_decay": 0.0116,
+    "speed_start": 364.8,
+    "speed_gain": 7.47,
+    "bomb_start": 0.239,
+    "bomb_max": 0.371,
+    "bomb_ramp": 0.0047,
+    "catch_half": 0.0781,
+    "gold_chance": 0.135,
+    "gold_value": 30,
+    "sway_chance": 0.594
+   },
+   "goal_score": 900,
+   "stars": {
+    "two_score": 900,
+    "three_score": 1310
+   },
+   "rewards": {
+    "first_clear_coins": 103
+   },
+   "unlock": {
+    "requires_level": 43
+   }
+  },
+  {
+   "level": 45,
+   "tier": "Expert",
+   "objective": "Expert: score 910 points (golden fruit, swaying fruit)",
+   "params": {
+    "round_length": 48,
+    "spawn_start": 0.425,
+    "spawn_min": 0.207,
+    "spawn_decay": 0.0117,
+    "speed_start": 369.0,
+    "speed_gain": 7.56,
+    "bomb_start": 0.243,
+    "bomb_max": 0.376,
+    "bomb_ramp": 0.0047,
+    "catch_half": 0.0771,
+    "gold_chance": 0.137,
+    "gold_value": 30,
+    "sway_chance": 0.612
+   },
+   "goal_score": 910,
+   "stars": {
+    "two_score": 910,
+    "three_score": 1310
+   },
+   "rewards": {
+    "first_clear_coins": 105
+   },
+   "unlock": {
+    "requires_level": 44
+   }
+  },
+  {
+   "level": 46,
+   "tier": "Expert",
+   "objective": "Expert: score 920 points (golden fruit, swaying fruit)",
+   "params": {
+    "round_length": 48,
+    "spawn_start": 0.416,
+    "spawn_min": 0.198,
+    "spawn_decay": 0.0117,
+    "speed_start": 373.2,
+    "speed_gain": 7.65,
+    "bomb_start": 0.246,
+    "bomb_max": 0.38,
+    "bomb_ramp": 0.0048,
+    "catch_half": 0.076,
+    "gold_chance": 0.14,
+    "gold_value": 30,
+    "sway_chance": 0.629
+   },
+   "goal_score": 920,
+   "stars": {
+    "two_score": 920,
+    "three_score": 1310
+   },
+   "rewards": {
+    "first_clear_coins": 107
+   },
+   "unlock": {
+    "requires_level": 45
+   }
+  },
+  {
+   "level": 47,
+   "tier": "Expert",
+   "objective": "Expert: score 930 points (golden fruit, swaying fruit)",
+   "params": {
+    "round_length": 49,
+    "spawn_start": 0.407,
+    "spawn_min": 0.188,
+    "spawn_decay": 0.0118,
+    "speed_start": 377.5,
+    "speed_gain": 7.74,
+    "bomb_start": 0.25,
+    "bomb_max": 0.385,
+    "bomb_ramp": 0.0048,
+    "catch_half": 0.075,
+    "gold_chance": 0.142,
+    "gold_value": 30,
+    "sway_chance": 0.647
+   },
+   "goal_score": 930,
+   "stars": {
+    "two_score": 930,
+    "three_score": 1310
+   },
+   "rewards": {
+    "first_clear_coins": 109
+   },
+   "unlock": {
+    "requires_level": 46
+   }
+  },
+  {
+   "level": 48,
+   "tier": "Expert",
+   "objective": "Expert: score 940 points (golden fruit, swaying fruit)",
+   "params": {
+    "round_length": 49,
+    "spawn_start": 0.398,
+    "spawn_min": 0.179,
+    "spawn_decay": 0.0119,
+    "speed_start": 381.6,
+    "speed_gain": 7.83,
+    "bomb_start": 0.253,
+    "bomb_max": 0.39,
+    "bomb_ramp": 0.0049,
+    "catch_half": 0.074,
+    "gold_chance": 0.145,
+    "gold_value": 30,
+    "sway_chance": 0.665
+   },
+   "goal_score": 940,
+   "stars": {
+    "two_score": 940,
+    "three_score": 1310
+   },
+   "rewards": {
+    "first_clear_coins": 111
+   },
+   "unlock": {
+    "requires_level": 47
+   }
+  },
+  {
+   "level": 49,
+   "tier": "Expert",
+   "objective": "Expert: score 950 points (golden fruit, swaying fruit)",
+   "params": {
+    "round_length": 50,
+    "spawn_start": 0.389,
+    "spawn_min": 0.169,
+    "spawn_decay": 0.0119,
+    "speed_start": 385.8,
+    "speed_gain": 7.91,
+    "bomb_start": 0.257,
+    "bomb_max": 0.395,
+    "bomb_ramp": 0.0049,
+    "catch_half": 0.073,
+    "gold_chance": 0.147,
+    "gold_value": 30,
+    "sway_chance": 0.682
+   },
+   "goal_score": 950,
+   "stars": {
+    "two_score": 950,
+    "three_score": 1310
+   },
+   "rewards": {
+    "first_clear_coins": 113
+   },
+   "unlock": {
+    "requires_level": 48
+   }
+  },
+  {
+   "level": 50,
+   "tier": "Master",
+   "objective": "Master: score 960 points (golden fruit, swaying fruit)",
+   "params": {
+    "round_length": 50,
+    "spawn_start": 0.38,
+    "spawn_min": 0.16,
+    "spawn_decay": 0.012,
+    "speed_start": 390.0,
+    "speed_gain": 8.0,
+    "bomb_start": 0.26,
+    "bomb_max": 0.4,
+    "bomb_ramp": 0.005,
+    "catch_half": 0.072,
+    "gold_chance": 0.15,
+    "gold_value": 30,
+    "sway_chance": 0.7
+   },
+   "goal_score": 960,
+   "stars": {
+    "two_score": 960,
+    "three_score": 1310
+   },
+   "rewards": {
+    "first_clear_coins": 315
+   },
+   "unlock": {
+    "requires_level": 49
+   }
+  }
+ ]
+}

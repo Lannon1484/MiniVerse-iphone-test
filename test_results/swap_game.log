@@ -1,0 +1,24 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+QA_PASS isolated user-data directory
+QA_PASS the game is in the registry
+QA_PASS swap level data passes validation (50 levels)
+QA_PASS the game allows 50 levels and is a converted game
+QA_PASS level 1 is Tutorial, level 50 is Master and pays more
+QA_PASS the game builds and follows the game contract
+QA_PASS the game starts level 1 and is running
+QA_PASS neighbours are side by side or above and below (no wrapping)
+QA_PASS a swap exchanges two neighbours
+QA_PASS swapping equal colours or non-neighbours is not a move
+QA_PASS solved means the colours never go down, row by row
+QA_PASS all 50 stored solutions sort their board
+QA_PASS level 1 starts unsorted with its par
+QA_PASS taps off the board and swaps of far cells are ignored
+QA_PASS tapping a selected crystal again deselects it
+QA_PASS tap a crystal, then its neighbour, to swap them
+QA_PASS RESET restores the board and the swap count
+QA_PASS playing the stored solution sorts the board at par for 500 points
+QA_PASS stars: par = 3, a few extra swaps = 2, many = 1
+QA_PASS level 50 is a 4x4 board with four colours
+QA_PASS the game starts on levels 1, 8, 16, 27, 38 and 50
+QA_ALL_PASS newgame_swap

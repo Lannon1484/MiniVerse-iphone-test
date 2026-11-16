@@ -1,0 +1,3782 @@
+{
+ "schema": 1,
+ "game": "golf",
+ "level_count": 50,
+ "levels": [
+  {
+   "level": 1,
+   "tier": "Tutorial",
+   "objective": "Tutorial: sink the ball in 1 stroke",
+   "params": {
+    "start": [
+     115.0,
+     452.0
+    ],
+    "hole": [
+     262.6,
+     206.3
+    ],
+    "walls": [],
+    "sand": [],
+    "par": 1,
+    "max_strokes": 7,
+    "solution": [
+     [
+      301.0,
+      70.0
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 1,
+    "two_moves": 3
+   },
+   "rewards": {
+    "first_clear_coins": 17
+   },
+   "unlock": {
+    "requires_level": 0
+   }
+  },
+  {
+   "level": 2,
+   "tier": "Tutorial",
+   "objective": "Tutorial: sink the ball in 1 stroke",
+   "params": {
+    "start": [
+     140.0,
+     449.0
+    ],
+    "hole": [
+     48.3,
+     98.2
+    ],
+    "walls": [],
+    "sand": [],
+    "par": 1,
+    "max_strokes": 7,
+    "solution": [
+     [
+      242.0,
+      83.0
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 1,
+    "two_moves": 3
+   },
+   "rewards": {
+    "first_clear_coins": 19
+   },
+   "unlock": {
+    "requires_level": 1
+   }
+  },
+  {
+   "level": 3,
+   "tier": "Tutorial",
+   "objective": "Tutorial: sink the ball in 1 stroke",
+   "params": {
+    "start": [
+     173.0,
+     459.0
+    ],
+    "hole": [
+     196.5,
+     235.6
+    ],
+    "walls": [],
+    "sand": [],
+    "par": 1,
+    "max_strokes": 7,
+    "solution": [
+     [
+      276.0,
+      62.0
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 1,
+    "two_moves": 3
+   },
+   "rewards": {
+    "first_clear_coins": 21
+   },
+   "unlock": {
+    "requires_level": 2
+   }
+  },
+  {
+   "level": 4,
+   "tier": "Tutorial",
+   "objective": "Tutorial: sink the ball in 1 stroke",
+   "params": {
+    "start": [
+     121.0,
+     459.0
+    ],
+    "hole": [
+     173.2,
+     177.2
+    ],
+    "walls": [
+     [
+      248.0,
+      179.0,
+      19.0,
+      84.0
+     ]
+    ],
+    "sand": [],
+    "par": 1,
+    "max_strokes": 7,
+    "solution": [
+     [
+      280.5,
+      70.0
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 1,
+    "two_moves": 3
+   },
+   "rewards": {
+    "first_clear_coins": 23
+   },
+   "unlock": {
+    "requires_level": 3
+   }
+  },
+  {
+   "level": 5,
+   "tier": "Tutorial",
+   "objective": "Tutorial: sink the ball in 1 stroke",
+   "params": {
+    "start": [
+     82.0,
+     460.0
+    ],
+    "hole": [
+     45.5,
+     200.1
+    ],
+    "walls": [
+     [
+      219.0,
+      143.0,
+      22.0,
+      127.0
+     ]
+    ],
+    "sand": [],
+    "par": 1,
+    "max_strokes": 7,
+    "solution": [
+     [
+      262.0,
+      67.0
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 1,
+    "two_moves": 3
+   },
+   "rewards": {
+    "first_clear_coins": 25
+   },
+   "unlock": {
+    "requires_level": 4
+   }
+  },
+  {
+   "level": 6,
+   "tier": "Easy",
+   "objective": "Easy: sink the ball in 1 stroke",
+   "params": {
+    "start": [
+     228.0,
+     449.0
+    ],
+    "hole": [
+     182.5,
+     285.0
+    ],
+    "walls": [
+     [
+      319.0,
+      197.0,
+      22.0,
+      118.0
+     ]
+    ],
+    "sand": [],
+    "par": 1,
+    "max_strokes": 7,
+    "solution": [
+     [
+      254.5,
+      54.0
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 1,
+    "two_moves": 3
+   },
+   "rewards": {
+    "first_clear_coins": 27
+   },
+   "unlock": {
+    "requires_level": 5
+   }
+  },
+  {
+   "level": 7,
+   "tier": "Easy",
+   "objective": "Easy: sink the ball in 2 strokes",
+   "params": {
+    "start": [
+     155.0,
+     451.0
+    ],
+    "hole": [
+     305.0,
+     70.1
+    ],
+    "walls": [
+     [
+      196.0,
+      292.0,
+      87.0,
+      16.0
+     ],
+     [
+      117.0,
+      174.0,
+      22.0,
+      129.0
+     ]
+    ],
+    "sand": [],
+    "par": 2,
+    "max_strokes": 8,
+    "solution": [
+     [
+      268.0,
+      66.0
+     ],
+     [
+      232.0,
+      83.0
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 2,
+    "two_moves": 4
+   },
+   "rewards": {
+    "first_clear_coins": 29
+   },
+   "unlock": {
+    "requires_level": 6
+   }
+  },
+  {
+   "level": 8,
+   "tier": "Easy",
+   "objective": "Easy: sink the ball in 2 strokes",
+   "params": {
+    "start": [
+     231.0,
+     443.0
+    ],
+    "hole": [
+     57.8,
+     132.1
+    ],
+    "walls": [
+     [
+      321.0,
+      238.0,
+      20.0,
+      80.0
+     ],
+     [
+      81.0,
+      292.0,
+      62.0,
+      20.0
+     ]
+    ],
+    "sand": [],
+    "par": 2,
+    "max_strokes": 8,
+    "solution": [
+     [
+      330.0,
+      87.0
+     ],
+     [
+      205.0,
+      71.0
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 2,
+    "two_moves": 4
+   },
+   "rewards": {
+    "first_clear_coins": 31
+   },
+   "unlock": {
+    "requires_level": 7
+   }
+  },
+  {
+   "level": 9,
+   "tier": "Easy",
+   "objective": "Easy: sink the ball in 2 strokes",
+   "params": {
+    "start": [
+     153.0,
+     445.0
+    ],
+    "hole": [
+     139.4,
+     88.1
+    ],
+    "walls": [
+     [
+      109.0,
+      144.0,
+      92.0,
+      21.0
+     ],
+     [
+      228.0,
+      250.0,
+      19.0,
+      118.0
+     ]
+    ],
+    "sand": [],
+    "par": 2,
+    "max_strokes": 8,
+    "solution": [
+     [
+      236.0,
+      81.0
+     ],
+     [
+      191.5,
+      70.0
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 2,
+    "two_moves": 4
+   },
+   "rewards": {
+    "first_clear_coins": 33
+   },
+   "unlock": {
+    "requires_level": 8
+   }
+  },
+  {
+   "level": 10,
+   "tier": "Easy",
+   "objective": "Easy: sink the ball in 2 strokes",
+   "params": {
+    "start": [
+     254.0,
+     480.0
+    ],
+    "hole": [
+     66.0,
+     167.1
+    ],
+    "walls": [
+     [
+      187.0,
+      170.0,
+      127.0,
+      17.0
+     ],
+     [
+      93.0,
+      320.0,
+      110.0,
+      18.0
+     ]
+    ],
+    "sand": [],
+    "par": 2,
+    "max_strokes": 8,
+    "solution": [
+     [
+      185.0,
+      43.0
+     ],
+     [
+      234.5,
+      81.0
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 2,
+    "two_moves": 4
+   },
+   "rewards": {
+    "first_clear_coins": 85
+   },
+   "unlock": {
+    "requires_level": 9
+   }
+  },
+  {
+   "level": 11,
+   "tier": "Normal",
+   "objective": "Normal: sink the ball in 2 strokes",
+   "params": {
+    "start": [
+     121.0,
+     479.0
+    ],
+    "hole": [
+     246.0,
+     118.4
+    ],
+    "walls": [
+     [
+      178.0,
+      346.0,
+      98.0,
+      20.0
+     ],
+     [
+      129.0,
+      267.0,
+      76.0,
+      17.0
+     ],
+     [
+      142.0,
+      186.0,
+      20.0,
+      106.0
+     ]
+    ],
+    "sand": [],
+    "par": 2,
+    "max_strokes": 8,
+    "solution": [
+     [
+      209.0,
+      97.0
+     ],
+     [
+      275.0,
+      59.0
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 2,
+    "two_moves": 4
+   },
+   "rewards": {
+    "first_clear_coins": 37
+   },
+   "unlock": {
+    "requires_level": 10
+   }
+  },
+  {
+   "level": 12,
+   "tier": "Normal",
+   "objective": "Normal: sink the ball in 2 strokes",
+   "params": {
+    "start": [
+     208.0,
+     453.0
+    ],
+    "hole": [
+     116.8,
+     107.6
+    ],
+    "walls": [
+     [
+      149.0,
+      305.0,
+      22.0,
+      92.0
+     ],
+     [
+      320.0,
+      131.0,
+      22.0,
+      78.0
+     ],
+     [
+      322.0,
+      170.0,
+      21.0,
+      103.0
+     ]
+    ],
+    "sand": [],
+    "par": 2,
+    "max_strokes": 8,
+    "solution": [
+     [
+      185.5,
+      40.0
+     ],
+     [
+      233.0,
+      87.0
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 2,
+    "two_moves": 4
+   },
+   "rewards": {
+    "first_clear_coins": 39
+   },
+   "unlock": {
+    "requires_level": 11
+   }
+  },
+  {
+   "level": 13,
+   "tier": "Normal",
+   "objective": "Normal: sink the ball in 2 strokes",
+   "params": {
+    "start": [
+     83.0,
+     479.0
+    ],
+    "hole": [
+     217.7,
+     166.8
+    ],
+    "walls": [
+     [
+      289.0,
+      126.0,
+      17.0,
+      119.0
+     ],
+     [
+      117.0,
+      222.0,
+      84.0,
+      22.0
+     ],
+     [
+      137.0,
+      305.0,
+      21.0,
+      84.0
+     ]
+    ],
+    "sand": [],
+    "par": 2,
+    "max_strokes": 8,
+    "solution": [
+     [
+      262.5,
+      76.0
+     ],
+     [
+      4.0,
+      78.0
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 2,
+    "two_moves": 4
+   },
+   "rewards": {
+    "first_clear_coins": 41
+   },
+   "unlock": {
+    "requires_level": 12
+   }
+  },
+  {
+   "level": 14,
+   "tier": "Normal",
+   "objective": "Normal: sink the ball in 2 strokes",
+   "params": {
+    "start": [
+     229.0,
+     475.0
+    ],
+    "hole": [
+     251.3,
+     48.1
+    ],
+    "walls": [
+     [
+      38.0,
+      286.0,
+      21.0,
+      113.0
+     ],
+     [
+      210.0,
+      138.0,
+      125.0,
+      18.0
+     ],
+     [
+      96.0,
+      264.0,
+      21.0,
+      116.0
+     ]
+    ],
+    "sand": [],
+    "par": 2,
+    "max_strokes": 8,
+    "solution": [
+     [
+      247.5,
+      76.0
+     ],
+     [
+      306.0,
+      68.0
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 2,
+    "two_moves": 4
+   },
+   "rewards": {
+    "first_clear_coins": 43
+   },
+   "unlock": {
+    "requires_level": 13
+   }
+  },
+  {
+   "level": 15,
+   "tier": "Normal",
+   "objective": "Normal: sink the ball in 2 strokes",
+   "params": {
+    "start": [
+     285.0,
+     461.0
+    ],
+    "hole": [
+     140.8,
+     51.4
+    ],
+    "walls": [
+     [
+      250.0,
+      216.0,
+      18.0,
+      113.0
+     ],
+     [
+      152.0,
+      206.0,
+      81.0,
+      16.0
+     ],
+     [
+      210.0,
+      127.0,
+      129.0,
+      22.0
+     ]
+    ],
+    "sand": [],
+    "par": 2,
+    "max_strokes": 8,
+    "solution": [
+     [
+      161.0,
+      90.0
+     ],
+     [
+      274.5,
+      94.0
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 2,
+    "two_moves": 4
+   },
+   "rewards": {
+    "first_clear_coins": 45
+   },
+   "unlock": {
+    "requires_level": 14
+   }
+  },
+  {
+   "level": 16,
+   "tier": "Normal",
+   "objective": "Normal: sink the ball in 2 strokes",
+   "params": {
+    "start": [
+     178.0,
+     446.0
+    ],
+    "hole": [
+     124.2,
+     59.7
+    ],
+    "walls": [
+     [
+      21.0,
+      318.0,
+      81.0,
+      18.0
+     ],
+     [
+      110.0,
+      314.0,
+      90.0,
+      16.0
+     ],
+     [
+      61.0,
+      190.0,
+      18.0,
+      66.0
+     ]
+    ],
+    "sand": [],
+    "par": 2,
+    "max_strokes": 8,
+    "solution": [
+     [
+      320.0,
+      95.0
+     ],
+     [
+      223.0,
+      43.0
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 2,
+    "two_moves": 4
+   },
+   "rewards": {
+    "first_clear_coins": 47
+   },
+   "unlock": {
+    "requires_level": 15
+   }
+  },
+  {
+   "level": 17,
+   "tier": "Normal",
+   "objective": "Normal: sink the ball in 2 strokes",
+   "params": {
+    "start": [
+     272.0,
+     462.0
+    ],
+    "hole": [
+     44.4,
+     124.4
+    ],
+    "walls": [
+     [
+      120.0,
+      251.0,
+      66.0,
+      20.0
+     ],
+     [
+      129.0,
+      375.0,
+      127.0,
+      19.0
+     ],
+     [
+      68.0,
+      231.0,
+      20.0,
+      125.0
+     ],
+     [
+      42.0,
+      206.0,
+      85.0,
+      17.0
+     ]
+    ],
+    "sand": [],
+    "par": 2,
+    "max_strokes": 8,
+    "solution": [
+     [
+      273.5,
+      50.0
+     ],
+     [
+      243.0,
+      98.0
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 2,
+    "two_moves": 4
+   },
+   "rewards": {
+    "first_clear_coins": 49
+   },
+   "unlock": {
+    "requires_level": 16
+   }
+  },
+  {
+   "level": 18,
+   "tier": "Normal",
+   "objective": "Normal: sink the ball in 2 strokes",
+   "params": {
+    "start": [
+     204.0,
+     441.0
+    ],
+    "hole": [
+     63.7,
+     71.0
+    ],
+    "walls": [
+     [
+      113.0,
+      173.0,
+      123.0,
+      18.0
+     ],
+     [
+      303.0,
+      237.0,
+      21.0,
+      88.0
+     ],
+     [
+      191.0,
+      177.0,
+      106.0,
+      17.0
+     ],
+     [
+      73.0,
+      164.0,
+      19.0,
+      116.0
+     ]
+    ],
+    "sand": [],
+    "par": 2,
+    "max_strokes": 8,
+    "solution": [
+     [
+      219.5,
+      61.0
+     ],
+     [
+      214.0,
+      98.0
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 2,
+    "two_moves": 4
+   },
+   "rewards": {
+    "first_clear_coins": 51
+   },
+   "unlock": {
+    "requires_level": 17
+   }
+  },
+  {
+   "level": 19,
+   "tier": "Normal",
+   "objective": "Normal: sink the ball in 2 strokes",
+   "params": {
+    "start": [
+     137.0,
+     463.0
+    ],
+    "hole": [
+     264.0,
+     250.3
+    ],
+    "walls": [
+     [
+      130.0,
+      246.0,
+      20.0,
+      87.0
+     ],
+     [
+      162.0,
+      381.0,
+      83.0,
+      17.0
+     ],
+     [
+      18.0,
+      146.0,
+      21.0,
+      121.0
+     ],
+     [
+      65.0,
+      212.0,
+      102.0,
+      19.0
+     ]
+    ],
+    "sand": [],
+    "par": 2,
+    "max_strokes": 8,
+    "solution": [
+     [
+      353.0,
+      45.0
+     ],
+     [
+      62.5,
+      100.0
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 2,
+    "two_moves": 4
+   },
+   "rewards": {
+    "first_clear_coins": 53
+   },
+   "unlock": {
+    "requires_level": 18
+   }
+  },
+  {
+   "level": 20,
+   "tier": "Normal",
+   "objective": "Normal: sink the ball in 2 strokes",
+   "params": {
+    "start": [
+     80.0,
+     442.0
+    ],
+    "hole": [
+     98.9,
+     84.7
+    ],
+    "walls": [
+     [
+      219.0,
+      136.0,
+      19.0,
+      97.0
+     ],
+     [
+      74.0,
+      132.0,
+      21.0,
+      114.0
+     ],
+     [
+      74.0,
+      192.0,
+      22.0,
+      110.0
+     ],
+     [
+      233.0,
+      318.0,
+      64.0,
+      18.0
+     ]
+    ],
+    "sand": [],
+    "par": 2,
+    "max_strokes": 8,
+    "solution": [
+     [
+      87.5,
+      78.0
+     ],
+     [
+      301.0,
+      99.0
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 2,
+    "two_moves": 4
+   },
+   "rewards": {
+    "first_clear_coins": 105
+   },
+   "unlock": {
+    "requires_level": 19
+   }
+  },
+  {
+   "level": 21,
+   "tier": "Challenging",
+   "objective": "Challenging: sink the ball in 2 strokes",
+   "params": {
+    "start": [
+     189.0,
+     478.0
+    ],
+    "hole": [
+     192.3,
+     60.8
+    ],
+    "walls": [
+     [
+      101.0,
+      226.0,
+      16.0,
+      110.0
+     ],
+     [
+      134.0,
+      313.0,
+      100.0,
+      22.0
+     ],
+     [
+      96.0,
+      177.0,
+      109.0,
+      20.0
+     ],
+     [
+      176.0,
+      184.0,
+      101.0,
+      20.0
+     ]
+    ],
+    "sand": [],
+    "par": 2,
+    "max_strokes": 8,
+    "solution": [
+     [
+      62.5,
+      99.0
+     ],
+     [
+      310.5,
+      87.0
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 2,
+    "two_moves": 4
+   },
+   "rewards": {
+    "first_clear_coins": 57
+   },
+   "unlock": {
+    "requires_level": 20
+   }
+  },
+  {
+   "level": 22,
+   "tier": "Challenging",
+   "objective": "Challenging: sink the ball in 2 strokes",
+   "params": {
+    "start": [
+     153.0,
+     478.0
+    ],
+    "hole": [
+     304.0,
+     40.8
+    ],
+    "walls": [
+     [
+      74.0,
+      213.0,
+      82.0,
+      22.0
+     ],
+     [
+      132.0,
+      135.0,
+      22.0,
+      114.0
+     ],
+     [
+      258.0,
+      269.0,
+      22.0,
+      77.0
+     ],
+     [
+      111.0,
+      375.0,
+      108.0,
+      17.0
+     ]
+    ],
+    "sand": [],
+    "par": 2,
+    "max_strokes": 8,
+    "solution": [
+     [
+      150.0,
+      66.0
+     ],
+     [
+      302.0,
+      91.0
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 2,
+    "two_moves": 4
+   },
+   "rewards": {
+    "first_clear_coins": 59
+   },
+   "unlock": {
+    "requires_level": 21
+   }
+  },
+  {
+   "level": 23,
+   "tier": "Challenging",
+   "objective": "Challenging: sink the ball in 2 strokes",
+   "params": {
+    "start": [
+     144.0,
+     459.0
+    ],
+    "hole": [
+     275.2,
+     135.9
+    ],
+    "walls": [
+     [
+      137.0,
+      215.0,
+      97.0,
+      20.0
+     ],
+     [
+      254.0,
+      248.0,
+      22.0,
+      126.0
+     ],
+     [
+      247.0,
+      189.0,
+      19.0,
+      119.0
+     ],
+     [
+      122.0,
+      146.0,
+      19.0,
+      65.0
+     ],
+     [
+      220.0,
+      201.0,
+      17.0,
+      75.0
+     ]
+    ],
+    "sand": [],
+    "par": 2,
+    "max_strokes": 8,
+    "solution": [
+     [
+      336.0,
+      77.0
+     ],
+     [
+      219.5,
+      80.0
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 2,
+    "two_moves": 4
+   },
+   "rewards": {
+    "first_clear_coins": 61
+   },
+   "unlock": {
+    "requires_level": 22
+   }
+  },
+  {
+   "level": 24,
+   "tier": "Challenging",
+   "objective": "Challenging: sink the ball in 3 strokes",
+   "params": {
+    "start": [
+     136.0,
+     472.0
+    ],
+    "hole": [
+     263.8,
+     92.7
+    ],
+    "walls": [
+     [
+      210.0,
+      206.0,
+      111.0,
+      21.0
+     ],
+     [
+      126.0,
+      250.0,
+      117.0,
+      21.0
+     ],
+     [
+      137.0,
+      357.0,
+      119.0,
+      17.0
+     ],
+     [
+      194.0,
+      204.0,
+      20.0,
+      130.0
+     ],
+     [
+      20.0,
+      150.0,
+      72.0,
+      20.0
+     ]
+    ],
+    "sand": [],
+    "par": 3,
+    "max_strokes": 9,
+    "solution": [
+     [
+      261.0,
+      68.0
+     ],
+     [
+      317.0,
+      41.0
+     ],
+     [
+      351.5,
+      77.0
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 3,
+    "two_moves": 5
+   },
+   "rewards": {
+    "first_clear_coins": 63
+   },
+   "unlock": {
+    "requires_level": 23
+   }
+  },
+  {
+   "level": 25,
+   "tier": "Challenging",
+   "objective": "Challenging: sink the ball in 2 strokes",
+   "params": {
+    "start": [
+     273.0,
+     472.0
+    ],
+    "hole": [
+     168.9,
+     112.6
+    ],
+    "walls": [
+     [
+      310.0,
+      252.0,
+      18.0,
+      65.0
+     ],
+     [
+      117.0,
+      277.0,
+      109.0,
+      16.0
+     ],
+     [
+      168.0,
+      318.0,
+      80.0,
+      19.0
+     ],
+     [
+      119.0,
+      376.0,
+      90.0,
+      16.0
+     ],
+     [
+      113.0,
+      270.0,
+      19.0,
+      61.0
+     ]
+    ],
+    "sand": [
+     [
+      237.0,
+      274.0,
+      81.0,
+      69.0
+     ]
+    ],
+    "par": 2,
+    "max_strokes": 8,
+    "solution": [
+     [
+      317.0,
+      88.0
+     ],
+     [
+      318.0,
+      84.0
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 2,
+    "two_moves": 4
+   },
+   "rewards": {
+    "first_clear_coins": 65
+   },
+   "unlock": {
+    "requires_level": 24
+   }
+  },
+  {
+   "level": 26,
+   "tier": "Challenging",
+   "objective": "Challenging: sink the ball in 3 strokes",
+   "params": {
+    "start": [
+     224.0,
+     469.0
+    ],
+    "hole": [
+     42.9,
+     136.5
+    ],
+    "walls": [
+     [
+      169.0,
+      305.0,
+      104.0,
+      20.0
+     ],
+     [
+      189.0,
+      220.0,
+      21.0,
+      75.0
+     ],
+     [
+      133.0,
+      179.0,
+      19.0,
+      118.0
+     ],
+     [
+      96.0,
+      142.0,
+      21.0,
+      95.0
+     ],
+     [
+      60.0,
+      206.0,
+      21.0,
+      60.0
+     ]
+    ],
+    "sand": [
+     [
+      59.0,
+      165.0,
+      75.0,
+      58.0
+     ]
+    ],
+    "par": 3,
+    "max_strokes": 9,
+    "solution": [
+     [
+      236.0,
+      71.0
+     ],
+     [
+      55.0,
+      97.0
+     ],
+     [
+      250.5,
+      73.0
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 3,
+    "two_moves": 5
+   },
+   "rewards": {
+    "first_clear_coins": 67
+   },
+   "unlock": {
+    "requires_level": 25
+   }
+  },
+  {
+   "level": 27,
+   "tier": "Challenging",
+   "objective": "Challenging: sink the ball in 2 strokes",
+   "params": {
+    "start": [
+     219.0,
+     464.0
+    ],
+    "hole": [
+     127.8,
+     166.7
+    ],
+    "walls": [
+     [
+      182.0,
+      163.0,
+      81.0,
+      17.0
+     ],
+     [
+      83.0,
+      223.0,
+      17.0,
+      60.0
+     ],
+     [
+      44.0,
+      167.0,
+      22.0,
+      63.0
+     ],
+     [
+      134.0,
+      232.0,
+      16.0,
+      116.0
+     ],
+     [
+      71.0,
+      169.0,
+      18.0,
+      89.0
+     ]
+    ],
+    "sand": [
+     [
+      162.0,
+      201.0,
+      86.0,
+      54.0
+     ]
+    ],
+    "par": 2,
+    "max_strokes": 8,
+    "solution": [
+     [
+      265.5,
+      51.0
+     ],
+     [
+      241.5,
+      64.0
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 2,
+    "two_moves": 4
+   },
+   "rewards": {
+    "first_clear_coins": 69
+   },
+   "unlock": {
+    "requires_level": 26
+   }
+  },
+  {
+   "level": 28,
+   "tier": "Challenging",
+   "objective": "Challenging: sink the ball in 3 strokes",
+   "params": {
+    "start": [
+     281.0,
+     478.0
+    ],
+    "hole": [
+     119.0,
+     87.3
+    ],
+    "walls": [
+     [
+      92.0,
+      164.0,
+      17.0,
+      76.0
+     ],
+     [
+      47.0,
+      272.0,
+      123.0,
+      20.0
+     ],
+     [
+      91.0,
+      275.0,
+      21.0,
+      114.0
+     ],
+     [
+      19.0,
+      298.0,
+      126.0,
+      20.0
+     ],
+     [
+      139.0,
+      281.0,
+      84.0,
+      22.0
+     ]
+    ],
+    "sand": [
+     [
+      85.0,
+      254.0,
+      100.0,
+      56.0
+     ]
+    ],
+    "par": 3,
+    "max_strokes": 9,
+    "solution": [
+     [
+      124.5,
+      91.0
+     ],
+     [
+      351.5,
+      41.0
+     ],
+     [
+      251.0,
+      91.0
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 3,
+    "two_moves": 5
+   },
+   "rewards": {
+    "first_clear_coins": 71
+   },
+   "unlock": {
+    "requires_level": 27
+   }
+  },
+  {
+   "level": 29,
+   "tier": "Challenging",
+   "objective": "Challenging: sink the ball in 2 strokes",
+   "params": {
+    "start": [
+     169.0,
+     447.0
+    ],
+    "hole": [
+     189.9,
+     37.3
+    ],
+    "walls": [
+     [
+      199.0,
+      313.0,
+      112.0,
+      19.0
+     ],
+     [
+      159.0,
+      369.0,
+      82.0,
+      21.0
+     ],
+     [
+      38.0,
+      246.0,
+      16.0,
+      72.0
+     ],
+     [
+      195.0,
+      160.0,
+      72.0,
+      17.0
+     ],
+     [
+      54.0,
+      128.0,
+      19.0,
+      74.0
+     ],
+     [
+      167.0,
+      349.0,
+      106.0,
+      22.0
+     ]
+    ],
+    "sand": [
+     [
+      61.0,
+      213.0,
+      100.0,
+      66.0
+     ]
+    ],
+    "par": 2,
+    "max_strokes": 8,
+    "solution": [
+     [
+      186.5,
+      41.0
+     ],
+     [
+      286.5,
+      100.0
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 2,
+    "two_moves": 4
+   },
+   "rewards": {
+    "first_clear_coins": 73
+   },
+   "unlock": {
+    "requires_level": 28
+   }
+  },
+  {
+   "level": 30,
+   "tier": "Challenging",
+   "objective": "Challenging: sink the ball in 3 strokes",
+   "params": {
+    "start": [
+     203.0,
+     446.0
+    ],
+    "hole": [
+     52.3,
+     116.1
+    ],
+    "walls": [
+     [
+      261.0,
+      372.0,
+      82.0,
+      19.0
+     ],
+     [
+      191.0,
+      195.0,
+      123.0,
+      18.0
+     ],
+     [
+      61.0,
+      376.0,
+      84.0,
+      16.0
+     ],
+     [
+      142.0,
+      278.0,
+      103.0,
+      16.0
+     ],
+     [
+      101.0,
+      227.0,
+      78.0,
+      22.0
+     ],
+     [
+      268.0,
+      200.0,
+      20.0,
+      130.0
+     ]
+    ],
+    "sand": [
+     [
+      173.0,
+      123.0,
+      84.0,
+      55.0
+     ]
+    ],
+    "par": 3,
+    "max_strokes": 9,
+    "solution": [
+     [
+      255.5,
+      50.0
+     ],
+     [
+      207.5,
+      46.0
+     ],
+     [
+      267.5,
+      62.0
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 3,
+    "two_moves": 5
+   },
+   "rewards": {
+    "first_clear_coins": 125
+   },
+   "unlock": {
+    "requires_level": 29
+   }
+  },
+  {
+   "level": 31,
+   "tier": "Hard",
+   "objective": "Hard: sink the ball in 2 strokes",
+   "params": {
+    "start": [
+     288.0,
+     473.0
+    ],
+    "hole": [
+     214.5,
+     175.5
+    ],
+    "walls": [
+     [
+      266.0,
+      187.0,
+      70.0,
+      17.0
+     ],
+     [
+      54.0,
+      199.0,
+      18.0,
+      127.0
+     ],
+     [
+      26.0,
+      323.0,
+      128.0,
+      18.0
+     ],
+     [
+      256.0,
+      214.0,
+      17.0,
+      86.0
+     ],
+     [
+      46.0,
+      162.0,
+      95.0,
+      22.0
+     ],
+     [
+      254.0,
+      364.0,
+      73.0,
+      21.0
+     ]
+    ],
+    "sand": [
+     [
+      65.0,
+      224.0,
+      78.0,
+      49.0
+     ]
+    ],
+    "par": 2,
+    "max_strokes": 8,
+    "solution": [
+     [
+      176.0,
+      50.0
+     ],
+     [
+      296.0,
+      77.0
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 2,
+    "two_moves": 4
+   },
+   "rewards": {
+    "first_clear_coins": 77
+   },
+   "unlock": {
+    "requires_level": 30
+   }
+  },
+  {
+   "level": 32,
+   "tier": "Hard",
+   "objective": "Hard: sink the ball in 3 strokes",
+   "params": {
+    "start": [
+     283.0,
+     469.0
+    ],
+    "hole": [
+     41.3,
+     190.9
+    ],
+    "walls": [
+     [
+      143.0,
+      297.0,
+      20.0,
+      99.0
+     ],
+     [
+      71.0,
+      134.0,
+      109.0,
+      17.0
+     ],
+     [
+      256.0,
+      194.0,
+      18.0,
+      128.0
+     ],
+     [
+      314.0,
+      224.0,
+      19.0,
+      125.0
+     ],
+     [
+      305.0,
+      223.0,
+      18.0,
+      77.0
+     ],
+     [
+      241.0,
+      202.0,
+      20.0,
+      89.0
+     ]
+    ],
+    "sand": [
+     [
+      68.0,
+      125.0,
+      90.0,
+      45.0
+     ]
+    ],
+    "par": 3,
+    "max_strokes": 9,
+    "solution": [
+     [
+      252.5,
+      46.0
+     ],
+     [
+      114.5,
+      70.0
+     ],
+     [
+      236.5,
+      74.0
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 3,
+    "two_moves": 5
+   },
+   "rewards": {
+    "first_clear_coins": 79
+   },
+   "unlock": {
+    "requires_level": 31
+   }
+  },
+  {
+   "level": 33,
+   "tier": "Hard",
+   "objective": "Hard: sink the ball in 2 strokes",
+   "params": {
+    "start": [
+     108.0,
+     459.0
+    ],
+    "hole": [
+     288.2,
+     257.0
+    ],
+    "walls": [
+     [
+      121.0,
+      204.0,
+      84.0,
+      21.0
+     ],
+     [
+      201.0,
+      186.0,
+      72.0,
+      16.0
+     ],
+     [
+      86.0,
+      150.0,
+      126.0,
+      22.0
+     ],
+     [
+      112.0,
+      163.0,
+      85.0,
+      19.0
+     ],
+     [
+      265.0,
+      138.0,
+      22.0,
+      69.0
+     ],
+     [
+      154.0,
+      322.0,
+      108.0,
+      22.0
+     ]
+    ],
+    "sand": [
+     [
+      229.0,
+      330.0,
+      99.0,
+      63.0
+     ]
+    ],
+    "par": 2,
+    "max_strokes": 8,
+    "solution": [
+     [
+      203.5,
+      68.0
+     ],
+     [
+      311.5,
+      72.0
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 2,
+    "two_moves": 4
+   },
+   "rewards": {
+    "first_clear_coins": 81
+   },
+   "unlock": {
+    "requires_level": 32
+   }
+  },
+  {
+   "level": 34,
+   "tier": "Hard",
+   "objective": "Hard: sink the ball in 3 strokes",
+   "params": {
+    "start": [
+     275.0,
+     484.0
+    ],
+    "hole": [
+     201.0,
+     85.3
+    ],
+    "walls": [
+     [
+      184.0,
+      214.0,
+      68.0,
+      21.0
+     ],
+     [
+      209.0,
+      214.0,
+      100.0,
+      18.0
+     ],
+     [
+      241.0,
+      161.0,
+      65.0,
+      20.0
+     ],
+     [
+      173.0,
+      297.0,
+      101.0,
+      22.0
+     ],
+     [
+      93.0,
+      149.0,
+      92.0,
+      17.0
+     ],
+     [
+      99.0,
+      212.0,
+      16.0,
+      121.0
+     ]
+    ],
+    "sand": [
+     [
+      106.0,
+      143.0,
+      72.0,
+      46.0
+     ]
+    ],
+    "par": 3,
+    "max_strokes": 9,
+    "solution": [
+     [
+      141.0,
+      91.0
+     ],
+     [
+      317.5,
+      83.0
+     ],
+     [
+      353.5,
+      48.0
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 3,
+    "two_moves": 5
+   },
+   "rewards": {
+    "first_clear_coins": 83
+   },
+   "unlock": {
+    "requires_level": 33
+   }
+  },
+  {
+   "level": 35,
+   "tier": "Hard",
+   "objective": "Hard: sink the ball in 2 strokes",
+   "params": {
+    "start": [
+     75.0,
+     446.0
+    ],
+    "hole": [
+     247.4,
+     63.7
+    ],
+    "walls": [
+     [
+      142.0,
+      344.0,
+      63.0,
+      21.0
+     ],
+     [
+      146.0,
+      220.0,
+      18.0,
+      79.0
+     ],
+     [
+      201.0,
+      200.0,
+      84.0,
+      18.0
+     ],
+     [
+      90.0,
+      352.0,
+      112.0,
+      16.0
+     ],
+     [
+      158.0,
+      268.0,
+      75.0,
+      21.0
+     ],
+     [
+      196.0,
+      292.0,
+      21.0,
+      90.0
+     ],
+     [
+      19.0,
+      302.0,
+      18.0,
+      74.0
+     ]
+    ],
+    "sand": [
+     [
+      208.0,
+      348.0,
+      73.0,
+      68.0
+     ]
+    ],
+    "par": 2,
+    "max_strokes": 8,
+    "solution": [
+     [
+      261.5,
+      67.0
+     ],
+     [
+      331.0,
+      99.0
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 2,
+    "two_moves": 4
+   },
+   "rewards": {
+    "first_clear_coins": 85
+   },
+   "unlock": {
+    "requires_level": 34
+   }
+  },
+  {
+   "level": 36,
+   "tier": "Hard",
+   "objective": "Hard: sink the ball in 3 strokes",
+   "params": {
+    "start": [
+     203.0,
+     457.0
+    ],
+    "hole": [
+     156.8,
+     94.0
+    ],
+    "walls": [
+     [
+      183.0,
+      245.0,
+      116.0,
+      16.0
+     ],
+     [
+      24.0,
+      249.0,
+      97.0,
+      18.0
+     ],
+     [
+      25.0,
+      287.0,
+      19.0,
+      98.0
+     ],
+     [
+      55.0,
+      368.0,
+      66.0,
+      20.0
+     ],
+     [
+      100.0,
+      337.0,
+      104.0,
+      20.0
+     ],
+     [
+      80.0,
+      205.0,
+      18.0,
+      129.0
+     ],
+     [
+      222.0,
+      168.0,
+      20.0,
+      73.0
+     ]
+    ],
+    "sand": [
+     [
+      193.0,
+      257.0,
+      74.0,
+      50.0
+     ]
+    ],
+    "par": 3,
+    "max_strokes": 9,
+    "solution": [
+     [
+      65.0,
+      97.0
+     ],
+     [
+      259.5,
+      93.0
+     ],
+     [
+      131.5,
+      50.0
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 3,
+    "two_moves": 5
+   },
+   "rewards": {
+    "first_clear_coins": 87
+   },
+   "unlock": {
+    "requires_level": 35
+   }
+  },
+  {
+   "level": 37,
+   "tier": "Hard",
+   "objective": "Hard: sink the ball in 3 strokes",
+   "params": {
+    "start": [
+     95.0,
+     465.0
+    ],
+    "hole": [
+     166.1,
+     36.8
+    ],
+    "walls": [
+     [
+      140.0,
+      145.0,
+      91.0,
+      16.0
+     ],
+     [
+      124.0,
+      248.0,
+      101.0,
+      17.0
+     ],
+     [
+      127.0,
+      229.0,
+      87.0,
+      16.0
+     ],
+     [
+      93.0,
+      185.0,
+      21.0,
+      86.0
+     ],
+     [
+      239.0,
+      145.0,
+      89.0,
+      16.0
+     ],
+     [
+      263.0,
+      198.0,
+      79.0,
+      22.0
+     ],
+     [
+      41.0,
+      248.0,
+      85.0,
+      20.0
+     ]
+    ],
+    "sand": [
+     [
+      94.0,
+      134.0,
+      74.0,
+      68.0
+     ]
+    ],
+    "par": 3,
+    "max_strokes": 9,
+    "solution": [
+     [
+      241.5,
+      72.0
+     ],
+     [
+      227.0,
+      52.0
+     ],
+     [
+      332.5,
+      47.0
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 3,
+    "two_moves": 5
+   },
+   "rewards": {
+    "first_clear_coins": 89
+   },
+   "unlock": {
+    "requires_level": 36
+   }
+  },
+  {
+   "level": 38,
+   "tier": "Hard",
+   "objective": "Hard: sink the ball in 3 strokes",
+   "params": {
+    "start": [
+     243.0,
+     469.0
+    ],
+    "hole": [
+     316.5,
+     53.8
+    ],
+    "walls": [
+     [
+      146.0,
+      179.0,
+      81.0,
+      17.0
+     ],
+     [
+      60.0,
+      188.0,
+      19.0,
+      129.0
+     ],
+     [
+      27.0,
+      121.0,
+      99.0,
+      20.0
+     ],
+     [
+      264.0,
+      180.0,
+      64.0,
+      16.0
+     ],
+     [
+      108.0,
+      152.0,
+      17.0,
+      121.0
+     ],
+     [
+      273.0,
+      162.0,
+      16.0,
+      72.0
+     ],
+     [
+      209.0,
+      351.0,
+      107.0,
+      21.0
+     ]
+    ],
+    "sand": [
+     [
+      89.0,
+      345.0,
+      88.0,
+      51.0
+     ]
+    ],
+    "par": 3,
+    "max_strokes": 9,
+    "solution": [
+     [
+      153.5,
+      62.0
+     ],
+     [
+      71.0,
+      98.0
+     ],
+     [
+      317.0,
+      92.0
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 3,
+    "two_moves": 5
+   },
+   "rewards": {
+    "first_clear_coins": 91
+   },
+   "unlock": {
+    "requires_level": 37
+   }
+  },
+  {
+   "level": 39,
+   "tier": "Hard",
+   "objective": "Hard: sink the ball in 3 strokes",
+   "params": {
+    "start": [
+     141.0,
+     457.0
+    ],
+    "hole": [
+     162.6,
+     54.7
+    ],
+    "walls": [
+     [
+      24.0,
+      265.0,
+      21.0,
+      86.0
+     ],
+     [
+      49.0,
+      139.0,
+      22.0,
+      84.0
+     ],
+     [
+      122.0,
+      280.0,
+      124.0,
+      22.0
+     ],
+     [
+      118.0,
+      270.0,
+      17.0,
+      90.0
+     ],
+     [
+      134.0,
+      126.0,
+      20.0,
+      117.0
+     ],
+     [
+      66.0,
+      313.0,
+      113.0,
+      21.0
+     ],
+     [
+      37.0,
+      122.0,
+      19.0,
+      101.0
+     ]
+    ],
+    "sand": [
+     [
+      169.0,
+      280.0,
+      70.0,
+      70.0
+     ]
+    ],
+    "par": 3,
+    "max_strokes": 9,
+    "solution": [
+     [
+      134.5,
+      70.0
+     ],
+     [
+      357.0,
+      83.0
+     ],
+     [
+      253.0,
+      92.0
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 3,
+    "two_moves": 5
+   },
+   "rewards": {
+    "first_clear_coins": 93
+   },
+   "unlock": {
+    "requires_level": 38
+   }
+  },
+  {
+   "level": 40,
+   "tier": "Hard",
+   "objective": "Hard: sink the ball in 3 strokes",
+   "params": {
+    "start": [
+     243.0,
+     469.0
+    ],
+    "hole": [
+     50.5,
+     52.7
+    ],
+    "walls": [
+     [
+      204.0,
+      161.0,
+      21.0,
+      92.0
+     ],
+     [
+      66.0,
+      219.0,
+      17.0,
+      67.0
+     ],
+     [
+      212.0,
+      124.0,
+      65.0,
+      22.0
+     ],
+     [
+      304.0,
+      285.0,
+      16.0,
+      90.0
+     ],
+     [
+      17.0,
+      352.0,
+      90.0,
+      17.0
+     ],
+     [
+      54.0,
+      148.0,
+      103.0,
+      18.0
+     ],
+     [
+      204.0,
+      270.0,
+      102.0,
+      17.0
+     ]
+    ],
+    "sand": [
+     [
+      33.0,
+      126.0,
+      84.0,
+      55.0
+     ],
+     [
+      94.0,
+      171.0,
+      90.0,
+      61.0
+     ]
+    ],
+    "par": 3,
+    "max_strokes": 9,
+    "solution": [
+     [
+      112.5,
+      81.0
+     ],
+     [
+      206.0,
+      65.0
+     ],
+     [
+      241.0,
+      60.0
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 3,
+    "two_moves": 5
+   },
+   "rewards": {
+    "first_clear_coins": 145
+   },
+   "unlock": {
+    "requires_level": 39
+   }
+  },
+  {
+   "level": 41,
+   "tier": "Expert",
+   "objective": "Expert: sink the ball in 3 strokes",
+   "params": {
+    "start": [
+     163.0,
+     483.0
+    ],
+    "hole": [
+     234.1,
+     174.0
+    ],
+    "walls": [
+     [
+      247.0,
+      207.0,
+      89.0,
+      16.0
+     ],
+     [
+      203.0,
+      289.0,
+      21.0,
+      91.0
+     ],
+     [
+      96.0,
+      248.0,
+      80.0,
+      18.0
+     ],
+     [
+      136.0,
+      188.0,
+      16.0,
+      100.0
+     ],
+     [
+      18.0,
+      153.0,
+      60.0,
+      19.0
+     ],
+     [
+      103.0,
+      271.0,
+      19.0,
+      120.0
+     ],
+     [
+      259.0,
+      295.0,
+      17.0,
+      103.0
+     ],
+     [
+      73.0,
+      172.0,
+      20.0,
+      79.0
+     ]
+    ],
+    "sand": [
+     [
+      38.0,
+      125.0,
+      71.0,
+      45.0
+     ],
+     [
+      113.0,
+      247.0,
+      80.0,
+      66.0
+     ]
+    ],
+    "par": 3,
+    "max_strokes": 9,
+    "solution": [
+     [
+      33.0,
+      84.0
+     ],
+     [
+      209.0,
+      70.0
+     ],
+     [
+      204.5,
+      71.0
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 3,
+    "two_moves": 5
+   },
+   "rewards": {
+    "first_clear_coins": 97
+   },
+   "unlock": {
+    "requires_level": 40
+   }
+  },
+  {
+   "level": 42,
+   "tier": "Expert",
+   "objective": "Expert: sink the ball in 3 strokes",
+   "params": {
+    "start": [
+     271.0,
+     472.0
+    ],
+    "hole": [
+     186.4,
+     54.3
+    ],
+    "walls": [
+     [
+      227.0,
+      227.0,
+      62.0,
+      22.0
+     ],
+     [
+      87.0,
+      371.0,
+      78.0,
+      21.0
+     ],
+     [
+      263.0,
+      227.0,
+      16.0,
+      70.0
+     ],
+     [
+      146.0,
+      140.0,
+      18.0,
+      112.0
+     ],
+     [
+      89.0,
+      157.0,
+      21.0,
+      98.0
+     ],
+     [
+      288.0,
+      207.0,
+      18.0,
+      110.0
+     ],
+     [
+      299.0,
+      260.0,
+      22.0,
+      106.0
+     ],
+     [
+      150.0,
+      224.0,
+      18.0,
+      121.0
+     ]
+    ],
+    "sand": [
+     [
+      164.0,
+      227.0,
+      96.0,
+      62.0
+     ],
+     [
+      214.0,
+      175.0,
+      76.0,
+      68.0
+     ]
+    ],
+    "par": 3,
+    "max_strokes": 9,
+    "solution": [
+     [
+      228.0,
+      78.0
+     ],
+     [
+      286.0,
+      56.0
+     ],
+     [
+      195.0,
+      80.0
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 3,
+    "two_moves": 5
+   },
+   "rewards": {
+    "first_clear_coins": 99
+   },
+   "unlock": {
+    "requires_level": 41
+   }
+  },
+  {
+   "level": 43,
+   "tier": "Expert",
+   "objective": "Expert: sink the ball in 3 strokes",
+   "params": {
+    "start": [
+     100.0,
+     476.0
+    ],
+    "hole": [
+     255.5,
+     41.0
+    ],
+    "walls": [
+     [
+      210.0,
+      235.0,
+      104.0,
+      16.0
+     ],
+     [
+      97.0,
+      229.0,
+      17.0,
+      125.0
+     ],
+     [
+      283.0,
+      206.0,
+      18.0,
+      60.0
+     ],
+     [
+      70.0,
+      319.0,
+      103.0,
+      19.0
+     ],
+     [
+      35.0,
+      160.0,
+      18.0,
+      110.0
+     ],
+     [
+      267.0,
+      256.0,
+      17.0,
+      72.0
+     ],
+     [
+      84.0,
+      147.0,
+      18.0,
+      110.0
+     ],
+     [
+      39.0,
+      305.0,
+      98.0,
+      21.0
+     ]
+    ],
+    "sand": [
+     [
+      133.0,
+      329.0,
+      93.0,
+      68.0
+     ],
+     [
+      31.0,
+      180.0,
+      98.0,
+      50.0
+     ]
+    ],
+    "par": 3,
+    "max_strokes": 9,
+    "solution": [
+     [
+      45.0,
+      100.0
+     ],
+     [
+      320.0,
+      100.0
+     ],
+     [
+      347.5,
+      86.0
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 3,
+    "two_moves": 5
+   },
+   "rewards": {
+    "first_clear_coins": 101
+   },
+   "unlock": {
+    "requires_level": 42
+   }
+  },
+  {
+   "level": 44,
+   "tier": "Expert",
+   "objective": "Expert: sink the ball in 3 strokes",
+   "params": {
+    "start": [
+     282.0,
+     468.0
+    ],
+    "hole": [
+     196.7,
+     90.5
+    ],
+    "walls": [
+     [
+      67.0,
+      154.0,
+      16.0,
+      129.0
+     ],
+     [
+      93.0,
+      191.0,
+      97.0,
+      22.0
+     ],
+     [
+      23.0,
+      144.0,
+      20.0,
+      90.0
+     ],
+     [
+      188.0,
+      359.0,
+      91.0,
+      17.0
+     ],
+     [
+      65.0,
+      270.0,
+      20.0,
+      100.0
+     ],
+     [
+      144.0,
+      239.0,
+      17.0,
+      71.0
+     ],
+     [
+      78.0,
+      279.0,
+      17.0,
+      112.0
+     ],
+     [
+      312.0,
+      228.0,
+      19.0,
+      97.0
+     ]
+    ],
+    "sand": [
+     [
+      153.0,
+      127.0,
+      99.0,
+      64.0
+     ],
+     [
+      64.0,
+      134.0,
+      77.0,
+      70.0
+     ]
+    ],
+    "par": 3,
+    "max_strokes": 9,
+    "solution": [
+     [
+      32.0,
+      97.0
+     ],
+     [
+      202.5,
+      98.0
+     ],
+     [
+      339.0,
+      82.0
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 3,
+    "two_moves": 5
+   },
+   "rewards": {
+    "first_clear_coins": 103
+   },
+   "unlock": {
+    "requires_level": 43
+   }
+  },
+  {
+   "level": 45,
+   "tier": "Expert",
+   "objective": "Expert: sink the ball in 3 strokes",
+   "params": {
+    "start": [
+     105.0,
+     464.0
+    ],
+    "hole": [
+     186.6,
+     161.3
+    ],
+    "walls": [
+     [
+      221.0,
+      126.0,
+      114.0,
+      16.0
+     ],
+     [
+      245.0,
+      272.0,
+      19.0,
+      87.0
+     ],
+     [
+      26.0,
+      280.0,
+      16.0,
+      105.0
+     ],
+     [
+      75.0,
+      251.0,
+      109.0,
+      17.0
+     ],
+     [
+      115.0,
+      372.0,
+      74.0,
+      16.0
+     ],
+     [
+      204.0,
+      240.0,
+      76.0,
+      18.0
+     ],
+     [
+      83.0,
+      281.0,
+      20.0,
+      117.0
+     ],
+     [
+      70.0,
+      364.0,
+      102.0,
+      16.0
+     ]
+    ],
+    "sand": [
+     [
+      232.0,
+      206.0,
+      97.0,
+      63.0
+     ],
+     [
+      229.0,
+      335.0,
+      80.0,
+      62.0
+     ]
+    ],
+    "par": 3,
+    "max_strokes": 9,
+    "solution": [
+     [
+      348.5,
+      81.0
+     ],
+     [
+      300.0,
+      83.0
+     ],
+     [
+      350.0,
+      76.0
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 3,
+    "two_moves": 5
+   },
+   "rewards": {
+    "first_clear_coins": 105
+   },
+   "unlock": {
+    "requires_level": 44
+   }
+  },
+  {
+   "level": 46,
+   "tier": "Expert",
+   "objective": "Expert: sink the ball in 3 strokes",
+   "params": {
+    "start": [
+     118.0,
+     463.0
+    ],
+    "hole": [
+     317.5,
+     105.6
+    ],
+    "walls": [
+     [
+      107.0,
+      246.0,
+      18.0,
+      79.0
+     ],
+     [
+      106.0,
+      315.0,
+      16.0,
+      66.0
+     ],
+     [
+      277.0,
+      196.0,
+      22.0,
+      77.0
+     ],
+     [
+      153.0,
+      294.0,
+      18.0,
+      99.0
+     ],
+     [
+      100.0,
+      232.0,
+      117.0,
+      19.0
+     ],
+     [
+      136.0,
+      313.0,
+      106.0,
+      20.0
+     ],
+     [
+      153.0,
+      196.0,
+      123.0,
+      18.0
+     ],
+     [
+      61.0,
+      207.0,
+      17.0,
+      105.0
+     ]
+    ],
+    "sand": [
+     [
+      137.0,
+      299.0,
+      100.0,
+      60.0
+     ],
+     [
+      163.0,
+      125.0,
+      96.0,
+      64.0
+     ]
+    ],
+    "par": 3,
+    "max_strokes": 9,
+    "solution": [
+     [
+      119.5,
+      80.0
+     ],
+     [
+      214.0,
+      92.0
+     ],
+     [
+      321.5,
+      89.0
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 3,
+    "two_moves": 5
+   },
+   "rewards": {
+    "first_clear_coins": 107
+   },
+   "unlock": {
+    "requires_level": 45
+   }
+  },
+  {
+   "level": 47,
+   "tier": "Expert",
+   "objective": "Expert: sink the ball in 3 strokes",
+   "params": {
+    "start": [
+     96.0,
+     480.0
+    ],
+    "hole": [
+     261.7,
+     101.0
+    ],
+    "walls": [
+     [
+      156.0,
+      367.0,
+      111.0,
+      21.0
+     ],
+     [
+      212.0,
+      138.0,
+      17.0,
+      104.0
+     ],
+     [
+      296.0,
+      147.0,
+      19.0,
+      65.0
+     ],
+     [
+      55.0,
+      281.0,
+      88.0,
+      19.0
+     ],
+     [
+      201.0,
+      176.0,
+      21.0,
+      93.0
+     ],
+     [
+      91.0,
+      311.0,
+      19.0,
+      83.0
+     ],
+     [
+      97.0,
+      344.0,
+      64.0,
+      18.0
+     ],
+     [
+      23.0,
+      186.0,
+      21.0,
+      71.0
+     ],
+     [
+      73.0,
+      154.0,
+      19.0,
+      97.0
+     ]
+    ],
+    "sand": [
+     [
+      163.0,
+      121.0,
+      74.0,
+      65.0
+     ],
+     [
+      147.0,
+      177.0,
+      92.0,
+      50.0
+     ]
+    ],
+    "par": 3,
+    "max_strokes": 9,
+    "solution": [
+     [
+      341.0,
+      83.0
+     ],
+     [
+      211.5,
+      54.0
+     ],
+     [
+      234.5,
+      96.0
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 3,
+    "two_moves": 5
+   },
+   "rewards": {
+    "first_clear_coins": 109
+   },
+   "unlock": {
+    "requires_level": 46
+   }
+  },
+  {
+   "level": 48,
+   "tier": "Expert",
+   "objective": "Expert: sink the ball in 3 strokes",
+   "params": {
+    "start": [
+     85.0,
+     472.0
+    ],
+    "hole": [
+     323.4,
+     63.0
+    ],
+    "walls": [
+     [
+      121.0,
+      152.0,
+      60.0,
+      17.0
+     ],
+     [
+      129.0,
+      250.0,
+      17.0,
+      83.0
+     ],
+     [
+      71.0,
+      200.0,
+      16.0,
+      120.0
+     ],
+     [
+      184.0,
+      217.0,
+      21.0,
+      115.0
+     ],
+     [
+      128.0,
+      233.0,
+      61.0,
+      21.0
+     ],
+     [
+      50.0,
+      280.0,
+      106.0,
+      17.0
+     ],
+     [
+      72.0,
+      349.0,
+      83.0,
+      19.0
+     ],
+     [
+      129.0,
+      125.0,
+      17.0,
+      80.0
+     ],
+     [
+      150.0,
+      367.0,
+      78.0,
+      19.0
+     ]
+    ],
+    "sand": [
+     [
+      214.0,
+      149.0,
+      93.0,
+      68.0
+     ],
+     [
+      121.0,
+      271.0,
+      79.0,
+      65.0
+     ]
+    ],
+    "par": 3,
+    "max_strokes": 9,
+    "solution": [
+     [
+      329.0,
+      70.0
+     ],
+     [
+      319.0,
+      86.0
+     ],
+     [
+      315.0,
+      87.0
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 3,
+    "two_moves": 5
+   },
+   "rewards": {
+    "first_clear_coins": 111
+   },
+   "unlock": {
+    "requires_level": 47
+   }
+  },
+  {
+   "level": 49,
+   "tier": "Expert",
+   "objective": "Expert: sink the ball in 3 strokes",
+   "params": {
+    "start": [
+     149.0,
+     447.0
+    ],
+    "hole": [
+     212.6,
+     129.0
+    ],
+    "walls": [
+     [
+      310.0,
+      182.0,
+      17.0,
+      103.0
+     ],
+     [
+      143.0,
+      124.0,
+      19.0,
+      119.0
+     ],
+     [
+      176.0,
+      287.0,
+      18.0,
+      86.0
+     ],
+     [
+      301.0,
+      129.0,
+      19.0,
+      106.0
+     ],
+     [
+      208.0,
+      211.0,
+      17.0,
+      79.0
+     ],
+     [
+      209.0,
+      228.0,
+      17.0,
+      87.0
+     ],
+     [
+      229.0,
+      314.0,
+      106.0,
+      20.0
+     ],
+     [
+      56.0,
+      216.0,
+      19.0,
+      117.0
+     ],
+     [
+      174.0,
+      257.0,
+      80.0,
+      17.0
+     ]
+    ],
+    "sand": [
+     [
+      47.0,
+      209.0,
+      94.0,
+      65.0
+     ],
+     [
+      236.0,
+      345.0,
+      79.0,
+      61.0
+     ]
+    ],
+    "par": 3,
+    "max_strokes": 9,
+    "solution": [
+     [
+      262.0,
+      86.0
+     ],
+     [
+      243.5,
+      51.0
+     ],
+     [
+      27.0,
+      57.0
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 3,
+    "two_moves": 5
+   },
+   "rewards": {
+    "first_clear_coins": 113
+   },
+   "unlock": {
+    "requires_level": 48
+   }
+  },
+  {
+   "level": 50,
+   "tier": "Master",
+   "objective": "Master: sink the ball in 3 strokes",
+   "params": {
+    "start": [
+     187.0,
+     446.0
+    ],
+    "hole": [
+     49.6,
+     135.7
+    ],
+    "walls": [
+     [
+      146.0,
+      382.0,
+      123.0,
+      17.0
+     ],
+     [
+      89.0,
+      138.0,
+      126.0,
+      19.0
+     ],
+     [
+      43.0,
+      332.0,
+      21.0,
+      66.0
+     ],
+     [
+      83.0,
+      134.0,
+      16.0,
+      85.0
+     ],
+     [
+      317.0,
+      266.0,
+      18.0,
+      126.0
+     ],
+     [
+      252.0,
+      194.0,
+      17.0,
+      108.0
+     ],
+     [
+      80.0,
+      334.0,
+      79.0,
+      19.0
+     ],
+     [
+      105.0,
+      156.0,
+      124.0,
+      16.0
+     ],
+     [
+      128.0,
+      208.0,
+      18.0,
+      125.0
+     ]
+    ],
+    "sand": [
+     [
+      191.0,
+      327.0,
+      78.0,
+      48.0
+     ],
+     [
+      162.0,
+      256.0,
+      83.0,
+      66.0
+     ]
+    ],
+    "par": 3,
+    "max_strokes": 9,
+    "solution": [
+     [
+      107.0,
+      74.0
+     ],
+     [
+      109.0,
+      97.0
+     ],
+     [
+      272.5,
+      52.0
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 3,
+    "two_moves": 5
+   },
+   "rewards": {
+    "first_clear_coins": 315
+   },
+   "unlock": {
+    "requires_level": 49
+   }
+  }
+ ]
+}

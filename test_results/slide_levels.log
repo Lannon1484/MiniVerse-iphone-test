@@ -1,0 +1,155 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+QA_PASS slide level data passes validation (50 levels)
+QA_PASS Tile Slide allows 50 levels
+QA_PASS boards grow: 3x3, then 3x4, then 4x4
+QA_PASS par grows from a few moves to 40+
+QA_PASS star thresholds: 3 up to three_moves, 2 up to two_moves, then 1
+QA_PASS level 1 par equals its stored solution length
+QA_PASS level 2 par equals its stored solution length
+QA_PASS level 3 par equals its stored solution length
+QA_PASS level 4 par equals its stored solution length
+QA_PASS level 5 par equals its stored solution length
+QA_PASS level 6 par equals its stored solution length
+QA_PASS level 7 par equals its stored solution length
+QA_PASS level 8 par equals its stored solution length
+QA_PASS level 9 par equals its stored solution length
+QA_PASS level 10 par equals its stored solution length
+QA_PASS level 11 par equals its stored solution length
+QA_PASS level 12 par equals its stored solution length
+QA_PASS level 13 par equals its stored solution length
+QA_PASS level 14 par equals its stored solution length
+QA_PASS level 15 par equals its stored solution length
+QA_PASS level 16 par equals its stored solution length
+QA_PASS level 17 par equals its stored solution length
+QA_PASS level 18 par equals its stored solution length
+QA_PASS level 19 par equals its stored solution length
+QA_PASS level 20 par equals its stored solution length
+QA_PASS level 21 par equals its stored solution length
+QA_PASS level 22 par equals its stored solution length
+QA_PASS level 23 par equals its stored solution length
+QA_PASS level 24 par equals its stored solution length
+QA_PASS level 25 par equals its stored solution length
+QA_PASS level 26 par equals its stored solution length
+QA_PASS level 27 par equals its stored solution length
+QA_PASS level 28 par equals its stored solution length
+QA_PASS level 29 par equals its stored solution length
+QA_PASS level 30 par equals its stored solution length
+QA_PASS level 31 par equals its stored solution length
+QA_PASS level 32 par equals its stored solution length
+QA_PASS level 33 par equals its stored solution length
+QA_PASS level 34 par equals its stored solution length
+QA_PASS level 35 par equals its stored solution length
+QA_PASS level 36 par equals its stored solution length
+QA_PASS level 37 par equals its stored solution length
+QA_PASS level 38 par equals its stored solution length
+QA_PASS level 39 par equals its stored solution length
+QA_PASS level 40 par equals its stored solution length
+QA_PASS level 41 par equals its stored solution length
+QA_PASS level 42 par equals its stored solution length
+QA_PASS level 43 par equals its stored solution length
+QA_PASS level 44 par equals its stored solution length
+QA_PASS level 45 par equals its stored solution length
+QA_PASS level 46 par equals its stored solution length
+QA_PASS level 47 par equals its stored solution length
+QA_PASS level 48 par equals its stored solution length
+QA_PASS level 49 par equals its stored solution length
+QA_PASS level 50 par equals its stored solution length
+QA_PASS level 1 builds a 3x3 board
+QA_PASS level 1 loads its fixed puzzle and par
+QA_PASS tapping a far tile does nothing
+QA_PASS the puzzle is not reported solved before the last move (level 1)
+QA_PASS the puzzle is not reported solved before the last move (level 1)
+QA_PASS level 1: the stored solution solves it in par moves for 500 points
+QA_PASS level 1: a par solution earns 3 stars
+QA_PASS level 25 builds a 3x4 board
+QA_PASS level 25 loads its fixed puzzle and par
+QA_PASS tapping a far tile does nothing
+QA_PASS the puzzle is not reported solved before the last move (level 25)
+QA_PASS the puzzle is not reported solved before the last move (level 25)
+QA_PASS the puzzle is not reported solved before the last move (level 25)
+QA_PASS the puzzle is not reported solved before the last move (level 25)
+QA_PASS the puzzle is not reported solved before the last move (level 25)
+QA_PASS the puzzle is not reported solved before the last move (level 25)
+QA_PASS the puzzle is not reported solved before the last move (level 25)
+QA_PASS the puzzle is not reported solved before the last move (level 25)
+QA_PASS the puzzle is not reported solved before the last move (level 25)
+QA_PASS the puzzle is not reported solved before the last move (level 25)
+QA_PASS the puzzle is not reported solved before the last move (level 25)
+QA_PASS the puzzle is not reported solved before the last move (level 25)
+QA_PASS the puzzle is not reported solved before the last move (level 25)
+QA_PASS the puzzle is not reported solved before the last move (level 25)
+QA_PASS the puzzle is not reported solved before the last move (level 25)
+QA_PASS the puzzle is not reported solved before the last move (level 25)
+QA_PASS the puzzle is not reported solved before the last move (level 25)
+QA_PASS the puzzle is not reported solved before the last move (level 25)
+QA_PASS the puzzle is not reported solved before the last move (level 25)
+QA_PASS the puzzle is not reported solved before the last move (level 25)
+QA_PASS the puzzle is not reported solved before the last move (level 25)
+QA_PASS the puzzle is not reported solved before the last move (level 25)
+QA_PASS the puzzle is not reported solved before the last move (level 25)
+QA_PASS the puzzle is not reported solved before the last move (level 25)
+QA_PASS level 25: the stored solution solves it in par moves for 500 points
+QA_PASS level 25: a par solution earns 3 stars
+QA_PASS level 50 builds a 4x4 board
+QA_PASS level 50 loads its fixed puzzle and par
+QA_PASS tapping a far tile does nothing
+QA_PASS the puzzle is not reported solved before the last move (level 50)
+QA_PASS the puzzle is not reported solved before the last move (level 50)
+QA_PASS the puzzle is not reported solved before the last move (level 50)
+QA_PASS the puzzle is not reported solved before the last move (level 50)
+QA_PASS the puzzle is not reported solved before the last move (level 50)
+QA_PASS the puzzle is not reported solved before the last move (level 50)
+QA_PASS the puzzle is not reported solved before the last move (level 50)
+QA_PASS the puzzle is not reported solved before the last move (level 50)
+QA_PASS the puzzle is not reported solved before the last move (level 50)
+QA_PASS the puzzle is not reported solved before the last move (level 50)
+QA_PASS the puzzle is not reported solved before the last move (level 50)
+QA_PASS the puzzle is not reported solved before the last move (level 50)
+QA_PASS the puzzle is not reported solved before the last move (level 50)
+QA_PASS the puzzle is not reported solved before the last move (level 50)
+QA_PASS the puzzle is not reported solved before the last move (level 50)
+QA_PASS the puzzle is not reported solved before the last move (level 50)
+QA_PASS the puzzle is not reported solved before the last move (level 50)
+QA_PASS the puzzle is not reported solved before the last move (level 50)
+QA_PASS the puzzle is not reported solved before the last move (level 50)
+QA_PASS the puzzle is not reported solved before the last move (level 50)
+QA_PASS the puzzle is not reported solved before the last move (level 50)
+QA_PASS the puzzle is not reported solved before the last move (level 50)
+QA_PASS the puzzle is not reported solved before the last move (level 50)
+QA_PASS the puzzle is not reported solved before the last move (level 50)
+QA_PASS the puzzle is not reported solved before the last move (level 50)
+QA_PASS the puzzle is not reported solved before the last move (level 50)
+QA_PASS the puzzle is not reported solved before the last move (level 50)
+QA_PASS the puzzle is not reported solved before the last move (level 50)
+QA_PASS the puzzle is not reported solved before the last move (level 50)
+QA_PASS the puzzle is not reported solved before the last move (level 50)
+QA_PASS the puzzle is not reported solved before the last move (level 50)
+QA_PASS the puzzle is not reported solved before the last move (level 50)
+QA_PASS the puzzle is not reported solved before the last move (level 50)
+QA_PASS the puzzle is not reported solved before the last move (level 50)
+QA_PASS the puzzle is not reported solved before the last move (level 50)
+QA_PASS the puzzle is not reported solved before the last move (level 50)
+QA_PASS the puzzle is not reported solved before the last move (level 50)
+QA_PASS the puzzle is not reported solved before the last move (level 50)
+QA_PASS the puzzle is not reported solved before the last move (level 50)
+QA_PASS the puzzle is not reported solved before the last move (level 50)
+QA_PASS the puzzle is not reported solved before the last move (level 50)
+QA_PASS the puzzle is not reported solved before the last move (level 50)
+QA_PASS the puzzle is not reported solved before the last move (level 50)
+QA_PASS the puzzle is not reported solved before the last move (level 50)
+QA_PASS the puzzle is not reported solved before the last move (level 50)
+QA_PASS the puzzle is not reported solved before the last move (level 50)
+QA_PASS the puzzle is not reported solved before the last move (level 50)
+QA_PASS the puzzle is not reported solved before the last move (level 50)
+QA_PASS the puzzle is not reported solved before the last move (level 50)
+QA_PASS the puzzle is not reported solved before the last move (level 50)
+QA_PASS the puzzle is not reported solved before the last move (level 50)
+QA_PASS the puzzle is not reported solved before the last move (level 50)
+QA_PASS level 50: the stored solution solves it in par moves for 500 points
+QA_PASS level 50: a par solution earns 3 stars
+QA_PASS sliding a tile and back leaves the board unchanged but counts 2 moves
+QA_PASS restart brings back the same puzzle with 0 moves
+QA_PASS two extra moves cost 16 points
+QA_PASS a level without data falls back to the original random 3x3 puzzle
+QA_ALL_PASS slide_levels

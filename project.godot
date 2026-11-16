@@ -8,16 +8,13 @@
 
 config_version=5
 
-[animation]
-
-compatibility/default_parent_skeleton_in_mesh_instance_3d=true
-
 [application]
 
 config/name="MiniVerse"
 config/description="A growing universe of bite-sized mini-games."
 run/main_scene="res://scenes/NLandragonIntro.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
+config/icon="res://assets/branding/Dragon_Emblem.png"
 
 [display]
 
@@ -32,5 +29,4 @@ window/handheld/orientation=1
 
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
-textures/vram_compression/import_etc2_astc=true
 environment/defaults/default_clear_color=Color(0.055, 0.067, 0.12, 1)

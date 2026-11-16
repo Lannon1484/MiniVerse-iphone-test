@@ -1,0 +1,28 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+QA_PASS isolated user-data directory
+QA_PASS the game is in the registry
+QA_PASS pulse level data passes validation (50 levels)
+QA_PASS the game allows 50 levels and is a converted game
+QA_PASS level 1 is Tutorial, level 50 is Master and pays more
+QA_PASS the game builds and follows the game contract
+QA_PASS the game starts level 1 and is running
+QA_PASS the ring starts at twice the bubble and meets its edge at shrink_time
+QA_PASS timing grades: perfect, good, early, late
+QA_PASS points and the combo bonus (capped)
+QA_PASS a bubble fizzles once its ring is past the good window
+QA_PASS a longer round allows a higher score
+QA_PASS the round starts with a running clock
+QA_PASS a bubble appears
+QA_PASS a tap with the ring on the edge is a perfect pop worth 30
+QA_PASS the combo adds 2 points per earlier pop
+QA_PASS a tap while the ring is still far out is too soon: no points and the combo breaks
+QA_PASS tapping empty space costs nothing
+QA_PASS a bubble nobody taps fizzles and counts as a miss
+QA_PASS tapping a decoy costs its penalty and breaks the combo
+QA_PASS a decoy that fizzles away is not a miss
+QA_PASS the round ends with one finished result carrying the score
+QA_PASS stars: goal = 2, the three-star score = 3, below the goal = 1
+QA_PASS level 50 has decoys, drifting bubbles and a crowded field
+QA_PASS the game starts and runs on levels 1, 11, 25, 40 and 50
+QA_ALL_PASS newgame_pulse

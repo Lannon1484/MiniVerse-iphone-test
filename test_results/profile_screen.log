@@ -1,0 +1,59 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+QA_PASS isolated user-data directory
+QA_PASS sub-pages keep their parent tab highlighted
+QA_PASS customize page 'showcase' belongs to Customize
+QA_PASS customize page 'name_styles' belongs to Customize
+QA_PASS customize page 'identity' belongs to Customize
+QA_PASS customize page 'decorations' belongs to Customize
+QA_PASS customize page 'banners' belongs to Customize
+QA_PASS customize page 'frames' belongs to Customize
+QA_PASS customize page 'badges' belongs to Customize
+QA_PASS customize page 'titles' belongs to Customize
+QA_PASS customize page 'collection' belongs to Customize
+QA_PASS top tabs have no back target; milestones goes back to Progress
+QA_PASS game list paging: 10 at a time
+QA_PASS mastery progress points at the next rank, or max
+QA_PASS the Hero Hall banner exists
+QA_PASS tile picture exists: showcase
+QA_PASS tile picture exists: name_styles
+QA_PASS tile picture exists: identity
+QA_PASS tile picture exists: decorations
+QA_PASS tile picture exists: banners
+QA_PASS tile picture exists: frames
+QA_PASS tile picture exists: badges
+QA_PASS tile picture exists: titles
+QA_PASS tile picture exists: collection
+QA_PASS the profile opens on the Profile tab
+QA_PASS the Hero Hall banner is shown
+QA_PASS the four tabs are shown
+QA_PASS overview stat tile: ROUNDS
+QA_PASS overview stat tile: WINS
+QA_PASS overview stat tile: WIN RATE
+QA_PASS overview stat tile: STARS
+QA_PASS overview stat tile: ACHIEVEMENTS
+QA_PASS overview stat tile: FAVORITE
+QA_PASS Customize shows nine picture tiles
+QA_PASS tiles show live captions (frames unlocked, hints)
+QA_PASS a tile opens its page with a back button
+QA_PASS the back button returns to Customize
+QA_PASS page opens without errors: showcase
+QA_PASS page opens without errors: name_styles
+QA_PASS page opens without errors: identity
+QA_PASS page opens without errors: decorations
+QA_PASS page opens without errors: banners
+QA_PASS page opens without errors: frames
+QA_PASS page opens without errors: badges
+QA_PASS page opens without errors: titles
+QA_PASS page opens without errors: collection
+QA_PASS Progress shows its buttons
+QA_PASS milestones page opens with its back button
+QA_PASS the Games tab lists 10 games first
+QA_PASS SHOW MORE appears while games are hidden
+QA_PASS SHOW MORE lists more games
+QA_PASS tapping a game row opens that game's page
+QA_ALL_PASS profile_screen
+WARNING: 1 RID of type "CanvasItem" was leaked.
+   at: _free_rids (servers/rendering/renderer_canvas_cull.cpp:2733)
+WARNING: 2 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

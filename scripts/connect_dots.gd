@@ -7,7 +7,12 @@ signal gameplay_sound(kind: String)
 
 const GRID := 5
 const Difficulty = preload("res://scripts/difficulty.gd")
-const COLORS := [Color("#ff79b2"), Color("#5fe0ff"), Color("#ffd36d"), Color("#a88bff")]
+const LevelData = preload("res://scripts/level_data.gd")
+# Eight pair colours (levels with data use up to 8 pairs); the original puzzles only use the first four.
+const COLORS := [Color("#ff79b2"), Color("#5fe0ff"), Color("#ffd36d"), Color("#a88bff"), Color("#5be37d"), Color("#ff8a3d"), Color("#4d7bff"), Color("#e6ebf7")]
+var grid_size: int = GRID
+var pair_count: int = 4
+var full_board: bool = false
 # Every puzzle is built from four non-overlapping routes on a 5x5 board.
 # A seeded shuffle creates a reproducible, effectively unlimited level sequence.
 const PUZZLE_SEED := 827491
@@ -119,24 +124,51 @@ func _generate_puzzle(puzzle_index: int) -> Array:
     return endpoints
 
 func _setup_level() -> void:
+    var cfg: Dictionary = LevelData.get_level("dots", level + 1)
+    var params: Dictionary = cfg.get("params", {})
+    if params.has("endpoints"):
+        _load_puzzle(int(params.get("grid", GRID)), params["endpoints"])
+        message.text = "LEVEL %d  |  Join every pair. Fill the whole board for 3 stars!" % (level + 1)
+    else:
+        _load_puzzle(GRID, _generate_puzzle(level))
+        message.text = "LEVEL %d  |  Connect each matching pair!" % (level + 1)
+    _refresh()
+
+# Sets up a board. `endpoints` is a list of [x0, y0, x1, y1], one per colour.
+func _load_puzzle(grid: int, endpoints: Array) -> void:
+    grid_size = grid
+    current_endpoints = []
+    for e in endpoints:
+        current_endpoints.append([int(e[0]), int(e[1]), int(e[2]), int(e[3])])
+    pair_count = current_endpoints.size()
     paths.clear()
-    for i in range(COLORS.size()):
+    for i in range(pair_count):
         paths.append([])
     active_color = -1
     moves = 0
     won = false
+    full_board = false
     reward_claimed = false
-    current_endpoints = _generate_puzzle(level)
+    board.grid_size = grid_size
     board.endpoints = current_endpoints
     board.paths = paths
-    message.text = "LEVEL %d  |  Connect each matching pair!" % (level + 1)
-    _refresh()
 
 func _refresh() -> void:
-    score_label.text = "PUZZLE %d   •   MOVES %d   •   PAIRS %d / 4" % [level + 1, moves, _connected_count()]
+    score_label.text = "PUZZLE %d   •   MOVES %d   •   PAIRS %d / %d   •   FILLED %d / %d" % [level + 1, moves, _connected_count(), pair_count, _covered_cells(), grid_size * grid_size]
     board.paths = paths
     board.sparkle_time = 0.32
     board.queue_redraw()
+
+# Cells that are on a path or are a dot.
+func _covered_cells() -> int:
+    var seen := {}
+    for p in current_endpoints:
+        seen[Vector2i(p[0], p[1])] = true
+        seen[Vector2i(p[2], p[3])] = true
+    for path in paths:
+        for c in path:
+            seen[c] = true
+    return seen.size()
 
 func _connected_count() -> int:
     var count := 0
@@ -154,7 +186,7 @@ func _touch_cell(cell: Vector2i, beginning: bool) -> void:
         return
     if beginning:
         active_color = -1
-        for i in range(COLORS.size()):
+        for i in range(pair_count):
             if cell == _endpoint(i, 0) or cell == _endpoint(i, 1):
                 active_color = i
                 paths[i] = [cell]
@@ -183,7 +215,7 @@ func _touch_cell(cell: Vector2i, beginning: bool) -> void:
     for i in range(paths.size()):
         if i != active_color and paths[i].has(cell):
             return
-    for i in range(COLORS.size()):
+    for i in range(pair_count):
         if i != active_color and (cell == _endpoint(i, 0) or cell == _endpoint(i, 1)):
             return
     if cell == _endpoint(active_color, 0) and path[0] == _endpoint(active_color, 0):
@@ -193,12 +225,13 @@ func _touch_cell(cell: Vector2i, beginning: bool) -> void:
     path.append(cell)
     if cell == destination:
         gameplay_sound.emit("connect")
-        GameplayPop.celebrate(message, "COLOR CONNECTED!  %d / %d" % [_connected_count(), COLORS.size()], Color("#67e8f9"))
+        GameplayPop.celebrate(message, "COLOR CONNECTED!  %d / %d" % [_connected_count(), pair_count], Color("#67e8f9"))
     _refresh()
-    if _connected_count() == COLORS.size():
+    if _connected_count() == pair_count:
         won = true
+        full_board = _covered_cells() == grid_size * grid_size
         var score: int = maxi(100, 900 - moves * 30)
-        message.text = "ALL CONNECTED! +%d points!" % score
+        message.text = ("PERFECT! Every cell filled. +%d points!" if full_board else "ALL CONNECTED! +%d points! (Fill every cell for 3 stars)") % score
         # Defer the transition until the input event has finished. The shared
         # results screen handles rewards and the one-and-only Next Level action.
         call_deferred("_claim_reward")
@@ -208,7 +241,7 @@ func _claim_reward() -> void:
         return
     reward_claimed = true
     var score: int = maxi(100, 900 - moves * 30)
-    finished.emit("dots", score, {"coins": maxi(5, int(score / 75.0)), "xp": 30})
+    finished.emit("dots", score, {"coins": maxi(5, int(score / 75.0)), "xp": 30, "moves": moves, "full": full_board, "pairs": pair_count, "completed": true})
 
 func _end_drag() -> void:
     active_color = -1
@@ -225,6 +258,7 @@ class DotBoard extends Control:
     var dragging := false
     var last_cell := Vector2i(-1, -1)
     var sparkle_time: float = 0.0
+    var grid_size: int = 5
 
     func _process(delta: float) -> void:
         if sparkle_time > 0.0:
@@ -233,14 +267,14 @@ class DotBoard extends Control:
 
     func _geometry() -> Dictionary:
         var side: float = minf(size.x - 12.0, size.y - 12.0)
-        var step: float = side / 5.0
+        var step: float = side / float(grid_size)
         return {"step": step, "origin": (size - Vector2(side, side)) * 0.5 + Vector2(step * 0.5, step * 0.5)}
 
     func _cell_at(pos: Vector2) -> Vector2i:
         var g := _geometry()
         var v: Vector2 = (pos - g.origin) / g.step
         var c := Vector2i(roundi(v.x), roundi(v.y))
-        if c.x < 0 or c.x >= 5 or c.y < 0 or c.y >= 5:
+        if c.x < 0 or c.x >= grid_size or c.y < 0 or c.y >= grid_size:
             return Vector2i(-1, -1)
         return c
 
@@ -283,25 +317,26 @@ class DotBoard extends Control:
         # Gold-trimmed magical puzzle board.
         draw_rect(Rect2(Vector2(3, 3), size - Vector2(6, 6)), Color("#f5c975", 0.88), false, 4.0)
         draw_rect(Rect2(Vector2(10, 10), size - Vector2(20, 20)), Color("#ad7aff", 0.28), false, 2.0)
-        for x in range(5):
-            for y in range(5):
-                draw_circle(origin + Vector2(x, y) * step, 5.0, Color("#a788d9", 0.48))
+        var unit: float = step / 95.0       # the sizes below were made for a 5x5 board (cells about 95 px)
+        for x in range(grid_size):
+            for y in range(grid_size):
+                draw_circle(origin + Vector2(x, y) * step, 5.0 * unit, Color("#a788d9", 0.48))
         for i in range(paths.size()):
             var path: Array = paths[i]
             for j in range(1, path.size()):
                 var a: Vector2 = origin + Vector2(path[j - 1]) * step
                 var b: Vector2 = origin + Vector2(path[j]) * step
-                draw_line(a, b, Color(COLORS[i].r, COLORS[i].g, COLORS[i].b, 0.20), 27.0, true)
-                draw_line(a, b, Color("#fff0c5", 0.66), 17.0, true)
-                draw_line(a, b, COLORS[i], 12.0, true)
-                draw_line(a, b, Color("#ffffff", 0.48), 3.0, true)
+                draw_line(a, b, Color(COLORS[i].r, COLORS[i].g, COLORS[i].b, 0.20), 27.0 * unit, true)
+                draw_line(a, b, Color("#fff0c5", 0.66), 17.0 * unit, true)
+                draw_line(a, b, COLORS[i], 12.0 * unit, true)
+                draw_line(a, b, Color("#ffffff", 0.48), maxf(1.5, 3.0 * unit), true)
         for i in range(endpoints.size()):
             var p: Array = endpoints[i]
             for c in [Vector2i(p[0], p[1]), Vector2i(p[2], p[3])]:
                 var center: Vector2 = origin + Vector2(c) * step
-                draw_circle(center, 24.0, Color(COLORS[i].r, COLORS[i].g, COLORS[i].b, 0.24))
-                draw_circle(center, 19.0, Color("#ffe3a2"))
-                draw_circle(center, 15.0, COLORS[i])
-                draw_circle(center + Vector2(-4, -5), 5.0, Color("#ffffff", 0.82))
+                draw_circle(center, 24.0 * unit, Color(COLORS[i].r, COLORS[i].g, COLORS[i].b, 0.24))
+                draw_circle(center, 19.0 * unit, Color("#ffe3a2"))
+                draw_circle(center, 15.0 * unit, COLORS[i])
+                draw_circle(center + Vector2(-4, -5) * unit, 5.0 * unit, Color("#ffffff", 0.82))
                 if sparkle_time > 0.0:
-                    draw_circle(center, 20.0 + (1.0 - sparkle_time) * 9.0, Color("#fff4c6", sparkle_time * 0.40), false, 2.5)
+                    draw_circle(center, (20.0 + (1.0 - sparkle_time) * 9.0) * unit, Color("#fff4c6", sparkle_time * 0.40), false, 2.5)

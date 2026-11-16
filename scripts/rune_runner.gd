@@ -1,8 +1,10 @@
 extends Control
+const FantasyObjects = preload("res://scripts/fantasy_arcade_objects.gd")
 # Rune Runner: three-lane, mobile-friendly fantasy runner.
-signal finished(game_id: String, score: int)
+signal finished(game_id: String, score: int, extra: Dictionary)
 signal gameplay_sound(kind: String)
 const Difficulty = preload("res://scripts/difficulty.gd")
+const LevelData = preload("res://scripts/level_data.gd")
 const ROUND_TIME := 40.0
 const GOLD := Color("#ffe39a")
 const AQUA := Color("#76edee")
@@ -24,10 +26,28 @@ var swipe_origin: Vector2 = Vector2.ZERO
 var touch_active: bool = false
 var pulse: float = 0.0
 
+# Level settings (from data/levels/runner.json). Without level data the original rules apply (data_mode = false).
+var data_mode := false
+var three_score := 0
+var round_length := ROUND_TIME
+var spawn_start := 1.05
+var spawn_min := 0.49
+var spawn_decay := 0.004
+var speed_start := 0.31
+var speed_gain := 0.003
+var hazard_chance := 0.38
+var wall_chance := 0.0
+var gold_chance := 0.0
+var gold_value := 30
+var rune_points := 0
+var last_free := 1
+var goal_reached := false
+
 func start_game() -> void:
     rng.randomize()
     level = Difficulty.level("runner")
     goal = 60 + mini(level - 1, 4) * 15 if level <= 5 else int(round(120.0 * (1.0 + 0.10 * float(level - 5))))
+    _load_level()
     # Keep HUD and lane graphics below the top frame, even on short phones.
     var inset := MarginContainer.new()
     inset.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -69,8 +89,33 @@ func start_game() -> void:
     right_button.pressed.connect(_change_lane.bind(1))
     _reset_run()
 
+func _load_level() -> void:
+    data_mode = false
+    three_score = 0
+    round_length = ROUND_TIME
+    wall_chance = 0.0
+    gold_chance = 0.0
+    var cfg: Dictionary = LevelData.get_level("runner", level)
+    var params: Dictionary = cfg.get("params", {})
+    if not params.has("round_length"):
+        return
+    data_mode = true
+    goal = int(cfg.get("goal_score", 0))
+    three_score = int((cfg.get("stars", {}) as Dictionary).get("three_score", 0))
+    round_length = float(params["round_length"])
+    spawn_start = float(params["spawn_start"])
+    spawn_min = float(params["spawn_min"])
+    spawn_decay = float(params["spawn_decay"])
+    speed_start = float(params["speed_start"])
+    speed_gain = float(params["speed_gain"])
+    hazard_chance = float(params["hazard_chance"])
+    wall_chance = float(params["wall_chance"])
+    gold_chance = float(params["gold_chance"])
+    gold_value = int(params["gold_value"])
+
 func _arrow_button(caption: String, parent: HBoxContainer) -> Button:
     var button := Button.new()
+    FantasyObjects.style_button(button, true)
     button.text = caption
     button.custom_minimum_size.y = 58
     button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -93,6 +138,9 @@ func _reset_run() -> void:
     elapsed = 0.0
     spawn_timer = 1.0
     score = 0
+    rune_points = 0
+    last_free = 1
+    goal_reached = false
     pulse = 0.0
     running = true
     _update_hud()
@@ -139,13 +187,18 @@ func _handle_swipe(end_position: Vector2) -> void:
 func _process(delta: float) -> void:
     if not running or not is_instance_valid(arena):
         return
-    elapsed = minf(ROUND_TIME, elapsed + delta)
+    elapsed = minf(round_length, elapsed + delta)
     pulse += delta
     spawn_timer -= delta
     if spawn_timer <= 0.0:
         _spawn_object()
-        spawn_timer = maxf(0.49, 1.05 - float(level - 1) * 0.035 - elapsed * 0.004)
+        if data_mode:
+            spawn_timer = maxf(spawn_min, spawn_start - elapsed * spawn_decay)
+        else:
+            spawn_timer = maxf(0.49, 1.05 - float(level - 1) * 0.035 - elapsed * 0.004)
     var speed: float = 0.31 + float(level - 1) * 0.012 + elapsed * 0.003
+    if data_mode:
+        speed = speed_start + elapsed * speed_gain
     for i in range(objects.size() - 1, -1, -1):
         var item: Dictionary = objects[i]
         item["y"] = float(item["y"]) + speed * delta
@@ -153,9 +206,13 @@ func _process(delta: float) -> void:
             item["hit"] = true
             if int(item["lane"]) == player_lane:
                 if str(item["type"]) == "hazard":
+                    if data_mode:
+                        score = rune_points + int(elapsed)
                     _end_run()
                     return
-                score += 12
+                var worth: int = int(item.get("value", 12))
+                rune_points += worth
+                score += worth
                 gameplay_sound.emit("collect")
                 objects.remove_at(i)
                 continue
@@ -165,29 +222,57 @@ func _process(delta: float) -> void:
             objects[i] = item
     # Time contributes a modest survival score without overwhelming
     # rune-collection skill.
-    score = maxi(score, int(elapsed))
+    if data_mode:
+        score = rune_points + int(elapsed)
+        if score >= goal:
+            goal_reached = true
+    else:
+        score = maxi(score, int(elapsed))
     _update_hud()
     arena.queue_redraw()
-    if elapsed >= ROUND_TIME:
+    if elapsed >= round_length:
         _end_run()
 
 func _spawn_object() -> void:
+    if data_mode and elapsed >= 3.0 and rng.randf() < wall_chance:
+        _spawn_wall()
+        return
     # Never block all lanes. A single obstacle always leaves two escape lanes.
     var lane: int = rng.randi_range(0, 2)
     # Guarantee the first two spawns are collectibles so players can
     # learn lane changes before hazards appear.
-    var kind: String = "rune" if elapsed < 3.0 or rng.randf() < 0.62 else "hazard"
-    objects.append({"lane":lane,"y":-0.07,"type":kind,"hit":false})
+    var hazard_share: float = hazard_chance if data_mode else 0.38
+    var kind: String = "rune" if elapsed < 3.0 or rng.randf() >= hazard_share else "hazard"
+    objects.append({"lane":lane,"y":-0.07,"type":kind,"hit":false,"value":_rune_value()})
+
+func _rune_value() -> int:
+    if data_mode and gold_chance > 0.0 and rng.randf() < gold_chance:
+        return gold_value
+    return 12
+
+# A wall: crystals in two lanes. The free lane is at most one lane away from the previous wall's free lane, and holds a rune 70% of the time.
+func _spawn_wall() -> void:
+    var choices: Array[int] = []
+    for lane in range(3):
+        if absi(lane - last_free) <= 1:
+            choices.append(lane)
+    var free: int = choices[rng.randi_range(0, choices.size() - 1)]
+    for lane in range(3):
+        if lane != free:
+            objects.append({"lane":lane,"y":-0.07,"type":"hazard","hit":false,"value":0})
+    if rng.randf() < 0.7:
+        objects.append({"lane":free,"y":-0.07,"type":"rune","hit":false,"value":_rune_value()})
+    last_free = free
 
 func _update_hud() -> void:
     if is_instance_valid(hud):
-        hud.text = "SCORE %d / %d   •   TIME %02d / 40" % [score, goal, int(elapsed)]
+        hud.text = "SCORE %d / %d   •   TIME %02d / %d" % [score, goal, int(elapsed), int(round_length)]
 
 func _end_run() -> void:
     if not running:
         return
     running = false
-    finished.emit("runner", score)
+    finished.emit("runner", score, {"goal": goal, "completed": score >= goal, "runes": rune_points})
 
 func _draw_arena() -> void:
     var w: float = arena.size.x
@@ -210,7 +295,7 @@ func _draw_arena() -> void:
         var r: float = minf(span / 11.0, 23.0)
         if str(item["type"]) == "rune":
             arena.draw_circle(Vector2(x, y), r + 5.0, Color("#ff77ae", 0.20))
-            arena.draw_colored_polygon(PackedVector2Array([Vector2(x,y-r),Vector2(x+r*0.70,y),Vector2(x,y+r),Vector2(x-r*0.70,y)]), PINK)
+            arena.draw_colored_polygon(PackedVector2Array([Vector2(x,y-r),Vector2(x+r*0.70,y),Vector2(x,y+r),Vector2(x-r*0.70,y)]), Color("#ffd23d") if int(item.get("value", 12)) > 12 else PINK)
             arena.draw_circle(Vector2(x, y), 5.0, GOLD)
         else:
             arena.draw_colored_polygon(PackedVector2Array([Vector2(x,y-r),Vector2(x+r,y+r),Vector2(x-r,y+r)]), AQUA)

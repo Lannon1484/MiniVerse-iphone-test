@@ -1,0 +1,1727 @@
+{
+ "schema": 1,
+ "game": "forge",
+ "level_count": 50,
+ "levels": [
+  {
+   "level": 1,
+   "tier": "Tutorial",
+   "objective": "Forge the Iron Sword (Steady Center): 5 strikes, score 275+ quality points",
+   "params": {
+    "strikes": 5,
+    "speed": 75.0,
+    "zone_width": 24.0,
+    "perfect_half": 5.0,
+    "item": 0,
+    "targets": [
+     50.0
+    ],
+    "pattern_name": "",
+    "drift_amplitude": 0.0,
+    "drift_period_seconds": 0.0
+   },
+   "goal_score": 275,
+   "stars": {
+    "two_score": 275,
+    "three_score": 475
+   },
+   "rewards": {
+    "first_clear_coins": 17
+   },
+   "unlock": {
+    "requires_level": 0
+   }
+  },
+  {
+   "level": 2,
+   "tier": "Tutorial",
+   "objective": "Forge the Iron Sword (Steady Center): 5 strikes, score 300+ quality points",
+   "params": {
+    "strikes": 5,
+    "speed": 80.0,
+    "zone_width": 23.3,
+    "perfect_half": 5.0,
+    "item": 0,
+    "targets": [
+     50.0
+    ],
+    "pattern_name": "",
+    "drift_amplitude": 0.0,
+    "drift_period_seconds": 0.0
+   },
+   "goal_score": 300,
+   "stars": {
+    "two_score": 300,
+    "three_score": 475
+   },
+   "rewards": {
+    "first_clear_coins": 19
+   },
+   "unlock": {
+    "requires_level": 1
+   }
+  },
+  {
+   "level": 3,
+   "tier": "Tutorial",
+   "objective": "Forge the Iron Sword (Steady Center): 5 strikes, score 325+ quality points",
+   "params": {
+    "strikes": 5,
+    "speed": 85.0,
+    "zone_width": 22.6,
+    "perfect_half": 5.0,
+    "item": 0,
+    "targets": [
+     50.0
+    ],
+    "pattern_name": "",
+    "drift_amplitude": 0.0,
+    "drift_period_seconds": 0.0
+   },
+   "goal_score": 325,
+   "stars": {
+    "two_score": 325,
+    "three_score": 475
+   },
+   "rewards": {
+    "first_clear_coins": 21
+   },
+   "unlock": {
+    "requires_level": 2
+   }
+  },
+  {
+   "level": 4,
+   "tier": "Tutorial",
+   "objective": "Forge the Iron Sword (Steady Center): 5 strikes, score 350+ quality points",
+   "params": {
+    "strikes": 5,
+    "speed": 90.0,
+    "zone_width": 21.9,
+    "perfect_half": 5.0,
+    "item": 0,
+    "targets": [
+     50.0
+    ],
+    "pattern_name": "",
+    "drift_amplitude": 0.0,
+    "drift_period_seconds": 0.0
+   },
+   "goal_score": 350,
+   "stars": {
+    "two_score": 350,
+    "three_score": 475
+   },
+   "rewards": {
+    "first_clear_coins": 23
+   },
+   "unlock": {
+    "requires_level": 3
+   }
+  },
+  {
+   "level": 5,
+   "tier": "Tutorial",
+   "objective": "Forge the Iron Sword (Steady Center): 5 strikes, score 375+ quality points",
+   "params": {
+    "strikes": 5,
+    "speed": 95.0,
+    "zone_width": 21.2,
+    "perfect_half": 5.0,
+    "item": 0,
+    "targets": [
+     50.0
+    ],
+    "pattern_name": "",
+    "drift_amplitude": 0.0,
+    "drift_period_seconds": 0.0
+   },
+   "goal_score": 375,
+   "stars": {
+    "two_score": 375,
+    "three_score": 475
+   },
+   "rewards": {
+    "first_clear_coins": 25
+   },
+   "unlock": {
+    "requires_level": 4
+   }
+  },
+  {
+   "level": 6,
+   "tier": "Easy",
+   "objective": "Forge the Knight'S Shield (Guard Rhythm): 6 strikes, score 395+ quality points",
+   "params": {
+    "strikes": 6,
+    "speed": 100.0,
+    "zone_width": 20.5,
+    "perfect_half": 5.0,
+    "item": 1,
+    "targets": [
+     44.0,
+     56.0,
+     50.0
+    ],
+    "pattern_name": "",
+    "drift_amplitude": 0.0,
+    "drift_period_seconds": 0.0
+   },
+   "goal_score": 395,
+   "stars": {
+    "two_score": 395,
+    "three_score": 615
+   },
+   "rewards": {
+    "first_clear_coins": 27
+   },
+   "unlock": {
+    "requires_level": 5
+   }
+  },
+  {
+   "level": 7,
+   "tier": "Easy",
+   "objective": "Forge the Knight'S Shield (Guard Rhythm): 6 strikes, score 415+ quality points",
+   "params": {
+    "strikes": 6,
+    "speed": 105.0,
+    "zone_width": 19.8,
+    "perfect_half": 5.0,
+    "item": 1,
+    "targets": [
+     44.0,
+     56.0,
+     50.0
+    ],
+    "pattern_name": "",
+    "drift_amplitude": 0.0,
+    "drift_period_seconds": 0.0
+   },
+   "goal_score": 415,
+   "stars": {
+    "two_score": 415,
+    "three_score": 615
+   },
+   "rewards": {
+    "first_clear_coins": 29
+   },
+   "unlock": {
+    "requires_level": 6
+   }
+  },
+  {
+   "level": 8,
+   "tier": "Easy",
+   "objective": "Forge the Knight'S Shield (Guard Rhythm): 6 strikes, score 435+ quality points",
+   "params": {
+    "strikes": 6,
+    "speed": 110.0,
+    "zone_width": 19.1,
+    "perfect_half": 5.0,
+    "item": 1,
+    "targets": [
+     44.0,
+     56.0,
+     50.0
+    ],
+    "pattern_name": "",
+    "drift_amplitude": 0.0,
+    "drift_period_seconds": 0.0
+   },
+   "goal_score": 435,
+   "stars": {
+    "two_score": 435,
+    "three_score": 615
+   },
+   "rewards": {
+    "first_clear_coins": 31
+   },
+   "unlock": {
+    "requires_level": 7
+   }
+  },
+  {
+   "level": 9,
+   "tier": "Easy",
+   "objective": "Forge the Knight'S Shield (Guard Rhythm): 6 strikes, score 455+ quality points",
+   "params": {
+    "strikes": 6,
+    "speed": 115.0,
+    "zone_width": 18.4,
+    "perfect_half": 5.0,
+    "item": 1,
+    "targets": [
+     44.0,
+     56.0,
+     50.0
+    ],
+    "pattern_name": "",
+    "drift_amplitude": 0.0,
+    "drift_period_seconds": 0.0
+   },
+   "goal_score": 455,
+   "stars": {
+    "two_score": 455,
+    "three_score": 615
+   },
+   "rewards": {
+    "first_clear_coins": 33
+   },
+   "unlock": {
+    "requires_level": 8
+   }
+  },
+  {
+   "level": 10,
+   "tier": "Easy",
+   "objective": "Forge the Knight'S Shield (Guard Rhythm): 6 strikes, score 475+ quality points",
+   "params": {
+    "strikes": 6,
+    "speed": 120.0,
+    "zone_width": 17.7,
+    "perfect_half": 5.0,
+    "item": 1,
+    "targets": [
+     44.0,
+     56.0,
+     50.0
+    ],
+    "pattern_name": "",
+    "drift_amplitude": 0.0,
+    "drift_period_seconds": 0.0
+   },
+   "goal_score": 475,
+   "stars": {
+    "two_score": 475,
+    "three_score": 615
+   },
+   "rewards": {
+    "first_clear_coins": 85
+   },
+   "unlock": {
+    "requires_level": 9
+   }
+  },
+  {
+   "level": 11,
+   "tier": "Normal",
+   "objective": "Forge the War Axe (Wide Swings): 7 strikes, score 520+ quality points",
+   "params": {
+    "strikes": 7,
+    "speed": 125.0,
+    "zone_width": 17.0,
+    "perfect_half": 5.0,
+    "item": 2,
+    "targets": [
+     38.0,
+     62.0,
+     50.0,
+     62.0
+    ],
+    "pattern_name": "",
+    "drift_amplitude": 0.0,
+    "drift_period_seconds": 0.0
+   },
+   "goal_score": 520,
+   "stars": {
+    "two_score": 520,
+    "three_score": 760
+   },
+   "rewards": {
+    "first_clear_coins": 37
+   },
+   "unlock": {
+    "requires_level": 10
+   }
+  },
+  {
+   "level": 12,
+   "tier": "Normal",
+   "objective": "Forge the War Axe (Wide Swings): 7 strikes, score 505+ quality points",
+   "params": {
+    "strikes": 7,
+    "speed": 130.0,
+    "zone_width": 16.3,
+    "perfect_half": 5.0,
+    "item": 2,
+    "targets": [
+     38.0,
+     62.0,
+     50.0,
+     62.0
+    ],
+    "pattern_name": "",
+    "drift_amplitude": 0.0,
+    "drift_period_seconds": 0.0
+   },
+   "goal_score": 505,
+   "stars": {
+    "two_score": 505,
+    "three_score": 750
+   },
+   "rewards": {
+    "first_clear_coins": 39
+   },
+   "unlock": {
+    "requires_level": 11
+   }
+  },
+  {
+   "level": 13,
+   "tier": "Normal",
+   "objective": "Forge the War Axe (Wide Swings): 7 strikes, score 490+ quality points",
+   "params": {
+    "strikes": 7,
+    "speed": 135.0,
+    "zone_width": 15.6,
+    "perfect_half": 5.0,
+    "item": 2,
+    "targets": [
+     38.0,
+     62.0,
+     50.0,
+     62.0
+    ],
+    "pattern_name": "",
+    "drift_amplitude": 0.0,
+    "drift_period_seconds": 0.0
+   },
+   "goal_score": 490,
+   "stars": {
+    "two_score": 490,
+    "three_score": 735
+   },
+   "rewards": {
+    "first_clear_coins": 41
+   },
+   "unlock": {
+    "requires_level": 12
+   }
+  },
+  {
+   "level": 14,
+   "tier": "Normal",
+   "objective": "Forge the War Axe (Wide Swings): 7 strikes, score 480+ quality points",
+   "params": {
+    "strikes": 7,
+    "speed": 140.0,
+    "zone_width": 14.9,
+    "perfect_half": 5.0,
+    "item": 2,
+    "targets": [
+     38.0,
+     62.0,
+     50.0,
+     62.0
+    ],
+    "pattern_name": "",
+    "drift_amplitude": 0.0,
+    "drift_period_seconds": 0.0
+   },
+   "goal_score": 480,
+   "stars": {
+    "two_score": 480,
+    "three_score": 715
+   },
+   "rewards": {
+    "first_clear_coins": 43
+   },
+   "unlock": {
+    "requires_level": 13
+   }
+  },
+  {
+   "level": 15,
+   "tier": "Normal",
+   "objective": "Forge the War Axe (Wide Swings): 7 strikes, score 460+ quality points",
+   "params": {
+    "strikes": 7,
+    "speed": 145.0,
+    "zone_width": 14.2,
+    "perfect_half": 5.0,
+    "item": 2,
+    "targets": [
+     38.0,
+     62.0,
+     50.0,
+     62.0
+    ],
+    "pattern_name": "",
+    "drift_amplitude": 0.0,
+    "drift_period_seconds": 0.0
+   },
+   "goal_score": 460,
+   "stars": {
+    "two_score": 460,
+    "three_score": 715
+   },
+   "rewards": {
+    "first_clear_coins": 45
+   },
+   "unlock": {
+    "requires_level": 14
+   }
+  },
+  {
+   "level": 16,
+   "tier": "Normal",
+   "objective": "Forge the Arcane Staff (Rune Sequence): 8 strikes, score 530+ quality points",
+   "params": {
+    "strikes": 8,
+    "speed": 150.0,
+    "zone_width": 13.5,
+    "perfect_half": 5.0,
+    "item": 3,
+    "targets": [
+     35.0,
+     50.0,
+     65.0,
+     50.0
+    ],
+    "pattern_name": "",
+    "drift_amplitude": 0.0,
+    "drift_period_seconds": 0.0
+   },
+   "goal_score": 530,
+   "stars": {
+    "two_score": 530,
+    "three_score": 840
+   },
+   "rewards": {
+    "first_clear_coins": 47
+   },
+   "unlock": {
+    "requires_level": 15
+   }
+  },
+  {
+   "level": 17,
+   "tier": "Normal",
+   "objective": "Forge the Arcane Staff (Rune Sequence): 8 strikes, score 515+ quality points",
+   "params": {
+    "strikes": 8,
+    "speed": 155.0,
+    "zone_width": 12.8,
+    "perfect_half": 5.0,
+    "item": 3,
+    "targets": [
+     35.0,
+     50.0,
+     65.0,
+     50.0
+    ],
+    "pattern_name": "",
+    "drift_amplitude": 0.0,
+    "drift_period_seconds": 0.0
+   },
+   "goal_score": 515,
+   "stars": {
+    "two_score": 515,
+    "three_score": 830
+   },
+   "rewards": {
+    "first_clear_coins": 49
+   },
+   "unlock": {
+    "requires_level": 16
+   }
+  },
+  {
+   "level": 18,
+   "tier": "Normal",
+   "objective": "Forge the Arcane Staff (Rune Sequence): 8 strikes, score 500+ quality points",
+   "params": {
+    "strikes": 8,
+    "speed": 160.0,
+    "zone_width": 12.1,
+    "perfect_half": 5.0,
+    "item": 3,
+    "targets": [
+     35.0,
+     50.0,
+     65.0,
+     50.0
+    ],
+    "pattern_name": "",
+    "drift_amplitude": 0.0,
+    "drift_period_seconds": 0.0
+   },
+   "goal_score": 500,
+   "stars": {
+    "two_score": 500,
+    "three_score": 815
+   },
+   "rewards": {
+    "first_clear_coins": 51
+   },
+   "unlock": {
+    "requires_level": 17
+   }
+  },
+  {
+   "level": 19,
+   "tier": "Normal",
+   "objective": "Forge the Arcane Staff (Rune Sequence): 8 strikes, score 470+ quality points",
+   "params": {
+    "strikes": 8,
+    "speed": 165.0,
+    "zone_width": 11.4,
+    "perfect_half": 5.0,
+    "item": 3,
+    "targets": [
+     35.0,
+     50.0,
+     65.0,
+     50.0
+    ],
+    "pattern_name": "",
+    "drift_amplitude": 0.0,
+    "drift_period_seconds": 0.0
+   },
+   "goal_score": 470,
+   "stars": {
+    "two_score": 470,
+    "three_score": 785
+   },
+   "rewards": {
+    "first_clear_coins": 53
+   },
+   "unlock": {
+    "requires_level": 18
+   }
+  },
+  {
+   "level": 20,
+   "tier": "Normal",
+   "objective": "Forge the Arcane Staff (Rune Sequence): 8 strikes, score 465+ quality points",
+   "params": {
+    "strikes": 8,
+    "speed": 170.0,
+    "zone_width": 10.7,
+    "perfect_half": 5.0,
+    "item": 3,
+    "targets": [
+     35.0,
+     50.0,
+     65.0,
+     50.0
+    ],
+    "pattern_name": "",
+    "drift_amplitude": 0.0,
+    "drift_period_seconds": 0.0
+   },
+   "goal_score": 465,
+   "stars": {
+    "two_score": 465,
+    "three_score": 755
+   },
+   "rewards": {
+    "first_clear_coins": 105
+   },
+   "unlock": {
+    "requires_level": 19
+   }
+  },
+  {
+   "level": 21,
+   "tier": "Challenging",
+   "objective": "Forge the Iron Sword (Twin Strike): 8 strikes, score 485+ quality points",
+   "params": {
+    "strikes": 8,
+    "speed": 171.0,
+    "zone_width": 12.0,
+    "perfect_half": 5.0,
+    "item": 0,
+    "targets": [
+     32,
+     68,
+     50,
+     68,
+     32,
+     50
+    ],
+    "pattern_name": "TWIN STRIKE",
+    "drift_amplitude": 0,
+    "drift_period_seconds": 0
+   },
+   "goal_score": 485,
+   "stars": {
+    "two_score": 485,
+    "three_score": 775
+   },
+   "rewards": {
+    "first_clear_coins": 57
+   },
+   "unlock": {
+    "requires_level": 20
+   }
+  },
+  {
+   "level": 22,
+   "tier": "Challenging",
+   "objective": "Forge the Iron Sword (Twin Strike): 8 strikes, score 490+ quality points",
+   "params": {
+    "strikes": 8,
+    "speed": 172.0,
+    "zone_width": 11.9,
+    "perfect_half": 4.93,
+    "item": 0,
+    "targets": [
+     32,
+     68,
+     50,
+     68,
+     32,
+     50
+    ],
+    "pattern_name": "TWIN STRIKE",
+    "drift_amplitude": 0,
+    "drift_period_seconds": 0
+   },
+   "goal_score": 490,
+   "stars": {
+    "two_score": 490,
+    "three_score": 770
+   },
+   "rewards": {
+    "first_clear_coins": 59
+   },
+   "unlock": {
+    "requires_level": 21
+   }
+  },
+  {
+   "level": 23,
+   "tier": "Challenging",
+   "objective": "Forge the Iron Sword (Twin Strike): 8 strikes, score 490+ quality points",
+   "params": {
+    "strikes": 8,
+    "speed": 173.0,
+    "zone_width": 11.8,
+    "perfect_half": 4.86,
+    "item": 0,
+    "targets": [
+     32,
+     68,
+     50,
+     68,
+     32,
+     50
+    ],
+    "pattern_name": "TWIN STRIKE",
+    "drift_amplitude": 0,
+    "drift_period_seconds": 0
+   },
+   "goal_score": 490,
+   "stars": {
+    "two_score": 490,
+    "three_score": 760
+   },
+   "rewards": {
+    "first_clear_coins": 61
+   },
+   "unlock": {
+    "requires_level": 22
+   }
+  },
+  {
+   "level": 24,
+   "tier": "Challenging",
+   "objective": "Forge the Knight'S Shield (Twin Strike): 8 strikes, score 485+ quality points",
+   "params": {
+    "strikes": 8,
+    "speed": 174.0,
+    "zone_width": 11.7,
+    "perfect_half": 4.79,
+    "item": 1,
+    "targets": [
+     32,
+     68,
+     50,
+     68,
+     32,
+     50
+    ],
+    "pattern_name": "TWIN STRIKE",
+    "drift_amplitude": 0,
+    "drift_period_seconds": 0
+   },
+   "goal_score": 485,
+   "stars": {
+    "two_score": 485,
+    "three_score": 755
+   },
+   "rewards": {
+    "first_clear_coins": 63
+   },
+   "unlock": {
+    "requires_level": 23
+   }
+  },
+  {
+   "level": 25,
+   "tier": "Challenging",
+   "objective": "Forge the Knight'S Shield (Twin Strike): 8 strikes, score 485+ quality points",
+   "params": {
+    "strikes": 8,
+    "speed": 175.0,
+    "zone_width": 11.6,
+    "perfect_half": 4.72,
+    "item": 1,
+    "targets": [
+     32,
+     68,
+     50,
+     68,
+     32,
+     50
+    ],
+    "pattern_name": "TWIN STRIKE",
+    "drift_amplitude": 0,
+    "drift_period_seconds": 0
+   },
+   "goal_score": 485,
+   "stars": {
+    "two_score": 485,
+    "three_score": 750
+   },
+   "rewards": {
+    "first_clear_coins": 65
+   },
+   "unlock": {
+    "requires_level": 24
+   }
+  },
+  {
+   "level": 26,
+   "tier": "Challenging",
+   "objective": "Forge the Knight'S Shield (Zigzag Hammer): 8 strikes, score 485+ quality points",
+   "params": {
+    "strikes": 8,
+    "speed": 176.0,
+    "zone_width": 11.5,
+    "perfect_half": 4.66,
+    "item": 1,
+    "targets": [
+     28,
+     72,
+     40,
+     60,
+     50,
+     72,
+     28,
+     50
+    ],
+    "pattern_name": "ZIGZAG HAMMER",
+    "drift_amplitude": 0,
+    "drift_period_seconds": 0
+   },
+   "goal_score": 485,
+   "stars": {
+    "two_score": 485,
+    "three_score": 745
+   },
+   "rewards": {
+    "first_clear_coins": 67
+   },
+   "unlock": {
+    "requires_level": 25
+   }
+  },
+  {
+   "level": 27,
+   "tier": "Challenging",
+   "objective": "Forge the War Axe (Zigzag Hammer): 8 strikes, score 485+ quality points",
+   "params": {
+    "strikes": 8,
+    "speed": 177.0,
+    "zone_width": 11.4,
+    "perfect_half": 4.59,
+    "item": 2,
+    "targets": [
+     28,
+     72,
+     40,
+     60,
+     50,
+     72,
+     28,
+     50
+    ],
+    "pattern_name": "ZIGZAG HAMMER",
+    "drift_amplitude": 0,
+    "drift_period_seconds": 0
+   },
+   "goal_score": 485,
+   "stars": {
+    "two_score": 485,
+    "three_score": 735
+   },
+   "rewards": {
+    "first_clear_coins": 69
+   },
+   "unlock": {
+    "requires_level": 26
+   }
+  },
+  {
+   "level": 28,
+   "tier": "Challenging",
+   "objective": "Forge the War Axe (Zigzag Hammer): 8 strikes, score 475+ quality points",
+   "params": {
+    "strikes": 8,
+    "speed": 178.0,
+    "zone_width": 11.3,
+    "perfect_half": 4.52,
+    "item": 2,
+    "targets": [
+     28,
+     72,
+     40,
+     60,
+     50,
+     72,
+     28,
+     50
+    ],
+    "pattern_name": "ZIGZAG HAMMER",
+    "drift_amplitude": 0,
+    "drift_period_seconds": 0
+   },
+   "goal_score": 475,
+   "stars": {
+    "two_score": 475,
+    "three_score": 730
+   },
+   "rewards": {
+    "first_clear_coins": 71
+   },
+   "unlock": {
+    "requires_level": 27
+   }
+  },
+  {
+   "level": 29,
+   "tier": "Challenging",
+   "objective": "Forge the War Axe (Zigzag Hammer): 8 strikes, score 480+ quality points",
+   "params": {
+    "strikes": 8,
+    "speed": 179.0,
+    "zone_width": 11.2,
+    "perfect_half": 4.45,
+    "item": 2,
+    "targets": [
+     28,
+     72,
+     40,
+     60,
+     50,
+     72,
+     28,
+     50
+    ],
+    "pattern_name": "ZIGZAG HAMMER",
+    "drift_amplitude": 0,
+    "drift_period_seconds": 0
+   },
+   "goal_score": 480,
+   "stars": {
+    "two_score": 480,
+    "three_score": 720
+   },
+   "rewards": {
+    "first_clear_coins": 73
+   },
+   "unlock": {
+    "requires_level": 28
+   }
+  },
+  {
+   "level": 30,
+   "tier": "Challenging",
+   "objective": "Forge the Arcane Staff (Zigzag Hammer): 8 strikes, score 470+ quality points",
+   "params": {
+    "strikes": 8,
+    "speed": 180.0,
+    "zone_width": 11.1,
+    "perfect_half": 4.38,
+    "item": 3,
+    "targets": [
+     28,
+     72,
+     40,
+     60,
+     50,
+     72,
+     28,
+     50
+    ],
+    "pattern_name": "ZIGZAG HAMMER",
+    "drift_amplitude": 0,
+    "drift_period_seconds": 0
+   },
+   "goal_score": 470,
+   "stars": {
+    "two_score": 470,
+    "three_score": 715
+   },
+   "rewards": {
+    "first_clear_coins": 125
+   },
+   "unlock": {
+    "requires_level": 29
+   }
+  },
+  {
+   "level": 31,
+   "tier": "Hard",
+   "objective": "Forge the Arcane Staff (Drifting Ember): 9 strikes, score 535+ quality points",
+   "params": {
+    "strikes": 9,
+    "speed": 181.0,
+    "zone_width": 11.0,
+    "perfect_half": 4.31,
+    "item": 3,
+    "targets": [
+     30,
+     70,
+     45,
+     55,
+     30,
+     70,
+     50,
+     40,
+     60
+    ],
+    "pattern_name": "DRIFTING EMBER",
+    "drift_amplitude": 3.0,
+    "drift_period_seconds": 4.0
+   },
+   "goal_score": 535,
+   "stars": {
+    "two_score": 535,
+    "three_score": 800
+   },
+   "rewards": {
+    "first_clear_coins": 77
+   },
+   "unlock": {
+    "requires_level": 30
+   }
+  },
+  {
+   "level": 32,
+   "tier": "Hard",
+   "objective": "Forge the Arcane Staff (Drifting Ember): 9 strikes, score 535+ quality points",
+   "params": {
+    "strikes": 9,
+    "speed": 182.0,
+    "zone_width": 10.9,
+    "perfect_half": 4.24,
+    "item": 3,
+    "targets": [
+     30,
+     70,
+     45,
+     55,
+     30,
+     70,
+     50,
+     40,
+     60
+    ],
+    "pattern_name": "DRIFTING EMBER",
+    "drift_amplitude": 3.0,
+    "drift_period_seconds": 4.0
+   },
+   "goal_score": 535,
+   "stars": {
+    "two_score": 535,
+    "three_score": 795
+   },
+   "rewards": {
+    "first_clear_coins": 79
+   },
+   "unlock": {
+    "requires_level": 31
+   }
+  },
+  {
+   "level": 33,
+   "tier": "Hard",
+   "objective": "Forge the Iron Sword (Drifting Ember): 9 strikes, score 530+ quality points",
+   "params": {
+    "strikes": 9,
+    "speed": 183.0,
+    "zone_width": 10.8,
+    "perfect_half": 4.17,
+    "item": 0,
+    "targets": [
+     30,
+     70,
+     45,
+     55,
+     30,
+     70,
+     50,
+     40,
+     60
+    ],
+    "pattern_name": "DRIFTING EMBER",
+    "drift_amplitude": 3.0,
+    "drift_period_seconds": 4.0
+   },
+   "goal_score": 530,
+   "stars": {
+    "two_score": 530,
+    "three_score": 785
+   },
+   "rewards": {
+    "first_clear_coins": 81
+   },
+   "unlock": {
+    "requires_level": 32
+   }
+  },
+  {
+   "level": 34,
+   "tier": "Hard",
+   "objective": "Forge the Iron Sword (Drifting Ember): 9 strikes, score 535+ quality points",
+   "params": {
+    "strikes": 9,
+    "speed": 184.0,
+    "zone_width": 10.7,
+    "perfect_half": 4.1,
+    "item": 0,
+    "targets": [
+     30,
+     70,
+     45,
+     55,
+     30,
+     70,
+     50,
+     40,
+     60
+    ],
+    "pattern_name": "DRIFTING EMBER",
+    "drift_amplitude": 3.0,
+    "drift_period_seconds": 4.0
+   },
+   "goal_score": 535,
+   "stars": {
+    "two_score": 535,
+    "three_score": 770
+   },
+   "rewards": {
+    "first_clear_coins": 83
+   },
+   "unlock": {
+    "requires_level": 33
+   }
+  },
+  {
+   "level": 35,
+   "tier": "Hard",
+   "objective": "Forge the Iron Sword (Drifting Ember): 9 strikes, score 530+ quality points",
+   "params": {
+    "strikes": 9,
+    "speed": 185.0,
+    "zone_width": 10.6,
+    "perfect_half": 4.03,
+    "item": 0,
+    "targets": [
+     30,
+     70,
+     45,
+     55,
+     30,
+     70,
+     50,
+     40,
+     60
+    ],
+    "pattern_name": "DRIFTING EMBER",
+    "drift_amplitude": 3.0,
+    "drift_period_seconds": 4.0
+   },
+   "goal_score": 530,
+   "stars": {
+    "two_score": 530,
+    "three_score": 760
+   },
+   "rewards": {
+    "first_clear_coins": 85
+   },
+   "unlock": {
+    "requires_level": 34
+   }
+  },
+  {
+   "level": 36,
+   "tier": "Hard",
+   "objective": "Forge the Knight'S Shield (Runic Cascade): 9 strikes, score 530+ quality points",
+   "params": {
+    "strikes": 9,
+    "speed": 186.0,
+    "zone_width": 10.4,
+    "perfect_half": 3.97,
+    "item": 1,
+    "targets": [
+     26,
+     74,
+     50,
+     34,
+     66,
+     50,
+     26,
+     74,
+     42
+    ],
+    "pattern_name": "RUNIC CASCADE",
+    "drift_amplitude": 4.0,
+    "drift_period_seconds": 3.6
+   },
+   "goal_score": 530,
+   "stars": {
+    "two_score": 530,
+    "three_score": 750
+   },
+   "rewards": {
+    "first_clear_coins": 87
+   },
+   "unlock": {
+    "requires_level": 35
+   }
+  },
+  {
+   "level": 37,
+   "tier": "Hard",
+   "objective": "Forge the Knight'S Shield (Runic Cascade): 9 strikes, score 525+ quality points",
+   "params": {
+    "strikes": 9,
+    "speed": 187.0,
+    "zone_width": 10.3,
+    "perfect_half": 3.9,
+    "item": 1,
+    "targets": [
+     26,
+     74,
+     50,
+     34,
+     66,
+     50,
+     26,
+     74,
+     42
+    ],
+    "pattern_name": "RUNIC CASCADE",
+    "drift_amplitude": 4.0,
+    "drift_period_seconds": 3.6
+   },
+   "goal_score": 525,
+   "stars": {
+    "two_score": 525,
+    "three_score": 745
+   },
+   "rewards": {
+    "first_clear_coins": 89
+   },
+   "unlock": {
+    "requires_level": 36
+   }
+  },
+  {
+   "level": 38,
+   "tier": "Hard",
+   "objective": "Forge the Knight'S Shield (Runic Cascade): 9 strikes, score 520+ quality points",
+   "params": {
+    "strikes": 9,
+    "speed": 188.0,
+    "zone_width": 10.2,
+    "perfect_half": 3.83,
+    "item": 1,
+    "targets": [
+     26,
+     74,
+     50,
+     34,
+     66,
+     50,
+     26,
+     74,
+     42
+    ],
+    "pattern_name": "RUNIC CASCADE",
+    "drift_amplitude": 4.0,
+    "drift_period_seconds": 3.6
+   },
+   "goal_score": 520,
+   "stars": {
+    "two_score": 520,
+    "three_score": 740
+   },
+   "rewards": {
+    "first_clear_coins": 91
+   },
+   "unlock": {
+    "requires_level": 37
+   }
+  },
+  {
+   "level": 39,
+   "tier": "Hard",
+   "objective": "Forge the War Axe (Runic Cascade): 9 strikes, score 515+ quality points",
+   "params": {
+    "strikes": 9,
+    "speed": 189.0,
+    "zone_width": 10.1,
+    "perfect_half": 3.76,
+    "item": 2,
+    "targets": [
+     26,
+     74,
+     50,
+     34,
+     66,
+     50,
+     26,
+     74,
+     42
+    ],
+    "pattern_name": "RUNIC CASCADE",
+    "drift_amplitude": 4.0,
+    "drift_period_seconds": 3.6
+   },
+   "goal_score": 515,
+   "stars": {
+    "two_score": 515,
+    "three_score": 730
+   },
+   "rewards": {
+    "first_clear_coins": 93
+   },
+   "unlock": {
+    "requires_level": 38
+   }
+  },
+  {
+   "level": 40,
+   "tier": "Hard",
+   "objective": "Forge the War Axe (Runic Cascade): 9 strikes, score 525+ quality points",
+   "params": {
+    "strikes": 9,
+    "speed": 190.0,
+    "zone_width": 10.0,
+    "perfect_half": 3.69,
+    "item": 2,
+    "targets": [
+     26,
+     74,
+     50,
+     34,
+     66,
+     50,
+     26,
+     74,
+     42
+    ],
+    "pattern_name": "RUNIC CASCADE",
+    "drift_amplitude": 4.0,
+    "drift_period_seconds": 3.6
+   },
+   "goal_score": 525,
+   "stars": {
+    "two_score": 525,
+    "three_score": 730
+   },
+   "rewards": {
+    "first_clear_coins": 145
+   },
+   "unlock": {
+    "requires_level": 39
+   }
+  },
+  {
+   "level": 41,
+   "tier": "Expert",
+   "objective": "Forge the War Axe (Royal Forging): 10 strikes, score 570+ quality points",
+   "params": {
+    "strikes": 10,
+    "speed": 191.0,
+    "zone_width": 9.9,
+    "perfect_half": 3.62,
+    "item": 2,
+    "targets": [
+     24,
+     76,
+     50,
+     32,
+     68,
+     40,
+     60,
+     24,
+     76,
+     50
+    ],
+    "pattern_name": "ROYAL FORGING",
+    "drift_amplitude": 5.0,
+    "drift_period_seconds": 3.4
+   },
+   "goal_score": 570,
+   "stars": {
+    "two_score": 570,
+    "three_score": 785
+   },
+   "rewards": {
+    "first_clear_coins": 97
+   },
+   "unlock": {
+    "requires_level": 40
+   }
+  },
+  {
+   "level": 42,
+   "tier": "Expert",
+   "objective": "Forge the Arcane Staff (Royal Forging): 10 strikes, score 570+ quality points",
+   "params": {
+    "strikes": 10,
+    "speed": 192.0,
+    "zone_width": 9.8,
+    "perfect_half": 3.55,
+    "item": 3,
+    "targets": [
+     24,
+     76,
+     50,
+     32,
+     68,
+     40,
+     60,
+     24,
+     76,
+     50
+    ],
+    "pattern_name": "ROYAL FORGING",
+    "drift_amplitude": 5.0,
+    "drift_period_seconds": 3.4
+   },
+   "goal_score": 570,
+   "stars": {
+    "two_score": 570,
+    "three_score": 770
+   },
+   "rewards": {
+    "first_clear_coins": 99
+   },
+   "unlock": {
+    "requires_level": 41
+   }
+  },
+  {
+   "level": 43,
+   "tier": "Expert",
+   "objective": "Forge the Arcane Staff (Royal Forging): 10 strikes, score 560+ quality points",
+   "params": {
+    "strikes": 10,
+    "speed": 193.0,
+    "zone_width": 9.7,
+    "perfect_half": 3.48,
+    "item": 3,
+    "targets": [
+     24,
+     76,
+     50,
+     32,
+     68,
+     40,
+     60,
+     24,
+     76,
+     50
+    ],
+    "pattern_name": "ROYAL FORGING",
+    "drift_amplitude": 5.0,
+    "drift_period_seconds": 3.4
+   },
+   "goal_score": 560,
+   "stars": {
+    "two_score": 560,
+    "three_score": 765
+   },
+   "rewards": {
+    "first_clear_coins": 101
+   },
+   "unlock": {
+    "requires_level": 42
+   }
+  },
+  {
+   "level": 44,
+   "tier": "Expert",
+   "objective": "Forge the Arcane Staff (Royal Forging): 10 strikes, score 560+ quality points",
+   "params": {
+    "strikes": 10,
+    "speed": 194.0,
+    "zone_width": 9.6,
+    "perfect_half": 3.41,
+    "item": 3,
+    "targets": [
+     24,
+     76,
+     50,
+     32,
+     68,
+     40,
+     60,
+     24,
+     76,
+     50
+    ],
+    "pattern_name": "ROYAL FORGING",
+    "drift_amplitude": 5.0,
+    "drift_period_seconds": 3.4
+   },
+   "goal_score": 560,
+   "stars": {
+    "two_score": 560,
+    "three_score": 760
+   },
+   "rewards": {
+    "first_clear_coins": 103
+   },
+   "unlock": {
+    "requires_level": 43
+   }
+  },
+  {
+   "level": 45,
+   "tier": "Expert",
+   "objective": "Forge the Iron Sword (Royal Forging): 10 strikes, score 560+ quality points",
+   "params": {
+    "strikes": 10,
+    "speed": 195.0,
+    "zone_width": 9.5,
+    "perfect_half": 3.34,
+    "item": 0,
+    "targets": [
+     24,
+     76,
+     50,
+     32,
+     68,
+     40,
+     60,
+     24,
+     76,
+     50
+    ],
+    "pattern_name": "ROYAL FORGING",
+    "drift_amplitude": 5.0,
+    "drift_period_seconds": 3.4
+   },
+   "goal_score": 560,
+   "stars": {
+    "two_score": 560,
+    "three_score": 750
+   },
+   "rewards": {
+    "first_clear_coins": 105
+   },
+   "unlock": {
+    "requires_level": 44
+   }
+  },
+  {
+   "level": 46,
+   "tier": "Expert",
+   "objective": "Forge the Iron Sword (Dragonfire Rhythm): 10 strikes, score 560+ quality points",
+   "params": {
+    "strikes": 10,
+    "speed": 196.0,
+    "zone_width": 9.4,
+    "perfect_half": 3.28,
+    "item": 0,
+    "targets": [
+     22,
+     78,
+     36,
+     64,
+     50,
+     28,
+     72,
+     44,
+     56,
+     50
+    ],
+    "pattern_name": "DRAGONFIRE RHYTHM",
+    "drift_amplitude": 6.0,
+    "drift_period_seconds": 3.0
+   },
+   "goal_score": 560,
+   "stars": {
+    "two_score": 560,
+    "three_score": 735
+   },
+   "rewards": {
+    "first_clear_coins": 107
+   },
+   "unlock": {
+    "requires_level": 45
+   }
+  },
+  {
+   "level": 47,
+   "tier": "Expert",
+   "objective": "Forge the Iron Sword (Dragonfire Rhythm): 10 strikes, score 550+ quality points",
+   "params": {
+    "strikes": 10,
+    "speed": 197.0,
+    "zone_width": 9.3,
+    "perfect_half": 3.21,
+    "item": 0,
+    "targets": [
+     22,
+     78,
+     36,
+     64,
+     50,
+     28,
+     72,
+     44,
+     56,
+     50
+    ],
+    "pattern_name": "DRAGONFIRE RHYTHM",
+    "drift_amplitude": 6.0,
+    "drift_period_seconds": 3.0
+   },
+   "goal_score": 550,
+   "stars": {
+    "two_score": 550,
+    "three_score": 735
+   },
+   "rewards": {
+    "first_clear_coins": 109
+   },
+   "unlock": {
+    "requires_level": 46
+   }
+  },
+  {
+   "level": 48,
+   "tier": "Expert",
+   "objective": "Forge the Knight'S Shield (Dragonfire Rhythm): 10 strikes, score 555+ quality points",
+   "params": {
+    "strikes": 10,
+    "speed": 198.0,
+    "zone_width": 9.2,
+    "perfect_half": 3.14,
+    "item": 1,
+    "targets": [
+     22,
+     78,
+     36,
+     64,
+     50,
+     28,
+     72,
+     44,
+     56,
+     50
+    ],
+    "pattern_name": "DRAGONFIRE RHYTHM",
+    "drift_amplitude": 6.0,
+    "drift_period_seconds": 3.0
+   },
+   "goal_score": 555,
+   "stars": {
+    "two_score": 555,
+    "three_score": 720
+   },
+   "rewards": {
+    "first_clear_coins": 111
+   },
+   "unlock": {
+    "requires_level": 47
+   }
+  },
+  {
+   "level": 49,
+   "tier": "Expert",
+   "objective": "Forge the Knight'S Shield (Dragonfire Rhythm): 10 strikes, score 550+ quality points",
+   "params": {
+    "strikes": 10,
+    "speed": 199.0,
+    "zone_width": 9.1,
+    "perfect_half": 3.07,
+    "item": 1,
+    "targets": [
+     22,
+     78,
+     36,
+     64,
+     50,
+     28,
+     72,
+     44,
+     56,
+     50
+    ],
+    "pattern_name": "DRAGONFIRE RHYTHM",
+    "drift_amplitude": 6.0,
+    "drift_period_seconds": 3.0
+   },
+   "goal_score": 550,
+   "stars": {
+    "two_score": 550,
+    "three_score": 720
+   },
+   "rewards": {
+    "first_clear_coins": 113
+   },
+   "unlock": {
+    "requires_level": 48
+   }
+  },
+  {
+   "level": 50,
+   "tier": "Master",
+   "objective": "Forge the Knight'S Shield (Master'S Trial): 10 strikes, score 595+ quality points",
+   "params": {
+    "strikes": 10,
+    "speed": 200.0,
+    "zone_width": 9.0,
+    "perfect_half": 3.0,
+    "item": 1,
+    "targets": [
+     20,
+     80,
+     50,
+     30,
+     70,
+     40,
+     60,
+     25,
+     75,
+     50
+    ],
+    "pattern_name": "MASTER'S TRIAL",
+    "drift_amplitude": 7.0,
+    "drift_period_seconds": 2.6
+   },
+   "goal_score": 595,
+   "stars": {
+    "two_score": 595,
+    "three_score": 700
+   },
+   "rewards": {
+    "first_clear_coins": 315
+   },
+   "unlock": {
+    "requires_level": 49
+   }
+  }
+ ]
+}

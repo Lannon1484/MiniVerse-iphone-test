@@ -1,4 +1,7 @@
 extends Control
+const FantasyObjects = preload("res://scripts/fantasy_arcade_objects.gd")
+const Difficulty = preload("res://scripts/difficulty.gd")
+const LevelData = preload("res://scripts/level_data.gd")
 
 signal finished(game_id: String, score: int, extra: Dictionary)
 
@@ -6,7 +9,26 @@ const ARENA := Color("#26134f")
 const CYAN := Color("#55f0ed")
 const PINK := Color("#ff668f")
 const GOLD := Color("#ffdf8b")
-const ROUND_LENGTH := 35.0
+const SLOT_X := [0.132, 0.2547, 0.3773, 0.5, 0.6227, 0.7453, 0.868]
+
+# Level settings (from data/levels/dodge.json). Without level data these are the original rules.
+var level := 1
+var round_length := 35.0
+var goal := 0
+var spawn_start := 0.91
+var spawn_min := 0.38
+var spawn_decay := 0.010
+var speed_start := 175.0
+var speed_gain := 4.3
+var aim_chance := 0.0
+var aim_spread := 0.1
+var drift_chance := 0.0
+var drift_speed := 0.0
+var wave_interval := 0.0
+var wave_gap := 1
+var wave_tight := 0.0
+var wave_clock := 0.0
+var goal_reached := false
 
 var arena: Control
 var hud: Label
@@ -53,13 +75,52 @@ func start_game() -> void:
     tip.add_theme_color_override("font_color", Color("#c9d9ff"))
     root.add_child(tip)
     var restart := Button.new()
+    FantasyObjects.style_button(restart, false)
     restart.text = "RESTART RUN"
     restart.custom_minimum_size.y = 52
     restart.pressed.connect(_restart)
     root.add_child(restart)
     _restart()
 
+func _load_level() -> void:
+    goal = 0
+    round_length = 35.0
+    spawn_start = 0.91
+    spawn_min = 0.38
+    spawn_decay = 0.010
+    speed_start = 175.0
+    speed_gain = 4.3
+    aim_chance = 0.0
+    aim_spread = 0.1
+    drift_chance = 0.0
+    drift_speed = 0.0
+    wave_interval = 0.0
+    wave_gap = 1
+    wave_tight = 0.0
+    var cfg: Dictionary = LevelData.get_level("dodge", level)
+    var params: Dictionary = cfg.get("params", {})
+    if not params.has("round_length"):
+        return
+    goal = int(cfg.get("goal_score", 0))
+    round_length = float(params["round_length"])
+    spawn_start = float(params["spawn_start"])
+    spawn_min = float(params["spawn_min"])
+    spawn_decay = float(params["spawn_decay"])
+    speed_start = float(params["speed_start"])
+    speed_gain = float(params["speed_gain"])
+    aim_chance = float(params["aim_chance"])
+    aim_spread = float(params["aim_spread"])
+    drift_chance = float(params["drift_chance"])
+    drift_speed = float(params["drift_speed"])
+    wave_interval = float(params["wave_interval"])
+    wave_gap = int(params["wave_gap"])
+    wave_tight = float(params.get("wave_tight", 0.0))
+
 func _restart() -> void:
+    level = Difficulty.level("dodge")
+    _load_level()
+    goal_reached = false
+    wave_clock = wave_interval if wave_interval > 0.0 else 1.0e9
     player_x = 0.5
     elapsed = 0.0
     spawn_clock = 0.4
@@ -99,41 +160,68 @@ func _process(delta: float) -> void:
     if not running or not is_instance_valid(arena):
         return
     elapsed += delta
-    score = mini(35, int(elapsed))
+    score = mini(int(round_length), int(elapsed))
+    if goal > 0 and score >= goal:
+        goal_reached = true
     spawn_clock -= delta
-    if spawn_clock <= 0.0:
+    wave_clock -= delta
+    if wave_interval > 0.0 and wave_clock <= 0.0:
+        _spawn_wave()
+        wave_clock = wave_interval
+        spawn_clock = maxf(spawn_clock, 0.8)
+    elif spawn_clock <= 0.0 and not (wave_interval > 0.0 and wave_clock < 0.8):
         _spawn_hazard()
-        spawn_clock = maxf(0.38, 0.91 - elapsed * 0.010)
+        spawn_clock = maxf(spawn_min, spawn_start - elapsed * spawn_decay)
     var arena_height: float = maxf(arena.size.y, 1.0)
-    var speed: float = 175.0 + elapsed * 4.3
+    var speed: float = speed_start + elapsed * speed_gain
     for index in range(hazards.size() - 1, -1, -1):
         var hazard: Dictionary = hazards[index]
         hazard["y"] = float(hazard["y"]) + speed * delta / arena_height
+        hazard["x"] = float(hazard["x"]) + float(hazard.get("vx", 0.0)) * delta
         hazards[index] = hazard
-        if float(hazard["y"]) > 1.12:
+        if float(hazard["y"]) > 1.12 or float(hazard["x"]) < -0.2 or float(hazard["x"]) > 1.2:
             hazards.remove_at(index)
         elif absf(float(hazard["y"]) - 0.86) < 0.048 and absf(float(hazard["x"]) - player_x) < 0.072:
             _finish_run()
             return
     _update_hud()
     arena.queue_redraw()
-    if elapsed >= ROUND_LENGTH:
+    if elapsed >= round_length:
         _finish_run()
 
 func _spawn_hazard() -> void:
     var x: float = rng.randf_range(0.09, 0.91)
-    # Avoid forcing an immediate unavoidable hit at the player position.
-    hazards.append({"x":x,"y":-0.05})
+    if aim_chance > 0.0 and rng.randf() < aim_chance:
+        x = clampf(player_x + rng.randf_range(-aim_spread, aim_spread), 0.09, 0.91)
+    var vx := 0.0
+    if drift_chance > 0.0 and rng.randf() < drift_chance:
+        vx = drift_speed if rng.randf() < 0.5 else -drift_speed
+    hazards.append({"x":x,"y":-0.05,"vx":vx})
+
+# A full row of 7 hazards with 1-3 neighbouring slots missing: the way through.
+func _spawn_wave() -> void:
+    var gap: int = wave_gap
+    if wave_tight > 0.0 and rng.randf() < wave_tight:
+        gap = 1
+    gap = clampi(gap, 1, 5)
+    var first: int = rng.randi_range(0, 7 - gap)
+    for k in range(7):
+        if k >= first and k < first + gap:
+            continue
+        hazards.append({"x":float(SLOT_X[k]),"y":-0.05,"vx":0.0})
 
 func _update_hud() -> void:
     if is_instance_valid(hud):
-        hud.text = "SURVIVED  %02d / 35 SEC" % score
+        if goal > 0:
+            hud.text = "SURVIVED  %02d s  |  GOAL %d  |  ROUND %d" % [score, goal, int(round_length)]
+        else:
+            hud.text = "SURVIVED  %02d / 35 SEC" % score
 
 func _finish_run() -> void:
     if not running:
         return
     running = false
-    finished.emit("dodge", score, {"survived_seconds":score})
+    finished.emit("dodge", score, {"survived_seconds":score, "goal":goal, "completed":goal <= 0 or score >= goal, "full":score >= int(round_length)})
 
 func _draw_arena() -> void:
     var w: float = arena.size.x

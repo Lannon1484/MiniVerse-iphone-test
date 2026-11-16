@@ -1,0 +1,17 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+QA_SANDBOX_DIR=c:/users/mikec/appdata/local/temp/miniverse_qa/phase_33_10_sandbox/appdata/godot/app_userdata/miniverse
+QA_PASS isolated user-data directory verified; refusing to write elsewhere
+QA_PASS sandbox begins without existing progression files
+QA_PASS save file created
+QA_PASS coins and XP persist after reload
+QA_PASS stars and best scores persist
+QA_PASS round counts and discovery flags persist
+QA_PASS achievement rewards are not duplicated on repeated evaluation
+QA_PASS achievement claims and rewards persist after restart
+QA_PASS XP level-up grants level rewards
+QA_PASS level-up rewards are not duplicated by saving twice
+QA_PASS difficulty advances on completion
+QA_PASS retry override does not advance saved difficulty
+QA_PASS test-owned Main instances explicitly freed
+QA_RESULT=PASS progression and save-system checks

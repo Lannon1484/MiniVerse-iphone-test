@@ -1,14 +1,17 @@
 extends Control
 
-const BG := Color("#080d27")
-const PANEL := Color("#191d3b")
-const PANEL2 := Color("#252b4c")
+const BG := Color("#17152f")
+const PANEL := Color("#30216c")
+const PANEL2 := Color("#36265f")
 const TEXT := Color("#f5f7ff")
-const MUTED := Color("#a9b1d0")
-const ACCENT := Color("#a78bfa")
-const CYAN := Color("#67e8f9")
+const MUTED := Color("#d4c8f2")
+const ACCENT := Color("#287bff")
+const CYAN := Color("#43e9ff")
 const SAVE_PATH := "user://miniverse_save.json"
+const FantasyTheme = preload("res://ui/fantasy_theme.gd")
 const GamePreview = preload("res://scripts/game_preview.gd")
+const TutorialPanel = preload("res://scripts/tutorial_panel.gd")
+const TutorialRules = preload("res://scripts/tutorial_rules.gd")
 const TouchFeedback = preload("res://scripts/touch_feedback.gd")
 const HomeHero = preload("res://scripts/home_hero.gd")
 const MemoryMatch = preload("res://scripts/memory_match.gd")
@@ -21,8 +24,17 @@ const FruitCatch = preload("res://scripts/fruit_catch.gd")
 const BubbleBurst = preload("res://scripts/bubble_burst.gd")
 const RuneRunner = preload("res://scripts/rune_runner.gd")
 const GemBlocks = preload("res://scripts/gem_blocks.gd")
+const GameRegistry = preload("res://scripts/game_registry.gd")
+const ForgeMaster = preload("res://scripts/forge_master.gd")
 const ConnectDots = preload("res://scripts/connect_dots.gd")
 const Difficulty = preload("res://scripts/difficulty.gd")
+const LevelData = preload("res://scripts/level_data.gd")
+const LibraryRules = preload("res://scripts/library_rules.gd")
+const ShopRules = preload("res://scripts/shop_rules.gd")
+const MonetizationRules = preload("res://scripts/monetization_rules.gd")
+const Monetization = preload("res://scripts/monetization.gd")
+const ProfileRules = preload("res://scripts/profile_rules.gd")
+const SettingsRules = preload("res://scripts/settings_rules.gd")
 const SkyHopper = preload("res://scripts/sky_hopper.gd")
 const RhythmRush = preload("res://scripts/rhythm_rush.gd")
 const RewardConfetti = preload("res://scripts/reward_confetti.gd")
@@ -37,7 +49,7 @@ const SFX_OOPS = preload("res://assets/sfx/oops.wav")
 const GAMES := [
     {"id":"fast","title":"Fast Fingers","genre":"REFLEX ARCADE","desc":"Tap targets before time runs out.","color":Color("#f9738f")},
     {"id":"merge","title":"Number Merge","genre":"PUZZLE","desc":"Merge matching tiles to reach bigger numbers.","color":Color("#60a5fa")},
-    {"id":"stack","title":"Perfect Stack","genre":"TIMING","desc":"Drop moving blocks and build a tower.","color":Color("#fbbf24")},
+    {"id":"stack","title":"Perfect Stack","genre":"TIMING","desc":"Balance blocks of every size without toppling.","color":Color("#fbbf24")},
     {"id":"memory","title":"Memory Match","genre":"BRAIN TRAINER","desc":"Flip cards and find all matching pairs.","color":Color("#34d399")},
     {"id":"whack","title":"Whack-a-Mole","genre":"REFLEX ARCADE","desc":"Whack moles, avoid snakes!","color":Color("#38d9b4")},
     {"id":"sort","title":"Color Sort","genre":"RELAXING PUZZLE","desc":"Pour colorful liquids into matching tubes.","color":Color("#c084fc")},
@@ -50,17 +62,55 @@ const GAMES := [
     {"id":"fruit","title":"Fruit Catch","genre":"ARCADE","desc":"Catch falling fruit and dodge dangerous bombs.","color":Color("#ffb55f")},
     {"id":"bubble","title":"Bubble Burst","genre":"PUZZLE ARCADE","desc":"Launch magical bubbles and match three or more.","color":Color("#e58dff")},
     {"id":"runner","title":"Rune Runner","genre":"REFLEX ARCADE","desc":"Switch lanes, dodge hazards, and collect glowing runes.","color":Color("#78e7e9")},
-    {"id":"gems","title":"Gem Blocks","genre":"PUZZLE STRATEGY","desc":"Place gem shapes and clear rows or columns.","color":Color("#d5a2ff")}
+    {"id":"gems","title":"Gem Blocks","genre":"PUZZLE STRATEGY","desc":"Place gem shapes and clear rows or columns.","color":Color("#d5a2ff")},
+    {"id":"forge","title":"Forge Master","genre":"TIMING CRAFTING","desc":"Time hammer strikes to forge fantasy equipment.","color":Color("#f4ad48")},
+    {"id":"pulse","title":"Pulse Pop","genre":"TIMING ARCADE","desc":"Pop each bubble as its glowing ring meets the edge.","color":Color("#ff7ac8")},
+    {"id":"clock","title":"Stop the Clock","genre":"TIMING","desc":"Stop the sweeping hand inside the glowing arc.","color":Color("#5fe0d0")},
+    {"id":"lights","title":"Lantern Lights","genre":"LOGIC PUZZLE","desc":"Flip lanterns until every light is out.","color":Color("#ffbf47")},
+    {"id":"pipes","title":"Pipe Flow","genre":"LOGIC PUZZLE","desc":"Turn the pipes so water reaches every tile.","color":Color("#4fb8ff")},
+    {"id":"slicer","title":"Crystal Slicer","genre":"SWIPE ARCADE","desc":"Swipe through flying crystals. Dodge the bombs.","color":Color("#c49bff")},
+    {"id":"echo","title":"Echo Tiles","genre":"MEMORY","desc":"Watch the tiles glow, then play the pattern back.","color":Color("#6ee7ff")},
+    {"id":"flood","title":"Paint Flood","genre":"LOGIC PUZZLE","desc":"Flood the board with one colour in few moves.","color":Color("#ff6b8a")},
+    {"id":"glide","title":"Ice Glide","genre":"SLIDING PUZZLE","desc":"Slide the penguin across the ice to the fish.","color":Color("#9be3ff")},
+    {"id":"mender","title":"Meteor Mender","genre":"TAP ARCADE","desc":"Tap falling meteors before they hit the ground.","color":Color("#ff9a3d")},
+    {"id":"lift","title":"Lantern Lift","genre":"TIMING ARCADE","desc":"Tap to float the lantern through the cloud gates.","color":Color("#ffd166")},
+    {"id":"sorter","title":"Gate Sorter","genre":"SORTING REFLEX","desc":"Send each item to the bin that matches its colour.","color":Color("#7ee08a")},
+    {"id":"flash","title":"Flash Count","genre":"QUICK EYE","desc":"Count the dots before they vanish.","color":Color("#ffe58a")},
+    {"id":"swap","title":"Crystal Swap","genre":"SORTING PUZZLE","desc":"Swap neighbouring crystals until the colours are in order.","color":Color("#ff79b2")},
+    {"id":"mirror","title":"Mirror Maze","genre":"LIGHT PUZZLE","desc":"Turn the mirrors so the beam lights every gem.","color":Color("#9fe8ff")},
+    {"id":"runes","title":"Rune Squares","genre":"LOGIC PUZZLE","desc":"Fill the square so no rune repeats in a row or column.","color":Color("#c49bff")},
+    {"id":"trail","title":"Number Trail","genre":"PATH PUZZLE","desc":"Draw one path through every cell, numbers in order.","color":Color("#6ee7ff")},
+    {"id":"blocks","title":"Block Fit","genre":"PACKING PUZZLE","desc":"Fit every piece onto the board with no gaps.","color":Color("#ffb35a")},
+    {"id":"orbit","title":"Orbit Shot","genre":"AIM ARCADE","desc":"Fire from your orbiting ship and lead the targets.","color":Color("#9b80ff")},
+    {"id":"cove","title":"Cannon Cove","genre":"AIM ARCADE","desc":"Aim the cannon and sink the ships sailing past.","color":Color("#6ee7ff")},
+    {"id":"golf","title":"Meadow Golf","genre":"AIM PUZZLE","desc":"Putt past walls and sand in as few strokes as you can.","color":Color("#7ee08a")},
+    {"id":"bricks","title":"Bounce Bricks","genre":"BRICK ARCADE","desc":"Slide the paddle and smash the wall of bricks.","color":Color("#ff7a8a")},
+    {"id":"sprites","title":"Sling Sprites","genre":"AIM PUZZLE","desc":"Fling sprites and pop every gem in as few shots as you can.","color":Color("#ffd166")},
+    {"id":"rally","title":"Ricochet Rally","genre":"AIM PUZZLE","desc":"Bounce the bolt off the walls to collect every gem.","color":Color("#b39bff")},
+    {"id":"guard","title":"Star Guard","genre":"TAP ARCADE","desc":"Tap the raiders before they reach your base.","color":Color("#6ee7ff")},
+    {"id":"maze","title":"Treasure Maze","genre":"PATH PUZZLE","desc":"Grab every treasure, then find the way out.","color":Color("#ffd166")},
+    {"id":"herd","title":"Herd Home","genre":"PUSH PUZZLE","desc":"Push the sheep into their pens. Never pull!","color":Color("#7ee08a")},
+    {"id":"lane","title":"Lane Defender","genre":"STRATEGY ARCADE","desc":"Build turrets in the lanes and stop the raiders.","color":Color("#9b80ff")},
+    {"id":"bumper","title":"Bumper Bounce","genre":"PINBALL ARCADE","desc":"Launch balls into the bumpers and rack up points.","color":Color("#ff7a8a")},
+    {"id":"claw","title":"Claw Grab","genre":"TIMING ARCADE","desc":"Time the drop and grab the best prizes.","color":Color("#ff9ad5")},
+    {"id":"pyramid","title":"Pair Pyramid","genre":"CARD PUZZLE","desc":"Remove pairs that add up to 13 and clear the pyramid.","color":Color("#7ee08a")},
+    {"id":"blend","title":"Color Blend","genre":"MIXING PUZZLE","desc":"Blend neighbouring paints until the row matches.","color":Color("#ff9ad5")},
+    {"id":"bridges","title":"Number Bridges","genre":"LOGIC PUZZLE","desc":"Join the islands with exactly the right bridges.","color":Color("#6ee7ff")},
+    {"id":"dice","title":"Dice Quest","genre":"DICE PUZZLE","desc":"Roll the die to the flag. Numbered squares need a match.","color":Color("#ffb35a")}
 ]
 
 var current_tab := "home"
-var rewards_snapshot_expanded := false
+var earn_achievement_filter := "ALL"
+var earn_achievement_pages := 1
 
 var shop_category := "home"
+var shop_filter := "ALL"
+var profile_games_pages := 1
 var profile_section := "overview"
 var showcased_badge := "none"
 var showcased_game := "none"
 var showcase_notice := ""
+var showcase_pages := 1
 var content: VBoxContainer
 var lobby_scroll: ScrollContainer
 var lobby_wallet_label: Label
@@ -76,6 +126,8 @@ var best_scores: Dictionary = {}
 var level_records: Dictionary = {}
 var level_rounds: Dictionary = {}
 var level_wins: Dictionary = {}
+# Best star rating (1-3) per game and level, e.g. {"memory": {"7": 3}}.
+var level_stars: Dictionary = {}
 var replay_milestones_claimed: Dictionary = {}
 var replay_notice := ""
 var best_stars: Dictionary = {}
@@ -88,6 +140,15 @@ var show_background_glow := true
 var compact_menus := false
 var show_header_tagline := true
 var settings_section := "home"
+var master_volume := 100          # 0-100, applied to the Master audio bus
+var haptics_enabled := true       # short vibration on taps and wins (phones and tablets only)
+var reduce_motion := false        # no confetti, sparkles or pulsing banner
+var settings_notice := ""
+var settings_target_game := ""
+var settings_picker_pages := 1
+# Legal links shown in Settings > About. Fill these in before release; while empty the button says the link is coming.
+const PRIVACY_URL := ""
+const TERMS_URL := ""
 var equipped_background := "midnight"
 var equipped_banner := "starlight"
 var equipped_banner_decoration := "sparkles"
@@ -119,8 +180,8 @@ const BANNER_DECORATIONS = [
     {"id":"laurel","name":"Victory Laurel","symbol":"❖","description":"Earned at player level 10","level_required":10},
     {"id":"master_flame","name":"Master Flame","symbol":"✹","description":"Earn 40 total wins across MiniVerse","mastery_wins_required":40},
     {"id":"master_gem","name":"Master Gem","symbol":"✧","description":"Earn 150 total wins across MiniVerse","mastery_wins_required":150},
-    {"id":"achievement_star","name":"Achievement Star","symbol":"✪","description":"Claim 20 game achievements","achievement_claims_required":20},
-    {"id":"achievement_crown","name":"Achievement Crown","symbol":"♕","description":"Claim all 52 game achievements","achievement_claims_required":52}
+    {"id":"achievement_star","name":"Achievement Star","symbol":"✪","description":"Claim 25 game achievements","achievement_claims_required":25},
+    {"id":"achievement_crown","name":"Achievement Crown","symbol":"♕","description":"Claim all 200 game achievements","achievement_claims_required":200}
 ]
 
 var owned_backgrounds: Dictionary = {}
@@ -150,11 +211,16 @@ const PROFILE_BANNERS = [
     {"id":"bronze_master","name":"Bronze Master","color":"#77503d","description":"Earn 15 total wins across MiniVerse","mastery_wins_required":15},
     {"id":"diamond_master","name":"Diamond Master","color":"#236e91","description":"Earn 80 total wins across MiniVerse","mastery_wins_required":80},
     {"id":"achievement_hunter","name":"Achievement Hunter","color":"#5b3581","description":"Claim 10 game achievements","achievement_claims_required":10},
-    {"id":"achievement_legend","name":"Achievement Legend","color":"#805329","description":"Claim 35 game achievements","achievement_claims_required":35}
+    {"id":"achievement_legend","name":"Achievement Legend","color":"#805329","description":"Claim 75 game achievements","achievement_claims_required":75}
 ]
 
 var sound_player: AudioStreamPlayer
 var library_filter := "ALL"
+var library_query := ""
+var library_sort := "NEWEST"
+var library_pages := 1
+var library_detail_id := ""
+var library_dynamic: VBoxContainer
 var favorite_games: Dictionary = {}
 var discovery_rewards_claimed: Dictionary = {}
 var discovery_notice := ""
@@ -185,6 +251,9 @@ const GAME_ACHIEVEMENT_TIERS = [
     {"id":"dedicated","name":"Dedicated","type":"wins","target":15,"coins":110,"desc":"Win 15 rounds in this game"}
 ]
 
+# Collection milestones for claimed game achievements. The last one is "all of them": GAMES.size() * GAME_ACHIEVEMENT_TIERS.size() = 50 * 4.
+const ACHIEVEMENT_MILESTONES := [10, 25, 75, 200]
+
 var mastery_selected_game := ""
 var mastery_rank_filter := "ALL"
 var mastery_notice := ""
@@ -200,6 +269,11 @@ var achievement_new: Array[String] = []
 var owned_themes: Dictionary = {"classic": true}
 var equipped_theme := "classic"
 var shop_message := ""
+var settings_message := ""
+# Phase 59: purchases and rewarded ads. Mock providers only (see scripts/monetization.gd); a real SDK replaces `billing` later.
+var billing = Monetization.new()
+var purchase_ledger: Array = []
+var ad_state: Dictionary = {}
 const SHOP_THEMES := [
     {"id":"classic", "name":"Classic Portal", "price":0, "color":"#a78bfa", "description":"The original MiniVerse purple."},
     {"id":"sunset", "name":"Sunset Glow", "price":150, "color":"#fb923c", "description":"Warm orange highlights."},
@@ -289,7 +363,7 @@ var challenge_streak := 0
 var challenge_streak_last_day := ""
 var challenge_streak_notice := ""
 
-const MISSION_GAMES := ["fast", "merge", "stack", "memory", "whack", "sort", "snake", "dots", "hopper", "rhythm", "dodge", "slide", "fruit", "bubble", "runner"]
+const MISSION_GAMES := ["fast", "merge", "stack", "memory", "whack", "sort", "snake", "dots", "hopper", "rhythm", "dodge", "slide", "fruit", "bubble", "runner", "pulse", "clock", "lights", "pipes", "slicer", "echo", "flood", "glide", "mender", "lift", "sorter", "flash", "swap", "mirror", "runes", "trail", "blocks", "orbit", "cove", "golf", "bricks", "sprites", "rally", "guard", "maze", "herd", "lane", "bumper", "claw", "pyramid", "blend", "bridges", "dice"]
 
 # Login rewards are claimable once per local calendar day. A missed day
 # resets the consecutive streak; claiming again on the same day does not.
@@ -312,29 +386,13 @@ const PROFILE_TITLES := [
 ]
 
 var tutorial_overlay: Control
+var pause_overlay: Control
 
-const TUTORIALS := {
-    "fast": ["Tap the glowing targets as quickly as you can.", "Build your score before the timer runs out. Smaller targets appear later."],
-    "merge": ["Swipe to slide tiles across the board.", "Matching numbers combine. Make bigger merges to reach the level goal."],
-    "stack": ["Tap to drop each moving block onto the tower.", "Line up the edges carefully. Perfect drops help you build higher."],
-    "memory": ["Tap two cards to reveal their pictures.", "Remember where each picture is and find every matching pair."],
-    "whack": ["Tap the moles when they pop out of their holes.", "Avoid the snakes! Earn enough points before the 20-second round ends."],
-    "sort": ["Tap a tube, then another tube, to pour its top color.", "Group matching colors together until each tube contains only one color."],
-    "snake": ["Swipe to steer your glowing snake around the grid.", "Collect stars to grow and score. Avoid walls and your own tail."],
-    "dots": ["Drag a path between two dots of the same color.", "Connect every pair without crossing another path."],
-    "hopper": ["Steer your character onto the floating platforms.", "Keep climbing and collecting stars. Watch where the next platform appears."],
-    "rhythm": ["Tap the lane when a note enters the glowing catch zone.", "Each successful hit plays part of the melody. Keep the rhythm to finish the song!"],
-    "dodge": ["Drag your glowing orb left and right to avoid falling neon hazards.", "Survive for 35 seconds. Earn one point each second, and clear the level by reaching its goal."],
-    "slide": ["Tap a numbered tile next to the empty space to slide it.", "Put all numbers in order, with the empty space at the end. Fewer moves earn a higher score."],
-    "fruit": ["Drag your basket left and right to catch falling fruit.", "Avoid bombs! Collect fruit for points and survive the 40-second round."],
-    "bubble": ["Tap a column to launch the glowing bubble shown below the board.", "Match three or more touching bubbles of the same color. Clear bubbles before they reach the bottom!"],
-    "runner": ["Swipe left or right, or tap the large arrow buttons to switch between three lanes.", "Collect glowing pink runes for points. Avoid cyan crystal obstacles and survive the 40-second run!"],
-    "gems": ["Select one of the three gem shapes, then tap a square to place its top-left corner.", "Fill an entire row or column to clear it for bonus points. Use all three shapes to draw a fresh set."]
-}
 
 func _ready():
     rng.randomize()
     _load_save()
+    _apply_audio()
     sound_player = AudioStreamPlayer.new()
     sound_player.volume_db = -11.0
     add_child(sound_player)
@@ -377,108 +435,6 @@ func _weekly_rewards_ready() -> int:
 
 func _rewards_ready_count() -> int:
     return _daily_rewards_ready() + _weekly_rewards_ready()
-
-
-func _challenge_summary_line(title: String, progress: int, target: int, claimed: bool) -> String:
-    var status: String = "CLAIMED" if claimed else ("READY" if progress >= target else "%d/%d" % [mini(progress, target), target])
-    return "%s  •  %s" % [title, status]
-
-
-func _challenge_highlights() -> void:
-    # Read-only visual feedback: use the existing progress and claim state.
-    var ready_names: Array[String] = []
-    var completed_today: int = 0
-    var completed_week: int = 0
-    for mission in _mission_definitions():
-        var key: String = str(mission["id"])
-        if mission_claimed.has(key):
-            completed_today += 1
-        elif int(mission_progress.get(key, 0)) >= int(mission["target"]):
-            ready_names.append(str(mission["title"]))
-    var bonus: Dictionary = _daily_bonus_definition()
-    if daily_bonus_claimed:
-        completed_today += 1
-    elif daily_bonus_progress >= int(bonus["target"]):
-        ready_names.append(str(bonus["title"]))
-    for challenge in _weekly_definitions():
-        var key: String = str(challenge["id"])
-        if weekly_claimed.has(key):
-            completed_week += 1
-        elif int(weekly_progress.get(key, 0)) >= int(challenge["target"]):
-            ready_names.append(str(challenge["title"]))
-    if ready_names.size() > 0:
-        _card("★ CHALLENGES COMPLETE!", "%d reward%s ready to claim!\n%s" % [ready_names.size(), "" if ready_names.size() == 1 else "s", "  •  ".join(ready_names)])
-    elif completed_today == 4 and completed_week == 4:
-        _card("★ ALL CHALLENGES CLAIMED!", "You've collected every daily and weekly challenge reward. Great work!")
-    elif completed_today > 0 or completed_week > 0:
-        _card("★ CHALLENGE MOMENTUM", "Daily rewards claimed: %d / 4  •  Weekly rewards claimed: %d / 4" % [completed_today, completed_week])
-    var daily_progress_label := Label.new()
-    daily_progress_label.text = "Daily claimed: %d / 4" % completed_today
-    daily_progress_label.add_theme_font_size_override("font_size", 17)
-    content.add_child(daily_progress_label)
-    var daily_bar := ProgressBar.new()
-    daily_bar.custom_minimum_size.y = 14
-    daily_bar.max_value = 4
-    daily_bar.value = completed_today
-    daily_bar.show_percentage = false
-    content.add_child(daily_bar)
-    var weekly_progress_label := Label.new()
-    weekly_progress_label.text = "Weekly claimed: %d / 4" % completed_week
-    weekly_progress_label.add_theme_font_size_override("font_size", 17)
-    content.add_child(weekly_progress_label)
-    var weekly_bar := ProgressBar.new()
-    weekly_bar.custom_minimum_size.y = 14
-    weekly_bar.max_value = 4
-    weekly_bar.value = completed_week
-    weekly_bar.show_percentage = false
-    content.add_child(weekly_bar)
-
-
-func _toggle_rewards_snapshot() -> void:
-    rewards_snapshot_expanded = not rewards_snapshot_expanded
-    _rewards_hub()
-
-
-func _rewards_section_label(title_text: String, hint_text: String) -> void:
-    var row := HBoxContainer.new()
-    row.add_theme_constant_override("separation", 8)
-    content.add_child(row)
-    var heading := Label.new()
-    heading.text = title_text
-    heading.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-    heading.add_theme_font_size_override("font_size", 21)
-    heading.add_theme_color_override("font_color", _menu_accent_text(_theme_color()))
-    row.add_child(heading)
-    var hint := Label.new()
-    hint.text = hint_text
-    hint.add_theme_font_size_override("font_size", 15)
-    hint.add_theme_color_override("font_color", MUTED)
-    row.add_child(hint)
-
-
-func _challenge_overview() -> void:
-    # Keep the two destinations visible even when the full list is collapsed.
-    var daily_ready: int = maxi(0, _daily_rewards_ready() - (1 if _login_can_claim() else 0))
-    var weekly_ready: int = _weekly_rewards_ready()
-    _rewards_section_label("Today", "%d ready" % daily_ready)
-    if rewards_snapshot_expanded:
-        var daily_lines: Array[String] = []
-        for mission in _mission_definitions():
-            var key: String = str(mission["id"])
-            daily_lines.append(_challenge_summary_line(str(mission["title"]), int(mission_progress.get(key, 0)), int(mission["target"]), mission_claimed.has(key)))
-        var daily_bonus: Dictionary = _daily_bonus_definition()
-        daily_lines.append(_challenge_summary_line(str(daily_bonus["title"]), daily_bonus_progress, int(daily_bonus["target"]), daily_bonus_claimed))
-        _card("TODAY'S OBJECTIVES", "\n".join(daily_lines))
-    content.add_child(_menu_button("OPEN DAILY MISSIONS", daily_missions, Color("#fbbf24"), "missions", 50))
-    _rewards_section_label("This Week", "%d ready" % weekly_ready)
-    if rewards_snapshot_expanded:
-        var weekly_lines: Array[String] = []
-        for challenge in _weekly_definitions():
-            var key: String = str(challenge["id"])
-            weekly_lines.append(_challenge_summary_line(str(challenge["title"]), int(weekly_progress.get(key, 0)), int(challenge["target"]), weekly_claimed.has(key)))
-        _card("THIS WEEK'S OBJECTIVES", "\n".join(weekly_lines))
-    content.add_child(_menu_button("OPEN WEEKLY CHALLENGES", weekly_challenges, Color("#34d399"), "missions", 50))
-    content.add_child(_button("HIDE OBJECTIVE DETAILS" if rewards_snapshot_expanded else "SHOW ALL 8 OBJECTIVES", _toggle_rewards_snapshot, PANEL2, 48))
 
 
 func _claim_all_challenge_rewards() -> void:
@@ -527,59 +483,393 @@ func _claim_all_challenge_rewards() -> void:
     _rewards_hub()
 
 
+# ---------------------------------------------------------------------------------------------
+# Phase 44: the Earn tab. A hub of six illustrated tiles, and card-style pages for missions, weekly
+# challenges, the login calendar, achievements and events. Rules: scripts/earn_rules.gd.
+# Claim / reset logic is unchanged; only the screens are new.
+# ---------------------------------------------------------------------------------------------
+func _earn_today_counts() -> Array:
+    var done: int = 0
+    for mission in _mission_definitions():
+        if mission_claimed.has(str(mission["id"])):
+            done += 1
+    if daily_bonus_claimed:
+        done += 1
+    return [done, _mission_definitions().size() + 1]
+
+
+func _earn_week_counts() -> Array:
+    var done: int = 0
+    var defs: Array[Dictionary] = _weekly_definitions()
+    for challenge in defs:
+        if weekly_claimed.has(str(challenge["id"])):
+            done += 1
+    return [done, defs.size()]
+
+
+func _earn_challenge_ready() -> int:
+    return maxi(0, _daily_rewards_ready() - (1 if _login_can_claim() else 0)) + _weekly_rewards_ready()
+
+
+func _earn_banner() -> void:
+    var banner := TextureRect.new()
+    banner.texture = EARN_HEADER
+    banner.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+    banner.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+    banner.custom_minimum_size = Vector2(0, maxf(90.0, (get_viewport_rect().size.x - 48.0) * 260.0 / 960.0))
+    banner.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    content.add_child(banner)
+
+
+func _earn_strip(label_text: String, done: int, total: int, accent: Color) -> void:
+    var row := HBoxContainer.new()
+    row.add_theme_constant_override("separation", 10)
+    content.add_child(row)
+    var label := Label.new()
+    label.text = label_text
+    label.custom_minimum_size.x = 120
+    label.add_theme_font_size_override("font_size", 17)
+    label.add_theme_color_override("font_color", Color("#ffe39c"))
+    row.add_child(label)
+    var bar := ProgressBar.new()
+    bar.max_value = maxi(1, total)
+    bar.value = done
+    bar.show_percentage = false
+    bar.custom_minimum_size = Vector2(0, 16)
+    bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+    bar.add_theme_stylebox_override("fill", _earn_bar_fill(accent))
+    row.add_child(bar)
+    var count := Label.new()
+    count.text = "%d / %d" % [done, total]
+    count.add_theme_font_size_override("font_size", 17)
+    row.add_child(count)
+
+
+func _earn_bar_fill(accent: Color) -> StyleBoxFlat:
+    var fill := StyleBoxFlat.new()
+    fill.bg_color = accent
+    fill.set_corner_radius_all(8)
+    return fill
+
+
+func _earn_tile_caption(key: String) -> String:
+    match key:
+        "login":
+            var state: Dictionary = _earn_login_state()
+            if _login_can_claim():
+                return "Day %d is ready" % int(state["next_day"])
+            return "Day %d claimed" % int(state["claimed"])
+        "missions":
+            var today: Array = _earn_today_counts()
+            return "%d / %d done today" % [int(today[0]), int(today[1])]
+        "weekly":
+            var week: Array = _earn_week_counts()
+            return "%d / %d this week" % [int(week[0]), int(week[1])]
+        "achievements":
+            return "%d / %d unlocked" % [_earn_achievements_unlocked(), ACHIEVEMENT_INFO.size()]
+        "mastery":
+            var ready: int = _mastery_claimable_count()
+            return "%d ready" % ready if ready > 0 else "Rank up your games"
+        _:
+            return "Daily Dash and more"
+
+
+func _earn_tile_badge_count(key: String) -> int:
+    match key:
+        "login":
+            return 1 if _login_can_claim() else 0
+        "missions":
+            return maxi(0, _daily_rewards_ready() - (1 if _login_can_claim() else 0))
+        "weekly":
+            return _weekly_rewards_ready()
+        "mastery":
+            return _mastery_claimable_count()
+    return 0
+
+
+func _earn_open(key: String) -> void:
+    match key:
+        "login":
+            _login_rewards_page()
+        "missions":
+            daily_missions()
+        "weekly":
+            weekly_challenges()
+        "achievements":
+            achievements()
+        "mastery":
+            _open_profile_section("progress")
+        _:
+            events()
+
+
+func _earn_tile_grid() -> void:
+    var grid := GridContainer.new()
+    grid.columns = 2
+    grid.add_theme_constant_override("h_separation", 10)
+    grid.add_theme_constant_override("v_separation", 10)
+    content.add_child(grid)
+    var tile_width: float = (get_viewport_rect().size.x - 48.0 - 10.0) / 2.0
+    for section in EarnRules.SECTIONS:
+        var key: String = str(section)
+        var column := VBoxContainer.new()
+        column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+        column.add_theme_constant_override("separation", 2)
+        grid.add_child(column)
+        var tile := TextureButton.new()
+        tile.texture_normal = load("res://assets/lobby/earn_%s.png" % key)
+        tile.texture_hover = tile.texture_normal
+        tile.texture_pressed = tile.texture_normal
+        tile.ignore_texture_size = true
+        tile.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
+        tile.custom_minimum_size = Vector2(0, maxf(90.0, tile_width * 250.0 / 300.0))
+        tile.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+        tile.mouse_filter = Control.MOUSE_FILTER_PASS
+        tile.pressed.connect(func():
+            _play_sound(SFX_TAP)
+            _earn_open(key)
+        )
+        column.add_child(tile)
+        var ready_count: int = _earn_tile_badge_count(key)
+        if ready_count > 0:
+            var badge := Label.new()
+            badge.text = str(ready_count)
+            badge.name = "ReadyBadge"
+            badge.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+            badge.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+            badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+            badge.anchor_left = 1.0
+            badge.anchor_right = 1.0
+            badge.offset_left = -44.0
+            badge.offset_right = -8.0
+            badge.offset_top = 8.0
+            badge.offset_bottom = 40.0
+            badge.add_theme_font_size_override("font_size", 18)
+            badge.add_theme_color_override("font_color", Color.WHITE)
+            var badge_style := StyleBoxFlat.new()
+            badge_style.bg_color = Color("#ff3b5c")
+            badge_style.border_color = Color("#ffe39c")
+            badge_style.set_border_width_all(2)
+            badge_style.set_corner_radius_all(16)
+            badge.add_theme_stylebox_override("normal", badge_style)
+            tile.add_child(badge)
+        var caption := Label.new()
+        caption.text = _earn_tile_caption(key)
+        caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+        caption.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+        caption.add_theme_font_size_override("font_size", 14)
+        caption.add_theme_color_override("font_color", MUTED)
+        column.add_child(caption)
+
+
 func _rewards_hub() -> void:
     current_tab = "rewards"
     _mission_reset_if_needed()
     _weekly_reset_if_needed()
     _shell()
-    _heading("Rewards Hub", "Your challenges, rewards, and daily login in one place.")
-    _fantasy_feature_art("fantasy_rewards_header", "MAGICAL REWARDS AWAIT")
+    _earn_banner()
     if level_up_notice != "":
-        _card("LEVEL-UP REWARD!", level_up_notice)
+        _fantasy_reward_card("LEVEL-UP REWARD!", level_up_notice, "ready")
         level_up_notice = ""
-    var daily_ready: int = maxi(0, _daily_rewards_ready() - (1 if _login_can_claim() else 0))
-    var weekly_ready: int = _weekly_rewards_ready()
-    var challenge_ready: int = daily_ready + weekly_ready
-    if challenge_ready > 0:
-        _card("REWARDS READY", "%d completed challenge%s waiting to be claimed." % [challenge_ready, "" if challenge_ready == 1 else "s"])
-        content.add_child(_button("CLAIM ALL CHALLENGE REWARDS (%d)" % challenge_ready, _claim_all_challenge_rewards, Color("#34d399"), 56))
-    _rewards_section_label("Challenge Progress", "Daily + Weekly")
-    _challenge_highlights()
-    _challenge_overview()
-    _rewards_section_label("Daily Login", "Once per day")
-    var login_label: String = "CLAIM DAILY LOGIN" if _login_can_claim() else "VIEW DAILY LOGIN CALENDAR"
-    content.add_child(_menu_button(login_label, _login_rewards_page, Color("#fbbf24"), "missions", 50))
+    var ready_total: int = _earn_challenge_ready()
+    if ready_total > 0:
+        _fantasy_reward_card("REWARDS READY", "%d completed challenge%s waiting to be claimed." % [ready_total, "" if ready_total == 1 else "s"], "ready")
+        content.add_child(_button("CLAIM ALL CHALLENGE REWARDS (%d)" % ready_total, _claim_all_challenge_rewards, Color("#34d399"), 56))
+    var today: Array = _earn_today_counts()
+    var week: Array = _earn_week_counts()
+    _earn_strip("TODAY", int(today[0]), int(today[1]), Color("#fbbf24"))
+    _earn_strip("THIS WEEK", int(week[0]), int(week[1]), Color("#34d399"))
     if challenge_streak > 0:
         var streak_label := Label.new()
         streak_label.text = "Mission streak: %d day%s" % [challenge_streak, "" if challenge_streak == 1 else "s"]
         streak_label.add_theme_font_size_override("font_size", 16)
         streak_label.add_theme_color_override("font_color", MUTED)
         content.add_child(streak_label)
-    _rewards_section_label("More to Earn", "Explore")
-    content.add_child(_menu_button("ACHIEVEMENTS", achievements, Color("#344a9b"), "achievements", 50))
-    content.add_child(_menu_button("CHALLENGES & EVENTS", events, Color("#344a9b"), "events", 50))
+    _home_section_title("WAYS TO EARN")
+    _earn_tile_grid()
+
+
+func _earn_back_button() -> void:
+    content.add_child(_menu_button("BACK TO EARN", _rewards_hub, PANEL2, "back"))
+
+
+func _earn_login_state() -> Dictionary:
+    var yesterday: String = Time.get_date_string_from_unix_time(Time.get_unix_time_from_datetime_string(Time.get_date_string_from_system() + "T12:00:00") - 86400.0)
+    return EarnRules.login_state(login_streak, _login_can_claim(), login_last_claim == yesterday)
+
+
+func _earn_achievements_unlocked() -> int:
+    var earned: int = 0
+    for item in ACHIEVEMENT_INFO:
+        if achievement_claimed.has(str(item["id"])):
+            earned += 1
+    return earned
+
+
+func _earn_reward_row(coins_reward: int, xp_reward: int) -> HBoxContainer:
+    var row := HBoxContainer.new()
+    row.add_theme_constant_override("separation", 6)
+    var coin_icon := TextureRect.new()
+    coin_icon.texture = load("res://assets/ui/coin.png")
+    coin_icon.custom_minimum_size = Vector2(26, 26)
+    coin_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+    coin_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+    row.add_child(coin_icon)
+    var coin_label := Label.new()
+    coin_label.text = "+%d" % coins_reward
+    coin_label.add_theme_font_size_override("font_size", 18)
+    coin_label.add_theme_color_override("font_color", Color("#ffe39c"))
+    row.add_child(coin_label)
+    var spacer := Control.new()
+    spacer.custom_minimum_size.x = 10
+    row.add_child(spacer)
+    var xp_icon := TextureRect.new()
+    xp_icon.texture = load("res://assets/ui/earn_xp.png")
+    xp_icon.custom_minimum_size = Vector2(26, 26)
+    xp_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+    xp_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+    row.add_child(xp_icon)
+    var xp_label := Label.new()
+    xp_label.text = "+%d XP" % xp_reward
+    xp_label.add_theme_font_size_override("font_size", 18)
+    xp_label.add_theme_color_override("font_color", Color("#c9b8ff"))
+    row.add_child(xp_label)
+    return row
+
+
+# One mission / challenge / bonus: title and status, description, progress bar, reward chips and a CLAIM or PLAY button.
+func _earn_task_card(title: String, detail: String, progress: int, target: int, coins_reward: int, xp_reward: int, claimed: bool, on_claim: Callable, play_game_id: String = "") -> PanelContainer:
+    var state: String = EarnRules.task_state(progress, target, claimed)
+    var card := PanelContainer.new()
+    var style: StyleBoxFlat = FantasyTheme.panel_style()
+    if state == "ready":
+        style.border_color = FantasyTheme.CYAN
+        style.bg_color = Color("#293260")
+    elif state == "claimed":
+        style.border_color = Color("#8b77b2")
+        style.bg_color = Color("#292145")
+    card.add_theme_stylebox_override("panel", style)
+    content.add_child(card)
+    var col := VBoxContainer.new()
+    col.add_theme_constant_override("separation", 6)
+    card.add_child(col)
+    var head := HBoxContainer.new()
+    head.add_theme_constant_override("separation", 8)
+    col.add_child(head)
+    var title_label := Label.new()
+    title_label.text = title
+    title_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    title_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    title_label.add_theme_font_size_override("font_size", 21)
+    title_label.add_theme_color_override("font_color", FantasyTheme.CYAN if state == "ready" else FantasyTheme.GOLD)
+    head.add_child(title_label)
+    if state == "claimed":
+        var check := TextureRect.new()
+        check.texture = load("res://assets/ui/earn_check.png")
+        check.custom_minimum_size = Vector2(30, 30)
+        check.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+        check.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+        head.add_child(check)
+    var status := Label.new()
+    status.text = EarnRules.status_text(state, progress, target)
+    status.add_theme_font_size_override("font_size", 17)
+    status.add_theme_color_override("font_color", Color("#9dffc6") if state != "progress" else MUTED)
+    head.add_child(status)
+    var detail_label := Label.new()
+    detail_label.text = detail
+    detail_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    detail_label.add_theme_font_size_override("font_size", 16)
+    detail_label.add_theme_color_override("font_color", Color("#e4eaff"))
+    col.add_child(detail_label)
+    var bar := ProgressBar.new()
+    bar.max_value = maxi(1, target)
+    bar.value = mini(progress, target)
+    bar.show_percentage = false
+    bar.custom_minimum_size = Vector2(0, 14)
+    bar.add_theme_stylebox_override("fill", _earn_bar_fill(Color("#36e58a") if state != "progress" else Color("#fbbf24")))
+    col.add_child(bar)
+    col.add_child(_earn_reward_row(coins_reward, xp_reward))
+    var game_name: String = _game_name(play_game_id) if play_game_id != "" else ""
+    var action_text: String = EarnRules.button_text(state, game_name)
+    if state == "ready":
+        col.add_child(_button(action_text, on_claim, Color("#36e58a"), 52))
+    elif action_text != "":
+        var gid: String = play_game_id
+        col.add_child(_button(action_text, func(): launch(gid), Color("#344a9b"), 48))
+    return card
 
 
 func _login_rewards_page() -> void:
     current_tab = "rewards"
     _mission_reset_if_needed()
     _shell()
-    _heading("Daily Login", "Visit every day to keep your login rewards coming.")
-    _login_calendar()
-    content.add_child(_menu_button("TODAY'S MISSIONS", daily_missions, Color("#fbbf24"), "missions"))
-    content.add_child(_menu_button("BACK TO REWARDS", _rewards_hub, PANEL2, "back"))
+    _earn_back_button()
+    _heading("Daily Login", "Claim once a day. Come back tomorrow to keep your streak!")
+    var state: Dictionary = _earn_login_state()
+    _fantasy_reward_card("LOGIN STREAK", "%d consecutive day%s  •  %d total claims" % [login_streak, "" if login_streak == 1 else "s", login_total_claims])
+    if login_notice != "":
+        _fantasy_reward_card("LATEST LOGIN REWARD", login_notice, "ready")
+    if _login_can_claim():
+        content.add_child(_button("CLAIM TODAY'S REWARD", _login_claim, Color("#36e58a"), 58))
+    else:
+        _fantasy_reward_card("COME BACK TOMORROW", "Today's login reward has already been claimed.")
+    var grid := GridContainer.new()
+    grid.columns = 4
+    grid.add_theme_constant_override("h_separation", 8)
+    grid.add_theme_constant_override("v_separation", 8)
+    content.add_child(grid)
+    for i in range(1, 7):
+        grid.add_child(_login_day_tile(i, EarnRules.day_state(i, state)))
+    content.add_child(_login_day_tile(7, EarnRules.day_state(7, state)))
+
+
+func _login_day_tile(day: int, state: String) -> PanelContainer:
+    var tile := PanelContainer.new()
+    tile.name = "LoginDay%d" % day
+    tile.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    var style: StyleBoxFlat = FantasyTheme.panel_style()
+    style.set_content_margin_all(6)
+    if state == "next":
+        style.border_color = FantasyTheme.CYAN
+        style.bg_color = Color("#293260")
+    elif state == "claimed":
+        style.border_color = Color("#8b77b2")
+        style.bg_color = Color("#292145")
+    tile.add_theme_stylebox_override("panel", style)
+    var col := VBoxContainer.new()
+    col.alignment = BoxContainer.ALIGNMENT_CENTER
+    col.add_theme_constant_override("separation", 2)
+    tile.add_child(col)
+    var day_label := Label.new()
+    day_label.text = "DAY %d" % day
+    day_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    day_label.add_theme_font_size_override("font_size", 15)
+    day_label.add_theme_color_override("font_color", FantasyTheme.CYAN if state == "next" else FantasyTheme.GOLD)
+    col.add_child(day_label)
+    var icon := TextureRect.new()
+    icon.texture = load("res://assets/ui/earn_check.png") if state == "claimed" else load("res://assets/ui/coin.png")
+    icon.custom_minimum_size = Vector2(0, 40 if day == 7 else 34)
+    icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+    icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+    icon.modulate = Color(1, 1, 1, 0.6) if state == "upcoming" else Color.WHITE
+    col.add_child(icon)
+    var amount := Label.new()
+    amount.text = "%d" % int(EarnRules.LOGIN_COINS[day - 1])
+    amount.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    amount.add_theme_font_size_override("font_size", 19)
+    col.add_child(amount)
+    var xp_label := Label.new()
+    xp_label.text = "+%d XP" % int(EarnRules.LOGIN_XP[day - 1]) if day < 7 else "+%d XP  •  BIG REWARD" % int(EarnRules.LOGIN_XP[day - 1])
+    xp_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    xp_label.add_theme_font_size_override("font_size", 12 if day < 7 else 14)
+    xp_label.add_theme_color_override("font_color", Color("#c9b8ff"))
+    col.add_child(xp_label)
+    return tile
 
 
 func _fantasy_nav_style(selected: bool) -> StyleBoxFlat:
-    var style := _style(Color("#5831a2") if selected else Color("#1d285d"), 14)
-    style.border_width_left = 2
-    style.border_width_right = 2
-    style.border_width_top = 2
-    style.border_width_bottom = 3
-    style.border_color = Color("#ffd66e") if selected else Color("#677bc5")
-    style.shadow_color = Color("#09072b", 0.60)
-    style.shadow_size = 3
-    return style
+    return FantasyTheme.navigation_style(selected)
 
 
 func _bottom_navigation(root: VBoxContainer) -> void:
@@ -619,6 +909,7 @@ func _bottom_navigation(root: VBoxContainer) -> void:
         button.add_theme_stylebox_override("normal", _fantasy_nav_style(selected))
         button.add_theme_stylebox_override("hover", _fantasy_nav_style(true))
         button.add_theme_stylebox_override("pressed", _fantasy_nav_style(true))
+        button.add_theme_stylebox_override("focus", FantasyTheme.focus_style())
         button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
         button.custom_minimum_size.y = 94
         button.pressed.connect(func():
@@ -648,6 +939,17 @@ func _section_chips(options: Array[String], selected: String, callback: Callable
 # Phase 30.1: user-supplied fantasy banner visual language.
 const FANTASY_BRAND_BANNER = preload("res://assets/lobby/fantasy_brand_banner.png")
 const FANTASY_MENU_BACKDROP = preload("res://assets/lobby/fantasy_menu_backdrop.png")
+const HOME_HERO = preload("res://assets/lobby/home_hero.png")
+const LOGO_WORDMARK = preload("res://assets/ui/logo_wordmark.png")
+const LIBRARY_BANNER = preload("res://assets/lobby/library_banner.png")
+const TILE_SOON = preload("res://assets/lobby/tile_soon.png")
+const SHOP_BANNER = preload("res://assets/lobby/shop_banner.png")
+const PROFILE_HEADER = preload("res://assets/lobby/profile_banner.png")
+const EARN_HEADER = preload("res://assets/lobby/earn_banner.png")
+const EarnRules = preload("res://scripts/earn_rules.gd")
+const ResultsRules = preload("res://scripts/results_rules.gd")
+const HudRules = preload("res://scripts/hud_rules.gd")
+const SETTINGS_BANNER = preload("res://assets/lobby/settings_banner.png")
 
 func _fantasy_section_art() -> void:
     var frame := PanelContainer.new()
@@ -671,12 +973,13 @@ func _fantasy_section_art() -> void:
 
 func _shell():
     tutorial_overlay = null
+    pause_overlay = null
     lobby_touch_scrolling = true
     for c in get_children():
         if c != sound_player:
             c.queue_free()
     var bg := ColorRect.new()
-    bg.color = _background_color().lerp(_theme_color(), 0.06)
+    bg.color = FantasyTheme.NAVY.lerp(_background_color(), 0.18)
     bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
     add_child(bg)
     # Fantasy environment behind translucent, high-contrast menu panels.
@@ -688,7 +991,7 @@ func _shell():
     fantasy_backdrop.mouse_filter = Control.MOUSE_FILTER_IGNORE
     add_child(fantasy_backdrop)
     var backdrop_tint := ColorRect.new()
-    backdrop_tint.color = Color("#17103d", 0.25)
+    backdrop_tint.color = Color("#17103d", 0.35)
     backdrop_tint.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
     backdrop_tint.mouse_filter = Control.MOUSE_FILTER_IGNORE
     add_child(backdrop_tint)
@@ -720,13 +1023,14 @@ func _shell():
     var brand := VBoxContainer.new()
     brand.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     header.add_child(brand)
-    var logo := Label.new()
-    logo.text = "MINIVERSE"
-    logo.add_theme_font_size_override("font_size", 30)
-    logo.add_theme_color_override("font_shadow_color", _theme_color().darkened(0.38))
-    logo.add_theme_constant_override("shadow_offset_x", 2)
-    logo.add_theme_constant_override("shadow_offset_y", 3)
-    logo.add_theme_color_override("font_color", Color("#ffda78").lerp(_theme_color().lightened(0.45), 0.45))
+    # The header logo is a drawn wordmark picture (tools/gen_art_home.py).
+    var logo := TextureRect.new()
+    logo.texture = LOGO_WORDMARK
+    logo.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+    logo.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT
+    logo.custom_minimum_size = Vector2(188, 47)
+    logo.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+    logo.mouse_filter = Control.MOUSE_FILTER_IGNORE
     brand.add_child(logo)
     var subtitle := Label.new()
     subtitle.text = "A UNIVERSE OF QUICK FUN"
@@ -734,6 +1038,14 @@ func _shell():
     subtitle.add_theme_color_override("font_color", MUTED)
     if show_header_tagline:
         brand.add_child(subtitle)
+    # Phase 20: decorative header artwork, no input or state changes.
+    var header_crystal := TextureRect.new()
+    header_crystal.texture = preload("res://assets/fantasy_arcade/royal_crystal_header.png")
+    header_crystal.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+    header_crystal.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+    header_crystal.custom_minimum_size = Vector2(0, 16)
+    header_crystal.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    brand.add_child(header_crystal)
     var wallet_group := HBoxContainer.new()
     wallet_group.alignment = BoxContainer.ALIGNMENT_END
     wallet_group.add_theme_constant_override("separation", 5)
@@ -753,7 +1065,11 @@ func _shell():
     # Keep Settings one tap away on Home without adding another dashboard card.
     if current_tab == "home":
         var settings_button := Button.new()
-        settings_button.text = "⚙"
+        settings_button.icon = load("res://assets/ui/menu_settings.png")
+        settings_button.expand_icon = true
+        settings_button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+        settings_button.vertical_icon_alignment = VERTICAL_ALIGNMENT_CENTER
+        settings_button.add_theme_constant_override("icon_max_width", 30)
         settings_button.tooltip_text = "Settings"
         settings_button.custom_minimum_size = Vector2(48, 48)
         settings_button.focus_mode = Control.FOCUS_NONE
@@ -768,7 +1084,7 @@ func _shell():
         )
         wallet_group.add_child(settings_button)
     var line := ColorRect.new()
-    line.color = _theme_color().darkened(0.38)
+    line.color = FantasyTheme.GOLD.darkened(0.20)
     line.custom_minimum_size.y = 2
     root.add_child(line)
     var scroll := ScrollContainer.new()
@@ -804,7 +1120,7 @@ func _style(color: Color, radius := 14) -> StyleBoxFlat:
     return s
 
 func _lobby_button_style(color: Color) -> StyleBoxFlat:
-    var style := _style(color, 20)
+    var style := _style(color.lerp(FantasyTheme.BLUE, 0.18), 18)
     style.border_width_left = 2
     style.border_width_right = 2
     style.border_width_top = 2
@@ -816,7 +1132,7 @@ func _lobby_button_style(color: Color) -> StyleBoxFlat:
     return style
 
 func _lobby_card_style(accent: Color) -> StyleBoxFlat:
-    var style := _style(Color("#171348").lerp(_theme_color(), 0.10), 18)
+    var style := _style(FantasyTheme.PANEL.lerp(_theme_color(), 0.07), 18)
     style.content_margin_left = 16
     style.content_margin_right = 16
     style.content_margin_top = 15
@@ -825,11 +1141,57 @@ func _lobby_card_style(accent: Color) -> StyleBoxFlat:
     style.border_width_right = 1
     style.border_width_top = 1
     style.border_width_bottom = 2
-    style.border_color = Color("#ffd36e").lerp(accent, 0.24)
+    style.border_color = FantasyTheme.GOLD.lerp(accent, 0.12)
     style.shadow_color = Color("#030a26", 0.38)
     style.shadow_size = 3
     style.shadow_offset = Vector2(0, 3)
     return style
+
+
+# Phase 3: a single card treatment shared by the full and compact game lists.
+# Individual game accents remain in the illustration and genre, not the frame.
+func _fantasy_game_card_style() -> StyleBoxFlat:
+    var style := FantasyTheme.panel_style()
+    style.set_content_margin_all(12)
+    style.set_border_width_all(3)
+    style.shadow_color = Color("#09051f", 0.65)
+    style.shadow_size = 6
+    style.shadow_offset = Vector2(0, 3)
+    return style
+
+func _fantasy_card_art_frame(art: TextureRect) -> PanelContainer:
+    var frame := PanelContainer.new()
+    var frame_style := StyleBoxFlat.new()
+    frame_style.bg_color = FantasyTheme.NAVY
+    frame_style.border_color = FantasyTheme.GOLD
+    frame_style.set_border_width_all(3)
+    frame_style.set_corner_radius_all(12)
+    frame_style.shadow_color = Color("#08041c", 0.7)
+    frame_style.shadow_size = 4
+    frame_style.set_content_margin_all(4)
+    frame.add_theme_stylebox_override("panel", frame_style)
+    art.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    frame.add_child(art)
+    return frame
+
+
+# Phase 4: one ornamental divider for every illustrated game card.
+# Purely decorative: no input, scores, saves or game state are changed.
+func _fantasy_card_ornament() -> HBoxContainer:
+    # Phase 5: shared illustrated ornament used by both card sizes.
+    # This is display-only and does not capture taps or change game state.
+    var ornament := HBoxContainer.new()
+    ornament.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    ornament.alignment = BoxContainer.ALIGNMENT_CENTER
+    var art := TextureRect.new()
+    art.texture = preload("res://assets/fantasy_arcade/gold_crystal_divider.png")
+    art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+    art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+    art.custom_minimum_size = Vector2(0, 25)
+    art.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    art.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    ornament.add_child(art)
+    return ornament
 
 
 func _menu_accent_text(accent: Color) -> Color:
@@ -865,10 +1227,11 @@ func _button(text: String, cb: Callable, color := ACCENT, height := 56) -> Butto
     b.add_theme_stylebox_override("normal", _lobby_button_style(button_color))
     b.add_theme_stylebox_override("hover", _lobby_button_style(button_color.lightened(0.12)))
     b.add_theme_stylebox_override("pressed", _lobby_button_style(button_color.darkened(0.12)))
-    b.add_theme_stylebox_override("focus", _style(button_color.lightened(0.18)))
+    b.add_theme_stylebox_override("focus", FantasyTheme.focus_style())
     b.add_theme_constant_override("outline_size", 0)
     b.pressed.connect(func():
         _play_sound(SFX_TAP)
+        _haptic(12)
         cb.call()
     )
     TouchFeedback.attach(b)
@@ -881,7 +1244,9 @@ func _fantasy_shortcut(asset_name: String, cb: Callable) -> TextureButton:
     button.texture_pressed = button.texture_normal
     button.ignore_texture_size = true
     button.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
-    button.custom_minimum_size = Vector2(0, 98)
+    # three tiles across the screen; the picture is 360 x 300
+    var tile_width: float = (get_viewport_rect().size.x - 44.0) / 3.0
+    button.custom_minimum_size = Vector2(0, maxf(98.0, tile_width * 300.0 / 360.0))
     button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     button.mouse_filter = Control.MOUSE_FILTER_PASS
     button.pressed.connect(func():
@@ -1248,10 +1613,11 @@ func _avatar_image(avatar_id: String, dimension: int = 64) -> TextureRect:
     return picture
 
 
-func _framed_avatar(avatar_id: String, dimension: int = 64) -> PanelContainer:
+func _framed_avatar(avatar_id: String, dimension: int = 64, frame_id: String = "") -> PanelContainer:
     var frame_color := Color("#a78bfa")
+    var shown_frame: String = frame_id if frame_id != "" else equipped_avatar_frame
     for frame in AVATAR_FRAMES:
-        if str(frame["id"]) == equipped_avatar_frame:
+        if str(frame["id"]) == shown_frame:
             frame_color = Color(str(frame["color"]))
             break
     var panel := PanelContainer.new()
@@ -1273,6 +1639,562 @@ func _framed_avatar(avatar_id: String, dimension: int = 64) -> PanelContainer:
     avatar_picture.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
     panel.add_child(avatar_picture)
     return panel
+
+
+# ---------------------------------------------------------------------------------------------
+# Phase 46: every Profile sub-page in the Fantasy Arcade layout. Shared pieces: _pf_cosmetic_card (a grid card
+# with preview, status, progress and one button) and _pf_row (a compact list row). Logic functions
+# (_choose_*, _equip_*) are unchanged. Rules: scripts/profile_rules.gd.
+# ---------------------------------------------------------------------------------------------
+func _pf_state_style(state: String, margin: int = 10) -> StyleBoxFlat:
+    var style: StyleBoxFlat = _fantasy_game_card_style()
+    style.set_content_margin_all(margin)
+    if state == "equipped":
+        style.border_color = FantasyTheme.CYAN
+    elif state == "locked":
+        style.border_color = Color("#8b77b2")
+    return style
+
+
+func _pf_text(text: String, size: int, color: Color, center: bool = false) -> Label:
+    var label := Label.new()
+    label.text = text
+    label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    label.add_theme_font_size_override("font_size", size)
+    label.add_theme_color_override("font_color", color)
+    if center:
+        label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    return label
+
+
+func _pf_chip(text: String, state: String) -> Label:
+    var chip := Label.new()
+    chip.text = " " + text + " "
+    chip.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+    chip.add_theme_font_size_override("font_size", 13)
+    chip.add_theme_color_override("font_color", Color("#0b1026"))
+    var style := StyleBoxFlat.new()
+    style.bg_color = FantasyTheme.CYAN if state == "equipped" else (Color("#36e58a") if state == "owned" else Color("#a99bd0"))
+    style.set_corner_radius_all(10)
+    style.content_margin_top = 2
+    style.content_margin_bottom = 2
+    chip.add_theme_stylebox_override("normal", style)
+    return chip
+
+
+func _pf_progress(current: int, goal: int, accent: Color) -> ProgressBar:
+    var bar := ProgressBar.new()
+    bar.max_value = maxi(1, goal)
+    bar.value = mini(current, goal)
+    bar.show_percentage = false
+    bar.custom_minimum_size = Vector2(0, 14)
+    bar.add_theme_stylebox_override("fill", _earn_bar_fill(accent))
+    return bar
+
+
+# spec: id, title, desc, state ("equipped"/"owned"/"locked"), button, on_press, and optionally preview (Control),
+# wide (preview fills the card), lock_text, goal + current (progress bar while locked), color, disabled.
+func _pf_cosmetic_card(spec: Dictionary) -> PanelContainer:
+    var state: String = str(spec["state"])
+    var card := PanelContainer.new()
+    card.name = "Cosmetic_%s" % str(spec["id"])
+    card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    card.add_theme_stylebox_override("panel", _pf_state_style(state))
+    var col := VBoxContainer.new()
+    col.add_theme_constant_override("separation", 6)
+    card.add_child(col)
+    if spec.has("preview"):
+        var preview: Control = spec["preview"]
+        if state == "locked":
+            preview.modulate = Color(1, 1, 1, 0.65)
+        if bool(spec.get("wide", false)):
+            col.add_child(preview)
+        else:
+            var holder := CenterContainer.new()
+            col.add_child(holder)
+            holder.add_child(preview)
+    col.add_child(_pf_text(str(spec["title"]), 18, FantasyTheme.CYAN if state == "equipped" else FantasyTheme.GOLD, true))
+    col.add_child(_pf_text(str(spec["desc"]), 13, MUTED, true))
+    if state == "locked" and str(spec.get("lock_text", "")) != "":
+        col.add_child(_pf_text(str(spec["lock_text"]), 14, Color("#ffe39c"), true))
+    if state == "locked" and int(spec.get("goal", 0)) > 0:
+        col.add_child(_pf_progress(int(spec.get("current", 0)), int(spec["goal"]), Color("#fbbf24")))
+    var cb: Callable = spec["on_press"]
+    var accent: Color = spec.get("color", Color("#344a76"))
+    var button := _button(str(spec["button"]), cb, accent if state != "equipped" else PANEL2, 48)
+    button.add_theme_font_size_override("font_size", 15)
+    button.disabled = bool(spec.get("disabled", false)) or state == "equipped"
+    col.add_child(button)
+    return card
+
+
+# A compact list row. Returns the text column so the caller can add a progress bar or button below.
+func _pf_row(icon_text: String, icon_color: Color, title: String, desc: String, state: String, chip_text: String, card_name: String = "") -> VBoxContainer:
+    var card := PanelContainer.new()
+    if card_name != "":
+        card.name = card_name
+    card.add_theme_stylebox_override("panel", _pf_state_style(state, 12))
+    content.add_child(card)
+    var row := HBoxContainer.new()
+    row.add_theme_constant_override("separation", 12)
+    card.add_child(row)
+    var icon := _pf_text(icon_text, 30, icon_color, true)
+    icon.custom_minimum_size.x = 44
+    icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+    row.add_child(icon)
+    var col := VBoxContainer.new()
+    col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    col.add_theme_constant_override("separation", 3)
+    row.add_child(col)
+    col.add_child(_pf_text(title, 19, FantasyTheme.CYAN if state == "equipped" else FantasyTheme.GOLD))
+    if desc != "":
+        col.add_child(_pf_text(desc, 14, Color("#e4eaff")))
+    row.add_child(_pf_chip(chip_text, state))
+    return col
+
+
+func _pf_grid() -> GridContainer:
+    var grid := GridContainer.new()
+    grid.columns = 2
+    grid.add_theme_constant_override("h_separation", 10)
+    grid.add_theme_constant_override("v_separation", 10)
+    content.add_child(grid)
+    return grid
+
+
+func _pf_symbol(symbol: String, color: Color, size: int = 44) -> Label:
+    var label := _pf_text(symbol if symbol != "" else "—", size, color, true)
+    label.custom_minimum_size = Vector2(0, 64)
+    label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+    return label
+
+
+func _pf_view_home() -> void:
+    content.add_child(_menu_button("VIEW ON HOME", home, PANEL2, "home"))
+
+
+func _profile_name_styles_page() -> void:
+    _heading("Name Styles", "Change the color and symbol next to your player name.")
+    _fantasy_reward_card("CURRENT NAMEPLATE", _styled_player_name(), "ready")
+    if name_style_notice != "":
+        _fantasy_reward_card("NAME STYLE UPDATE", name_style_notice, "ready")
+    var grid := _pf_grid()
+    for item in NAME_STYLES:
+        var id: String = str(item["id"])
+        var level_required: int = int(item.get("level_required", 0))
+        var price: int = int(item.get("price", 0))
+        var state: String = ProfileRules.cosmetic_state(_name_style_owned(item), equipped_name_style == id)
+        var color: Color = Color(str(item["color"]))
+        var chosen: String = id
+        var press_cb: Callable = func(): _choose_name_style(chosen)
+        grid.add_child(_pf_cosmetic_card({"id": id, "title": str(item["name"]), "desc": str(item["description"]), "state": state,
+            "preview": _pf_text((str(item["symbol"]) + " " + custom_player_name).strip_edges(), 17, color, true),
+            "lock_text": "LEVEL %d" % level_required if level_required > 0 else "%d coins" % price,
+            "button": ProfileRules.button_for(state, price, level_required, coins, level),
+            "on_press": press_cb, "color": color.darkened(0.3)}))
+    _pf_view_home()
+
+
+func _profile_identity_page() -> void:
+    _heading("Player Identity", "Make your avatar card feel like yours.")
+    var preview := PanelContainer.new()
+    preview.name = "IdentityPreview"
+    preview.add_theme_stylebox_override("panel", _fantasy_game_card_style())
+    content.add_child(preview)
+    var row := HBoxContainer.new()
+    row.add_theme_constant_override("separation", 14)
+    preview.add_child(row)
+    row.add_child(_framed_avatar(equipped_avatar, 72))
+    var col := VBoxContainer.new()
+    col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    col.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+    row.add_child(col)
+    col.add_child(_pf_text(_styled_player_name(), 22, Color(str(_name_style_data()["color"]))))
+    col.add_child(_pf_text(custom_player_motto, 15, Color("#e4eaff")))
+    col.add_child(_pf_text(_title_display_name(equipped_title).to_upper(), 14, FantasyTheme.GOLD))
+    if identity_edit_notice != "":
+        _fantasy_reward_card("UPDATE", identity_edit_notice, "ready")
+    var form := PanelContainer.new()
+    form.add_theme_stylebox_override("panel", _fantasy_game_card_style())
+    content.add_child(form)
+    var fields := VBoxContainer.new()
+    fields.add_theme_constant_override("separation", 6)
+    form.add_child(fields)
+    fields.add_child(_pf_text("PLAYER NAME (MAX 18)", 15, FantasyTheme.GOLD))
+    var name_input := LineEdit.new()
+    name_input.name = "NameInput"
+    name_input.text = custom_player_name
+    name_input.max_length = 18
+    name_input.custom_minimum_size.y = 52
+    fields.add_child(name_input)
+    fields.add_child(_pf_text("PROFILE MOTTO (MAX 48)", 15, FantasyTheme.GOLD))
+    var motto_input := LineEdit.new()
+    motto_input.name = "MottoInput"
+    motto_input.text = custom_player_motto
+    motto_input.max_length = 48
+    motto_input.custom_minimum_size.y = 52
+    fields.add_child(motto_input)
+    content.add_child(_button("SAVE NAME & MOTTO", func(): _save_player_identity(name_input.text, motto_input.text), _theme_color(), 56))
+    _pf_view_home()
+
+
+func _profile_decorations_page() -> void:
+    _heading("Banner Decorations", "Choose an accent for your banner.")
+    _fantasy_reward_card("YOUR CURRENT LOOK", _decorated_banner_title(), "ready")
+    if banner_decoration_notice != "":
+        _fantasy_reward_card("DECORATION UPDATE", banner_decoration_notice, "ready")
+    var grid := _pf_grid()
+    for item in BANNER_DECORATIONS:
+        var id: String = str(item["id"])
+        var owned: bool = _banner_decoration_owned(item)
+        var state: String = ProfileRules.cosmetic_state(owned, equipped_banner_decoration == id)
+        var mastery_goal: int = int(item.get("mastery_wins_required", 0))
+        var achievement_goal: int = int(item.get("achievement_claims_required", 0))
+        var goal: int = mastery_goal if mastery_goal > 0 else achievement_goal
+        var current: int = _total_mastery_wins() if mastery_goal > 0 else game_achievement_claimed.size()
+        var level_required: int = int(item.get("level_required", 0))
+        var price: int = int(item.get("price", 0))
+        var chosen: String = id
+        var press_cb: Callable = func(): _choose_banner_decoration(chosen)
+        var button_text: String = "LOCKED" if goal > 0 and state == "locked" else ProfileRules.button_for(state, price, level_required, coins, level)
+        grid.add_child(_pf_cosmetic_card({"id": id, "title": str(item["name"]), "desc": str(item["description"]), "state": state,
+            "preview": _pf_symbol(str(item.get("symbol", "")), FantasyTheme.GOLD),
+            "lock_text": _cosmetic_unlock_status(item) if goal > 0 else ("LEVEL %d" % level_required if level_required > 0 else "%d coins" % price),
+            "goal": goal, "current": current, "button": button_text, "disabled": goal > 0 and state == "locked",
+            "on_press": press_cb, "color": _theme_color()}))
+    _pf_view_home()
+
+
+func _profile_banners_page() -> void:
+    _heading("Profile Banners", "Pick the banner at the top of your profile.")
+    if cosmetic_unlock_message != "":
+        _fantasy_reward_card("CUSTOMIZATION", cosmetic_unlock_message, "ready")
+        cosmetic_unlock_message = ""
+    _fantasy_reward_card("CURRENTLY EQUIPPED", _banner_name(), "ready")
+    for item in PROFILE_BANNERS:
+        var id: String = str(item["id"])
+        var owned: bool = _cosmetic_owned("banner", item)
+        var state: String = ProfileRules.cosmetic_state(owned, equipped_banner == id)
+        var mastery_goal: int = int(item.get("mastery_wins_required", 0))
+        var achievement_goal: int = int(item.get("achievement_claims_required", 0))
+        var goal: int = mastery_goal if mastery_goal > 0 else achievement_goal
+        var current: int = _total_mastery_wins() if mastery_goal > 0 else game_achievement_claimed.size()
+        var level_required: int = int(item.get("level_required", 0))
+        var price: int = int(item.get("price", 0))
+        var chosen: String = id
+        var press_cb: Callable = func(): _equip_banner(chosen)
+        var button_text: String = "LOCKED" if goal > 0 and state == "locked" else ProfileRules.button_for(state, price, level_required, coins, level)
+        content.add_child(_pf_cosmetic_card({"id": id, "title": str(item["name"]), "desc": str(item["description"]), "state": state,
+            "preview": _profile_banner_preview(id, false), "wide": true,
+            "lock_text": _cosmetic_unlock_status(item) if goal > 0 else ("LEVEL %d" % level_required if level_required > 0 else "%d coins" % price),
+            "goal": goal, "current": current, "button": button_text, "disabled": goal > 0 and state == "locked",
+            "on_press": press_cb, "color": Color(str(item["color"]))}))
+    _pf_view_home()
+
+
+func _profile_badges_page() -> void:
+    _heading("Profile Badges", "Earn badges through gameplay and equip one to display.")
+    var earned: int = 0
+    for badge in PROFILE_BADGES:
+        if _badge_unlocked(str(badge["id"])):
+            earned += 1
+    _earn_strip("EARNED", earned, PROFILE_BADGES.size(), Color("#fbbf24"))
+    if badge_notice != "":
+        _fantasy_reward_card("BADGE EQUIPPED", badge_notice, "ready")
+        badge_notice = ""
+    var grid := _pf_grid()
+    for badge in PROFILE_BADGES:
+        var id: String = str(badge["id"])
+        var unlocked: bool = _badge_unlocked(id)
+        var state: String = ProfileRules.cosmetic_state(unlocked, equipped_profile_badge == id)
+        var color: Color = Color(str(badge["color"]))
+        var chosen: String = id
+        var press_cb: Callable = func(): _equip_profile_badge(chosen)
+        grid.add_child(_pf_cosmetic_card({"id": id, "title": str(badge["name"]), "desc": str(badge["requirement"]), "state": state,
+            "preview": _pf_symbol(str(badge["symbol"]), color),
+            "button": ProfileRules.button_for(state, 0, 0, 0, 0) if unlocked else "LOCKED", "disabled": not unlocked,
+            "on_press": press_cb, "color": color.darkened(0.2)}))
+
+
+func _profile_titles_page() -> void:
+    _heading("Player Titles", "Earn titles through gameplay, then choose one to display.")
+    if title_notice != "":
+        _fantasy_reward_card("TITLE EQUIPPED", title_notice, "ready")
+        title_notice = ""
+    for item in PROFILE_TITLES:
+        var id: String = str(item["id"])
+        var unlocked: bool = _title_unlocked(id)
+        var state: String = ProfileRules.cosmetic_state(unlocked, equipped_title == id)
+        var col: VBoxContainer = _pf_row("♛" if unlocked else "◆", FantasyTheme.GOLD if unlocked else MUTED, str(item["name"]), str(item["requirement"]), state, "EQUIPPED" if state == "equipped" else ("UNLOCKED" if unlocked else "LOCKED"), "Title_%s" % id)
+        if state == "owned":
+            var chosen: String = id
+            col.add_child(_button("EQUIP", func(): _equip_profile_title(chosen), Color("#344a9b"), 48))
+
+
+func _profile_showcase_page() -> void:
+    _heading("Featured Showcase", "Show an earned badge and a favorite game on your profile.")
+    var summary := PanelContainer.new()
+    summary.name = "ShowcaseSummary"
+    summary.add_theme_stylebox_override("panel", _fantasy_game_card_style())
+    content.add_child(summary)
+    var summary_col := VBoxContainer.new()
+    summary_col.add_theme_constant_override("separation", 4)
+    summary.add_child(summary_col)
+    summary_col.add_child(_showcase_label())
+    summary_col.add_child(_showcase_game_label())
+    if showcase_notice != "":
+        _fantasy_reward_card("SHOWCASE UPDATE", showcase_notice, "ready")
+        showcase_notice = ""
+    _home_section_title("FEATURED BADGE")
+    var grid := _pf_grid()
+    for badge in PROFILE_BADGES:
+        var id: String = str(badge["id"])
+        var unlocked: bool = _badge_unlocked(id)
+        var state: String = ProfileRules.cosmetic_state(unlocked, showcased_badge == id)
+        var color: Color = Color(str(badge["color"]))
+        var chosen: String = id
+        var press_cb: Callable = func(): _choose_showcase_badge(chosen)
+        var text: String = "FEATURED" if state == "equipped" else ("FEATURE" if unlocked else "LOCKED")
+        grid.add_child(_pf_cosmetic_card({"id": "badge_" + id, "title": str(badge["name"]), "desc": str(badge["requirement"]), "state": state,
+            "preview": _pf_symbol(str(badge["symbol"]), color, 38), "button": text, "disabled": not unlocked,
+            "on_press": press_cb, "color": color.darkened(0.2)}))
+    if showcased_badge != "none":
+        content.add_child(_button("CLEAR FEATURED BADGE", func(): _choose_showcase_badge("none"), PANEL2, 48))
+    _home_section_title("FEATURED GAME")
+    if showcased_game != "none":
+        content.add_child(_button("CLEAR FEATURED GAME", func(): _choose_showcase_game("none"), PANEL2, 48))
+    var shown: int = ProfileRules.games_visible(GAMES.size(), showcase_pages)
+    for i in range(shown):
+        content.add_child(_pf_showcase_game_row(GAMES[i]))
+    if shown < GAMES.size():
+        content.add_child(_button("SHOW MORE  (%d MORE)" % (GAMES.size() - shown), func():
+            showcase_pages += 1
+            player_profile()
+        , PANEL2, 52))
+    _pf_view_home()
+
+
+func _pf_showcase_game_row(g: Dictionary) -> PanelContainer:
+    var id: String = str(g.id)
+    var selected: bool = showcased_game == id
+    var card := PanelContainer.new()
+    card.name = "ShowGame_%s" % id
+    card.add_theme_stylebox_override("panel", _pf_state_style("equipped" if selected else "owned", 8))
+    var row := HBoxContainer.new()
+    row.add_theme_constant_override("separation", 10)
+    card.add_child(row)
+    var pic := TextureRect.new()
+    pic.texture = load("res://assets/lobby/tile_%s.png" % id)
+    pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+    pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+    pic.custom_minimum_size = Vector2(120, 54)
+    pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    row.add_child(pic)
+    var col := VBoxContainer.new()
+    col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    col.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+    row.add_child(col)
+    col.add_child(_pf_text(str(g.title), 17, FantasyTheme.CYAN if selected else FantasyTheme.GOLD))
+    col.add_child(_pf_text("%d plays  •  Best %d" % [int(game_play_counts.get(id, 0)), int(best_scores.get(id, 0))], 13, MUTED))
+    var chosen: String = id
+    var button := _button("FEATURED" if selected else "FEATURE", func(): _choose_showcase_game(chosen), PANEL2 if selected else _theme_color(), 44)
+    button.custom_minimum_size = Vector2(120, 48)
+    button.size_flags_horizontal = Control.SIZE_SHRINK_END
+    button.add_theme_font_size_override("font_size", 14)
+    button.disabled = selected
+    row.add_child(button)
+    return card
+
+
+func _profile_collection_page() -> void:
+    var owned_badges: int = 0
+    for badge in PROFILE_BADGES:
+        if _badge_unlocked(str(badge["id"])):
+            owned_badges += 1
+    var categories: Array[Dictionary] = [
+        {"name":"Themes", "icon":"✹", "owned":owned_themes.size(), "total":SHOP_THEMES.size(), "equipped":equipped_theme},
+        {"name":"Avatars", "icon":"♥", "owned":owned_avatars.size(), "total":SHOP_AVATARS.size(), "equipped":equipped_avatar},
+        {"name":"Avatar Frames", "icon":"◆", "owned":owned_avatar_frames.size(), "total":AVATAR_FRAMES.size(), "equipped":equipped_avatar_frame},
+        {"name":"Profile Badges", "icon":"★", "owned":owned_badges, "total":PROFILE_BADGES.size(), "equipped":equipped_profile_badge},
+        {"name":"Victory Effects", "icon":"✦", "owned":owned_effects.size(), "total":SHOP_EFFECTS.size(), "equipped":equipped_effect}
+    ]
+    var total_owned: int = 0
+    var total_available: int = 0
+    for category in categories:
+        total_owned += int(category["owned"])
+        total_available += int(category["total"])
+    _heading("Cosmetic Collection", "Your complete MiniVerse customization progress.")
+    _fantasy_reward_card("COLLECTION OVERVIEW", "%d / %d cosmetics unlocked (%d%%)" % [total_owned, total_available, ProfileRules.percent(total_owned, total_available)], "ready")
+    content.add_child(_pf_progress(total_owned, total_available, Color("#fbbf24")))
+    for category in categories:
+        var owned_count: int = int(category["owned"])
+        var available_count: int = int(category["total"])
+        var col: VBoxContainer = _pf_row(str(category["icon"]), FantasyTheme.GOLD, str(category["name"]), "Equipped: %s" % str(category["equipped"]).capitalize().replace("_", " "), "owned" if owned_count >= available_count else "locked", "%d / %d" % [owned_count, available_count])
+        col.add_child(_pf_progress(owned_count, available_count, Color("#36e58a")))
+    _home_section_title("COLLECTION REWARDS")
+    var ready_rewards: int = 0
+    var ready_coins: int = 0
+    for milestone in COSMETIC_REWARD_MILESTONES:
+        var threshold: int = int(milestone["count"])
+        var reward: int = int(milestone["coins"])
+        var claimed: bool = bool(cosmetic_rewards_claimed.get(str(threshold), false))
+        var reward_state: String = ProfileRules.reward_state(total_owned, threshold, claimed)
+        var row_state: String = "owned" if reward_state == "claimed" else ("equipped" if reward_state == "ready" else "locked")
+        var col: VBoxContainer = _pf_row("✦" if reward_state != "claimed" else "★", FantasyTheme.GOLD, "%d cosmetics" % threshold, "%d / %d unlocked  •  %d coin reward" % [mini(total_owned, threshold), threshold, reward], row_state, reward_state.to_upper(), "Reward_%d" % threshold)
+        if reward_state == "locked":
+            col.add_child(_pf_progress(total_owned, threshold, Color("#fbbf24")))
+        if reward_state == "ready":
+            ready_rewards += 1
+            ready_coins += reward
+    if ready_rewards > 0:
+        var claim_button: Button = _button("CLAIM ALL %d REWARDS (+%d COINS)" % [ready_rewards, ready_coins], func(): pass, Color("#36e58a"), 58)
+        claim_button.pressed.connect(func(): _claim_all_cosmetic_rewards(claim_button))
+        content.add_child(claim_button)
+    if cosmetic_reward_notice != "":
+        _fantasy_reward_card("LATEST COLLECTION REWARD", cosmetic_reward_notice, "ready")
+    _fantasy_reward_card("KEEP COLLECTING", "Visit the Shop for themes, avatars, frames and victory effects, and earn badges through gameplay.")
+
+
+func _profile_milestones_page(unlocked_achievements: int, total_stars: int) -> void:
+    var collected_count: int = _discovered_game_count()
+    var claimed_count: int = 0
+    for collection_milestone in COLLECTION_MILESTONES:
+        if bool(collection_milestones_claimed.get(str(collection_milestone["count"]), false)):
+            claimed_count += 1
+    _heading("Player Milestones", "Ranks, rewards and goals across MiniVerse.")
+    _fantasy_reward_card("GAME COLLECTION", "%d / %d games discovered\n%d / %d milestone rewards claimed" % [collected_count, GAMES.size(), claimed_count, COLLECTION_MILESTONES.size()])
+    _home_section_title("PLAYER RANKS")
+    var current_rank: int = ProfileRules.rank_index(level, PLAYER_RANK_LEVELS)
+    for i in range(PLAYER_RANK_LEVELS.size()):
+        var required_level: int = int(PLAYER_RANK_LEVELS[i])
+        var state: String = "equipped" if i == current_rank else ("owned" if level >= required_level else "locked")
+        var chip: String = "CURRENT" if state == "equipped" else ("REACHED" if state == "owned" else "LEVEL %d" % required_level)
+        _pf_row(str(i + 1), FantasyTheme.GOLD if state != "locked" else MUTED, str(PLAYER_RANK_NAMES[i]), "Reach player level %d." % required_level, state, chip, "Rank_%d" % i)
+    _home_section_title("EXCLUSIVE THEMES")
+    for cosmetic in SHOP_THEMES:
+        var unlock_level: int = int(cosmetic.get("level_required", 0))
+        if unlock_level > 0:
+            var is_unlocked: bool = owned_themes.has(str(cosmetic["id"]))
+            _pf_row("✹", FantasyTheme.GOLD if is_unlocked else MUTED, str(cosmetic["name"]), "Level %d milestone. %s" % [unlock_level, "Available in Shop > Themes." if is_unlocked else "Keep leveling to earn this theme."], "owned" if is_unlocked else "locked", "UNLOCKED" if is_unlocked else "LEVEL %d" % unlock_level)
+    _home_section_title("PERSONAL MILESTONES")
+    _profile_milestone("First Steps", "Finish 10 mini-game rounds.", total_games_played >= 10)
+    _profile_milestone("Winning Habit", "Clear 25 levels across all games.", total_wins >= 25)
+    _profile_milestone("Star Collector", "Collect 20 best-rating stars.", total_stars >= 20)
+    _profile_milestone("Achievement Hunter", "Unlock 10 achievements.", unlocked_achievements >= 10)
+    _profile_milestone("Master of MiniVerse", "Reach Master rank in all %d mini-games." % GAMES.size(), _profile_master_count() >= GAMES.size())
+
+
+# Phase 45: Avatar Frames page - a big preview of your avatar in the equipped frame, then a 2-column grid of frame cards.
+func _profile_frames_page() -> void:
+    _heading("Avatar Frames", "Collect borders for your avatar. Frames are cosmetic only.")
+    var equipped_name: String = "Classic"
+    for frame in AVATAR_FRAMES:
+        if str(frame["id"]) == equipped_avatar_frame:
+            equipped_name = str(frame["name"])
+    var ids: Array = []
+    for frame in AVATAR_FRAMES:
+        ids.append(str(frame["id"]))
+    var preview := PanelContainer.new()
+    preview.name = "FramePreview"
+    preview.add_theme_stylebox_override("panel", _fantasy_game_card_style())
+    content.add_child(preview)
+    var preview_row := HBoxContainer.new()
+    preview_row.add_theme_constant_override("separation", 16)
+    preview_row.alignment = BoxContainer.ALIGNMENT_CENTER
+    preview.add_child(preview_row)
+    preview_row.add_child(_framed_avatar(equipped_avatar, 96))
+    var preview_text := VBoxContainer.new()
+    preview_text.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+    preview_row.add_child(preview_text)
+    var now_label := Label.new()
+    now_label.text = "WEARING"
+    now_label.add_theme_font_size_override("font_size", 14)
+    now_label.add_theme_color_override("font_color", MUTED)
+    preview_text.add_child(now_label)
+    var name_label := Label.new()
+    name_label.text = equipped_name
+    name_label.add_theme_font_size_override("font_size", 24)
+    name_label.add_theme_color_override("font_color", FantasyTheme.GOLD)
+    preview_text.add_child(name_label)
+    var count_label := Label.new()
+    count_label.text = "%d / %d unlocked" % [ProfileRules.owned_count(owned_avatar_frames, ids), AVATAR_FRAMES.size()]
+    count_label.add_theme_font_size_override("font_size", 16)
+    preview_text.add_child(count_label)
+    preview_text.add_child(_earn_reward_row_coins(coins))
+    if frame_notice != "":
+        _fantasy_reward_card("FRAME UPDATE", frame_notice, "ready")
+        frame_notice = ""
+    var grid := GridContainer.new()
+    grid.columns = 2
+    grid.add_theme_constant_override("h_separation", 10)
+    grid.add_theme_constant_override("v_separation", 10)
+    content.add_child(grid)
+    for frame in AVATAR_FRAMES:
+        grid.add_child(_profile_frame_card(frame))
+
+
+func _earn_reward_row_coins(amount: int) -> HBoxContainer:
+    var row := HBoxContainer.new()
+    row.add_theme_constant_override("separation", 6)
+    var icon := TextureRect.new()
+    icon.texture = load("res://assets/ui/coin.png")
+    icon.custom_minimum_size = Vector2(24, 24)
+    icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+    icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+    row.add_child(icon)
+    var label := Label.new()
+    label.text = str(amount)
+    label.add_theme_font_size_override("font_size", 18)
+    label.add_theme_color_override("font_color", Color("#ffe39c"))
+    row.add_child(label)
+    return row
+
+
+func _profile_frame_card(frame: Dictionary) -> PanelContainer:
+    var frame_id: String = str(frame["id"])
+    var price: int = int(frame["price"])
+    var state: String = ProfileRules.cosmetic_state(owned_avatar_frames.has(frame_id), equipped_avatar_frame == frame_id)
+    var card := PanelContainer.new()
+    card.name = "FrameCard_%s" % frame_id
+    card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    var style: StyleBoxFlat = _fantasy_game_card_style()
+    style.set_content_margin_all(10)
+    if state == "equipped":
+        style.border_color = FantasyTheme.CYAN
+    card.add_theme_stylebox_override("panel", style)
+    var col := VBoxContainer.new()
+    col.add_theme_constant_override("separation", 6)
+    card.add_child(col)
+    var holder := CenterContainer.new()
+    col.add_child(holder)
+    var shown := _framed_avatar(equipped_avatar, 72, frame_id)
+    if state == "locked":
+        shown.modulate = Color(1, 1, 1, 0.65)
+    holder.add_child(shown)
+    var name_label := Label.new()
+    name_label.text = str(frame["name"])
+    name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    name_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    name_label.add_theme_font_size_override("font_size", 18)
+    name_label.add_theme_color_override("font_color", FantasyTheme.CYAN if state == "equipped" else FantasyTheme.GOLD)
+    col.add_child(name_label)
+    var desc := Label.new()
+    desc.text = str(frame["description"])
+    desc.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    desc.add_theme_font_size_override("font_size", 13)
+    desc.add_theme_color_override("font_color", MUTED)
+    col.add_child(desc)
+    if state == "locked":
+        var price_row := _earn_reward_row_coins(price)
+        price_row.alignment = BoxContainer.ALIGNMENT_CENTER
+        col.add_child(price_row)
+    var chosen: String = frame_id
+    var button := _button(ProfileRules.action_text(state, price, coins), func(): _frame_select(chosen), Color(str(frame["color"])) if state != "equipped" else PANEL2, 48)
+    button.add_theme_font_size_override("font_size", 15)
+    button.disabled = state == "equipped"
+    col.add_child(button)
+    return card
 
 
 func _frame_select(frame_id: String) -> void:
@@ -1318,123 +2240,533 @@ func _effect_purchase(effect_id: String) -> void:
 
 
 func _open_shop_category(category: String) -> void:
+    if category != shop_category:
+        shop_filter = "ALL"
+        shop_message = ""
     shop_category = category
     shop()
 
 
 func _open_profile_section(section: String) -> void:
     profile_section = section
+    if section != "showcase":
+        showcase_pages = 1
     player_profile()
+
+
+# Phase 17: shared decorative header for Shop, Profile and Settings.
+# Pure presentation: no gameplay, purchases, settings or save changes.
+func _fantasy_section_ribbon(caption: String) -> void:
+    var panel := PanelContainer.new()
+    var frame: StyleBoxFlat = FantasyTheme.hud_style()
+    frame.bg_color = Color("#30215d")
+    frame.border_color = FantasyTheme.GOLD
+    frame.set_border_width_all(2)
+    frame.set_corner_radius_all(16)
+    panel.add_theme_stylebox_override("panel", frame)
+    panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    content.add_child(panel)
+    var line := HBoxContainer.new()
+    line.alignment = BoxContainer.ALIGNMENT_CENTER
+    line.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    panel.add_child(line)
+    var star_left := Label.new()
+    star_left.text = "✦"
+    star_left.add_theme_color_override("font_color", FantasyTheme.CYAN)
+    line.add_child(star_left)
+    var label := Label.new()
+    label.text = "  " + caption + "  "
+    label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    label.add_theme_color_override("font_color", FantasyTheme.GOLD)
+    label.add_theme_font_size_override("font_size", 18)
+    line.add_child(label)
+    var star_right := Label.new()
+    star_right.text = "✦"
+    star_right.add_theme_color_override("font_color", FantasyTheme.CYAN)
+    line.add_child(star_right)
+
+
+# ---------------------------------------------------------------------------------------------
+# Phase 41: the Treasure Market. Banner, wallet, four illustrated category tiles, then per category
+# tabs + an ALL/OWNED/AVAILABLE filter + a 2-column grid of item cards. Rules: scripts/shop_rules.gd.
+# ---------------------------------------------------------------------------------------------
+func _shop_items(category: String) -> Array:
+    match category:
+        "themes":
+            return SHOP_THEMES
+        "avatars":
+            return SHOP_AVATARS
+        "effects":
+            return SHOP_EFFECTS
+    return []
+
+
+func _shop_owned(category: String) -> Dictionary:
+    match category:
+        "themes":
+            return owned_themes
+        "avatars":
+            return owned_avatars
+        "effects":
+            return owned_effects
+    return {}
+
+
+func _shop_equipped_id(category: String) -> String:
+    match category:
+        "themes":
+            return equipped_theme
+        "avatars":
+            return equipped_avatar
+        "effects":
+            return equipped_effect
+    return ""
+
+
+func _shop_buy(category: String, id: String) -> void:
+    match category:
+        "themes":
+            _shop_purchase(id)
+        "avatars":
+            _avatar_purchase(id)
+        "effects":
+            _effect_purchase(id)
+
+
+func _shop_preview_texture(category: String, id: String) -> Texture2D:
+    var path: String = "res://assets/lobby/shop_theme_%s.png" % id
+    if category == "avatars":
+        path = "res://assets/ui/avatar_%s.png" % id
+    elif category == "effects":
+        path = "res://assets/lobby/shop_effect_%s.png" % id
+    if ResourceLoader.exists(path):
+        return load(path)
+    return null
 
 
 func shop() -> void:
     current_tab = "shop"
     _shell()
-    _heading("Cosmetic Shop", "Find a look you love. Cosmetics never affect gameplay.")
-    _fantasy_feature_art("fantasy_shop_header", "TREASURES OF MINIVERSE")
-    _card("YOUR WALLET", "%d coins  •  Purchases save automatically." % coins)
+    var banner := TextureRect.new()
+    banner.texture = SHOP_BANNER
+    banner.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+    banner.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+    banner.custom_minimum_size = Vector2(0, maxf(90.0, (get_viewport_rect().size.x - 48.0) * 260.0 / 960.0))
+    banner.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    content.add_child(banner)
+    _shop_wallet()
     if shop_message != "":
-        _card("SHOP UPDATE", shop_message)
-    if shop_category == "home":
-        _heading("Shop Categories", "Choose what you'd like to browse.")
-        _card("THEMES", "%d / %d owned  •  Change the colors of MiniVerse." % [owned_themes.size(), SHOP_THEMES.size()])
-        content.add_child(_button("BROWSE THEMES", func(): _open_shop_category("themes"), _theme_color(), 56))
-        _card("AVATARS", "%d / %d owned  •  Choose your player character." % [owned_avatars.size(), SHOP_AVATARS.size()])
-        content.add_child(_button("BROWSE AVATARS", func(): _open_shop_category("avatars"), _theme_color(), 56))
-        _card("VICTORY EFFECTS", "%d / %d owned  •  Customize your win celebrations." % [owned_effects.size(), SHOP_EFFECTS.size()])
-        content.add_child(_button("BROWSE EFFECTS", func(): _open_shop_category("effects"), _theme_color(), 56))
-        _card("AVATAR FRAMES & BADGES", "Find frames and earned badges in Profile → Customize.")
-        content.add_child(_button("OPEN PROFILE CUSTOMIZATION", func(): _open_profile_section("customize"), PANEL2, 56))
+        var note := PanelContainer.new()
+        var note_style := _fantasy_game_card_style()
+        note_style.border_color = FantasyTheme.CYAN
+        note.add_theme_stylebox_override("panel", note_style)
+        var note_label := Label.new()
+        note_label.text = shop_message
+        note_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+        note_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+        note_label.add_theme_font_size_override("font_size", 19)
+        note_label.add_theme_color_override("font_color", Color("#e4eaff"))
+        note.add_child(note_label)
+        content.add_child(note)
+    if shop_category == "store":
+        _store_page()
         return
-    content.add_child(_button("BACK TO SHOP CATEGORIES", func(): _open_shop_category("home"), PANEL2, 52))
-    _heading(shop_category.capitalize(), "Browse, unlock, and equip.")
-    if shop_category == "themes":
-        for item in SHOP_THEMES:
-            var id: String = str(item["id"])
-            var price: int = int(item["price"])
-            var owned: bool = owned_themes.has(id)
-            var equipped: bool = equipped_theme == id
-            var theme_color := Color(str(item["color"]))
-            var card := PanelContainer.new()
-            card.add_theme_stylebox_override("panel", _lobby_card_style(theme_color))
-            content.add_child(card)
-            var column := VBoxContainer.new()
-            column.add_theme_constant_override("separation", 7)
-            card.add_child(column)
-            var preview := ColorRect.new()
-            preview.color = theme_color
-            preview.custom_minimum_size.y = 14
-            preview.mouse_filter = Control.MOUSE_FILTER_IGNORE
-            column.add_child(preview)
-            var title := Label.new()
-            title.text = str(item["name"]) + ("  -  EQUIPPED" if equipped else "")
-            title.add_theme_color_override("font_color", TEXT)
-            title.add_theme_font_size_override("font_size", 21)
-            column.add_child(title)
-            var description := Label.new()
-            var required_level: int = int(item.get("level_required", 0))
-            description.text = str(item["description"]) + ("  •  Owned" if owned else ("  •  Unlocks at level %d" % required_level if required_level > 0 else "  •  %d coins" % price))
-            description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-            description.add_theme_font_size_override("font_size", 19)
-            description.add_theme_color_override("font_color", Color("#e4eaff"))
-            column.add_child(description)
-            var button_label := "EQUIPPED" if equipped else ("EQUIP" if owned else ("UNLOCK AT LEVEL %d" % required_level if required_level > 0 else "BUY FOR %d COINS" % price))
-            var purchase := _button(button_label, func(): _shop_purchase(id), theme_color)
-            purchase.disabled = equipped or (required_level > level and not owned)
-            column.add_child(purchase)
-    if shop_category == "avatars":
-        _heading("Collectible Avatars", "Unlock a character to display beside your lobby progress.")
-        for item in SHOP_AVATARS:
-            var avatar_id: String = str(item["id"])
-            var avatar_price: int = int(item["price"])
-            var avatar_owned: bool = owned_avatars.has(avatar_id)
-            var avatar_equipped: bool = equipped_avatar == avatar_id
-            var avatar_card := PanelContainer.new()
-            avatar_card.add_theme_stylebox_override("panel", _lobby_card_style(Color(str(item["color"]))))
-            content.add_child(avatar_card)
-            var avatar_row := HBoxContainer.new()
-            avatar_row.add_theme_constant_override("separation", 12)
-            avatar_card.add_child(avatar_row)
-            avatar_row.add_child(_avatar_image(avatar_id, 72))
-            var avatar_column := VBoxContainer.new()
-            avatar_column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-            avatar_row.add_child(avatar_column)
-            var avatar_title := Label.new()
-            avatar_title.text = str(item["name"]) + ("  -  EQUIPPED" if avatar_equipped else "")
-            avatar_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-            avatar_title.add_theme_font_size_override("font_size", 21)
-            avatar_title.add_theme_color_override("font_color", TEXT)
-            avatar_column.add_child(avatar_title)
-            var avatar_button := _button("EQUIPPED" if avatar_equipped else ("EQUIP" if avatar_owned else "BUY FOR %d COINS" % avatar_price), func(): _avatar_purchase(avatar_id), Color(str(item["color"])), 52)
-            avatar_button.disabled = avatar_equipped
-            avatar_column.add_child(avatar_button)
-    if shop_category == "effects":
-        _heading("Victory Effects", "Choose the celebration shown after winning a level.")
-        for item in SHOP_EFFECTS:
-            var effect_id: String = str(item["id"])
-            var effect_price: int = int(item["price"])
-            var effect_owned: bool = owned_effects.has(effect_id)
-            var effect_equipped: bool = equipped_effect == effect_id
-            var effect_card := PanelContainer.new()
-            effect_card.add_theme_stylebox_override("panel", _lobby_card_style(Color(str(item["color"]))))
-            content.add_child(effect_card)
-            var effect_column := VBoxContainer.new()
-            effect_column.add_theme_constant_override("separation", 6)
-            effect_card.add_child(effect_column)
-            var effect_title := Label.new()
-            effect_title.text = str(item["name"]) + ("  -  EQUIPPED" if effect_equipped else "")
-            effect_title.add_theme_color_override("font_color", _menu_accent_text(Color(str(item["color"]))))
-            effect_title.add_theme_font_size_override("font_size", 22)
-            effect_column.add_child(effect_title)
-            var effect_description := Label.new()
-            effect_description.text = str(item["description"])
-            effect_description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-            effect_description.add_theme_font_size_override("font_size", 19)
-            effect_description.add_theme_color_override("font_color", Color("#e4eaff"))
-            effect_column.add_child(effect_description)
-            var effect_button := _button("EQUIPPED" if effect_equipped else ("EQUIP" if effect_owned else "BUY FOR %d COINS" % effect_price), func(): _effect_purchase(effect_id), Color(str(item["color"])), 52)
-            effect_button.disabled = effect_equipped
-            effect_column.add_child(effect_button)
+    if not ShopRules.CATEGORIES.has(shop_category):
+        _shop_landing()
+        return
+    _shop_category_page()
+
+
+func _shop_wallet() -> void:
+    var panel := PanelContainer.new()
+    panel.add_theme_stylebox_override("panel", _fantasy_game_card_style())
+    content.add_child(panel)
+    var row := HBoxContainer.new()
+    row.add_theme_constant_override("separation", 10)
+    panel.add_child(row)
+    var coin_icon := TextureRect.new()
+    coin_icon.texture = preload("res://assets/ui/coin.png")
+    coin_icon.custom_minimum_size = Vector2(38, 38)
+    coin_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+    coin_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+    coin_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    row.add_child(coin_icon)
+    var coin_label := Label.new()
+    coin_label.text = "%d COINS" % coins
+    coin_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    coin_label.add_theme_font_size_override("font_size", 24)
+    coin_label.add_theme_color_override("font_color", Color("#ffe39c"))
+    row.add_child(coin_label)
+    var owned_total: int = 0
+    var item_total: int = 0
+    for category in ShopRules.CATEGORIES:
+        owned_total += ShopRules.owned_count(_shop_items(category), _shop_owned(category))
+        item_total += _shop_items(category).size()
+    var owned_label := Label.new()
+    owned_label.text = "OWNED %d / %d" % [owned_total, item_total]
+    owned_label.add_theme_font_size_override("font_size", 17)
+    owned_label.add_theme_color_override("font_color", Color("#a8e6d0"))
+    row.add_child(owned_label)
+
+
+func _shop_landing() -> void:
+    _home_section_title("CHOOSE A CATEGORY")
+    var grid := GridContainer.new()
+    grid.columns = 2
+    grid.add_theme_constant_override("h_separation", 10)
+    grid.add_theme_constant_override("v_separation", 10)
+    content.add_child(grid)
+    var tiles: Array = [
+        ["themes", "THEMES"], ["avatars", "AVATARS"], ["effects", "EFFECTS"], ["frames", "FRAMES & BADGES"],
+    ]
+    for entry in tiles:
+        var key: String = str(entry[0])
+        var column := VBoxContainer.new()
+        column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+        column.add_theme_constant_override("separation", 3)
+        grid.add_child(column)
+        var tile := TextureButton.new()
+        tile.texture_normal = load("res://assets/lobby/shop_cat_%s.png" % key)
+        tile.texture_hover = tile.texture_normal
+        tile.texture_pressed = tile.texture_normal
+        tile.ignore_texture_size = true
+        tile.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
+        var tile_width: float = (get_viewport_rect().size.x - 48.0 - 10.0) / 2.0
+        tile.custom_minimum_size = Vector2(0, maxf(110.0, tile_width * 300.0 / 360.0))
+        tile.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+        tile.mouse_filter = Control.MOUSE_FILTER_PASS
+        tile.pressed.connect(func():
+            _play_sound(SFX_TAP)
+            if key == "frames":
+                _open_profile_section("customize")
+            else:
+                _open_shop_category(key)
+        )
+        column.add_child(tile)
+        var caption := Label.new()
+        if key == "frames":
+            caption.text = "In Profile > Customize"
+        else:
+            caption.text = "%d / %d OWNED" % [ShopRules.owned_count(_shop_items(key), _shop_owned(key)), _shop_items(key).size()]
+        caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+        caption.add_theme_font_size_override("font_size", 15)
+        caption.add_theme_color_override("font_color", MUTED)
+        column.add_child(caption)
+    content.add_child(_button("COIN STORE", func(): _open_shop_category("store"), Color("#b8860b"), 56))
+    var note := Label.new()
+    note.text = "Cosmetics never affect gameplay."
+    note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    note.add_theme_font_size_override("font_size", 16)
+    note.add_theme_color_override("font_color", MUTED)
+    content.add_child(note)
+
+
+# ---- Phase 59: Coin Store (mock providers: no real money, no real ads) ----
+
+func _store_page() -> void:
+    _card("TEST MODE", billing.store.name() + ". Nothing here costs real money yet.")
+    _home_section_title("COIN PACKS")
+    for product in MonetizationRules.PRODUCTS:
+        var id: String = str(product["id"])
+        var owned: bool = not MonetizationRules.can_buy(id, purchase_ledger)
+        var row := PanelContainer.new()
+        row.name = "Product_" + id
+        row.add_theme_stylebox_override("panel", _fantasy_game_card_style())
+        content.add_child(row)
+        var box := VBoxContainer.new()
+        box.add_theme_constant_override("separation", 6)
+        row.add_child(box)
+        var title := Label.new()
+        title.text = "%s: %d COINS" % [str(product["name"]).to_upper(), int(product["coins"])]
+        title.add_theme_font_size_override("font_size", 21)
+        title.add_theme_color_override("font_color", Color("#ffe39c"))
+        title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+        box.add_child(title)
+        var blurb := Label.new()
+        blurb.text = str(product["blurb"])
+        blurb.add_theme_font_size_override("font_size", 16)
+        blurb.add_theme_color_override("font_color", MUTED)
+        blurb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+        box.add_child(blurb)
+        var buy := _button("OWNED" if owned else "BUY  " + str(billing.store.price_text(product)), func(): _store_buy(id), Color("#2f7d4f") if not owned else Color("#344a76"), 54)
+        buy.name = "Buy_" + id
+        buy.disabled = owned
+        box.add_child(buy)
+    _home_section_title("FREE COINS")
+    var left: int = MonetizationRules.ads_left(ad_state, Time.get_date_string_from_system())
+    var ad_button := _button("WATCH AN AD: +%d COINS" % MonetizationRules.FREE_COINS_AD, func(): _store_watch_ad(), Color("#344a9b"), 54)
+    ad_button.name = "FreeCoinsAd"
+    content.add_child(ad_button)
+    var ad_note := Label.new()
+    ad_note.text = "Optional. %d bonus ads left today. %s" % [left, billing.ads.name()]
+    ad_note.add_theme_font_size_override("font_size", 15)
+    ad_note.add_theme_color_override("font_color", MUTED)
+    ad_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    ad_note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    content.add_child(ad_note)
+    var restore := _button("RESTORE PURCHASES", func(): _restore_purchases(), Color("#344a76"), 52)
+    restore.name = "RestorePurchases"
+    content.add_child(restore)
+    var legal := Label.new()
+    legal.text = "Coins only buy cosmetics. They never change gameplay or difficulty."
+    legal.add_theme_font_size_override("font_size", 15)
+    legal.add_theme_color_override("font_color", MUTED)
+    legal.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    legal.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    content.add_child(legal)
+    content.add_child(_menu_button("BACK TO SHOP", func(): _open_shop_category("home"), PANEL2, "back"))
+
+
+func _store_buy(product_id: String) -> void:
+    if not MonetizationRules.can_buy(product_id, purchase_ledger):
+        shop_message = "You already own that."
+        shop()
+        return
+    billing.store.purchase(product_id, func(result: Dictionary): _store_finish(product_id, result))
+
+
+func _store_finish(product_id: String, result: Dictionary) -> void:
+    if not bool(result.get("ok", false)):
+        match str(result.get("error", "")):
+            "cancelled":
+                shop_message = "Purchase cancelled. You were not charged."
+            "pending":
+                shop_message = "Your purchase is pending. Coins arrive when it is approved."
+            _:
+                shop_message = "Something went wrong. You were not charged."
+    else:
+        var product: Dictionary = MonetizationRules.find(product_id)
+        var added: bool = MonetizationRules.record(purchase_ledger, product_id, str(result.get("transaction_id", "")), int(Time.get_unix_time_from_system()))
+        if added:
+            coins += int(product["coins"])
+            _save()
+            shop_message = "Thank you! +%d coins added." % int(product["coins"])
+        else:
+            shop_message = "That purchase was already counted."
+    if current_tab == "shop":
+        shop()
+
+
+func _restore_purchases(origin: String = "shop") -> void:
+    billing.store.restore(func(result: Dictionary): _restore_finish(result, origin))
+
+
+func _restore_finish(result: Dictionary, origin: String) -> void:
+    var message := ""
+    if not bool(result.get("ok", false)):
+        message = "Could not reach the store. Please try again later."
+    else:
+        var plan: Array = MonetizationRules.restore_plan(result.get("products", []), purchase_ledger)
+        var names: Array = []
+        for id in plan:
+            # A restore brings the item back but never pays its coins a second time.
+            if MonetizationRules.record(purchase_ledger, str(id), "restore-" + str(id), int(Time.get_unix_time_from_system())):
+                names.append(str(MonetizationRules.find(str(id))["name"]))
+        if names.is_empty():
+            message = "Nothing to restore. Your purchases are up to date."
+        else:
+            _save()
+            message = "Restored: " + ", ".join(names) + "."
+    shop_message = message
+    settings_message = message
+    if origin == "settings":
+        settings()
+    elif current_tab == "shop":
+        shop()
+
+
+# Runs one rewarded ad. done(outcome): "rewarded", "closed", "no_fill", "error", "cap" or "cooldown".
+func _run_ad(placement: String, done: Callable) -> void:
+    var today: String = Time.get_date_string_from_system()
+    var now: int = int(Time.get_unix_time_from_system())
+    var status: String = MonetizationRules.check_ad(ad_state, today, now)
+    if status != "ok":
+        done.call(status)
+        return
+    billing.ads.show_rewarded(placement, func(result: Dictionary):
+        if not bool(result.get("ok", false)):
+            done.call("no_fill" if str(result.get("error", "")) == "no_fill" else "error")
+        elif not bool(result.get("completed", false)):
+            done.call("closed")
+        else:
+            ad_state = MonetizationRules.record_ad(ad_state, today, now)
+            done.call("rewarded")
+    )
+
+
+func _ad_outcome_text(outcome: String) -> String:
+    match outcome:
+        "cap", "cooldown":
+            return MonetizationRules.ad_status_text(outcome)
+        "closed":
+            return "The ad was closed early, so no bonus this time."
+        "no_fill":
+            return "No ad is available right now. Try again later."
+    return "The ad could not be shown. Try again later."
+
+
+func _store_watch_ad() -> void:
+    _run_ad("free_coins", func(outcome: String):
+        if outcome == "rewarded":
+            coins += MonetizationRules.FREE_COINS_AD
+            _save()
+            shop_message = "Thanks for watching! +%d coins added." % MonetizationRules.FREE_COINS_AD
+        else:
+            shop_message = _ad_outcome_text(outcome)
+        if current_tab == "shop":
+            shop()
+    )
+
+
+# Optional bonus on the results screen: the same coins again, once per result.
+func _result_ad_button(reward: int) -> void:
+    var bonus: int = MonetizationRules.bonus_for(reward)
+    if bonus <= 0:
+        return
+    var ad_button := _button("WATCH AN AD: +%d BONUS COINS" % bonus, func(): pass, Color("#344a9b"), 52)
+    ad_button.name = "ResultAdButton"
+    ad_button.pressed.connect(func():
+        ad_button.disabled = true
+        _run_ad("result_bonus", func(outcome: String):
+            if not is_instance_valid(ad_button):
+                return
+            if outcome == "rewarded":
+                coins += bonus
+                _save()
+                ad_button.text = "+%d BONUS COINS ADDED" % bonus
+            else:
+                ad_button.text = _ad_outcome_text(outcome)
+                ad_button.disabled = outcome == "cap"
+        )
+    )
+    content.add_child(ad_button)
+
+
+func _shop_category_page() -> void:
+    # tabs
+    var tabs := HBoxContainer.new()
+    tabs.add_theme_constant_override("separation", 6)
+    content.add_child(tabs)
+    for category in ShopRules.CATEGORIES:
+        var key: String = str(category)
+        var tab := _button(key.to_upper(), func(): _open_shop_category(key), _theme_color() if shop_category == key else Color("#344a76"), 50)
+        tab.custom_minimum_size = Vector2(0, 52)
+        tab.add_theme_font_size_override("font_size", 17)
+        tabs.add_child(tab)
+    # filters
+    var filters := HBoxContainer.new()
+    filters.add_theme_constant_override("separation", 6)
+    content.add_child(filters)
+    for filter_name in ShopRules.FILTERS:
+        var chosen: String = str(filter_name)
+        var chip := _button(chosen, func():
+            shop_filter = chosen
+            shop()
+        , Color("#fbbf24") if shop_filter == chosen else Color("#344a76"), 44)
+        chip.custom_minimum_size = Vector2(0, 46)
+        chip.add_theme_font_size_override("font_size", 15)
+        filters.add_child(chip)
+    var items: Array = ShopRules.filter_items(_shop_items(shop_category), shop_filter, _shop_owned(shop_category))
+    if items.is_empty():
+        var hint: String = "You own everything here. Nice collection!" if shop_filter == "AVAILABLE" else "Nothing owned in this category yet."
+        _card("NOTHING TO SHOW", hint)   # _card() adds itself to the page
+    else:
+        var grid := GridContainer.new()
+        grid.columns = 2
+        grid.add_theme_constant_override("h_separation", 10)
+        grid.add_theme_constant_override("v_separation", 10)
+        content.add_child(grid)
+        for item in items:
+            grid.add_child(_shop_item_card(shop_category, item))
+    content.add_child(_menu_button("BACK TO SHOP", func(): _open_shop_category("home"), PANEL2, "back"))
+
+
+func _shop_item_card(category: String, item: Dictionary) -> PanelContainer:
+    var id: String = str(item["id"])
+    var owned: bool = _shop_owned(category).has(id)
+    var equipped: bool = _shop_equipped_id(category) == id
+    var state: String = ShopRules.item_state(item, owned, equipped, coins, level)
+    var accent := Color(str(item["color"]))
+    var card := PanelContainer.new()
+    card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    var style := _fantasy_game_card_style()
+    style.set_content_margin_all(8)
+    if equipped:
+        style.set_border_width_all(4)
+        style.bg_color = style.bg_color.lerp(accent, 0.2)
+    card.add_theme_stylebox_override("panel", style)
+    var col := VBoxContainer.new()
+    col.add_theme_constant_override("separation", 5)
+    card.add_child(col)
+
+    var box := PanelContainer.new()
+    var box_style := StyleBoxFlat.new()
+    box_style.bg_color = FantasyTheme.NAVY.lerp(accent, 0.28)
+    box_style.border_color = accent.lightened(0.2)
+    box_style.set_border_width_all(2)
+    box_style.set_corner_radius_all(12)
+    box_style.set_content_margin_all(4)
+    box.add_theme_stylebox_override("panel", box_style)
+    box.custom_minimum_size = Vector2(0, 118)
+    col.add_child(box)
+    var picture := TextureRect.new()
+    picture.texture = _shop_preview_texture(category, id)
+    picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+    picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+    picture.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    picture.size_flags_vertical = Control.SIZE_EXPAND_FILL
+    picture.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    box.add_child(picture)
+    if equipped:
+        var ribbon := Label.new()
+        ribbon.text = " EQUIPPED "
+        ribbon.position = Vector2(6, 4)
+        ribbon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+        ribbon.add_theme_font_size_override("font_size", 13)
+        ribbon.add_theme_color_override("font_color", Color("#161029"))
+        var ribbon_style := StyleBoxFlat.new()
+        ribbon_style.bg_color = FantasyTheme.GOLD
+        ribbon_style.set_corner_radius_all(8)
+        ribbon.add_theme_stylebox_override("normal", ribbon_style)
+        picture.add_child(ribbon)
+
+    var name_label := Label.new()
+    name_label.text = str(item["name"])
+    name_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    name_label.add_theme_font_size_override("font_size", 19)
+    name_label.add_theme_color_override("font_color", FantasyTheme.GOLD)
+    col.add_child(name_label)
+    var detail := Label.new()
+    detail.text = str(item.get("description", ""))
+    detail.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    detail.add_theme_font_size_override("font_size", 14)
+    detail.add_theme_color_override("font_color", Color("#e4eaff"))
+    detail.visible = detail.text != ""
+    col.add_child(detail)
+
+    var price_row := HBoxContainer.new()
+    price_row.add_theme_constant_override("separation", 6)
+    col.add_child(price_row)
+    if state == "buy" or state == "poor":
+        var coin_icon := TextureRect.new()
+        coin_icon.texture = preload("res://assets/ui/coin.png")
+        coin_icon.custom_minimum_size = Vector2(24, 24)
+        coin_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+        coin_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+        coin_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+        price_row.add_child(coin_icon)
+    var price_label := Label.new()
+    price_label.text = ShopRules.price_text(item, state)
+    price_label.add_theme_font_size_override("font_size", 17)
+    price_label.add_theme_color_override("font_color", Color("#ff9a9a") if state == "poor" else (Color("#a8e6d0") if state == "owned" or state == "equipped" else Color("#ffe29e")))
+    price_row.add_child(price_label)
+
+    var action := _button(ShopRules.button_text(item, state), func(): _shop_buy(category, id), accent, 56)
+    action.add_theme_font_size_override("font_size", 16)
+    action.disabled = state == "equipped" or state == "locked"
+    col.add_child(action)
+    return card
 
 
 func _fantasy_feature_art(asset_name: String, _caption: String) -> void:
@@ -1490,6 +2822,25 @@ func _card(title: String, body: String) -> PanelContainer:
     d.add_theme_color_override("font_color", Color("#e4eaff"))
     v.add_child(d)
     return p
+
+
+# Phase 16: shared reward/achievement presentation. Read-only visual styling.
+func _fantasy_reward_card(title: String, body: String, status: String = "normal") -> PanelContainer:
+    var panel: PanelContainer = _card(title, body)
+    var style: StyleBoxFlat = FantasyTheme.panel_style()
+    if status == "ready":
+        style.border_color = FantasyTheme.CYAN
+        style.bg_color = Color("#293260")
+    elif status == "claimed":
+        style.border_color = Color("#8b77b2")
+        style.bg_color = Color("#292145")
+    panel.add_theme_stylebox_override("panel", style)
+    var inner: VBoxContainer = panel.get_child(0) as VBoxContainer
+    if inner != null and inner.get_child_count() > 0:
+        var title_label: Label = inner.get_child(0) as Label
+        if title_label != null:
+            title_label.add_theme_color_override("font_color", FantasyTheme.CYAN if status == "ready" else FantasyTheme.GOLD)
+    return panel
 
 
 func _stat_rate(wins: int, played: int) -> String:
@@ -1549,8 +2900,7 @@ func _profile_progress(label_text: String, current: int, target: int, accent: Co
 
 
 func _profile_milestone(title_text: String, description: String, achieved: bool) -> void:
-    var status := "COMPLETED" if achieved else "IN PROGRESS"
-    _card(("[DONE] " if achieved else "[   ] ") + title_text, description + "\n" + status)
+    _pf_row("★" if achieved else "◆", Color("#36e58a") if achieved else MUTED, title_text, description, "owned" if achieved else "locked", "DONE" if achieved else "IN PROGRESS")
 
 
 func _profile_total_stars() -> int:
@@ -1808,19 +3158,7 @@ func _equip_profile_badge(badge_id: String) -> void:
 
 
 func _profile_badge_collection() -> void:
-    _heading("Profile Badges", "Earn badges through gameplay and equip one to display.")
-    if badge_notice != "":
-        _card("BADGE EQUIPPED", badge_notice)
-        badge_notice = ""
-    for badge in PROFILE_BADGES:
-        var badge_id: String = str(badge["id"])
-        var unlocked: bool = _badge_unlocked(badge_id)
-        var equipped: bool = equipped_profile_badge == badge_id
-        var status: String = "EQUIPPED" if equipped else ("UNLOCKED" if unlocked else "LOCKED")
-        _card("%s  %s — %s" % [str(badge["symbol"]), str(badge["name"]), status], str(badge["requirement"]))
-        if unlocked and not equipped:
-            var selected_id: String = badge_id
-            content.add_child(_button("EQUIP " + str(badge["name"]).to_upper(), func(): _equip_profile_badge(selected_id), Color(str(badge["color"])), 56))
+    _profile_badges_page()
 
 
 func _cosmetic_owned_count() -> int:
@@ -1855,62 +3193,7 @@ func _claim_all_cosmetic_rewards(button: Button) -> void:
 
 
 func _cosmetic_collection_section() -> void:
-    var owned_badges: int = 0
-    for badge in PROFILE_BADGES:
-        if _badge_unlocked(str(badge["id"])):
-            owned_badges += 1
-    var categories: Array[Dictionary] = [
-        {"name":"Themes", "owned":owned_themes.size(), "total":SHOP_THEMES.size(), "equipped":equipped_theme},
-        {"name":"Avatars", "owned":owned_avatars.size(), "total":SHOP_AVATARS.size(), "equipped":equipped_avatar},
-        {"name":"Avatar Frames", "owned":owned_avatar_frames.size(), "total":AVATAR_FRAMES.size(), "equipped":equipped_avatar_frame},
-        {"name":"Profile Badges", "owned":owned_badges, "total":PROFILE_BADGES.size(), "equipped":equipped_profile_badge},
-        {"name":"Victory Effects", "owned":owned_effects.size(), "total":SHOP_EFFECTS.size(), "equipped":equipped_effect}
-    ]
-    var total_owned: int = 0
-    var total_available: int = 0
-    for category in categories:
-        total_owned += int(category["owned"])
-        total_available += int(category["total"])
-    _heading("Cosmetic Collection", "Your complete MiniVerse customization progress.")
-    _card("COLLECTION OVERVIEW", "%d / %d cosmetics unlocked (%d%%)" % [total_owned, total_available, int(round(100.0 * float(total_owned) / float(maxi(total_available, 1))))])
-    var overall_bar := ProgressBar.new()
-    overall_bar.custom_minimum_size = Vector2(0, 24)
-    overall_bar.min_value = 0
-    overall_bar.max_value = maxi(total_available, 1)
-    overall_bar.value = total_owned
-    overall_bar.show_percentage = false
-    content.add_child(overall_bar)
-    for category in categories:
-        var owned_count: int = int(category["owned"])
-        var available_count: int = int(category["total"])
-        _card(str(category["name"]).to_upper(), "%d / %d unlocked  •  Equipped: %s" % [owned_count, available_count, str(category["equipped"]).capitalize().replace("_", " ")])
-        var progress := ProgressBar.new()
-        progress.custom_minimum_size = Vector2(0, 18)
-        progress.min_value = 0
-        progress.max_value = maxi(available_count, 1)
-        progress.value = owned_count
-        progress.show_percentage = false
-        content.add_child(progress)
-    _heading("Collection Rewards", "Unlock cosmetics and claim your milestone coin bonuses.")
-    var ready_rewards: int = 0
-    var ready_coins: int = 0
-    for milestone in COSMETIC_REWARD_MILESTONES:
-        var threshold: int = int(milestone["count"])
-        var reward: int = int(milestone["coins"])
-        var claimed: bool = bool(cosmetic_rewards_claimed.get(str(threshold), false))
-        var ready: bool = total_owned >= threshold
-        var status: String = "CLAIMED" if claimed else ("READY" if ready else "LOCKED")
-        _card("%d COSMETICS — %s" % [threshold, status], "%d / %d unlocked  •  %d coin reward" % [mini(total_owned, threshold), threshold, reward])
-        if ready and not claimed:
-            ready_rewards += 1
-            ready_coins += reward
-    if ready_rewards > 0:
-        var claim_button: Button = _button("CLAIM ALL %d REWARDS (+%d COINS)" % [ready_rewards, ready_coins], func(): pass, _theme_color(), 58)
-        claim_button.pressed.connect(func(): _claim_all_cosmetic_rewards(claim_button))
-        content.add_child(claim_button)
-    if cosmetic_reward_notice != "":
-        _card("LATEST COLLECTION REWARD", cosmetic_reward_notice)
-    _card("KEEP COLLECTING", "Visit Shop for themes, avatars, and victory effects. Open Profile to equip avatar frames and earn badges through gameplay.")
+    _profile_collection_page()
 
 
 func _progression_milestone_highlights() -> void:
@@ -1923,11 +3206,11 @@ func _progression_milestone_highlights() -> void:
         else:
             upcoming.append({"label":"Discover %d games" % target, "current":discovered, "target":target, "remaining":target - discovered, "group":"exploration"})
     var claimed: int = game_achievement_claimed.size()
-    for target in [10, 20, 35, 52]:
-        if claimed >= target:
+    for target in ACHIEVEMENT_MILESTONES:
+        if claimed >= int(target):
             completed.append("Achievement collector: %d rewards claimed" % target)
         else:
-            upcoming.append({"label":"Claim %d game achievements" % target, "current":claimed, "target":target, "remaining":target - claimed, "group":"achievements"})
+            upcoming.append({"label":"Claim %d game achievements" % target, "current":claimed, "target":int(target), "remaining":int(target) - claimed, "group":"achievements"})
     var total_wins: int = _total_mastery_wins()
     for target in [15, 40, 80, 150]:
         if total_wins >= target:
@@ -2028,8 +3311,7 @@ func progression_overview() -> void:
 func player_profile() -> void:
     current_tab = "profile"
     _shell()
-    _heading("Player Profile", "Your MiniVerse journey, all in one place.")
-    _fantasy_feature_art("fantasy_profile_header", "YOUR ADVENTURE, YOUR LEGACY")
+    _profile_header_art()
     # Large banner with a contrasting border and prominent title.
     content.add_child(_profile_banner_preview(equipped_banner, true))
     if showcased_badge != "none" and _badge_unlocked(showcased_badge):
@@ -2041,7 +3323,7 @@ func player_profile() -> void:
         _card("LEVEL-UP REWARD!", level_up_notice)
         level_up_notice = ""
     var avatar_panel := PanelContainer.new()
-    avatar_panel.add_theme_stylebox_override("panel", _style(PANEL.lerp(_theme_color(), 0.20), 18))
+    avatar_panel.add_theme_stylebox_override("panel", _lobby_card_style(FantasyTheme.GOLD))
     content.add_child(avatar_panel)
     var avatar_row := HBoxContainer.new()
     avatar_row.add_theme_constant_override("separation", 14)
@@ -2080,254 +3362,284 @@ func player_profile() -> void:
     rank_label.add_theme_font_size_override("font_size", 21)
     rank_label.add_theme_color_override("font_color", Color("#ffe29e"))
     profile_details.add_child(rank_label)
+    var xp_bar := ProgressBar.new()
+    xp_bar.min_value = 0.0
+    xp_bar.max_value = float(maxi(_xp_to_next_level(level), 1))
+    xp_bar.value = float(_level_xp_progress())
+    xp_bar.show_percentage = false
+    xp_bar.custom_minimum_size = Vector2(0, 12)
+    var xp_track := StyleBoxFlat.new()
+    xp_track.bg_color = Color("#17213b")
+    xp_track.set_corner_radius_all(6)
+    xp_bar.add_theme_stylebox_override("background", xp_track)
+    var xp_fill := StyleBoxFlat.new()
+    xp_fill.bg_color = Color("#fbbf24")
+    xp_fill.set_corner_radius_all(6)
+    xp_bar.add_theme_stylebox_override("fill", xp_fill)
+    profile_details.add_child(xp_bar)
     var profile_wallet := Label.new()
     profile_wallet.text = "%d coins available" % coins
     profile_wallet.add_theme_color_override("font_color", MUTED)
     profile_details.add_child(profile_wallet)
     var total_stars: int = _profile_total_stars()
     var unlocked_achievements: int = _profile_achievement_count()
-    _section_chips(["Overview", "Customize", "Progress", "Games"], profile_section.capitalize() if profile_section in ["overview", "customize", "progress", "games"] else "Customize" if profile_section in ["frames", "collection", "badges", "titles", "banners", "decorations", "identity", "name_styles"] else "Progress", func(value: String):
-        _open_profile_section(value.to_lower())
-    )
+    _profile_tabs()
     if profile_section == "customize":
-        _heading("My Customization", "Choose a category to manage your collection.")
-        _card("FEATURED SHOWCASE", "Pick one earned badge to highlight on your Home avatar banner.")
-        content.add_child(_button("EDIT MY SHOWCASE", func(): _open_profile_section("showcase"), _theme_color(), 54))
-        _card("NAME STYLES", "Choose your name color and collectible nameplate symbol.")
-        content.add_child(_button("CUSTOMIZE NAME STYLE", func(): _open_profile_section("name_styles"), _theme_color(), 54))
-        _card("PLAYER NAME & MOTTO", "Choose the name and short message displayed beside your avatar on Home and Profile.")
-        content.add_child(_button("EDIT MY IDENTITY", func(): _open_profile_section("identity"), _theme_color(), 54))
-        _card("BANNER DECORATIONS", "Add stars, hearts, crowns, and other small accents to your Home avatar banner.")
-        content.add_child(_button("CHANGE BANNER DECORATION", func(): _open_profile_section("decorations"), _theme_color(), 54))
-        _card("PROFILE BANNERS", "Choose a colorful banner for the top of your profile.")
-        content.add_child(_button("CHANGE PROFILE BANNER", func(): _open_profile_section("banners"), _theme_color(), 54))
-
-        _card("AVATAR FRAMES", "%d / %d unlocked" % [owned_avatar_frames.size(), AVATAR_FRAMES.size()])
-        content.add_child(_button("MANAGE FRAMES", func(): _open_profile_section("frames"), _theme_color(), 54))
-        _card("PROFILE BADGES", "Earn and display badges through gameplay.")
-        content.add_child(_button("VIEW BADGES", func(): _open_profile_section("badges"), _theme_color(), 54))
-        _card("PLAYER TITLES", "Choose the title displayed on your profile.")
-        content.add_child(_button("MANAGE TITLES", func(): _open_profile_section("titles"), _theme_color(), 54))
-        _card("COSMETIC COLLECTION", "Track your cosmetics and claim collection rewards.")
-        content.add_child(_button("VIEW COLLECTION & REWARDS", func(): _open_profile_section("collection"), _theme_color(), 54))
+        _profile_customize_grid()
     if profile_section == "progress":
         _heading("Player Progress", "Your ranks, milestones, and game collection.")
         content.add_child(_button("PROGRESSION OVERVIEW", progression_overview, _theme_color(), 56))
         content.add_child(_button("VIEW PLAYER MILESTONES", func(): _open_profile_section("milestones"), _theme_color(), 56))
         content.add_child(_button("VIEW GAME COLLECTION", func(): game_collection_page(), PANEL2, 56))
-    if profile_section in ["frames", "collection", "badges", "titles", "banners", "decorations", "identity", "name_styles"]:
+    if ProfileRules.back_target(profile_section) == "customize":
         content.add_child(_button("BACK TO CUSTOMIZATION", func(): _open_profile_section("customize"), PANEL2, 52))
-    if profile_section == "milestones":
+    if ProfileRules.back_target(profile_section) == "progress":
         content.add_child(_button("BACK TO PLAYER PROGRESS", func(): _open_profile_section("progress"), PANEL2, 52))
     if profile_section == "overview":
-            _profile_progress_panel()
-            _card("OVERALL PERFORMANCE", "Rounds played: %d\nLevels cleared: %d\nWin rate: %s\nFavorite game: %s" % [total_games_played, total_wins, _stat_rate(total_wins, total_games_played), _profile_favorite()])
-            _card("COLLECTION & REWARDS", "Achievements: %d / %d\nBest stars earned: %d / 30\nThemes owned: %d / %d\nAvatars owned: %d / %d\nVictory effects owned: %d / %d\nDaily login claims: %d" % [unlocked_achievements, ACHIEVEMENT_INFO.size(), total_stars, owned_themes.size(), SHOP_THEMES.size(), owned_avatars.size(), SHOP_AVATARS.size(), owned_effects.size(), SHOP_EFFECTS.size(), login_total_claims])
+        _profile_stat_grid()
+        _profile_progress_panel()
+        _card("COLLECTION & REWARDS", "Achievements: %d / %d\nBest stars earned: %d / %d\nThemes owned: %d / %d\nAvatars owned: %d / %d\nVictory effects owned: %d / %d\nDaily login claims: %d" % [unlocked_achievements, ACHIEVEMENT_INFO.size(), total_stars, GAMES.size() * 3, owned_themes.size(), SHOP_THEMES.size(), owned_avatars.size(), SHOP_AVATARS.size(), owned_effects.size(), SHOP_EFFECTS.size(), login_total_claims])
     if profile_section == "name_styles":
-        _heading("Name Styles", "Change the color and symbol next to your player name on Home.")
-        _card("CURRENT NAMEPLATE", _styled_player_name())
-        if name_style_notice != "":
-            _card("NAME STYLE UPDATE", name_style_notice)
-        for style_item in NAME_STYLES:
-            var style_id: String = str(style_item["id"])
-            var style_name: String = str(style_item["name"])
-            var style_owned: bool = _name_style_owned(style_item)
-            var status: String = "EQUIPPED" if equipped_name_style == style_id else ("OWNED" if style_owned else ("LEVEL %d" % int(style_item["level_required"]) if int(style_item.get("level_required", 0)) > 0 else "%d COINS" % int(style_item.get("price", 0))))
-            _card(str(style_item["symbol"]) + "  " + style_name.to_upper() + "  •  " + status, str(style_item["description"]))
-            if equipped_name_style != style_id:
-                content.add_child(_button(("EQUIP " if style_owned else "UNLOCK ") + style_name.to_upper(), func(): _choose_name_style(style_id), Color(str(style_item["color"])).darkened(0.3), 48))
-        content.add_child(_button("VIEW ON HOME", home, PANEL2, 52))
+        _profile_name_styles_page()
     if profile_section == "identity":
-        _heading("Player Identity", "Make your Home avatar card feel like yours.")
-        _card("LIVE IDENTITY", custom_player_name + "\n" + custom_player_motto)
-        if identity_edit_notice != "":
-            _card("UPDATE", identity_edit_notice)
-        var name_label := Label.new()
-        name_label.text = "PLAYER NAME (MAX 18 CHARACTERS)"
-        name_label.add_theme_font_size_override("font_size", 17)
-        content.add_child(name_label)
-        var name_input := LineEdit.new()
-        name_input.text = custom_player_name
-        name_input.max_length = 18
-        name_input.custom_minimum_size.y = 52
-        content.add_child(name_input)
-        var motto_label := Label.new()
-        motto_label.text = "PROFILE MOTTO (MAX 48 CHARACTERS)"
-        motto_label.add_theme_font_size_override("font_size", 17)
-        content.add_child(motto_label)
-        var motto_input := LineEdit.new()
-        motto_input.text = custom_player_motto
-        motto_input.max_length = 48
-        motto_input.custom_minimum_size.y = 52
-        content.add_child(motto_input)
-        content.add_child(_button("SAVE NAME & MOTTO", func(): _save_player_identity(name_input.text, motto_input.text), _theme_color(), 56))
-        content.add_child(_button("VIEW ON HOME", home, PANEL2, 52))
+        _profile_identity_page()
     if profile_section == "decorations":
-        _heading("Banner Decorations", "Choose an accent for your Home avatar banner.")
-        _card("YOUR CURRENT LOOK", _decorated_banner_title())
-        if banner_decoration_notice != "":
-            _card("DECORATION UPDATE", banner_decoration_notice)
-        for decoration in BANNER_DECORATIONS:
-            var decoration_id: String = str(decoration["id"])
-            var decoration_name: String = str(decoration["name"])
-            var decoration_owned: bool = _banner_decoration_owned(decoration)
-            var decoration_status: String = "EQUIPPED" if equipped_banner_decoration == decoration_id else ("OWNED" if decoration_owned else ("MASTERY LOCKED" if int(decoration.get("mastery_wins_required", 0)) > 0 else _cosmetic_unlock_status(decoration)))
-            _card(str(decoration.get("symbol", "")) + "  " + decoration_name.to_upper() + "  •  " + decoration_status, str(decoration["description"]))
-            if int(decoration.get("mastery_wins_required", 0)) > 0 and not decoration_owned:
-                _card("MASTERY PROGRESS", _mastery_cosmetic_progress(decoration))
-            elif equipped_banner_decoration != decoration_id:
-                content.add_child(_button(("EQUIP " if decoration_owned else "UNLOCK ") + decoration_name.to_upper(), func(): _choose_banner_decoration(decoration_id), _theme_color(), 48))
-        content.add_child(_button("VIEW ON HOME", home, PANEL2, 52))
+        _profile_decorations_page()
     if profile_section == "showcase":
-        _heading("Featured Showcase", "Feature an earned badge and one favorite game on your Home avatar banner.")
-        _card("FEATURED MINI-GAME", "Your chosen game and personal best appear on Home and Profile.")
-        content.add_child(_showcase_game_label())
-        if showcased_game != "none":
-            content.add_child(_button("CLEAR FEATURED GAME", func(): _choose_showcase_game("none"), PANEL2, 48))
-        for g in GAMES:
-            var featured_game_id: String = str(g.id)
-            var game_selected: bool = showcased_game == featured_game_id
-            var plays: int = int(game_play_counts.get(featured_game_id, 0))
-            var score: int = int(best_scores.get(featured_game_id, 0))
-            _card(str(g.title).to_upper() + ("  •  FEATURED" if game_selected else ""), "%s  •  %d plays  •  Best %d" % [str(g.genre), plays, score])
-            if not game_selected:
-                content.add_child(_button("FEATURE " + str(g.title).to_upper(), func(): _choose_showcase_game(featured_game_id), _theme_color(), 48))
-        _heading("Featured Badge", "Show an earned badge alongside your featured game.")
-        content.add_child(_showcase_label())
-        if showcase_notice != "":
-            _card("SHOWCASE UPDATE", showcase_notice)
-        if showcased_badge != "none":
-            content.add_child(_button("CLEAR SHOWCASE", func(): _choose_showcase_badge("none"), PANEL2, 48))
-        for badge in PROFILE_BADGES:
-            var badge_id: String = str(badge["id"])
-            var unlocked: bool = _badge_unlocked(badge_id)
-            var selected: bool = showcased_badge == badge_id
-            var status: String = "FEATURED" if selected else ("EARNED" if unlocked else "LOCKED")
-            _card("%s  %s  •  %s" % [str(badge["symbol"]), str(badge["name"]), status], str(badge["requirement"]))
-            if unlocked and not selected:
-                content.add_child(_button("FEATURE " + str(badge["name"]).to_upper(), func(): _choose_showcase_badge(badge_id), Color(str(badge["color"])), 48))
-        content.add_child(_button("VIEW ON HOME", home, PANEL2, 52))
+        _profile_showcase_page()
     if profile_section == "banners":
-        _heading("Profile Banners", "Preview your banner here, then visit Profile Overview to see it full size.")
-        if cosmetic_unlock_message != "":
-            _card("CUSTOMIZATION", cosmetic_unlock_message)
-        _card("CURRENTLY EQUIPPED", _banner_name())
-        content.add_child(_profile_banner_preview(equipped_banner, false))
-        content.add_child(_button("VIEW ON MY PROFILE", func(): _open_profile_section("overview"), PANEL2, 54))
-        for banner in PROFILE_BANNERS:
-            var banner_id: String = str(banner["id"])
-            var banner_name: String = str(banner["name"])
-            var owned: bool = _cosmetic_owned("banner", banner)
-            var status: String = "EQUIPPED" if equipped_banner == banner_id else ("OWNED" if owned else ("MASTERY LOCKED" if int(banner.get("mastery_wins_required", 0)) > 0 else _cosmetic_unlock_status(banner)))
-            _card(banner_name.to_upper() + "  •  " + status, str(banner["description"]))
-            content.add_child(_profile_banner_preview(banner_id, false))
-            if int(banner.get("mastery_wins_required", 0)) > 0 and not owned:
-                _card("MASTERY PROGRESS", _mastery_cosmetic_progress(banner))
-            elif equipped_banner != banner_id:
-                content.add_child(_button(("EQUIP " if owned else "UNLOCK ") + banner_name.to_upper(), func(): _equip_banner(banner_id), Color(str(banner["color"])), 54))
+        _profile_banners_page()
     if profile_section == "frames":
-        _heading("Avatar Frames", "Unlock decorative borders with coins. Frames are cosmetic only.")
-        if frame_notice != "":
-            _card("FRAME UPDATE", frame_notice)
-            frame_notice = ""
-        for frame in AVATAR_FRAMES:
-            var frame_id: String = str(frame["id"])
-            var owned: bool = owned_avatar_frames.has(frame_id)
-            var equipped: bool = equipped_avatar_frame == frame_id
-            var frame_color: Color = Color(str(frame["color"]))
-            var frame_card := PanelContainer.new()
-            frame_card.add_theme_stylebox_override("panel", _lobby_card_style(frame_color))
-            content.add_child(frame_card)
-            var frame_row := HBoxContainer.new()
-            frame_row.add_theme_constant_override("separation", 12)
-            frame_card.add_child(frame_row)
-            var swatch := ColorRect.new()
-            swatch.color = frame_color
-            swatch.custom_minimum_size = Vector2(24, 64)
-            swatch.mouse_filter = Control.MOUSE_FILTER_IGNORE
-            frame_row.add_child(swatch)
-            var frame_column := VBoxContainer.new()
-            frame_column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-            frame_row.add_child(frame_column)
-            var frame_label := Label.new()
-            frame_label.text = str(frame["name"]) + ("  -  EQUIPPED" if equipped else "")
-            frame_label.add_theme_font_size_override("font_size", 20)
-            frame_label.add_theme_color_override("font_color", TEXT)
-            frame_column.add_child(frame_label)
-            var frame_description := Label.new()
-            frame_description.text = str(frame["description"]) + ("  •  Owned" if owned else "  •  %d coins" % int(frame["price"]))
-            frame_description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-            frame_description.add_theme_font_size_override("font_size", 18)
-            frame_description.add_theme_color_override("font_color", Color("#e4eaff"))
-            frame_column.add_child(frame_description)
-            if not equipped:
-                var chosen_frame: String = frame_id
-                frame_column.add_child(_button("EQUIP" if owned else "UNLOCK  %d COINS" % int(frame["price"]), func(): _frame_select(chosen_frame), frame_color, 56))
+        _profile_frames_page()
     if profile_section == "badges":
         _profile_badge_collection()
     if profile_section == "collection":
         _cosmetic_collection_section()
     if profile_section == "titles":
-        _heading("Player Titles", "Earn titles through gameplay, then choose one to display on your profile.")
-        if title_notice != "":
-            _card("TITLE EQUIPPED", title_notice)
-        for title_item in PROFILE_TITLES:
-            var title_id: String = str(title_item["id"])
-            var title_name: String = str(title_item["name"])
-            var title_available: bool = _title_unlocked(title_id)
-            var title_equipped: bool = equipped_title == title_id
-            _card(title_name + ("  -  EQUIPPED" if title_equipped else ""), str(title_item["requirement"]) + ("  •  Unlocked" if title_available else "  •  Locked"))
-            if title_available and not title_equipped:
-                content.add_child(_button("EQUIP " + title_name.to_upper(), func(): _equip_profile_title(title_id), Color("#344a9b"), 48))
+        _profile_titles_page()
     if profile_section == "milestones":
-        var collected_count: int = _discovered_game_count()
-        var claimed_count: int = 0
-        for collection_milestone in COLLECTION_MILESTONES:
-            if bool(collection_milestones_claimed.get(str(collection_milestone["count"]), false)):
-                claimed_count += 1
-        _card("GAME COLLECTION", "%d / %d games discovered\\n%d / %d milestone rewards claimed\\nVisit Games to collect available milestone rewards." % [collected_count, GAMES.size(), claimed_count, COLLECTION_MILESTONES.size()])
-        _heading("Player Ranks", "Rise through six ranks as your overall player level grows.")
-        for rank_i in range(PLAYER_RANK_LEVELS.size()):
-            var required_level: int = int(PLAYER_RANK_LEVELS[rank_i])
-            var earned_rank: bool = level >= required_level
-            var rank_status: String = "UNLOCKED" if earned_rank else "LOCKED"
-            _card(str(PLAYER_RANK_NAMES[rank_i]).to_upper() + "  -  " + rank_status, "Reach player level %d." % required_level)
-        _heading("EXCLUSIVE COSMETIC REWARDS", "Level up to unlock special themes for free.")
-        for cosmetic in SHOP_THEMES:
-            var unlock_level: int = int(cosmetic.get("level_required", 0))
-            if unlock_level > 0:
-                var is_unlocked: bool = owned_themes.has(str(cosmetic["id"]))
-                _card(str(cosmetic["name"]).to_upper() + (" - UNLOCKED" if is_unlocked else " - LOCKED"), "Level %d milestone. %s" % [unlock_level, "Available in Shop > Themes." if is_unlocked else "Keep leveling to earn this theme."])
-        _heading("Personal Milestones", "Track the goals you've reached across MiniVerse.")
-        _profile_milestone("First Steps", "Finish 10 mini-game rounds.", total_games_played >= 10)
-        _profile_milestone("Winning Habit", "Clear 25 levels across all games.", total_wins >= 25)
-        _profile_milestone("Star Collector", "Collect 20 best-rating stars across the ten games.", total_stars >= 20)
-        _profile_milestone("Achievement Hunter", "Unlock 10 achievements.", unlocked_achievements >= 10)
-        var mastered_games := 0
-        for mastered_game in GAMES:
-            if int(game_win_counts.get(str(mastered_game["id"]), 0)) >= 50:
-                mastered_games += 1
-        _profile_milestone("Master of MiniVerse", "Reach Master rank in all ten mini-games.", mastered_games >= GAMES.size())
+        _profile_milestones_page(unlocked_achievements, total_stars)
     if profile_section == "games":
-        _heading("Game Mastery", "Win rounds to climb five mastery ranks in each game.")
-        _heading("Game Statistics", "Records and progress for each of your ten games.")
-        for game in GAMES:
-            var id: String = str(game["id"])
-            var played: int = int(game_play_counts.get(id, 0))
-            var wins: int = int(game_win_counts.get(id, 0))
-            var record: int = int(best_scores.get(id, 0))
-            var stars: int = int(best_stars.get(id, 0))
-            var cleared: int = maxi(Difficulty.level(id) - 1, 0)
-            _card(str(game["title"]), "Rounds: %d  |  Wins: %d  |  Win rate: %s\nBest score: %d  |  Best stars: %d / 3\nLevels cleared: %d" % [played, wins, _stat_rate(wins, played), record, stars, cleared])
-            var tier: int = _mastery_tier(wins)
-            var mastery_title := "%s  -  %s" % [str(game["title"]), MASTERY_NAMES[tier]]
-            if tier >= MASTERY_TARGETS.size() - 1:
-                _profile_progress(mastery_title + " (MAX RANK)", wins, 50, _theme_color())
-            else:
-                var next_target: int = MASTERY_TARGETS[tier + 1]
-                _profile_progress(mastery_title + " - Next: " + MASTERY_NAMES[tier + 1], wins, next_target, _theme_color())
-            content.add_child(_button("PLAY %s" % str(game["title"]).to_upper(), func(): launch(id), Color("#344a9b"), 44))
+        _profile_games_list()
 
+
+# ---------------------------------------------------------------------------------------------
+# Phase 42: Profile hub redesign: hero banner, four tabs, a stat grid, a 3-column customization grid
+# and a compact, paged game-mastery list (built for 50 games). Rules: scripts/profile_rules.gd.
+# ---------------------------------------------------------------------------------------------
+func _profile_header_art() -> void:
+    var banner := TextureRect.new()
+    banner.texture = PROFILE_HEADER
+    banner.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+    banner.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+    banner.custom_minimum_size = Vector2(0, maxf(90.0, (get_viewport_rect().size.x - 48.0) * 260.0 / 960.0))
+    banner.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    content.add_child(banner)
+
+
+func _profile_tabs() -> void:
+    var active: String = ProfileRules.tab_for(profile_section)
+    var row := HBoxContainer.new()
+    row.add_theme_constant_override("separation", 6)
+    content.add_child(row)
+    for tab in ProfileRules.TABS:
+        var key: String = str(tab)
+        var tab_button := _button(ProfileRules.tab_label(key), func():
+            profile_games_pages = 1
+            _open_profile_section(key)
+        , _theme_color() if key == active else PANEL2, 52)
+        tab_button.custom_minimum_size = Vector2(0, 54)
+        tab_button.add_theme_font_size_override("font_size", 17)
+        row.add_child(tab_button)
+
+
+func _profile_tile_caption(key: String) -> String:
+    match key:
+        "frames":
+            return "%d / %d unlocked" % [owned_avatar_frames.size(), AVATAR_FRAMES.size()]
+        "badges":
+            var earned: int = 0
+            for badge in PROFILE_BADGES:
+                if _badge_unlocked(str(badge["id"])):
+                    earned += 1
+            return "%d / %d earned" % [earned, PROFILE_BADGES.size()]
+        "titles":
+            var unlocked: int = 0
+            for title_item in PROFILE_TITLES:
+                if _title_unlocked(str(title_item["id"])):
+                    unlocked += 1
+            return "%d / %d unlocked" % [unlocked, PROFILE_TITLES.size()]
+        "showcase":
+            return "Pick a badge"
+        "name_styles":
+            return "Color & symbol"
+        "identity":
+            return "Name & motto"
+        "decorations":
+            return "Banner accents"
+        "banners":
+            return "Profile banner"
+    return "Rewards & progress"
+
+
+func _profile_customize_grid() -> void:
+    _heading("My Customization", "Tap a category to manage your collection.")
+    var grid := GridContainer.new()
+    grid.columns = 3
+    grid.add_theme_constant_override("h_separation", 8)
+    grid.add_theme_constant_override("v_separation", 8)
+    content.add_child(grid)
+    var tile_width: float = (get_viewport_rect().size.x - 48.0 - 16.0) / 3.0
+    for section in ProfileRules.CUSTOMIZE_SECTIONS:
+        var key: String = str(section)
+        var column := VBoxContainer.new()
+        column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+        column.add_theme_constant_override("separation", 2)
+        grid.add_child(column)
+        var tile := TextureButton.new()
+        tile.texture_normal = load("res://assets/lobby/prof_%s.png" % key)
+        tile.texture_hover = tile.texture_normal
+        tile.texture_pressed = tile.texture_normal
+        tile.ignore_texture_size = true
+        tile.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
+        tile.custom_minimum_size = Vector2(0, maxf(80.0, tile_width * 250.0 / 300.0))
+        tile.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+        tile.mouse_filter = Control.MOUSE_FILTER_PASS
+        tile.pressed.connect(func():
+            _play_sound(SFX_TAP)
+            _open_profile_section(key)
+        )
+        column.add_child(tile)
+        var caption := Label.new()
+        caption.text = _profile_tile_caption(key)
+        caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+        caption.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+        caption.add_theme_font_size_override("font_size", 13)
+        caption.add_theme_color_override("font_color", MUTED)
+        column.add_child(caption)
+
+
+func _profile_stat_grid() -> void:
+    var grid := GridContainer.new()
+    grid.columns = 3
+    grid.add_theme_constant_override("h_separation", 8)
+    grid.add_theme_constant_override("v_separation", 8)
+    content.add_child(grid)
+    var stats: Array = [
+        ["ROUNDS", str(total_games_played)],
+        ["WINS", str(total_wins)],
+        ["WIN RATE", _stat_rate(total_wins, total_games_played)],
+        ["STARS", "%d / %d" % [_profile_total_stars(), GAMES.size() * 3]],
+        ["ACHIEVEMENTS", "%d / %d" % [_profile_achievement_count(), ACHIEVEMENT_INFO.size()]],
+        ["FAVORITE", _profile_favorite()],
+    ]
+    for entry in stats:
+        var panel := PanelContainer.new()
+        panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+        var style := _fantasy_game_card_style()
+        style.set_content_margin_all(8)
+        panel.add_theme_stylebox_override("panel", style)
+        grid.add_child(panel)
+        var box := VBoxContainer.new()
+        box.add_theme_constant_override("separation", 2)
+        panel.add_child(box)
+        var value := Label.new()
+        value.text = str(entry[1])
+        value.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+        value.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+        value.add_theme_font_size_override("font_size", 21)
+        value.add_theme_color_override("font_color", FantasyTheme.GOLD)
+        box.add_child(value)
+        var caption := Label.new()
+        caption.text = str(entry[0])
+        caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+        caption.add_theme_font_size_override("font_size", 12)
+        caption.add_theme_color_override("font_color", MUTED)
+        box.add_child(caption)
+
+
+func _profile_games_list() -> void:
+    _heading("Game Mastery", "Win rounds to climb five mastery ranks in each game. Tap a game for details.")
+    var ctx: Dictionary = _library_context()
+    var ordered: Array = LibraryRules.browse(GAMES, "ALL", "", "MOST PLAYED", ctx)
+    var shown: int = ProfileRules.games_visible(ordered.size(), profile_games_pages)
+    for i in range(shown):
+        content.add_child(_profile_game_row(ordered[i], ctx))
+    if shown < ordered.size():
+        content.add_child(_button("SHOW MORE  (%d MORE)" % (ordered.size() - shown), func():
+            profile_games_pages += 1
+            var keep_scroll: int = lobby_scroll.scroll_vertical if is_instance_valid(lobby_scroll) else 0
+            player_profile()
+            if is_instance_valid(lobby_scroll):
+                lobby_scroll.set_deferred("scroll_vertical", keep_scroll)
+        , _theme_color(), 56))
+
+
+func _profile_game_row(g: Dictionary, ctx: Dictionary) -> PanelContainer:
+    var id: String = str(g.id)
+    var wins: int = int(game_win_counts.get(id, 0))
+    var played: int = int(game_play_counts.get(id, 0))
+    var stars: int = clampi(int(best_stars.get(id, 0)), 0, 3)
+    var cleared: int = int((ctx["completed"] as Dictionary).get(id, 0))
+    var card := PanelContainer.new()
+    var style := _fantasy_game_card_style()
+    style.set_content_margin_all(8)
+    card.add_theme_stylebox_override("panel", style)
+    var row := HBoxContainer.new()
+    row.add_theme_constant_override("separation", 10)
+    card.add_child(row)
+    var tile := TextureButton.new()
+    tile.texture_normal = load("res://assets/lobby/tile_%s.png" % id)
+    tile.texture_hover = tile.texture_normal
+    tile.texture_pressed = tile.texture_normal
+    tile.ignore_texture_size = true
+    tile.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
+    tile.custom_minimum_size = Vector2(150, 68)
+    tile.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+    tile.mouse_filter = Control.MOUSE_FILTER_PASS
+    tile.pressed.connect(func():
+        _play_sound(SFX_TAP)
+        library_game_page(id)
+    )
+    row.add_child(tile)
+    var col := VBoxContainer.new()
+    col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    col.add_theme_constant_override("separation", 3)
+    row.add_child(col)
+    var name_label := Label.new()
+    name_label.text = str(g.title)
+    name_label.add_theme_font_size_override("font_size", 19)
+    name_label.add_theme_color_override("font_color", FantasyTheme.GOLD)
+    col.add_child(name_label)
+    var tier: int = _mastery_tier(wins)
+    var rank_label := Label.new()
+    rank_label.text = "%s  •  %d WINS" % [str(MASTERY_NAMES[tier]).to_upper(), wins]
+    rank_label.add_theme_font_size_override("font_size", 14)
+    rank_label.add_theme_color_override("font_color", Color("#a8e6d0"))
+    col.add_child(rank_label)
+    var progress: Array = ProfileRules.mastery_progress(wins, MASTERY_TARGETS)
+    var bar := ProgressBar.new()
+    bar.min_value = 0.0
+    bar.max_value = float(maxi(int(progress[1]), 1))
+    bar.value = float(mini(int(progress[0]), int(progress[1])))
+    bar.show_percentage = false
+    bar.custom_minimum_size = Vector2(0, 9)
+    var track := StyleBoxFlat.new()
+    track.bg_color = Color("#17213b")
+    track.set_corner_radius_all(5)
+    bar.add_theme_stylebox_override("background", track)
+    var fill := StyleBoxFlat.new()
+    fill.bg_color = g.color
+    fill.set_corner_radius_all(5)
+    bar.add_theme_stylebox_override("fill", fill)
+    col.add_child(bar)
+    var detail := Label.new()
+    detail.text = "Played %d  •  Win rate %s  •  Best %s%s  •  Levels %d" % [played, _stat_rate(wins, played), "★".repeat(stars), "☆".repeat(3 - stars), cleared]
+    detail.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    detail.add_theme_font_size_override("font_size", 13)
+    detail.add_theme_color_override("font_color", MUTED)
+    col.add_child(detail)
+    return card
 
 
 func _home_shortcut(label_text: String, action: Callable, accent: Color) -> Button:
@@ -2364,45 +3676,103 @@ func home():
     Difficulty.clear_retry_level(game_id)
     current_tab = "home"
     _shell()
-    # Phase 26: a short, actionable dashboard instead of a long stack of cards.
-    var hero := PanelContainer.new()
-    var hero_style := StyleBoxFlat.new()
-    hero_style.bg_color = Color("#211653")
-    hero_style.border_width_left = 3
-    hero_style.border_width_right = 3
-    hero_style.border_width_top = 3
-    hero_style.border_width_bottom = 3
-    hero_style.border_color = Color("#ffd36e")
-    hero_style.corner_radius_top_left = 18
-    hero_style.corner_radius_top_right = 18
-    hero_style.corner_radius_bottom_left = 18
-    hero_style.corner_radius_bottom_right = 18
-    hero.add_theme_stylebox_override("panel", hero_style)
-    content.add_child(hero)
-    var hero_box := VBoxContainer.new()
-    hero_box.add_theme_constant_override("separation", 4)
-    hero.add_child(hero_box)
-    var art := TextureRect.new()
-    art.texture = FANTASY_BRAND_BANNER
-    art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-    art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-    art.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-    art.custom_minimum_size.y = maxf(220.0, (get_viewport_rect().size.x - 42.0) * 368.0 / 491.0)
-    art.mouse_filter = Control.MOUSE_FILTER_IGNORE
-    hero_box.add_child(art)
-    var tagline := Label.new()
-    tagline.text = "SMALL GAMES. BIG FUN."
-    tagline.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    tagline.add_theme_font_size_override("font_size", 20)
-    tagline.add_theme_color_override("font_color", Color("#e4eaff"))
-    hero_box.add_child(tagline)
-    # Phase 30.3: large, illustrated navigation tiles from the concept art.
+    # Phase 39: the Home screen was redesigned: hero scene, one big play button, illustrated shortcuts,
+    # a daily challenge card with the featured game, the player card, and a compact recent-games row.
+    _home_hero()
+    content.add_child(_menu_button("PLAY A RANDOM GAME", _random_game, Color("#36e58a"), "play", 60))
     var fantasy_actions := HBoxContainer.new()
     fantasy_actions.add_theme_constant_override("separation", 6)
     content.add_child(fantasy_actions)
     fantasy_actions.add_child(_fantasy_shortcut("games", library))
     fantasy_actions.add_child(_fantasy_shortcut("earn", _rewards_hub))
     fantasy_actions.add_child(_fantasy_shortcut("shop", shop))
+    _home_daily_card()
+    _home_player_card()
+    _home_section_title("RECENTLY PLAYED")
+    _home_recent_row()
+    _home_section_title("QUICK ACCESS")
+    _home_shortcut_row("FAVORITES (%d)" % _favorite_game_count(), favorite_games_page, "MY PROFILE", player_profile)
+
+func _home_section_title(text: String) -> void:
+    var label := Label.new()
+    label.text = "✦  " + text + "  ✦"
+    label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    label.add_theme_font_size_override("font_size", 21)
+    label.add_theme_color_override("font_color", Color("#ffe39c"))
+    label.add_theme_color_override("font_shadow_color", Color("#09062b"))
+    label.add_theme_constant_override("shadow_offset_y", 2)
+    content.add_child(label)
+    content.add_child(_fantasy_card_ornament())
+
+# The big illustrated welcome scene with the MiniVerse logo (assets/lobby/home_hero.png, 960 x 540).
+func _home_hero() -> void:
+    var hero := PanelContainer.new()
+    var style := StyleBoxFlat.new()
+    style.bg_color = FantasyTheme.NAVY
+    style.set_border_width_all(3)
+    style.border_color = FantasyTheme.GOLD
+    style.set_corner_radius_all(20)
+    style.set_content_margin_all(4)
+    style.shadow_color = Color("#08041c", 0.7)
+    style.shadow_size = 6
+    style.shadow_offset = Vector2(0, 4)
+    hero.add_theme_stylebox_override("panel", style)
+    content.add_child(hero)
+    var art := TextureRect.new()
+    art.texture = HOME_HERO
+    art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+    art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+    art.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    art.custom_minimum_size.y = (get_viewport_rect().size.x - 48.0) * 540.0 / 960.0
+    art.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    hero.add_child(art)
+
+# Today's featured game: its card picture, today's objective, the bonus, and the play button.
+func _home_daily_card() -> void:
+    var feature: Dictionary = _daily_feature()
+    var feature_id: String = str(feature["id"])
+    var claimed: bool = daily_feature_reward_day == str(feature["date"])
+    var condition: String = "Clear a level" if int(feature["mode"]) == 1 else "Finish one round"
+    var panel := PanelContainer.new()
+    var style: StyleBoxFlat = FantasyTheme.panel_style()
+    style.set_content_margin_all(12)
+    style.set_border_width_all(3)
+    panel.add_theme_stylebox_override("panel", style)
+    content.add_child(panel)
+    var box := VBoxContainer.new()
+    box.add_theme_constant_override("separation", 8)
+    panel.add_child(box)
+    var title := Label.new()
+    title.text = "✦  DAILY CHALLENGE  ✦"
+    title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    title.add_theme_font_size_override("font_size", 22)
+    title.add_theme_color_override("font_color", FantasyTheme.GOLD)
+    box.add_child(title)
+    var art := TextureRect.new()
+    art.texture = load("res://assets/lobby/wide_card_%s.png" % feature_id)
+    art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+    art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+    art.custom_minimum_size.y = 92
+    art.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    art.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    box.add_child(_fantasy_card_art_frame(art))
+    var objective := Label.new()
+    objective.text = "Today's objective: %s." % condition
+    objective.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    objective.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    objective.add_theme_font_size_override("font_size", 17)
+    objective.add_theme_color_override("font_color", Color("#e4eaff"))
+    box.add_child(objective)
+    var bonus := Label.new()
+    bonus.text = "BONUS CLAIMED TODAY  •  NEW GAME TOMORROW" if claimed else "FIRST WIN: +%d COINS  +%d XP" % [DAILY_FEATURE_COINS, DAILY_FEATURE_XP]
+    bonus.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    bonus.add_theme_font_size_override("font_size", 15)
+    bonus.add_theme_color_override("font_color", Color("#9fb0e8") if claimed else Color("#ffd86b"))
+    box.add_child(bonus)
+    box.add_child(_menu_button("PLAY DAILY CHALLENGE", _daily_challenge, Color("#fbbf24"), "daily", 58))
+
+# The player card (equipped banner colour, avatar, name, rank, level progress). Same contents as before.
+func _home_player_card() -> void:
     # The equipped profile banner is the background of the HOME avatar card.
     # This is the main visible banner, not a separate decoration on Profile.
     var identity := PanelContainer.new()
@@ -2411,20 +3781,20 @@ func home():
     identity_style.border_width_right = 3
     identity_style.border_width_top = 3
     identity_style.border_width_bottom = 3
-    identity_style.border_color = _banner_color().lightened(0.48)
+    identity_style.border_color = FantasyTheme.GOLD
     identity_style.content_margin_left = 16
     identity_style.content_margin_right = 16
     identity_style.content_margin_top = 16
     identity_style.content_margin_bottom = 16
     identity.add_theme_stylebox_override("panel", identity_style)
     content.add_child(identity)
-    if banner_animation_enabled:
+    if banner_animation_enabled and not reduce_motion:
         # Animate only the border color; no movement or flashing of the avatar.
         var banner_tween := create_tween().bind_node(identity)
         banner_tween.set_loops()
         banner_tween.set_trans(Tween.TRANS_SINE)
-        banner_tween.tween_property(identity_style, "border_color", _banner_color().lightened(0.78), 2.2)
-        banner_tween.tween_property(identity_style, "border_color", _banner_color().lightened(0.32), 2.2)
+        banner_tween.tween_property(identity_style, "border_color", FantasyTheme.GOLD.lightened(0.15), 2.2)
+        banner_tween.tween_property(identity_style, "border_color", FantasyTheme.GOLD.darkened(0.22), 2.2)
     var identity_stack := VBoxContainer.new()
     identity_stack.add_theme_constant_override("separation", 10)
     identity.add_child(identity_stack)
@@ -2458,7 +3828,7 @@ func home():
         showcase_text.add_theme_font_size_override("font_size", 14)
         showcase_text.add_theme_color_override("font_color", Color("#f2f5ff"))
         showcase_strip.add_child(showcase_text)
-    if banner_animation_enabled:
+    if banner_animation_enabled and not reduce_motion:
         var heading_tween := create_tween().bind_node(banner_heading)
         heading_tween.set_loops()
         heading_tween.set_trans(Tween.TRANS_SINE)
@@ -2511,23 +3881,56 @@ func home():
     decorate_banner.custom_minimum_size = Vector2(74, 38)
     decorate_banner.add_theme_font_size_override("font_size", 14)
     banner_actions.add_child(decorate_banner)
-    content.add_child(_menu_button("PLAY A RANDOM GAME", _random_game, Color("#36e58a"), "play", 60))
-    _card("TODAY'S FEATURED GAME", _daily_feature_description())
-    content.add_child(_menu_button("PLAY DAILY CHALLENGE", _daily_challenge, Color("#fbbf24"), "daily", 58))
-    _heading("Quick Access", "Everything important, without the scrolling.")
-    _home_shortcut_row("FAVORITES (%d)" % _favorite_game_count(), favorite_games_page, "ALL GAMES (%d)" % GAMES.size(), library)
-    _home_shortcut_row("REWARDS", _rewards_hub, "MY PROFILE", player_profile)
-    _heading("Recently Played", "Your last three games.")
+
+# Up to three recently played games as small picture tiles (assets/lobby/tile_<game>.png); tap one to play it.
+func _home_recent_row() -> void:
+    var row := HBoxContainer.new()
+    row.add_theme_constant_override("separation", 8)
     var shown: int = 0
     for recent_id in recent_games:
         var recent_game: Dictionary = _game_data(recent_id)
         if not recent_game.is_empty() and shown < 3:
-            content.add_child(_game_card(recent_game))
+            row.add_child(_home_recent_tile(recent_game))
             shown += 1
     if shown == 0:
         _card("READY TO PLAY?", "Choose a game from the library to begin. Your recent games will appear here.")
-    # Detailed daily history, achievements, settings and cosmetic pages
-    # remain available in their existing navigation destinations.
+    else:
+        content.add_child(row)
+
+func _home_recent_tile(g: Dictionary) -> VBoxContainer:
+    var id: String = str(g.id)
+    var column := VBoxContainer.new()
+    column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    column.add_theme_constant_override("separation", 3)
+    var tile := TextureButton.new()
+    tile.texture_normal = load("res://assets/lobby/tile_%s.png" % id)
+    tile.texture_hover = tile.texture_normal
+    tile.texture_pressed = tile.texture_normal
+    tile.ignore_texture_size = true
+    tile.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
+    var tile_width: float = (get_viewport_rect().size.x - 48.0) / 3.0
+    tile.custom_minimum_size = Vector2(0, maxf(60.0, tile_width * 186.0 / 420.0))
+    tile.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    tile.mouse_filter = Control.MOUSE_FILTER_PASS
+    tile.pressed.connect(func():
+        _play_sound(SFX_TAP)
+        launch(id)
+    )
+    column.add_child(tile)
+    var name_label := Label.new()
+    name_label.text = str(g.title)
+    name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    name_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    name_label.add_theme_font_size_override("font_size", 15)
+    name_label.add_theme_color_override("font_color", FantasyTheme.GOLD)
+    column.add_child(name_label)
+    var level_label := Label.new()
+    level_label.text = "LEVEL %d" % Difficulty.level(id)
+    level_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    level_label.add_theme_font_size_override("font_size", 13)
+    level_label.add_theme_color_override("font_color", MUTED)
+    column.add_child(level_label)
+    return column
 
 func _toggle_game_favorite(id: String) -> void:
     if bool(favorite_games.get(id, false)):
@@ -2535,8 +3938,10 @@ func _toggle_game_favorite(id: String) -> void:
     else:
         favorite_games[id] = true
     _save()
-    if current_tab == "games":
-        library()
+    if library_detail_id != "":
+        library_game_page(library_detail_id)
+    elif current_tab == "games":
+        library(lobby_scroll.scroll_vertical if is_instance_valid(lobby_scroll) else -1)
     else:
         home()
 
@@ -2554,7 +3959,7 @@ func _favorite_game_count() -> int:
 func _compact_game_card(g: Dictionary) -> PanelContainer:
     var game_id: String = str(g.id)
     var card := PanelContainer.new()
-    card.add_theme_stylebox_override("panel", _lobby_card_style(g.color))
+    card.add_theme_stylebox_override("panel", _fantasy_game_card_style())
     var body := VBoxContainer.new()
     body.add_theme_constant_override("separation", 5)
     card.add_child(body)
@@ -2566,7 +3971,8 @@ func _compact_game_card(g: Dictionary) -> PanelContainer:
     art.custom_minimum_size = Vector2(0, 88)
     art.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     art.mouse_filter = Control.MOUSE_FILTER_IGNORE
-    body.add_child(art)
+    body.add_child(_fantasy_card_art_frame(art))
+    body.add_child(_fantasy_card_ornament())
 
     var info := HBoxContainer.new()
     info.add_theme_constant_override("separation", 8)
@@ -2578,7 +3984,7 @@ func _compact_game_card(g: Dictionary) -> PanelContainer:
     var title_label := Label.new()
     title_label.text = str(g.title)
     title_label.add_theme_font_size_override("font_size", 21)
-    title_label.add_theme_color_override("font_color", TEXT)
+    title_label.add_theme_color_override("font_color", FantasyTheme.GOLD)
     text_col.add_child(title_label)
     var sub := Label.new()
     var current_level: int = Difficulty.level(game_id)
@@ -2600,11 +4006,11 @@ func _compact_game_card(g: Dictionary) -> PanelContainer:
     body.add_child(actions)
     var favorite_on: bool = bool(favorite_games.get(game_id, false))
     var favorite_button := _button("♥ SAVED" if favorite_on else "♡ FAVORITE",
-        func(): _toggle_game_favorite(game_id), Color("#344a76"), 46)
+        func(): _toggle_game_favorite(game_id), FantasyTheme.PURPLE, 46)
     favorite_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     favorite_button.add_theme_font_size_override("font_size", 15)
     actions.add_child(favorite_button)
-    var play_button := _button("▶ PLAY", func(): launch(game_id), Color("#fa7098"), 48)
+    var play_button := _button("▶ PLAY", func(): launch(game_id), FantasyTheme.BLUE, 48)
     play_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     play_button.add_theme_font_size_override("font_size", 18)
     actions.add_child(play_button)
@@ -2613,7 +4019,7 @@ func _compact_game_card(g: Dictionary) -> PanelContainer:
 
 func _game_card(g: Dictionary) -> PanelContainer:
     var card := PanelContainer.new()
-    card.add_theme_stylebox_override("panel", _lobby_card_style(g.color))
+    card.add_theme_stylebox_override("panel", _fantasy_game_card_style())
     var column := VBoxContainer.new()
     column.add_theme_constant_override("separation", 7)
     card.add_child(column)
@@ -2629,7 +4035,8 @@ func _game_card(g: Dictionary) -> PanelContainer:
     art.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     art.clip_contents = true
     art.mouse_filter = Control.MOUSE_FILTER_IGNORE
-    column.add_child(art)
+    column.add_child(_fantasy_card_art_frame(art))
+    column.add_child(_fantasy_card_ornament())
 
     var top := HBoxContainer.new()
     top.add_theme_constant_override("separation", 14)
@@ -2649,7 +4056,7 @@ func _game_card(g: Dictionary) -> PanelContainer:
     name.text = str(g.title)
     name.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     name.add_theme_font_size_override("font_size", 21)
-    name.add_theme_color_override("font_color", TEXT)
+    name.add_theme_color_override("font_color", FantasyTheme.GOLD)
     details.add_child(name)
     var genre := Label.new()
     genre.text = str(g.genre)
@@ -2688,7 +4095,7 @@ func _game_card(g: Dictionary) -> PanelContainer:
     var favorite_id: String = str(g.id)
     var is_favorite: bool = bool(favorite_games.get(favorite_id, false))
     var favorite_label: String = "REMOVE FROM FAVORITES" if is_favorite else "ADD TO FAVORITES"
-    var favorite_button := _button(favorite_label, func(): _toggle_game_favorite(favorite_id), Color("#344a76"), 52)
+    var favorite_button := _button(favorite_label, func(): _toggle_game_favorite(favorite_id), FantasyTheme.PURPLE, 52)
     var actions := HBoxContainer.new()
     actions.add_theme_constant_override("separation", 7)
     column.add_child(actions)
@@ -2696,7 +4103,7 @@ func _game_card(g: Dictionary) -> PanelContainer:
     favorite_button.add_theme_font_size_override("font_size", 16)
     favorite_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     actions.add_child(favorite_button)
-    var play := _button("▶ PLAY", func(): launch(str(g.id)), Color("#fa7098"), 60)
+    var play := _button("▶ PLAY", func(): launch(str(g.id)), FantasyTheme.BLUE, 60)
     play.add_theme_font_size_override("font_size", 19)
     play.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     actions.add_child(play)
@@ -2721,7 +4128,41 @@ const GAME_CATEGORIES := {
     "fruit": "ARCADE",
     "bubble": "PUZZLE",
     "runner": "REFLEX",
-    "gems": "STRATEGY"
+    "gems": "STRATEGY",
+    "forge": "REFLEX",
+    "pulse": "REFLEX",
+    "clock": "REFLEX",
+    "lights": "PUZZLE",
+    "pipes": "PUZZLE",
+    "slicer": "REFLEX",
+    "echo": "PUZZLE",
+    "flood": "PUZZLE",
+    "glide": "PUZZLE",
+    "mender": "REFLEX",
+    "lift": "REFLEX",
+    "sorter": "REFLEX",
+    "flash": "REFLEX",
+    "swap": "PUZZLE",
+    "mirror": "PUZZLE",
+    "runes": "PUZZLE",
+    "trail": "PUZZLE",
+    "blocks": "PUZZLE",
+    "orbit": "REFLEX",
+    "cove": "REFLEX",
+    "golf": "PUZZLE",
+    "bricks": "REFLEX",
+    "sprites": "PUZZLE",
+    "rally": "PUZZLE",
+    "guard": "REFLEX",
+    "maze": "PUZZLE",
+    "herd": "PUZZLE",
+    "lane": "REFLEX",
+    "bumper": "REFLEX",
+    "claw": "REFLEX",
+    "pyramid": "PUZZLE",
+    "blend": "PUZZLE",
+    "bridges": "PUZZLE",
+    "dice": "PUZZLE"
 }
 
 const CATEGORY_DESCRIPTIONS := {
@@ -2736,21 +4177,11 @@ const CATEGORY_DESCRIPTIONS := {
 
 
 func _category_game_count(category: String) -> int:
-    var result: int = 0
-    for game in GAMES:
-        if _matches_filter(game, category):
-            result += 1
-    return result
+    return LibraryRules.browse(GAMES, category, "", "NEWEST", _library_context()).size()
 
 
 func _matches_filter(g: Dictionary, category: String) -> bool:
-    if category == "ALL":
-        return true
-    if category == "NEW":
-        return str(g.id) in ["bubble", "runner", "gems"]
-    if category == "FAVORITES":
-        return bool(favorite_games.get(str(g.id), false))
-    return str(GAME_CATEGORIES.get(str(g.id), "")) == category
+    return LibraryRules.matches_filter(g, category, GAME_CATEGORIES, LibraryRules.new_ids(GAMES), favorite_games)
 
 
 func _discovered_game_count() -> int:
@@ -2879,7 +4310,7 @@ func _claim_all_game_achievements() -> void:
     if count > 0:
         coins += earned
         game_achievement_notice = "Claimed %d achievements and earned %d coins!" % [count, earned]
-        if game_achievement_claimed.size() in [10, 20, 35, 52]:
+        if ACHIEVEMENT_MILESTONES.has(game_achievement_claimed.size()):
             game_achievement_notice += " A new showcase cosmetic is unlocked!"
     else:
         game_achievement_notice = "No unclaimed achievements yet."
@@ -2925,7 +4356,7 @@ func game_achievements_page() -> void:
     if ready > 0:
         content.add_child(_button("CLAIM ALL ACHIEVEMENT REWARDS (%d)" % ready, _claim_all_game_achievements, Color("#fbbf24"), 56))
     if achievement_selected_game == "":
-        _heading("Choose a Mini-Game", "See progress without scrolling through all 52 achievements.")
+        _heading("Choose a Mini-Game", "See progress without scrolling through all %d achievements." % (GAMES.size() * GAME_ACHIEVEMENT_TIERS.size()))
         for game in GAMES:
             var game_id: String = str(game["id"])
             var claimed: int = _achievement_game_claimed(game_id)
@@ -2935,8 +4366,8 @@ func game_achievements_page() -> void:
                 if _game_achievement_progress(game_id, achievement) >= int(achievement["target"]) and not bool(game_achievement_claimed.get(claim_key, false)):
                     game_ready += 1
             var suffix: String = "  •  %d READY" % game_ready if game_ready > 0 else ""
-            content.add_child(_button("%s  •  %d/4%s" % [str(game["title"]), claimed, suffix], func(): _select_achievement_game(game_id), _theme_color() if game_ready > 0 else PANEL2, 50))
-        _card("EXCLUSIVE COSMETICS", "Claim 10, 20, 35 and 52 game achievements to earn special banner cosmetics.")
+            content.add_child(_button("%s  •  %d/%d%s" % [str(game["title"]), claimed, GAME_ACHIEVEMENT_TIERS.size(), suffix], func(): _select_achievement_game(game_id), _theme_color() if game_ready > 0 else PANEL2, 50))
+        _card("EXCLUSIVE COSMETICS", "Claim 10, 25, 75 and all 200 game achievements to earn special banner cosmetics.")
         content.add_child(_button("VIEW ACHIEVEMENT BANNERS", func(): _open_profile_section("banners"), PANEL2, 48))
         content.add_child(_button("VIEW ACHIEVEMENT DECORATIONS", func(): _open_profile_section("decorations"), PANEL2, 48))
         content.add_child(_button("BACK TO GAME LIBRARY", library, PANEL2, 52))
@@ -3141,58 +4572,397 @@ func level_records_page() -> void:
     content.add_child(_button("BACK TO GAME LIBRARY", library, _theme_color(), 52))
 
 
+# ---------------------------------------------------------------------------------------------
+# Phase 40: the Game Library, built to browse 50 games (search, category row, sort, 2-column grid,
+# "show more", a detail page per game). The rules live in scripts/library_rules.gd.
+# ---------------------------------------------------------------------------------------------
+func _library_context() -> Dictionary:
+    return {
+        "categories": GAME_CATEGORIES,
+        "favorites": favorite_games,
+        "play_counts": game_play_counts,
+        "completed": Difficulty.completed_map(),
+    }
+
+
 func library(restore_scroll: int = -1):
     current_tab = "games"
+    library_detail_id = ""
     _shell()
-    _heading("Game Library", "%d fantasy mini-games  •  Choose your next adventure" % GAMES.size())
-    # Put playable games first, not collection menus or a tall hero image.
-    # New additions remain visible immediately without scrolling past 13 cards.
-    var filters := HFlowContainer.new()
-    filters.add_theme_constant_override("h_separation", 6)
-    filters.add_theme_constant_override("v_separation", 6)
-    content.add_child(filters)
-    for category in ["NEW", "ALL", "FAVORITES", "ARCADE", "PUZZLE", "REFLEX", "STRATEGY"]:
-        var selected_category: String = category
-        var amount: int = _category_game_count(selected_category)
-        var chip := _button("%s (%d)" % [selected_category, amount], func():
-            library_filter = selected_category
-            library()
-        , _theme_color() if library_filter == selected_category else Color("#344a76"), 42)
-        chip.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-        chip.add_theme_font_size_override("font_size", 15)
-        filters.add_child(chip)
+    var banner := TextureRect.new()
+    banner.texture = LIBRARY_BANNER
+    banner.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+    banner.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+    banner.custom_minimum_size = Vector2(0, maxf(90.0, (get_viewport_rect().size.x - 48.0) * 260.0 / 960.0))
+    banner.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    content.add_child(banner)
+    _library_summary()
 
-    var count: int = _category_game_count(library_filter)
-    var heading_label: String = "NEW ADVENTURES" if library_filter == "NEW" else "%s GAMES" % library_filter
-    _heading("%s  (%d)" % [heading_label, count], "Fresh releases first • Tap PLAY to jump straight in.")
-    if count == 0:
-        _card("NO MATCHES", "Choose another category or save a favorite game.")
-    else:
-        # Newest releases first, including in ALL and genre filters.
-        for index in range(GAMES.size() - 1, -1, -1):
-            var game: Dictionary = GAMES[index]
-            if _matches_filter(game, library_filter):
-                content.add_child(_compact_game_card(game))
+    var search := LineEdit.new()
+    search.placeholder_text = "Search %d games..." % GAMES.size()
+    search.text = library_query
+    search.clear_button_enabled = true
+    search.custom_minimum_size = Vector2(0, 58)
+    search.add_theme_font_size_override("font_size", 21)
+    var search_style := StyleBoxFlat.new()
+    search_style.bg_color = FantasyTheme.NAVY
+    search_style.border_color = FantasyTheme.GOLD
+    search_style.set_border_width_all(2)
+    search_style.set_corner_radius_all(14)
+    search_style.content_margin_left = 16
+    search_style.content_margin_right = 12
+    search.add_theme_stylebox_override("normal", search_style)
+    search.add_theme_stylebox_override("focus", search_style)
+    search.text_changed.connect(func(value: String):
+        library_query = value
+        library_pages = 1
+        _library_refresh()
+    )
+    content.add_child(search)
 
-    # Collection features are still available, but no longer block game discovery.
-    _heading("YOUR COLLECTION", "Rewards, mastery and achievements")
-    content.add_child(_button("LEVEL RECORDS & REPLAY MILESTONES", level_records_page, _theme_color(), 48))
-    var discovered: int = _discovered_game_count()
-    content.add_child(_button("COLLECTION & REWARDS  (%d/%d)" % [discovered, GAMES.size()], game_collection_page, _theme_color(), 48))
-    content.add_child(_button("MY FAVORITE GAMES", favorite_games_page, Color("#344a76"), 46))
-    content.add_child(_button("GAME MASTERY  (%d READY)" % _mastery_claimable_count(), game_mastery_page, Color("#344a76"), 46))
-    content.add_child(_button("GAME ACHIEVEMENTS  (%d READY)" % _game_achievements_ready(), game_achievements_page, Color("#344a76"), 46))
+    library_dynamic = VBoxContainer.new()
+    library_dynamic.add_theme_constant_override("separation", 10)
+    content.add_child(library_dynamic)
+    _library_refresh()
+    _library_collection_section()
     if restore_scroll >= 0 and is_instance_valid(lobby_scroll):
         lobby_scroll.set_deferred("scroll_vertical", restore_scroll)
 
-func events():
+
+func _library_summary() -> void:
+    var done: Dictionary = Difficulty.completed_map()
+    var cleared: int = 0
+    var total_levels: int = 0
+    for game in GAMES:
+        cleared += int(done.get(str(game.id), 0))
+        total_levels += LevelData.max_level(str(game.id))
+    var discovered: int = _discovered_game_count()
+    var panel := PanelContainer.new()
+    panel.add_theme_stylebox_override("panel", _fantasy_game_card_style())
+    content.add_child(panel)
+    var box := VBoxContainer.new()
+    box.add_theme_constant_override("separation", 6)
+    panel.add_child(box)
+    var line := Label.new()
+    line.text = "%d OF %d GAMES RELEASED  •  %d DISCOVERED  •  %d LEVELS CLEARED" % [GAMES.size(), LibraryRules.TARGET_GAMES, discovered, cleared]
+    line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    line.add_theme_font_size_override("font_size", 16)
+    line.add_theme_color_override("font_color", Color("#ffe29e"))
+    box.add_child(line)
+    var bar := ProgressBar.new()
+    bar.min_value = 0.0
+    bar.max_value = float(maxi(total_levels, 1))
+    bar.value = float(mini(cleared, total_levels))
+    bar.show_percentage = false
+    bar.custom_minimum_size = Vector2(0, 12)
+    var track := StyleBoxFlat.new()
+    track.bg_color = Color("#17213b")
+    track.set_corner_radius_all(6)
+    bar.add_theme_stylebox_override("background", track)
+    var fill := StyleBoxFlat.new()
+    fill.bg_color = Color("#fbbf24")
+    fill.set_corner_radius_all(6)
+    bar.add_theme_stylebox_override("fill", fill)
+    box.add_child(bar)
+
+
+# Rebuilds only the part under the search box, so typing keeps its keyboard focus.
+func _library_refresh() -> void:
+    if not is_instance_valid(library_dynamic):
+        return
+    var keep_scroll: int = lobby_scroll.scroll_vertical if is_instance_valid(lobby_scroll) else 0
+    for child in library_dynamic.get_children():
+        library_dynamic.remove_child(child)
+        child.queue_free()
+    var ctx: Dictionary = _library_context()
+    var filters: Array = LibraryRules.filters(GAMES, GAME_CATEGORIES)
+    if not filters.has(library_filter):
+        library_filter = "ALL"
+
+    # one scrolling row of category chips (stays one row however many categories there are)
+    var chip_scroll := ScrollContainer.new()
+    chip_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+    chip_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
+    chip_scroll.custom_minimum_size = Vector2(0, 56)
+    library_dynamic.add_child(chip_scroll)
+    var chips := HBoxContainer.new()
+    chips.add_theme_constant_override("separation", 6)
+    chip_scroll.add_child(chips)
+    for filter_name in filters:
+        var chosen: String = str(filter_name)
+        var amount: int = LibraryRules.browse(GAMES, chosen, "", "NEWEST", ctx).size()
+        var chip := _button("%s (%d)" % [chosen, amount], func():
+            library_filter = chosen
+            library_pages = 1
+            _library_refresh()
+        , _theme_color() if library_filter == chosen else Color("#344a76"), 48)
+        chip.custom_minimum_size = Vector2(0, 50)
+        chip.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+        chip.add_theme_font_size_override("font_size", 16)
+        chips.add_child(chip)
+
+    var results: Array = LibraryRules.browse(GAMES, library_filter, library_query, library_sort, ctx)
+    var bar := HBoxContainer.new()
+    bar.add_theme_constant_override("separation", 8)
+    library_dynamic.add_child(bar)
+    var count_label := Label.new()
+    count_label.text = "%d GAME%s" % [results.size(), "" if results.size() == 1 else "S"]
+    count_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    count_label.add_theme_font_size_override("font_size", 20)
+    count_label.add_theme_color_override("font_color", Color("#ffe39c"))
+    bar.add_child(count_label)
+    var sort_button := _button("SORT: %s" % library_sort, func():
+        library_sort = LibraryRules.next_sort(library_sort)
+        library_pages = 1
+        _library_refresh()
+    , Color("#344a76"), 48)
+    sort_button.custom_minimum_size = Vector2(0, 50)
+    sort_button.size_flags_horizontal = Control.SIZE_SHRINK_END
+    sort_button.add_theme_font_size_override("font_size", 16)
+    bar.add_child(sort_button)
+
+    if results.is_empty():
+        var hint: String = "You have no favorites yet. Open a game and tap the heart." if library_filter == "FAVORITES" and library_query == "" else "No games match your search. Try another word or category."
+        var empty_card: PanelContainer = _card("NO MATCHES", hint)   # _card() already added it to the page
+        content.remove_child(empty_card)
+        library_dynamic.add_child(empty_card)
+    else:
+        var grid := GridContainer.new()
+        grid.columns = 2
+        grid.add_theme_constant_override("h_separation", 10)
+        grid.add_theme_constant_override("v_separation", 10)
+        library_dynamic.add_child(grid)
+        var shown: int = LibraryRules.visible_count(results.size(), library_pages)
+        for i in range(shown):
+            grid.add_child(_library_tile(results[i], ctx))
+        var hidden: int = LibraryRules.hidden_count(results.size(), library_pages)
+        if hidden > 0:
+            library_dynamic.add_child(_button("SHOW MORE  (%d MORE)" % hidden, func():
+                library_pages += 1
+                _library_refresh()
+            , _theme_color(), 56))
+        elif library_filter == "ALL" and library_query.strip_edges() == "" and LibraryRules.coming_soon(GAMES.size()) > 0:
+            library_dynamic.add_child(_library_soon_card())
+    if is_instance_valid(lobby_scroll):
+        lobby_scroll.set_deferred("scroll_vertical", keep_scroll)
+
+
+func _library_tile(g: Dictionary, ctx: Dictionary) -> PanelContainer:
+    var id: String = str(g.id)
+    var completed: int = int((ctx["completed"] as Dictionary).get(id, 0))
+    var max_level: int = LevelData.max_level(id)
+    var current_level: int = clampi(completed + 1, 1, max_level)
+    var card := PanelContainer.new()
+    card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    var style := _fantasy_game_card_style()
+    style.set_content_margin_all(8)
+    card.add_theme_stylebox_override("panel", style)
+    var col := VBoxContainer.new()
+    col.add_theme_constant_override("separation", 4)
+    card.add_child(col)
+
+    var tile := TextureButton.new()
+    tile.texture_normal = load("res://assets/lobby/tile_%s.png" % id)
+    tile.texture_hover = tile.texture_normal
+    tile.texture_pressed = tile.texture_normal
+    tile.ignore_texture_size = true
+    tile.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
+    var tile_width: float = (get_viewport_rect().size.x - 48.0 - 10.0) / 2.0 - 16.0
+    tile.custom_minimum_size = Vector2(0, maxf(60.0, tile_width * 186.0 / 420.0))
+    tile.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    tile.mouse_filter = Control.MOUSE_FILTER_PASS
+    tile.pressed.connect(func():
+        _play_sound(SFX_TAP)
+        library_game_page(id)
+    )
+    col.add_child(tile)
+    if LibraryRules.new_ids(GAMES).has(id):
+        var badge := Label.new()
+        badge.text = " NEW "
+        badge.position = Vector2(8, 6)
+        badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+        badge.add_theme_font_size_override("font_size", 13)
+        badge.add_theme_color_override("font_color", Color("#ffffff"))
+        var badge_style := StyleBoxFlat.new()
+        badge_style.bg_color = Color("#ff4f9a")
+        badge_style.border_color = Color("#ffe39c")
+        badge_style.set_border_width_all(2)
+        badge_style.set_corner_radius_all(8)
+        badge.add_theme_stylebox_override("normal", badge_style)
+        tile.add_child(badge)
+
+    var name_label := Label.new()
+    name_label.text = str(g.title)
+    name_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    name_label.add_theme_font_size_override("font_size", 19)
+    name_label.add_theme_color_override("font_color", FantasyTheme.GOLD)
+    col.add_child(name_label)
+    var genre := Label.new()
+    genre.text = str(g.genre)
+    genre.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    genre.add_theme_font_size_override("font_size", 13)
+    genre.add_theme_color_override("font_color", _menu_accent_text(g.color))
+    col.add_child(genre)
+    var earned: int = clampi(int(best_stars.get(id, 0)), 0, 3)
+    var level_label := Label.new()
+    level_label.text = "LEVEL %d / %d   %s%s" % [current_level, max_level, "★".repeat(earned), "☆".repeat(3 - earned)]
+    level_label.add_theme_font_size_override("font_size", 14)
+    level_label.add_theme_color_override("font_color", Color("#ffe29e"))
+    col.add_child(level_label)
+    var bar := ProgressBar.new()
+    bar.min_value = 0.0
+    bar.max_value = float(maxi(max_level, 1))
+    bar.value = float(mini(completed, max_level))
+    bar.show_percentage = false
+    bar.custom_minimum_size = Vector2(0, 9)
+    var track := StyleBoxFlat.new()
+    track.bg_color = Color("#17213b")
+    track.set_corner_radius_all(5)
+    bar.add_theme_stylebox_override("background", track)
+    var fill := StyleBoxFlat.new()
+    fill.bg_color = g.color
+    fill.set_corner_radius_all(5)
+    bar.add_theme_stylebox_override("fill", fill)
+    col.add_child(bar)
+
+    var actions := HBoxContainer.new()
+    actions.add_theme_constant_override("separation", 6)
+    col.add_child(actions)
+    var is_favorite: bool = bool(favorite_games.get(id, false))
+    var heart := _button("♥" if is_favorite else "♡", func(): _toggle_game_favorite(id), FantasyTheme.PURPLE, 56)
+    heart.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+    heart.custom_minimum_size = Vector2(60, 56)
+    heart.add_theme_font_size_override("font_size", 24)
+    actions.add_child(heart)
+    var play := _button("▶ PLAY", func(): launch(id), FantasyTheme.BLUE, 56)
+    play.custom_minimum_size = Vector2(0, 56)
+    play.add_theme_font_size_override("font_size", 18)
+    actions.add_child(play)
+    return card
+
+
+func _library_soon_card() -> PanelContainer:
+    var card := PanelContainer.new()
+    card.add_theme_stylebox_override("panel", _fantasy_game_card_style())
+    var row := HBoxContainer.new()
+    row.add_theme_constant_override("separation", 12)
+    card.add_child(row)
+    var pic := TextureRect.new()
+    pic.texture = TILE_SOON
+    pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+    pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+    pic.custom_minimum_size = Vector2(150, 67)
+    pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    row.add_child(pic)
+    var text := Label.new()
+    text.text = "%d MORE GAMES ARE COMING TO MINIVERSE!\nNew adventures arrive in updates." % LibraryRules.coming_soon(GAMES.size())
+    text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    text.add_theme_font_size_override("font_size", 16)
+    text.add_theme_color_override("font_color", Color("#e4eaff"))
+    row.add_child(text)
+    return card
+
+
+# One game's page: the full illustrated card, then the player's progress in it.
+func library_game_page(id: String) -> void:
+    var g: Dictionary = _game_data(id)
+    if g.is_empty():
+        library()
+        return
+    current_tab = "games"
+    library_detail_id = id
     _shell()
-    _heading("Challenges & Events", "Event previews for the growing MiniVerse.")
-    _card("DAILY DASH", _daily_feature_description())
-    content.add_child(_button("PLAY TODAY'S FEATURED GAME", _daily_challenge, Color("#fbbf24")))
-    _card("🏆 MINIVERSE CUP", "Weekly score competitions will rotate between mini-games after an online backend is added.")
-    _card("✦ MINIVERSE FESTIVAL", "Seasonal themes, cosmetic rewards, and special games are planned for future versions.")
-    content.add_child(_menu_button("BACK TO HOME", home, PANEL2, "back"))
+    content.add_child(_menu_button("BACK TO LIBRARY", library, PANEL2, "back"))
+    content.add_child(_game_card(g))
+    var completed: int = int(Difficulty.completed_map().get(id, 0))
+    var max_level: int = LevelData.max_level(id)
+    var progress: String = "Levels cleared: %d / %d\nCurrent level: %d" % [mini(completed, max_level), max_level, Difficulty.level(id)]
+    progress += "\nRounds played: %d" % int(game_play_counts.get(id, 0))
+    _card("YOUR PROGRESS", progress)
+    content.add_child(_button("LEVEL RECORDS & REPLAY", level_records_page, _theme_color(), 52))
+
+
+func _library_collection_section() -> void:
+    _heading("YOUR COLLECTION", "Rewards, mastery and achievements")
+    var grid := GridContainer.new()
+    grid.columns = 2
+    grid.add_theme_constant_override("h_separation", 10)
+    grid.add_theme_constant_override("v_separation", 10)
+    content.add_child(grid)
+    var entries: Array = [
+        ["LEVEL RECORDS", level_records_page, _theme_color()],
+        ["COLLECTION  %d/%d" % [_discovered_game_count(), GAMES.size()], game_collection_page, _theme_color()],
+        ["MASTERY  (%d)" % _mastery_claimable_count(), game_mastery_page, Color("#344a76")],
+        ["ACHIEVEMENTS  (%d)" % _game_achievements_ready(), game_achievements_page, Color("#344a76")],
+    ]
+    for entry in entries:
+        var b := _button(str(entry[0]), entry[1], entry[2], 56)
+        b.add_theme_font_size_override("font_size", 16)
+        grid.add_child(b)
+
+
+func _earn_soon_card(title: String, body: String) -> PanelContainer:
+    var card := PanelContainer.new()
+    card.add_theme_stylebox_override("panel", _fantasy_game_card_style())
+    var row := HBoxContainer.new()
+    row.add_theme_constant_override("separation", 12)
+    card.add_child(row)
+    var pic := TextureRect.new()
+    pic.texture = TILE_SOON
+    pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+    pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+    pic.custom_minimum_size = Vector2(130, 58)
+    pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    row.add_child(pic)
+    var text := Label.new()
+    text.text = "%s\n%s" % [title, body]
+    text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    text.add_theme_font_size_override("font_size", 16)
+    text.add_theme_color_override("font_color", Color("#e4eaff"))
+    row.add_child(text)
+    content.add_child(card)
+    return card
+
+
+func events():
+    current_tab = "rewards"
+    _shell()
+    _earn_back_button()
+    _heading("Events", "Daily Dash is live. More events arrive in updates.")
+    var feature: Dictionary = _daily_feature()
+    var featured_id: String = str(feature["id"])
+    var dash := PanelContainer.new()
+    dash.add_theme_stylebox_override("panel", _fantasy_game_card_style())
+    content.add_child(dash)
+    var col := VBoxContainer.new()
+    col.add_theme_constant_override("separation", 8)
+    dash.add_child(col)
+    var dash_title := Label.new()
+    dash_title.text = "DAILY DASH"
+    dash_title.add_theme_font_size_override("font_size", 22)
+    dash_title.add_theme_color_override("font_color", FantasyTheme.GOLD)
+    col.add_child(dash_title)
+    var art := TextureRect.new()
+    art.texture = load("res://assets/lobby/tile_%s.png" % featured_id)
+    art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+    art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+    art.custom_minimum_size = Vector2(0, maxf(80.0, (get_viewport_rect().size.x - 80.0) * 186.0 / 420.0))
+    art.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    col.add_child(art)
+    var info := Label.new()
+    info.text = _daily_feature_description()
+    info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    info.add_theme_font_size_override("font_size", 17)
+    info.add_theme_color_override("font_color", Color("#e4eaff"))
+    col.add_child(info)
+    content.add_child(_button("PLAY TODAY'S FEATURED GAME", _daily_challenge, Color("#fbbf24"), 56))
+    content.add_child(_menu_button("DAILY GAME HISTORY", daily_game_history, PANEL2, "events"))
+    _home_section_title("COMING SOON")
+    _earn_soon_card("MINIVERSE CUP", "Weekly score competitions between mini-games, once online play is added.")
+    _earn_soon_card("MINIVERSE FESTIVAL", "Seasonal themes, cosmetic rewards and special games.")
+    _earn_back_button()
 
 const ACHIEVEMENT_INFO := [
     {"id":"first_play", "title":"First Steps", "desc":"Play your first mini-game.", "coins":25, "xp":30},
@@ -3244,39 +5014,104 @@ func _award_achievements() -> void:
             achievement_new.append(str(item["title"]))
     level = _level_from_xp(xp)
 
+func _earn_set_achievement_filter(filter: String) -> void:
+    earn_achievement_filter = filter
+    earn_achievement_pages = 1
+    achievements()
+
+
+func _earn_achievement_row(item: Dictionary, unlocked: bool) -> PanelContainer:
+    var panel := PanelContainer.new()
+    var style: StyleBoxFlat = FantasyTheme.panel_style()
+    if unlocked:
+        style.border_color = FantasyTheme.CYAN
+        style.bg_color = Color("#293260")
+    else:
+        style.border_color = Color("#8b77b2")
+        style.bg_color = Color("#292145")
+    panel.add_theme_stylebox_override("panel", style)
+    var row := HBoxContainer.new()
+    row.add_theme_constant_override("separation", 12)
+    panel.add_child(row)
+    var icon := TextureRect.new()
+    icon.texture = preload("res://assets/ui/achievement_badge.png") if unlocked else load("res://assets/ui/earn_lock.png")
+    icon.custom_minimum_size = Vector2(52, 52)
+    icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+    icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+    icon.modulate = Color.WHITE if unlocked else Color(1, 1, 1, 0.8)
+    row.add_child(icon)
+    var col := VBoxContainer.new()
+    col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    col.add_theme_constant_override("separation", 3)
+    row.add_child(col)
+    var title := Label.new()
+    title.text = str(item["title"])
+    title.add_theme_font_size_override("font_size", 20)
+    title.add_theme_color_override("font_color", FantasyTheme.CYAN if unlocked else FantasyTheme.GOLD)
+    col.add_child(title)
+    var desc := Label.new()
+    desc.text = str(item["desc"])
+    desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    desc.add_theme_font_size_override("font_size", 15)
+    desc.add_theme_color_override("font_color", Color("#e4eaff"))
+    col.add_child(desc)
+    col.add_child(_earn_reward_row(int(item["coins"]), int(item["xp"])))
+    return panel
+
+
 func achievements() -> void:
+    current_tab = "rewards"
     _shell()
+    _earn_back_button()
     _heading("Achievements", "Earn badges, coins and XP by playing.")
-    var earned := 0
+    var total: int = ACHIEVEMENT_INFO.size()
+    var earned: int = _earn_achievements_unlocked()
+    _fantasy_reward_card("YOUR BADGES", "%d / %d unlocked  •  %d rounds played  •  %d victories" % [earned, total, total_games_played, total_wins])
+    _earn_strip("UNLOCKED", earned, total, Color("#fbbf24"))
+    var filters := HBoxContainer.new()
+    filters.add_theme_constant_override("separation", 6)
+    content.add_child(filters)
+    for filter_name in EarnRules.ACHIEVEMENT_FILTERS:
+        var chosen: String = str(filter_name)
+        var chip := _button(EarnRules.filter_label(chosen, earned, total), func(): _earn_set_achievement_filter(chosen), Color("#fbbf24") if earn_achievement_filter == chosen else Color("#344a76"), 44)
+        chip.custom_minimum_size = Vector2(0, 46)
+        chip.add_theme_font_size_override("font_size", 14)
+        filters.add_child(chip)
+    var shown_items: Array[Dictionary] = []
     for item in ACHIEVEMENT_INFO:
-        if achievement_claimed.has(str(item["id"])):
-            earned += 1
-    _card("YOUR BADGES", "%d / %d unlocked  •  %d rounds played  •  %d victories" % [earned, ACHIEVEMENT_INFO.size(), total_games_played, total_wins])
-    for item in ACHIEVEMENT_INFO:
-        var unlocked: bool = achievement_claimed.has(str(item["id"]))
-        var heading: String = ("UNLOCKED  •  " if unlocked else "LOCKED  •  ") + str(item["title"])
-        var details: String = str(item["desc"]) + "\\nReward: %d coins + %d XP" % [int(item["coins"]), int(item["xp"])]
-        var badge_card := _card(heading, details)
-        var badge_icon := TextureRect.new()
-        badge_icon.texture = preload("res://assets/ui/achievement_badge.png")
-        badge_icon.custom_minimum_size = Vector2(48, 48)
-        badge_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-        badge_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-        badge_icon.modulate = Color.WHITE if unlocked else Color(0.4, 0.46, 0.6, 0.55)
-        var badge_body := badge_card.get_child(0)
-        var badge_header := HBoxContainer.new()
-        badge_header.add_theme_constant_override("separation", 10)
-        badge_body.add_child(badge_header)
-        badge_body.move_child(badge_header, 0)
-        var badge_title := badge_body.get_child(1)
-        badge_body.remove_child(badge_title)
-        badge_header.add_child(badge_icon)
-        badge_header.add_child(badge_title)
-        badge_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-    content.add_child(_menu_button("BACK TO HOME", home, PANEL2, "home"))
+        if EarnRules.filter_matches(achievement_claimed.has(str(item["id"])), earn_achievement_filter):
+            shown_items.append(item)
+    if shown_items.is_empty():
+        _fantasy_reward_card("NOTHING HERE YET", "Play a few rounds and your badges will show up here.")
+    var shown_count: int = EarnRules.visible_count(shown_items.size(), earn_achievement_pages)
+    for i in range(shown_count):
+        content.add_child(_earn_achievement_row(shown_items[i], achievement_claimed.has(str(shown_items[i]["id"]))))
+    if shown_count < shown_items.size():
+        content.add_child(_button("SHOW MORE  (%d MORE)" % (shown_items.size() - shown_count), func():
+            earn_achievement_pages += 1
+            achievements()
+        , PANEL2, 52))
+    _earn_back_button()
+
+
+# ---------------------------------------------------------------------------------------------
+# Phase 43: Settings, in four tabs: General (sound, volume, haptics, reduce motion, how-to-play),
+# Look (menu background and layout), Data (resets) and About (version, legal, credits).
+# Rules: scripts/settings_rules.gd.
+# ---------------------------------------------------------------------------------------------
+func _apply_audio() -> void:
+    AudioServer.set_bus_volume_db(0, SettingsRules.volume_db(master_volume))
+    AudioServer.set_bus_mute(0, master_volume <= 0)
+
+
+func _haptic(milliseconds: int) -> void:
+    if haptics_enabled and OS.has_feature("mobile"):
+        Input.vibrate_handheld(milliseconds)
+
 
 func _settings_page(section: String) -> void:
     settings_section = section
+    settings_picker_pages = 1
     settings()
 
 
@@ -3290,121 +5125,366 @@ func _settings_toggle(option: String) -> void:
             compact_menus = not compact_menus
         "tagline":
             show_header_tagline = not show_header_tagline
+        "sound":
+            sound_enabled = not sound_enabled
+        "haptics":
+            haptics_enabled = not haptics_enabled
+        "reduce_motion":
+            reduce_motion = not reduce_motion
+    _save()
+    settings()
+
+
+func _toggle_sound() -> void:
+    _settings_toggle("sound")
+
+
+func _settings_change_volume(delta: int) -> void:
+    master_volume = SettingsRules.step_volume(master_volume, delta)
+    _apply_audio()
     _save()
     settings()
 
 
 func settings():
     _shell()
-    _heading("Settings", "Personalize MiniVerse and manage your game.")
-    if settings_section == "home":
-        _card("APPEARANCE & LAYOUT", "Change the interface, visual effects, and your personal style.")
-        content.add_child(_button("APPEARANCE SETTINGS", func(): _settings_page("appearance"), _theme_color()))
-        _card("SOUND", "Adjust sound effects for your games and menus.")
-        content.add_child(_button("SOUND SETTINGS", func(): _settings_page("audio"), Color("#344a9b")))
-        _card("HELP & TUTORIALS", "Review the instructions for any mini-game.")
-        content.add_child(_button("GAME TUTORIALS", func(): _settings_page("help"), Color("#344a9b")))
-        _card("GAME DATA", "Reset individual levels or manage local saved progress.")
-        content.add_child(_button("SAVE & RESET OPTIONS", func(): _settings_page("data"), Color("#344a9b")))
-        content.add_child(_menu_button("BACK TO HOME", home, PANEL2, "back"))
+    var banner := TextureRect.new()
+    banner.texture = SETTINGS_BANNER
+    banner.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+    banner.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+    banner.custom_minimum_size = Vector2(0, maxf(90.0, (get_viewport_rect().size.x - 48.0) * 260.0 / 960.0))
+    banner.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    content.add_child(banner)
+    if settings_notice != "":
+        var note := PanelContainer.new()
+        var note_style := _fantasy_game_card_style()
+        note_style.border_color = FantasyTheme.CYAN
+        note.add_theme_stylebox_override("panel", note_style)
+        var note_label := Label.new()
+        note_label.text = settings_notice
+        note_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+        note_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+        note_label.add_theme_font_size_override("font_size", 19)
+        note_label.add_theme_color_override("font_color", Color("#e4eaff"))
+        note.add_child(note_label)
+        content.add_child(note)
+        settings_notice = ""
+    var back: String = SettingsRules.back_target(settings_section)
+    if back != "":
+        content.add_child(_menu_button("BACK TO SETTINGS", func(): _settings_page(back), PANEL2, "back"))
+        match settings_section:
+            "backgrounds":
+                _settings_backgrounds_page()
+            "tutorials":
+                _heading("How to Play", "Choose a game to review its instructions.")
+                var tutorial_caption := func(_id: String) -> String:
+                    return "HOW TO PLAY"
+                var tutorial_pick := func(id: String):
+                    _replay_tutorial(id)
+                _settings_game_picker(tutorial_caption, tutorial_pick)
+            "reset_one":
+                _heading("Reset One Game", "Choose the game whose levels you want to start again.")
+                var reset_caption := func(id: String) -> String:
+                    return "LEVEL %d" % Difficulty.level(id)
+                var reset_pick := func(id: String):
+                    settings_target_game = id
+                    _settings_page("confirm_reset_one")
+                _settings_game_picker(reset_caption, reset_pick)
+            "confirm_reset_one":
+                _settings_confirm_reset_one()
         return
-
-    content.add_child(_button("BACK TO SETTINGS", func(): _settings_page("home"), PANEL2, 52))
-    if settings_section == "appearance":
-        _heading("Appearance", "Choose how MiniVerse looks and feels.")
-        _card("MENU BACKGROUND", "Currently: %s. Pick a color atmosphere for every menu." % _background_name())
-        content.add_child(_button("CHOOSE MENU BACKGROUND", func(): _settings_page("backgrounds"), _theme_color()))
-
-        _card("BACKGROUND GLOW", "Decorative corner lighting behind menus.")
-        content.add_child(_button("BACKGROUND GLOW: ON" if show_background_glow else "BACKGROUND GLOW: OFF", func(): _settings_toggle("glow"), _theme_color()))
-        _card("MENU SPACING", "Compact mode fits more items on screen with smaller gaps.")
-        content.add_child(_button("COMPACT MENUS: ON" if compact_menus else "COMPACT MENUS: OFF", func(): _settings_toggle("compact"), _theme_color()))
-        _card("ANIMATED AVATAR BANNER", "Subtle, gently pulsing highlights on your Home avatar banner. Disable for a still design.")
-        content.add_child(_button("BANNER ANIMATION: ON" if banner_animation_enabled else "BANNER ANIMATION: OFF", func(): _settings_toggle("banner_animation"), _theme_color()))
-        _card("HEADER TAGLINE", "Show or hide the MiniVerse slogan beneath the logo.")
-        content.add_child(_button("HEADER TAGLINE: ON" if show_header_tagline else "HEADER TAGLINE: OFF", func(): _settings_toggle("tagline"), _theme_color()))
-        _card("YOUR LOOK", "Themes, avatars and victory effects can be equipped in the Shop. Frames, titles and badges live in Profile.")
-        content.add_child(_button("OPEN COSMETIC SHOP", func(): _open_shop_category("home"), Color("#344a9b")))
-        content.add_child(_button("CUSTOMIZE PROFILE", func(): _open_profile_section("customize"), Color("#344a9b")))
-    elif settings_section == "backgrounds":
-        _heading("Menu Backgrounds", "Free choices plus rewards for coins and player levels.")
-        if cosmetic_unlock_message != "":
-            _card("CUSTOMIZATION", cosmetic_unlock_message)
-        for background_item in MENU_BACKGROUNDS:
-            var bg_id: String = str(background_item["id"])
-            var bg_name: String = str(background_item["name"])
-            var owned: bool = _cosmetic_owned("background", background_item)
-            var status: String = "EQUIPPED" if equipped_background == bg_id else ("OWNED" if owned else ("LEVEL %d" % int(background_item["level_required"]) if int(background_item.get("level_required", 0)) > 0 else "%d COINS" % int(background_item.get("price", 0))))
-            _card(bg_name.to_upper() + "  •  " + status, str(background_item["description"]))
-            if equipped_background != bg_id:
-                content.add_child(_button(("USE " if owned else "UNLOCK ") + bg_name.to_upper(), func(): _equip_background(bg_id), Color(str(background_item["color"])).lightened(0.24), 54))
-        content.add_child(_button("BACK TO APPEARANCE", func(): _settings_page("appearance"), PANEL2, 52))
-    elif settings_section == "audio":
-        _heading("Audio", "Choose whether game and menu sounds play.")
-        content.add_child(_button("SOUND EFFECTS: ON" if sound_enabled else "SOUND EFFECTS: OFF", _toggle_sound, _theme_color()))
-    elif settings_section == "help":
-        _heading("Help & Tutorials", "Review instructions whenever you want.")
-        content.add_child(_button("REPLAY GAME TUTORIALS", _tutorial_menu, Color("#344a9b")))
-    elif settings_section == "data":
-        _heading("Saved Data", "Progress is stored locally on this device.")
-        _card("RESET ONE GAME", "Start one game's levels again without losing coins or XP.")
-        content.add_child(_button("CHOOSE GAME TO RESET", _reset_level_menu, Color("#344a9b")))
-        _card("RESET ALL LEVELS", "Start game levels again. Other progress remains.")
-        content.add_child(_button("RESET ALL GAME LEVELS", _confirm_reset_levels, Color("#f9738f")))
-        _card("DANGER ZONE", "Erasing local progress cannot be undone.")
-        content.add_child(_button("ERASE LOCAL PROGRESS", _confirm_reset_progress, Color("#f9738f")))
+    _settings_tabs()
+    match SettingsRules.tab_for(settings_section):
+        "general":
+            _settings_general_tab()
+        "look":
+            _settings_look_tab()
+        "data":
+            _settings_data_tab()
+        "about":
+            _settings_about_tab()
 
 
+func _settings_tabs() -> void:
+    var active: String = SettingsRules.tab_for(settings_section)
+    var row := HBoxContainer.new()
+    row.add_theme_constant_override("separation", 6)
+    content.add_child(row)
+    for tab in SettingsRules.TABS:
+        var key: String = str(tab)
+        var tab_button := _button(SettingsRules.tab_label(key), func(): _settings_page(key), _theme_color() if key == active else PANEL2, 52)
+        tab_button.custom_minimum_size = Vector2(0, 54)
+        tab_button.add_theme_font_size_override("font_size", 17)
+        row.add_child(tab_button)
 
-func _tutorial_menu() -> void:
-    _shell()
-    _heading("Game Tutorials", "Choose a game to review its instructions before playing.")
-    for g in GAMES:
+
+func _settings_row_panel() -> HBoxContainer:
+    var panel := PanelContainer.new()
+    var style := _fantasy_game_card_style()
+    style.set_content_margin_all(10)
+    panel.add_theme_stylebox_override("panel", style)
+    content.add_child(panel)
+    var row := HBoxContainer.new()
+    row.add_theme_constant_override("separation", 10)
+    panel.add_child(row)
+    return row
+
+
+func _settings_row_text(row: HBoxContainer, title: String, description: String) -> void:
+    var text := VBoxContainer.new()
+    text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    text.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+    text.add_theme_constant_override("separation", 2)
+    row.add_child(text)
+    var title_label := Label.new()
+    title_label.text = title
+    title_label.add_theme_font_size_override("font_size", 19)
+    title_label.add_theme_color_override("font_color", FantasyTheme.GOLD)
+    text.add_child(title_label)
+    if description != "":
+        var detail := Label.new()
+        detail.text = description
+        detail.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+        detail.add_theme_font_size_override("font_size", 14)
+        detail.add_theme_color_override("font_color", Color("#e4eaff"))
+        text.add_child(detail)
+
+
+func _settings_toggle_row(title: String, description: String, value: bool, option: String) -> void:
+    var row: HBoxContainer = _settings_row_panel()
+    _settings_row_text(row, title, description)
+    var switch_button := _button("ON" if value else "OFF", func(): _settings_toggle(option), Color("#36e58a") if value else Color("#4a4f78"), 56)
+    switch_button.custom_minimum_size = Vector2(96, 56)
+    switch_button.size_flags_horizontal = Control.SIZE_SHRINK_END
+    switch_button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+    switch_button.add_theme_font_size_override("font_size", 18)
+    row.add_child(switch_button)
+
+
+func _settings_action_row(title: String, description: String, button_text: String, action: Callable, color: Color) -> void:
+    var row: HBoxContainer = _settings_row_panel()
+    _settings_row_text(row, title, description)
+    var action_button := _button(button_text, action, color, 56)
+    action_button.custom_minimum_size = Vector2(150, 56)
+    action_button.size_flags_horizontal = Control.SIZE_SHRINK_END
+    action_button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+    action_button.add_theme_font_size_override("font_size", 16)
+    row.add_child(action_button)
+
+
+func _settings_general_tab() -> void:
+    _home_section_title("SOUND & FEEL")
+    _settings_toggle_row("SOUND EFFECTS", "Game and menu sounds.", sound_enabled, "sound")
+    var volume_row: HBoxContainer = _settings_row_panel()
+    _settings_row_text(volume_row, "VOLUME", "Overall loudness.")
+    var minus := _button("-", func(): _settings_change_volume(-SettingsRules.VOLUME_STEP), Color("#344a76"), 56)
+    minus.custom_minimum_size = Vector2(60, 56)
+    minus.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+    volume_row.add_child(minus)
+    var volume_label := Label.new()
+    volume_label.text = "%d%%" % master_volume
+    volume_label.custom_minimum_size = Vector2(64, 0)
+    volume_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    volume_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+    volume_label.add_theme_font_size_override("font_size", 19)
+    volume_label.add_theme_color_override("font_color", Color("#ffe29e"))
+    volume_row.add_child(volume_label)
+    var plus := _button("+", func(): _settings_change_volume(SettingsRules.VOLUME_STEP), Color("#344a76"), 56)
+    plus.custom_minimum_size = Vector2(60, 56)
+    plus.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+    volume_row.add_child(plus)
+    _settings_toggle_row("HAPTICS", "A short vibration on taps and wins (phones and tablets).", haptics_enabled, "haptics")
+    _settings_toggle_row("REDUCE MOTION", "No confetti or sparkles, and the avatar banner stays still.", reduce_motion, "reduce_motion")
+    _home_section_title("HELP")
+    _settings_action_row("HOW TO PLAY", "Review the instructions for any game.", "OPEN", func(): _settings_page("tutorials"), Color("#344a9b"))
+
+
+func _settings_look_tab() -> void:
+    _home_section_title("MENU LOOK")
+    _settings_action_row("MENU BACKGROUND", "Now: %s" % _background_name(), "CHANGE", func(): _settings_page("backgrounds"), _theme_color())
+    _settings_toggle_row("BACKGROUND GLOW", "Soft corner lighting behind menus.", show_background_glow, "glow")
+    _settings_toggle_row("COMPACT MENUS", "Smaller gaps, so more fits on screen.", compact_menus, "compact")
+    _settings_toggle_row("ANIMATED BANNER", "Gently pulsing highlights on your Home avatar banner.", banner_animation_enabled, "banner_animation")
+    _settings_toggle_row("HEADER TAGLINE", "The slogan under the logo.", show_header_tagline, "tagline")
+    _home_section_title("YOUR STYLE")
+    var shortcuts := HBoxContainer.new()
+    shortcuts.add_theme_constant_override("separation", 8)
+    content.add_child(shortcuts)
+    var shop_button := _button("COSMETIC SHOP", func(): _open_shop_category("home"), Color("#344a9b"), 56)
+    shop_button.add_theme_font_size_override("font_size", 17)
+    shortcuts.add_child(shop_button)
+    var profile_button := _button("MY PROFILE", func(): _open_profile_section("customize"), Color("#344a9b"), 56)
+    profile_button.add_theme_font_size_override("font_size", 17)
+    shortcuts.add_child(profile_button)
+
+
+func _settings_backgrounds_page() -> void:
+    _heading("Menu Backgrounds", "Free choices plus rewards for coins and player levels.")
+    if cosmetic_unlock_message != "":
+        _card("CUSTOMIZATION", cosmetic_unlock_message)
+    for background_item in MENU_BACKGROUNDS:
+        var bg_id: String = str(background_item["id"])
+        var bg_name: String = str(background_item["name"])
+        var owned: bool = _cosmetic_owned("background", background_item)
+        var status: String = "EQUIPPED" if equipped_background == bg_id else ("OWNED" if owned else ("LEVEL %d" % int(background_item["level_required"]) if int(background_item.get("level_required", 0)) > 0 else "%d COINS" % int(background_item.get("price", 0))))
+        _card(bg_name.to_upper() + "  •  " + status, str(background_item["description"]))
+        if equipped_background != bg_id:
+            content.add_child(_button(("USE " if owned else "UNLOCK ") + bg_name.to_upper(), func(): _equip_background(bg_id), Color(str(background_item["color"])).lightened(0.24), 54))
+
+
+func _settings_data_tab() -> void:
+    _home_section_title("YOUR SAVE")
+    _card("SAVED ON THIS DEVICE", "Progress saves automatically after every round. Resetting levels keeps your coins, XP and cosmetics.")
+    _settings_action_row("RESET ONE GAME", "Start one game's levels again.", "CHOOSE", func(): _settings_page("reset_one"), Color("#344a9b"))
+    _settings_action_row("RESET ALL LEVELS", "Every game returns to Level 1.", "RESET", _confirm_reset_levels, Color("#f9738f"))
+    _home_section_title("DANGER ZONE")
+    _settings_action_row("ERASE EVERYTHING", "Deletes all progress on this device. This cannot be undone.", "ERASE", _confirm_reset_progress, Color("#f9738f"))
+
+
+func _settings_about_tab() -> void:
+    var logo := TextureRect.new()
+    logo.texture = LOGO_WORDMARK
+    logo.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+    logo.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+    logo.custom_minimum_size = Vector2(0, 80)
+    logo.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    content.add_child(logo)
+    var version: String = str(ProjectSettings.get_setting("application/config/version", "dev"))
+    var about := Label.new()
+    about.text = "Version %s\n%d games, made by NLandragon Studios" % [version, GAMES.size()]
+    about.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    about.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    about.add_theme_font_size_override("font_size", 18)
+    about.add_theme_color_override("font_color", Color("#ffe29e"))
+    content.add_child(about)
+    _home_section_title("PURCHASES")
+    _settings_action_row("RESTORE PURCHASES", settings_message if settings_message != "" else "Bring back one-time purchases on a new phone. Never charges you.", "RESTORE", func(): _restore_purchases("settings"), Color("#344a9b"))
+    _home_section_title("LEGAL")
+    _settings_action_row("PRIVACY POLICY", "How your data is handled.", "OPEN", func(): _open_legal(PRIVACY_URL, "Privacy Policy"), Color("#344a9b"))
+    _settings_action_row("TERMS OF SERVICE", "The rules for using MiniVerse.", "OPEN", func(): _open_legal(TERMS_URL, "Terms of Service"), Color("#344a9b"))
+    _card("CREDITS", "MiniVerse is made by NLandragon Studios. Built with the Godot Engine.")
+
+
+func _open_legal(url: String, document: String) -> void:
+    if url == "":
+        settings_notice = "The %s link will be added before release." % document
+        settings()
+    else:
+        OS.shell_open(url)
+
+
+# A paged 2-column list of every game, for pickers that must still work with 50 games.
+func _settings_game_picker(caption_for: Callable, pick: Callable) -> void:
+    var ordered: Array = LibraryRules.browse(GAMES, "ALL", "", "A-Z", _library_context())
+    var grid := GridContainer.new()
+    grid.columns = 2
+    grid.add_theme_constant_override("h_separation", 10)
+    grid.add_theme_constant_override("v_separation", 10)
+    content.add_child(grid)
+    var shown: int = LibraryRules.visible_count(ordered.size(), settings_picker_pages)
+    var tile_width: float = (get_viewport_rect().size.x - 48.0 - 10.0) / 2.0 - 16.0
+    for i in range(shown):
+        var g: Dictionary = ordered[i]
         var id: String = str(g.id)
-        content.add_child(_button("HOW TO PLAY: %s" % str(g.title), func(): _replay_tutorial(id), Color("#344a9b")))
-    content.add_child(_menu_button("SETTINGS", settings, PANEL2, "settings"))
+        var card := PanelContainer.new()
+        card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+        var style := _fantasy_game_card_style()
+        style.set_content_margin_all(8)
+        card.add_theme_stylebox_override("panel", style)
+        grid.add_child(card)
+        var col := VBoxContainer.new()
+        col.add_theme_constant_override("separation", 3)
+        card.add_child(col)
+        var tile := TextureButton.new()
+        tile.texture_normal = load("res://assets/lobby/tile_%s.png" % id)
+        tile.texture_hover = tile.texture_normal
+        tile.texture_pressed = tile.texture_normal
+        tile.ignore_texture_size = true
+        tile.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
+        tile.custom_minimum_size = Vector2(0, maxf(60.0, tile_width * 186.0 / 420.0))
+        tile.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+        tile.mouse_filter = Control.MOUSE_FILTER_PASS
+        tile.pressed.connect(func():
+            _play_sound(SFX_TAP)
+            pick.call(id)
+        )
+        col.add_child(tile)
+        var name_label := Label.new()
+        name_label.text = str(g.title)
+        name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+        name_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+        name_label.add_theme_font_size_override("font_size", 17)
+        name_label.add_theme_color_override("font_color", FantasyTheme.GOLD)
+        col.add_child(name_label)
+        var caption := Label.new()
+        caption.text = str(caption_for.call(id))
+        caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+        caption.add_theme_font_size_override("font_size", 13)
+        caption.add_theme_color_override("font_color", MUTED)
+        col.add_child(caption)
+    if shown < ordered.size():
+        content.add_child(_button("SHOW MORE  (%d MORE)" % (ordered.size() - shown), func():
+            settings_picker_pages += 1
+            settings()
+        , _theme_color(), 56))
+
+
+func _settings_confirm_reset_one() -> void:
+    var g: Dictionary = _game_data(settings_target_game)
+    if g.is_empty():
+        _settings_page("reset_one")
+        return
+    _heading("Reset %s?" % str(g.title), "Its levels return to Level 1 and its stars are cleared. Coins, XP and your other games stay as they are.")
+    var id: String = settings_target_game
+    content.add_child(_button("YES, RESET %s" % str(g.title).to_upper(), func(): _reset_game_level(id), Color("#f9738f")))
+    content.add_child(_button("CANCEL", func(): _settings_page("reset_one"), PANEL2))
+
 
 func _replay_tutorial(id: String) -> void:
     seen_tutorials.erase(id)
     _save()
     launch(id)
 
-func _toggle_sound() -> void:
-    sound_enabled = not sound_enabled
-    _save()
-    _settings_page("audio")
+
+func _tutorial_menu() -> void:
+    _settings_page("tutorials")
+
+
+func _reset_level_menu() -> void:
+    _settings_page("reset_one")
+
 
 func _reset_game_level(id: String) -> void:
     Difficulty.reset_game(id)
     best_stars.erase(id)
     _save()
+    settings_notice = "%s was reset to Level 1." % _game_name(id)
+    settings_section = "data"
     settings()
 
-func _reset_level_menu() -> void:
-    _shell()
-    _heading("Reset a Game Level", "Only the selected game's level and stars will reset.")
-    for g in GAMES:
-        var id: String = str(g.id)
-        content.add_child(_button("%s  •  Level %d" % [str(g.title), Difficulty.level(id)], func(): _reset_game_level(id), Color("#344a9b")))
-    content.add_child(_menu_button("SETTINGS", settings, PANEL2, "settings"))
 
 func _confirm_reset_levels() -> void:
     _shell()
-    _heading("Reset All Levels?", "All ten games return to Level 1. Coins, XP and high scores stay.")
+    _heading("Reset All Levels?", "Every game returns to Level 1. Coins, XP, cosmetics and high scores stay.")
     content.add_child(_button("YES, RESET ALL LEVELS", _reset_all_levels, Color("#f9738f")))
     content.add_child(_button("CANCEL", settings, PANEL2))
+
 
 func _reset_all_levels() -> void:
     Difficulty.reset_all()
     best_stars.clear()
     _save()
+    settings_notice = "All game levels were reset to Level 1."
+    settings_section = "data"
     settings()
+
 
 func _confirm_reset_progress() -> void:
     _shell()
-    _heading("Erase Local Progress?", "This will clear coins, XP, scores, stars and all game levels.")
+    _heading("Erase Everything?", "This clears coins, XP, scores, stars, game levels, cosmetics, favorites and rewards on this device. It cannot be undone.")
     content.add_child(_button("YES, ERASE EVERYTHING", reset_progress, Color("#f9738f")))
     content.add_child(_button("CANCEL", settings, PANEL2))
+
 
 func reset_progress():
     coins = 0
@@ -3414,6 +5494,11 @@ func reset_progress():
     level_up_notice = ""
     best_scores = {}
     best_stars = {}
+    # Per-level records were previously left behind by a reset.
+    level_records = {}
+    level_rounds = {}
+    level_wins = {}
+    level_stars = {}
     recent_games.clear()
     seen_tutorials.clear()
     achievement_claimed.clear()
@@ -3439,8 +5524,48 @@ func reset_progress():
     mission_claimed = {}
     mission_notice = ""
     shop_message = ""
+    # Phase 43: a full erase also clears everything else that is progress (it used to leave these behind).
+    favorite_games = {}
+    replay_milestones_claimed = {}
+    discovery_rewards_claimed = {}
+    collection_milestones_claimed = {}
+    mastery_rewards_claimed = {}
+    game_achievement_claimed = {}
+    cosmetic_rewards_claimed = {}
+    owned_avatar_frames = {"classic": true}
+    equipped_avatar_frame = "classic"
+    equipped_profile_badge = "rookie"
+    owned_backgrounds = {}
+    owned_banners = {}
+    owned_name_styles = {}
+    owned_banner_decorations = {}
+    equipped_background = "midnight"
+    equipped_banner = "starlight"
+    equipped_banner_decoration = "sparkles"
+    equipped_name_style = "classic"
+    showcased_badge = "none"
+    showcased_game = "none"
+    custom_player_name = "Player"
+    custom_player_motto = "Small games. Big fun."
+    daily_feature_reward_day = ""
+    daily_feature_history = {}
+    daily_bonus_progress = 0
+    daily_bonus_claimed = false
+    weekly_progress = {}
+    weekly_claimed = {}
+    weekly_games = {}
+    challenge_streak = 0
+    challenge_streak_last_day = ""
     Difficulty.reset_all()
     _save()
+    # A deliberate full reset must not leave recoverable copies of the erased progress.
+    var sv_reset_dir := DirAccess.open("user://")
+    if sv_reset_dir != null:
+        for sv_old in ["miniverse_save.json.bak", "miniverse_save.pre_v2.json", "miniverse_save.json.tmp"]:
+            if sv_reset_dir.file_exists(sv_old):
+                sv_reset_dir.remove(sv_old)
+    settings_notice = "Everything was erased. Welcome back to the start!"
+    settings_section = "data"
     settings()
 
 func _random_game():
@@ -3473,339 +5598,44 @@ func launch(id: String):
         "bubble": _play_bubble()
         "runner": _play_runner()
         "gems": _play_gems()
+        "forge": _play_forge()
+        _:
+            if GameRegistry.has(id):
+                _play_registry(id)
     if not bool(seen_tutorials.get(id, false)):
         _show_tutorial(id)
 
 func _show_tutorial(id: String) -> void:
-    if is_instance_valid(tutorial_overlay):
-        tutorial_overlay.queue_free()
-    # Freeze gameplay until the player dismisses the tutorial.
+    _close_tutorial_overlay()
+    # Freeze gameplay until the player closes the tutorial.
     if is_instance_valid(game_root):
         game_root.process_mode = Node.PROCESS_MODE_DISABLED
-    var layer := Control.new()
-    tutorial_overlay = layer
-    layer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-    layer.mouse_filter = Control.MOUSE_FILTER_STOP
-    layer.z_index = 100
-    add_child(layer)
-    var shade := ColorRect.new()
-    shade.color = Color(0.02, 0.04, 0.13, 0.88)
-    shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-    shade.mouse_filter = Control.MOUSE_FILTER_STOP
-    layer.add_child(shade)
-    var center := CenterContainer.new()
-    center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-    center.mouse_filter = Control.MOUSE_FILTER_STOP
-    layer.add_child(center)
-    var panel := PanelContainer.new()
-    panel.custom_minimum_size = Vector2(280, 0)
-    panel.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-    panel.add_theme_stylebox_override("panel", _lobby_card_style(Color("#ffcf67")))
-    center.add_child(panel)
-    var margins := MarginContainer.new()
-    for side in ["left", "right", "top", "bottom"]:
-        margins.add_theme_constant_override("margin_" + side, 20)
-    panel.add_child(margins)
-    var body := VBoxContainer.new()
-    body.add_theme_constant_override("separation", 16)
-    margins.add_child(body)
-    var heading := Label.new()
-    heading.text = "HOW TO PLAY"
-    heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    heading.add_theme_font_size_override("font_size", 23)
-    heading.add_theme_color_override("font_color", CYAN)
-    body.add_child(heading)
-    var name_label := Label.new()
-    name_label.text = _game_name(id)
-    name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    name_label.add_theme_font_size_override("font_size", 25)
-    name_label.add_theme_color_override("font_color", TEXT)
-    body.add_child(name_label)
-    # Reuse the same illustrated artwork as the game cards so each tutorial
-    # visually demonstrates which game the player is about to learn.
-    var preview_frame := PanelContainer.new()
-    preview_frame.custom_minimum_size = Vector2(240, 136)
-    preview_frame.add_theme_stylebox_override("panel", _style(PANEL2, 16))
-    body.add_child(preview_frame)
-    var preview_holder := CenterContainer.new()
-    preview_frame.add_child(preview_holder)
-    var preview := TextureRect.new()
-    preview.texture = load("res://assets/lobby/wide_card_%s.png" % id)
-    preview.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-    preview.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-    preview.custom_minimum_size = Vector2(240, 116)
-    preview.mouse_filter = Control.MOUSE_FILTER_IGNORE
-    preview_holder.add_child(preview)
-    # A gentle motion draws attention to the illustration without obscuring
-    # instructions or requiring touch interactions.
-    var motion := create_tween().set_loops()
-    motion.tween_property(preview, "modulate:a", 0.72, 0.85)
-    motion.tween_property(preview, "modulate:a", 1.0, 0.85)
-    for instruction in TUTORIALS.get(id, []):
-        var label := Label.new()
-        label.text = str(instruction)
-        label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-        label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-        label.custom_minimum_size.x = 240
-        label.add_theme_font_size_override("font_size", 17)
-        label.add_theme_color_override("font_color", TEXT)
-        body.add_child(label)
-    # Tutorials are informational only. Never require practice actions to start.
-    body.add_child(_button("LET'S PLAY!", func(): _dismiss_tutorial(id), ACCENT, 60))
+    var panel = TutorialPanel.new()
+    panel.z_index = 100
+    tutorial_overlay = panel
+    add_child(panel)
+    var art_path := "res://assets/lobby/wide_card_%s.png" % id
+    panel.setup({
+        "id": id,
+        "name": _game_name(id),
+        "art": load(art_path) if ResourceLoader.exists(art_path) else null,
+        "reduce_motion": reduce_motion,
+        "card_style": _lobby_card_style(Color("#ffcf67")),
+        "make_button": func(text: String, callback: Callable) -> Button: return _button(text, callback, ACCENT, 56),
+    })
+    panel.finished.connect(func(_completed: bool): _dismiss_tutorial(id))
 
-func _tutorial_fast_practice(body: VBoxContainer, id: String) -> void:
-    var prompt := Label.new()
-    prompt.text = "PRACTICE: Tap the target three times!"
-    prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    prompt.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-    prompt.add_theme_color_override("font_color", CYAN)
-    body.add_child(prompt)
-    var target := _button("TAP TARGET  (0/3)", func(): pass, Color("#f9738f"), 64)
-    body.add_child(target)
-    var start := _button("LET'S PLAY!", func(): _dismiss_tutorial(id), ACCENT, 60)
-    start.disabled = true
-    body.add_child(start)
-    var taps := [0]
-    target.pressed.connect(func():
-        taps[0] += 1
-        target.text = "TAP TARGET  (%d/3)" % mini(taps[0], 3)
-        if taps[0] >= 3:
-            target.disabled = true
-            prompt.text = "Great tapping! You're ready to play."
-            start.disabled = false
-    )
-
-func _tutorial_memory_practice(body: VBoxContainer, id: String) -> void:
-    var prompt := Label.new()
-    prompt.text = "PRACTICE: Flip both matching cards!"
-    prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    prompt.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-    prompt.add_theme_color_override("font_color", CYAN)
-    body.add_child(prompt)
-    var cards := HBoxContainer.new()
-    cards.alignment = BoxContainer.ALIGNMENT_CENTER
-    body.add_child(cards)
-    var start := _button("LET'S PLAY!", func(): _dismiss_tutorial(id), ACCENT, 60)
-    start.disabled = true
-    var flipped := [false, false]
-    for i in range(2):
-        var index: int = i
-        var card := _button("?", func(): pass, Color("#34d399"), 68)
-        card.custom_minimum_size.x = 92
-        cards.add_child(card)
-        card.pressed.connect(func():
-            if flipped[index]:
-                return
-            flipped[index] = true
-            card.text = ""
-            card.icon = preload("res://assets/memory_symbols/sun.png")
-            card.expand_icon = true
-            card.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
-            card.disabled = true
-            if flipped[0] and flipped[1]:
-                prompt.text = "Matching pair found! You're ready."
-                start.disabled = false
-        )
-    body.add_child(start)
-
-func _tutorial_swipe_practice(body: VBoxContainer, id: String) -> void:
-    var prompt := Label.new()
-    prompt.text = "PRACTICE: Swipe LEFT, then RIGHT in the box!"
-    prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    prompt.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-    prompt.add_theme_color_override("font_color", CYAN)
-    body.add_child(prompt)
-
-    var practice := PanelContainer.new()
-    practice.custom_minimum_size = Vector2(240, 118)
-    practice.add_theme_stylebox_override("panel", _style(PANEL2, 16))
-    practice.mouse_filter = Control.MOUSE_FILTER_STOP
-    body.add_child(practice)
-    var hint := Label.new()
-    hint.text = "DRAG  <    >"
-    hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    hint.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-    hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
-    hint.add_theme_font_size_override("font_size", 23)
-    hint.add_theme_color_override("font_color", Color("#67e8f9"))
-    practice.add_child(hint)
-
-    var start := _button("LET'S PLAY!", func(): _dismiss_tutorial(id), ACCENT, 60)
-    start.disabled = true
-    body.add_child(start)
-
-    var stage := [0]
-    var start_position := [Vector2.ZERO]
-    var dragging := [false]
-    practice.gui_input.connect(func(event: InputEvent):
-        var released := false
-        var position := Vector2.ZERO
-        if event is InputEventScreenTouch:
-            position = event.position
-            if event.pressed:
-                dragging[0] = true
-                start_position[0] = position
-            else:
-                released = true
-        elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
-            position = event.position
-            if event.pressed:
-                dragging[0] = true
-                start_position[0] = position
-            else:
-                released = true
-        if released and dragging[0]:
-            dragging[0] = false
-            var delta: Vector2 = position - start_position[0]
-            if absf(delta.x) < 45.0 or absf(delta.x) < absf(delta.y):
-                return
-            if stage[0] == 0 and delta.x < 0.0:
-                stage[0] = 1
-                hint.text = "LEFT DONE!  Now swipe RIGHT"
-                prompt.text = "Great! Now swipe to the right."
-            elif stage[0] == 1 and delta.x > 0.0:
-                stage[0] = 2
-                hint.text = "BOTH SWIPES COMPLETE!"
-                prompt.text = "Well done! You're ready to play."
-                start.disabled = false
-    )
-
-func _tutorial_timing_practice(body: VBoxContainer, id: String) -> void:
-    var prompt := Label.new()
-    prompt.text = "PRACTICE: Tap when the moving marker is in the middle!"
-    prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    prompt.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-    prompt.add_theme_color_override("font_color", CYAN)
-    body.add_child(prompt)
-
-    var caption := Label.new()
-    caption.text = "        |      HIT ZONE      |"
-    caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    caption.add_theme_color_override("font_color", Color("#facc15"))
-    body.add_child(caption)
-
-    var meter := ProgressBar.new()
-    meter.custom_minimum_size = Vector2(240, 32)
-    meter.min_value = 0.0
-    meter.max_value = 100.0
-    meter.value = 0.0
-    meter.show_percentage = false
-    body.add_child(meter)
-    var travel := create_tween().set_loops()
-    travel.tween_property(meter, "value", 100.0, 1.4)
-    travel.tween_property(meter, "value", 0.0, 1.4)
-
-    var attempts := [0]
-    var hits := [0]
-    var tap := _button("TAP TO TIME YOUR HIT", func(): pass, Color("#f9738f"), 60)
-    body.add_child(tap)
-    var start := _button("LET'S PLAY!", func(): _dismiss_tutorial(id), ACCENT, 60)
-    start.disabled = true
-    body.add_child(start)
-    tap.pressed.connect(func():
-        attempts[0] += 1
-        if meter.value >= 38.0 and meter.value <= 62.0:
-            hits[0] += 1
-            prompt.text = "PERFECT TIMING! You are ready to play."
-            tap.disabled = true
-            start.disabled = false
-            travel.kill()
-        else:
-            prompt.text = "Not quite! Watch the marker and try again."
-    )
-
-func _tutorial_whack_practice(body: VBoxContainer, id: String) -> void:
-    var prompt := _practice_prompt(body, "PRACTICE: Tap the mole when it appears!")
-    var mole := _button("MOLE!", func(): pass, Color("#f59e0b"), 66)
-    body.add_child(mole)
-    var start := _practice_start(body, id)
-    mole.pressed.connect(func():
-        mole.text = "GREAT HIT!"
-        mole.disabled = true
-        prompt.text = "Nice! Tap the moles quickly in the real game."
-        start.disabled = false
-    )
-
-
-func _tutorial_sort_practice(body: VBoxContainer, id: String) -> void:
-    var prompt := _practice_prompt(body, "PRACTICE: Move the red ball into its matching tube.")
-    var row := HBoxContainer.new()
-    row.alignment = BoxContainer.ALIGNMENT_CENTER
-    body.add_child(row)
-    var source := _button("RED BALL", func(): pass, Color("#ef4444"), 68)
-    var target := _button("RED TUBE", func(): pass, Color("#be123c"), 68)
-    row.add_child(source)
-    row.add_child(target)
-    target.disabled = true
-    var start := _practice_start(body, id)
-    source.pressed.connect(func():
-        source.text = "EMPTY"
-        source.disabled = true
-        target.disabled = false
-        prompt.text = "Now tap the red tube to place the ball!"
-    )
-    target.pressed.connect(func():
-        target.text = "MATCH!"
-        target.disabled = true
-        prompt.text = "Perfect! Group matching colors together."
-        start.disabled = false
-    )
-
-
-func _tutorial_dots_practice(body: VBoxContainer, id: String) -> void:
-    var prompt := _practice_prompt(body, "PRACTICE: Drag from the left blue dot to the right blue dot. Keep your finger down!")
-    var board := preload("res://scripts/tutorial_dots_drag.gd").new()
-    board.custom_minimum_size = Vector2(240, 112)
-    board.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-    body.add_child(board)
-    var start := _practice_start(body, id)
-    board.completed.connect(func():
-        prompt.text = "Great connection! In the game, drag between matching colors without crossing paths."
-        start.disabled = false
-    )
-
-
-func _tutorial_hopper_practice(body: VBoxContainer, id: String) -> void:
-    var prompt := _practice_prompt(body, "PRACTICE: Tap to jump over three obstacles!")
-    var jump := _button("TAP TO JUMP  (0/3)", func(): pass, Color("#a78bfa"), 66)
-    body.add_child(jump)
-    var start := _practice_start(body, id)
-    var jumps := [0]
-    jump.pressed.connect(func():
-        jumps[0] += 1
-        jump.text = "TAP TO JUMP  (%d/3)" % mini(jumps[0], 3)
-        if jumps[0] >= 3:
-            jump.disabled = true
-            prompt.text = "Three jumps! You're ready to hop."
-            start.disabled = false
-    )
-
-
-func _practice_prompt(body: VBoxContainer, message: String) -> Label:
-    var prompt := Label.new()
-    prompt.text = message
-    prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    prompt.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-    prompt.add_theme_color_override("font_color", CYAN)
-    body.add_child(prompt)
-    return prompt
-
-
-func _practice_start(body: VBoxContainer, id: String) -> Button:
-    var start := _button("LET'S PLAY!", func(): _dismiss_tutorial(id), ACCENT, 60)
-    start.disabled = true
-    body.add_child(start)
-    return start
-
+func _close_tutorial_overlay() -> void:
+    if is_instance_valid(tutorial_overlay):
+        tutorial_overlay.queue_free()
+    tutorial_overlay = null
 
 func _dismiss_tutorial(id: String) -> void:
     seen_tutorials[id] = true
     _save()
     if is_instance_valid(game_root):
         game_root.process_mode = Node.PROCESS_MODE_INHERIT
-    if is_instance_valid(tutorial_overlay):
-        tutorial_overlay.queue_free()
-    tutorial_overlay = null
+    _close_tutorial_overlay()
 
 func _gameplay_sound(kind: String) -> void:
     match kind:
@@ -3820,38 +5650,9 @@ func _mount_game(g: Control):
     _shell()
     lobby_touch_scrolling = false
     game_root = g
-    # Shared fantasy gameplay identity for all 13 mini-games.
+    # Shared fantasy gameplay identity for all 17 mini-games.
     # This sits above the gameplay control, so it cannot obscure touch targets.
-    var adventure_panel := PanelContainer.new()
-    var adventure_style := _lobby_card_style(Color("#ffdc7b"))
-    adventure_style.content_margin_left = 6
-    adventure_style.content_margin_right = 6
-    adventure_style.content_margin_top = 6
-    adventure_style.content_margin_bottom = 6
-    adventure_panel.add_theme_stylebox_override("panel", adventure_style)
-    content.add_child(adventure_panel)
-    var adventure_stack := VBoxContainer.new()
-    adventure_stack.add_theme_constant_override("separation", 5)
-    adventure_panel.add_child(adventure_stack)
-    var adventure_art := TextureRect.new()
-    adventure_art.texture = load("res://assets/lobby/wide_card_%s.png" % game_id)
-    adventure_art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-    adventure_art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-    adventure_art.custom_minimum_size.y = 72
-    adventure_art.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-    adventure_art.clip_contents = true
-    adventure_art.mouse_filter = Control.MOUSE_FILTER_IGNORE
-    adventure_stack.add_child(adventure_art)
-    var progress_header := Label.new()
-    progress_header.text = "✦  %s  •  LEVEL %d  ✦" % [_game_name(game_id).to_upper(), Difficulty.level(game_id)]
-    progress_header.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    progress_header.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-    progress_header.add_theme_font_size_override("font_size", 19)
-    progress_header.add_theme_color_override("font_color", Color("#ffe39c"))
-    progress_header.add_theme_color_override("font_shadow_color", Color("#09062b"))
-    adventure_stack.add_child(progress_header)
-    # Keep a visible way back to the lobby while playing any mini-game.
-    content.add_child(_menu_button("RETURN TO LOBBY", home, PANEL2, "back", 46))
+    _game_hud(g)
     # ScrollContainer content must have a real minimum height; otherwise nested
     # game controls can collapse to almost zero height on mobile-sized viewports.
     g.custom_minimum_size = Vector2(0, 820)
@@ -3866,12 +5667,153 @@ func _mount_game(g: Control):
     game_backdrop.mouse_filter = Control.MOUSE_FILTER_IGNORE
     game_backdrop.show_behind_parent = true
     g.add_child(game_backdrop)
+    # Phase 8: one consistent decorative gameplay frame for all 17 games.
+    # It ignores pointer events and never changes the game scene hierarchy.
+    var fantasy_frame := preload("res://ui/fantasy_game_frame.gd").new()
+    fantasy_frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    g.add_child(fantasy_frame)
     g.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     g.size_flags_vertical = Control.SIZE_EXPAND_FILL
     call_deferred("_attach_gameplay_sparkles", g)
 
+# ---------------------------------------------------------------------------------------------
+# Phase 48: the in-game HUD. One compact bar above every game: a back button, the game's picture, its name with
+# level and best score, a pause button, and live stat pills (score, goal, moves, time...). Read-only: it reads
+# values from the game and never changes scoring, saves or input. Rules: scripts/hud_rules.gd.
+# ---------------------------------------------------------------------------------------------
+func _game_hud(g: Control) -> void:
+    var bar := PanelContainer.new()
+    bar.name = "GameHud"
+    var bar_style: StyleBoxFlat = _lobby_card_style(Color("#ffdc7b"))
+    bar_style.set_content_margin_all(8)
+    bar.add_theme_stylebox_override("panel", bar_style)
+    content.add_child(bar)
+    var column := VBoxContainer.new()
+    column.add_theme_constant_override("separation", 6)
+    bar.add_child(column)
+    var row := HBoxContainer.new()
+    row.add_theme_constant_override("separation", 8)
+    column.add_child(row)
+    var back := _button("‹", home, PANEL2, 56)
+    back.name = "HudBack"
+    back.custom_minimum_size = Vector2(60, 60)
+    back.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+    back.add_theme_font_size_override("font_size", 30)
+    row.add_child(back)
+    var tile_path: String = "res://assets/lobby/tile_%s.png" % game_id
+    if ResourceLoader.exists(tile_path):
+        var pic := TextureRect.new()
+        pic.texture = load(tile_path)
+        pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+        pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+        pic.custom_minimum_size = Vector2(84, 38)
+        pic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+        pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+        row.add_child(pic)
+    var names := VBoxContainer.new()
+    names.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    names.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+    names.add_theme_constant_override("separation", 0)
+    row.add_child(names)
+    var title := _pf_text(_game_name(game_id).to_upper(), 18, Color("#ffe39c"))
+    title.name = "HudTitle"
+    title.autowrap_mode = TextServer.AUTOWRAP_OFF
+    title.clip_text = true
+    names.add_child(title)
+    var line := _pf_text(HudRules.level_line(Difficulty.level(game_id), int(best_scores.get(game_id, 0))), 13, Color("#c8bee8"))
+    line.name = "HudLevelLine"
+    line.autowrap_mode = TextServer.AUTOWRAP_OFF
+    names.add_child(line)
+    var pause := _button("II", _pause_game, PANEL2, 56)
+    pause.name = "HudPause"
+    pause.custom_minimum_size = Vector2(60, 60)
+    pause.size_flags_horizontal = Control.SIZE_SHRINK_END
+    pause.add_theme_font_size_override("font_size", 22)
+    row.add_child(pause)
+    var stats := preload("res://ui/game_hud_bar.gd").new()
+    stats.setup(g, game_id)
+    if stats.get_child_count() > 0:
+        column.add_child(stats)
+    else:
+        stats.free()
+
+
+func _pause_game() -> void:
+    if is_instance_valid(pause_overlay) or not is_instance_valid(game_root):
+        return
+    game_root.process_mode = Node.PROCESS_MODE_DISABLED
+    var layer := Control.new()
+    layer.name = "PauseOverlay"
+    pause_overlay = layer
+    layer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    layer.mouse_filter = Control.MOUSE_FILTER_STOP
+    layer.z_index = 90
+    add_child(layer)
+    var shade := ColorRect.new()
+    shade.color = Color(0.02, 0.04, 0.13, 0.82)
+    shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    shade.mouse_filter = Control.MOUSE_FILTER_STOP
+    layer.add_child(shade)
+    var center := CenterContainer.new()
+    center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    layer.add_child(center)
+    var panel := PanelContainer.new()
+    panel.custom_minimum_size = Vector2(290, 0)
+    panel.add_theme_stylebox_override("panel", _lobby_card_style(Color("#ffcf67")))
+    center.add_child(panel)
+    var margins := MarginContainer.new()
+    for side in ["left", "right", "top", "bottom"]:
+        margins.add_theme_constant_override("margin_" + side, 20)
+    panel.add_child(margins)
+    var body := VBoxContainer.new()
+    body.add_theme_constant_override("separation", 12)
+    margins.add_child(body)
+    body.add_child(_pf_text("✦  PAUSED  ✦", 28, Color("#ffe39c"), true))
+    body.add_child(_pf_text("%s  •  LEVEL %d" % [_game_name(game_id), Difficulty.level(game_id)], 16, Color("#c8bee8"), true))
+    for action in HudRules.pause_actions():
+        match action:
+            "resume":
+                var resume := _button("RESUME", _resume_game, ACCENT, 60)
+                resume.name = "PauseResume"
+                body.add_child(resume)
+            "help":
+                var help := _button("HOW TO PLAY", _pause_help, PANEL2, 54)
+                help.name = "PauseHelp"
+                body.add_child(help)
+            "restart":
+                var restart := _button("RESTART LEVEL", _pause_restart, PANEL2, 54)
+                restart.name = "PauseRestart"
+                body.add_child(restart)
+            "quit":
+                var quit_button := _button("QUIT TO LOBBY", home, PANEL2, 54)
+                quit_button.name = "PauseQuit"
+                body.add_child(quit_button)
+
+
+func _close_pause() -> void:
+    if is_instance_valid(pause_overlay):
+        pause_overlay.queue_free()
+    pause_overlay = null
+
+
+func _resume_game() -> void:
+    _close_pause()
+    if is_instance_valid(game_root):
+        game_root.process_mode = Node.PROCESS_MODE_INHERIT
+
+
+func _pause_help() -> void:
+    _close_pause()
+    _show_tutorial(game_id)
+
+
+func _pause_restart() -> void:
+    _close_pause()
+    _retry_level(game_id, Difficulty.level(game_id))
+
+
 func _attach_gameplay_sparkles(g: Control) -> void:
-    if not is_instance_valid(g) or not g.is_inside_tree():
+    if reduce_motion or not is_instance_valid(g) or not g.is_inside_tree():
         return
     var effect: Control = GameplaySparkles.new()
     effect.set("tracked_game", g)
@@ -3879,45 +5821,59 @@ func _attach_gameplay_sparkles(g: Control) -> void:
     g.add_child(effect)
     effect.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
+# Bind completion to the game instance, not only its game ID. A single
+# instance may emit its finished signal more than once during shutdown or
+# overlapping callbacks; each instance must settle at most one result.
+func _connect_game_finished(g) -> void:
+    g.finished.connect(_on_game_finished.bind(g))
+
+func _on_game_finished(id: String, score: int, extra: Dictionary, game_instance: Control) -> void:
+    if not is_instance_valid(game_instance):
+        return
+    if game_instance.get_meta("miniverse_result_settled", false):
+        return
+    game_instance.set_meta("miniverse_result_settled", true)
+    _finished(id, score, extra)
+
 func _play_fast():
     var g := FastFingers.new()
-    g.finished.connect(_finished)
+    _connect_game_finished(g)
     _mount_game(g)
     g.start_game()
 
 func _play_merge():
     var g := NumberMerge.new()
-    g.finished.connect(_finished)
+    _connect_game_finished(g)
     _mount_game(g)
     g.start_game()
 
 func _play_stack():
     var g := PerfectStack.new()
-    g.finished.connect(_finished)
+    _connect_game_finished(g)
     _mount_game(g)
     g.start_game()
 
 func _play_memory():
     var g := MemoryMatch.new()
-    g.finished.connect(_finished)
+    _connect_game_finished(g)
     _mount_game(g)
     g.start_game()
 
 func _play_whack():
     var g := WhackAMole.new()
-    g.finished.connect(_finished)
+    _connect_game_finished(g)
     _mount_game(g)
     g.start_game()
 
 func _play_sort():
     var g := ColorSort.new()
-    g.finished.connect(_finished)
+    _connect_game_finished(g)
     _mount_game(g)
     g.start_game()
 
 func _play_snake():
     var g := NeonSnake.new()
-    g.finished.connect(_finished)
+    _connect_game_finished(g)
     _mount_game(g)
     # Snake needs a wider touch arena than the standard game cards.
     content.add_theme_constant_override("margin_left", 2)
@@ -3926,56 +5882,71 @@ func _play_snake():
 
 func _play_dots():
     var g := ConnectDots.new()
-    g.finished.connect(_finished)
+    _connect_game_finished(g)
     _mount_game(g)
     g.start_game()
 
 func _play_hopper():
     var g := SkyHopper.new()
-    g.finished.connect(_finished)
+    _connect_game_finished(g)
+    _mount_game(g)
+    g.start_game()
+
+func _play_forge():
+    var g := ForgeMaster.new()
+    _connect_game_finished(g)
+    _mount_game(g)
+    g.start_game()
+
+# Games from the shared framework (scripts/game_registry.gd) all start the same way.
+func _play_registry(id: String) -> void:
+    var g = GameRegistry.create(id)
+    if g == null:
+        return
+    _connect_game_finished(g)
     _mount_game(g)
     g.start_game()
 
 func _play_gems():
     var g := GemBlocks.new()
-    g.finished.connect(_finished)
+    _connect_game_finished(g)
     _mount_game(g)
     g.start_game()
 
 func _play_runner():
     var g := RuneRunner.new()
-    g.finished.connect(_finished)
+    _connect_game_finished(g)
     _mount_game(g)
     g.start_game()
 
 func _play_bubble():
     var g := BubbleBurst.new()
-    g.finished.connect(_finished)
+    _connect_game_finished(g)
     _mount_game(g)
     g.start_game()
 
 func _play_fruit():
     var g := FruitCatch.new()
-    g.finished.connect(_finished)
+    _connect_game_finished(g)
     _mount_game(g)
     g.start_game()
 
 func _play_slide():
     var g := TileSlide.new()
-    g.finished.connect(_finished)
+    _connect_game_finished(g)
     _mount_game(g)
     g.start_game()
 
 func _play_dodge():
     var g := NeonDodge.new()
-    g.finished.connect(_finished)
+    _connect_game_finished(g)
     _mount_game(g)
     g.start_game()
 
 func _play_rhythm():
     var g := RhythmRush.new()
     g.sound_enabled = sound_enabled
-    g.finished.connect(_finished)
+    _connect_game_finished(g)
     _mount_game(g)
     g.start_game()
 
@@ -4006,29 +5977,7 @@ func _login_claim() -> void:
     login_notice = "Day %d reward claimed: +%d coins and +%d XP!" % [login_streak, coins_earned, xp_earned]
     _play_sound(SFX_COLLECT)
     _save()
-    daily_missions()
-
-
-func _login_calendar() -> void:
-    _heading("Daily Login Rewards", "Claim once a day. Come back tomorrow to keep your streak!")
-    var day_rewards := [20, 30, 40, 50, 65, 80, 150]
-    var xp_rewards := [20, 25, 35, 45, 55, 70, 125]
-    var current_day: int = mini(login_streak + (1 if _login_can_claim() and login_streak > 0 else 0), 7)
-    if login_streak == 0:
-        current_day = 1
-    var yesterday: String = Time.get_date_string_from_unix_time(Time.get_unix_time_from_datetime_string(Time.get_date_string_from_system() + "T12:00:00") - 86400.0)
-    if _login_can_claim() and login_last_claim != yesterday:
-        current_day = 1
-    _card("LOGIN STREAK", "%d consecutive days claimed  •  %d total claims" % [login_streak, login_total_claims])
-    for i in range(7):
-        var marker: String = "NEXT" if i + 1 == current_day and _login_can_claim() else ("CLAIMED" if i + 1 <= login_streak and not _login_can_claim() else "UPCOMING")
-        _card("DAY %d  •  %s" % [i + 1, marker], "%d coins + %d XP" % [day_rewards[i], xp_rewards[i]])
-    if login_notice != "":
-        _card("LATEST LOGIN REWARD", login_notice)
-    if _login_can_claim():
-        content.add_child(_button("CLAIM TODAY'S LOGIN REWARD", _login_claim, Color("#36e58a"), 56))
-    else:
-        _card("COME BACK TOMORROW", "Today's login reward has already been claimed.")
+    _login_rewards_page()
 
 
 func _weekly_period_key() -> String:
@@ -4113,33 +6062,26 @@ func weekly_challenges() -> void:
     _weekly_reset_if_needed()
     current_tab = "rewards"
     _shell()
-    _heading("Weekly Challenges", "Three core goals plus one rotating bonus each week.")
+    _earn_back_button()
+    _heading("Weekly Challenges", "Three core goals plus one rotating bonus. Resets every Monday.")
     var weekly_ready: int = _weekly_rewards_ready()
     if weekly_ready > 0:
-        _card("READY TO CLAIM", "%d weekly reward%s available below." % [weekly_ready, "" if weekly_ready == 1 else "s"])
-    if weekly_ready > 0:
-        content.add_child(_button("CLAIM ALL READY CHALLENGES (%d)" % (_daily_rewards_ready() + weekly_ready - (1 if _login_can_claim() else 0)), _claim_all_challenge_rewards, Color("#34d399"), 54))
-    _card("THIS WEEK", "Started Monday %s. Progress resets next Monday (device local time)." % weekly_key)
-    _card("ROTATING BONUS", "The fourth challenge changes every Monday. Finish it for extra coins and XP!")
+        _fantasy_reward_card("READY TO CLAIM", "%d weekly reward%s available below." % [weekly_ready, "" if weekly_ready == 1 else "s"], "ready")
+        content.add_child(_button("CLAIM ALL READY CHALLENGES (%d)" % _earn_challenge_ready(), _claim_all_challenge_rewards, Color("#34d399"), 54))
+    var week: Array = _earn_week_counts()
+    _earn_strip("CLAIMED", int(week[0]), int(week[1]), Color("#34d399"))
     if weekly_notice != "":
-        _card("REWARD CLAIMED", weekly_notice)
+        _fantasy_reward_card("REWARD CLAIMED", weekly_notice, "ready")
     for challenge in _weekly_definitions():
         var key: String = str(challenge["id"])
-        var target: int = int(challenge["target"])
-        var progress: int = mini(int(weekly_progress.get(key, 0)), target)
-        var claimed: bool = weekly_claimed.has(key)
-        var status: String = "CLAIMED" if claimed else ("READY TO CLAIM" if progress >= target else "%d / %d" % [progress, target])
-        _card(str(challenge["title"]), "%s\nProgress: %s\nReward: %d coins + %d XP" % [str(challenge["detail"]), status, int(challenge["coins"]), int(challenge["xp"])])
-        var bar := ProgressBar.new()
-        bar.custom_minimum_size.y = 16
-        bar.max_value = target
-        bar.value = progress
-        bar.show_percentage = false
-        content.add_child(bar)
-        if not claimed and progress >= target:
-            var claim_key: String = key
-            content.add_child(_button("CLAIM WEEKLY REWARD", func(): _weekly_claim(claim_key), Color("#34d399"), 60))
-    content.add_child(_menu_button("BACK TO REWARDS", _rewards_hub, PANEL2, "back"))
+        var claim_cb := func(): _weekly_claim(key)
+        _earn_task_card(str(challenge["title"]), str(challenge["detail"]), int(weekly_progress.get(key, 0)), int(challenge["target"]), int(challenge["coins"]), int(challenge["xp"]), weekly_claimed.has(key), claim_cb)
+    var note := Label.new()
+    note.text = "Week started Monday %s (device local time)." % weekly_key
+    note.add_theme_font_size_override("font_size", 14)
+    note.add_theme_color_override("font_color", MUTED)
+    content.add_child(note)
+    _earn_back_button()
 
 
 func _mission_today() -> String:
@@ -4266,15 +6208,14 @@ func daily_missions() -> void:
     _mission_reset_if_needed()
     current_tab = "rewards"
     _shell()
-    _heading("Daily Missions", "Three fresh challenges each day. Complete them to claim extra rewards!")
-    var daily_ready: int = _daily_rewards_ready()
-    if daily_ready > 0:
-        _card("REWARDS WAITING", "%d daily reward%s ready to claim, including today's login reward if available." % [daily_ready, "" if daily_ready == 1 else "s"])
-    var claimable_challenges: int = daily_ready + _weekly_rewards_ready() - (1 if _login_can_claim() else 0)
-    if claimable_challenges > 0:
-        content.add_child(_button("CLAIM ALL READY CHALLENGES (%d)" % claimable_challenges, _claim_all_challenge_rewards, Color("#34d399"), 54))
-    content.add_child(_menu_button("VIEW DAILY LOGIN REWARDS", _login_rewards_page, Color("#fbbf24"), "missions"))
-    _heading("Today's Missions", "Claim all three missions today to build your challenge streak.")
+    _earn_back_button()
+    _heading("Daily Missions", "Fresh challenges every day. Claim all three missions to build your streak!")
+    var challenge_ready: int = _earn_challenge_ready()
+    if challenge_ready > 0:
+        _fantasy_reward_card("REWARDS WAITING", "%d reward%s ready to claim." % [challenge_ready, "" if challenge_ready == 1 else "s"], "ready")
+        content.add_child(_button("CLAIM ALL READY CHALLENGES (%d)" % challenge_ready, _claim_all_challenge_rewards, Color("#34d399"), 54))
+    var today: Array = _earn_today_counts()
+    _earn_strip("CLAIMED", int(today[0]), int(today[1]), Color("#fbbf24"))
     var streak_display: int = challenge_streak
     var yesterday: String = Time.get_date_string_from_unix_time(Time.get_unix_time_from_datetime_string(mission_day + "T12:00:00") - 86400.0)
     if challenge_streak_last_day != mission_day and challenge_streak_last_day != yesterday:
@@ -4282,40 +6223,29 @@ func daily_missions() -> void:
     var next_streak: int = streak_display + (0 if challenge_streak_last_day == mission_day else 1)
     var next_coins: int = mini(25 * next_streak, 175)
     var next_xp: int = mini(30 * next_streak, 210)
-    _card("DAILY CHALLENGE STREAK", "%d consecutive completed days\\n%s" % [streak_display, "Today's streak bonus already claimed!" if challenge_streak_last_day == mission_day else "Complete and claim all 3 missions: +%d coins and +%d XP" % [next_coins, next_xp]])
+    var streak_line: String = "Today's streak bonus already claimed!" if challenge_streak_last_day == mission_day else "Claim all 3 missions: +%d coins and +%d XP" % [next_coins, next_xp]
+    _fantasy_reward_card("DAILY STREAK: %d DAY%s" % [streak_display, "" if streak_display == 1 else "S"], streak_line)
     if challenge_streak_notice != "":
-        _card("STREAK REWARD", challenge_streak_notice)
-    _card("TODAY: %s" % mission_day, "Missions reset on your device's next local calendar day.")
+        _fantasy_reward_card("STREAK REWARD", challenge_streak_notice, "ready")
     if mission_notice != "":
-        _card("REWARD CLAIMED", mission_notice)
+        _fantasy_reward_card("REWARD CLAIMED", mission_notice, "ready")
     for mission in _mission_definitions():
         var key: String = str(mission["id"])
-        var progress: int = int(mission_progress.get(key, 0))
-        var target: int = int(mission["target"])
-        var claimed: bool = mission_claimed.has(key)
-        var status: String = "CLAIMED" if claimed else ("READY TO CLAIM" if progress >= target else "%d / %d" % [progress, target])
-        _card(str(mission["title"]), "%s\nProgress: %s\nReward: %d coins + %d XP" % [str(mission["detail"]), status, int(mission["coins"]), int(mission["xp"])])
-        if not claimed and progress >= target:
-            content.add_child(_button("CLAIM REWARD", func(): _mission_claim(key), Color("#36e58a"), 52))
-        elif not claimed and mission.has("game"):
-            var game_id_to_play: String = str(mission["game"])
-            content.add_child(_button("PLAY %s" % _game_name(game_id_to_play), func(): launch(game_id_to_play), Color("#344a9b"), 48))
-    _heading("Rotating Daily Bonus", "One extra objective each day. This does not affect your three-mission streak.")
+        var claim_cb := func(): _mission_claim(key)
+        var play_id: String = str(mission["game"]) if mission.has("game") else ""
+        _earn_task_card(str(mission["title"]), str(mission["detail"]), int(mission_progress.get(key, 0)), int(mission["target"]), int(mission["coins"]), int(mission["xp"]), mission_claimed.has(key), claim_cb, play_id)
+    _home_section_title("DAILY BONUS")
     var bonus: Dictionary = _daily_bonus_definition()
-    var bonus_target: int = int(bonus["target"])
-    var bonus_status: String = "CLAIMED" if daily_bonus_claimed else ("READY TO CLAIM" if daily_bonus_progress >= bonus_target else "%d / %d" % [daily_bonus_progress, bonus_target])
     var bonus_detail: String = str(bonus["detail"])
+    var bonus_play: String = ""
     if str(bonus["type"]) == "focus":
         bonus_detail = "Finish 3 rounds of %s." % _game_name(str(bonus["game"]))
-    _card(str(bonus["title"]), "%s\nProgress: %s\nReward: %d coins + %d XP" % [bonus_detail, bonus_status, int(bonus["coins"]), int(bonus["xp"])])
+        bonus_play = str(bonus["game"])
     if daily_bonus_notice != "":
-        _card("BONUS REWARD", daily_bonus_notice)
-    if not daily_bonus_claimed and daily_bonus_progress >= bonus_target:
-        content.add_child(_button("CLAIM DAILY BONUS", _daily_bonus_claim, Color("#36e58a"), 52))
-    elif not daily_bonus_claimed and str(bonus["type"]) == "focus":
-        var bonus_game: String = str(bonus["game"])
-        content.add_child(_button("PLAY BONUS GAME", func(): launch(bonus_game), Color("#344a9b"), 48))
-    content.add_child(_menu_button("BACK TO HOME", home, PANEL2, "back"))
+        _fantasy_reward_card("BONUS REWARD", daily_bonus_notice, "ready")
+    var bonus_cb := func(): _daily_bonus_claim()
+    _earn_task_card(str(bonus["title"]), bonus_detail + "\nThis does not affect your three-mission streak.", daily_bonus_progress, int(bonus["target"]), int(bonus["coins"]), int(bonus["xp"]), daily_bonus_claimed, bonus_cb, bonus_play)
+    _earn_back_button()
 
 
 func _record_daily_feature_history(id: String, score: int, completed: bool, day: String) -> void:
@@ -4386,6 +6316,10 @@ func _daily_challenge():
 # The first five levels use explicit achievable score goals. Later goals
 # increase gradually. Puzzle completion is its own success condition.
 func _level_goal(id: String, played_level: int) -> int:
+    # Data-driven games define their own goal for every level.
+    var data_goal: int = LevelData.goal_score(id, played_level)
+    if data_goal > 0:
+        return data_goal
     # Hand-balanced introductory goals for the three reflex/timing games.
     var first_five := {
         "fast": [30, 50, 75, 105, 135],
@@ -4397,10 +6331,14 @@ func _level_goal(id: String, played_level: int) -> int:
         "fruit": [50, 80, 110, 140, 170],
         "bubble": [90, 120, 150, 180, 210],
         "runner": [60, 75, 90, 105, 120],
-        "gems": [100, 150, 200, 250, 300]
+        "gems": [100, 150, 200, 250, 300],
+        "forge": [275, 300, 325, 350, 375]
     }
     if first_five.has(id) and played_level <= 5:
         return int(first_five[id][played_level - 1])
+    if id == "forge":
+        var strikes: int = 5 if played_level <= 5 else (6 if played_level <= 10 else (7 if played_level <= 15 else 8))
+        return mini(strikes * 100, 375 + maxi(0, played_level - 5) * 20)
     # Number Merge's own board ends the round at 96 + 24 per level after 5.
     # The shared win condition must use that same number, not a 10% curve.
     if id == "merge":
@@ -4414,7 +6352,7 @@ func _level_goal(id: String, played_level: int) -> int:
         return mini(30, int(round(6.0 * (1.0 + 0.10 * float(maxi(0, played_level - 5))))))
     # Level 6 must continue from level 5, not reset to a smaller goal.
     # Every game with an introductory goal table needs a matching base.
-    var base_goals := {"fast": 135, "merge": 96, "stack": 6, "whack": 105, "snake": 3, "hopper": 3, "rhythm": 1650, "dodge": 30, "fruit": 170, "bubble": 210, "runner": 120, "gems": 300}
+    var base_goals := {"fast": 135, "merge": 96, "stack": 6, "whack": 105, "snake": 3, "hopper": 3, "rhythm": 1650, "dodge": 30, "fruit": 170, "bubble": 210, "runner": 120, "gems": 300, "forge": 375}
     var base: int = int(base_goals.get(id, 1))
     var step: int = maxi(0, played_level - (5 if first_five.has(id) else 1))
     return maxi(1, int(round(float(base) * (1.0 + 0.10 * float(step)))))
@@ -4424,9 +6362,11 @@ func _finished(id: String, score: int, extra: Dictionary = {}):
     var played_level: int = Difficulty.level(id)
     var record_key: String = str(played_level)
     var previous_level_best: int = int(_level_stat(level_records, id, record_key))
+    # Levels cleared before per-level stars existed count as already cleared (no repeat bonus).
+    var already_cleared: bool = _level_stat(level_wins, id, record_key) > 0 or _level_stat(level_stars, id, record_key) > 0
     _increase_level_stat(level_rounds, id, record_key)
     var goal: int = _level_goal(id, played_level)
-    var puzzle_completion: bool = id in ["memory", "sort", "dots", "slide"]
+    var puzzle_completion: bool = id in ["memory", "sort", "dots", "slide"] or GameRegistry.is_puzzle(id)
     # Puzzle games signal completion directly. Respect an explicit result
     # flag if one is supplied instead of treating every callback as a win.
     var puzzle_passed: bool = bool(extra.get("completed", extra.get("won", true)))
@@ -4447,6 +6387,12 @@ func _finished(id: String, score: int, extra: Dictionary = {}):
             stars_earned = 3 if score >= 30 or score >= int(ceil(float(goal) * 1.6)) else 2
         else:
             stars_earned = 3 if score >= int(ceil(float(goal) * 1.6)) else 2
+        # Data-driven levels define their own star thresholds (moves taken).
+        var star_input: Dictionary = extra.duplicate()
+        star_input["score"] = score
+        var data_stars: int = LevelData.stars_from_result(id, played_level, star_input)
+        if data_stars > 0:
+            stars_earned = data_stars
         Difficulty.complete(id)
     var record: bool = score > previous_best
     if score > previous_level_best:
@@ -4462,6 +6408,14 @@ func _finished(id: String, score: int, extra: Dictionary = {}):
             var bonus: int = milestone * 3
             coins += bonus
             replay_notice = "REPLAY MILESTONE! %d rounds of %s • +%d coins" % [milestone, _game_name(id), bonus]
+    if passed:
+        if stars_earned > _level_stat(level_stars, id, record_key):
+            _set_level_stat(level_stars, id, record_key, stars_earned)
+        var first_clear_bonus: int = LevelData.first_clear_coins(id, played_level)
+        if first_clear_bonus > 0 and not already_cleared:
+            coins += first_clear_bonus
+            var first_clear_text: String = "FIRST CLEAR! Level %d • +%d coins" % [played_level, first_clear_bonus]
+            replay_notice = first_clear_text if replay_notice == "" else replay_notice + "\n" + first_clear_text
     best_stars[id] = maxi(int(best_stars.get(id, 0)), stars_earned)
     if record:
         best_scores[id] = score
@@ -4531,168 +6485,167 @@ func _play_completed_rhythm_song(played_level: int) -> void:
     melody_player.play()
 
 func _results(id: String, score: int, reward: int, record: bool, earned_xp: int, stars_earned: int, played_level: int, goal: int, passed: bool):
+    _results_page(id, score, reward, record, earned_xp, stars_earned, played_level, goal, passed)
+
+
+# Phase 47: the results screen. A hero card (art, headline, stars, score, goal meter, rewards), then the action
+# buttons right away (no scrolling past notices), then everything you earned as compact cards. Rules: results_rules.gd.
+func _results_page(id: String, score: int, reward: int, record: bool, earned_xp: int, stars_earned: int, played_level: int, goal: int, passed: bool) -> void:
     _shell()
-    _heading("Level Complete!" if passed else "Try Again!", "Level %d • %s" % [played_level, "Goal reached!" if passed else "You can retry this level."])
-    var level_key: String = str(played_level)
-    var level_best: int = int(_level_stat(level_records, id, level_key))
-    var level_attempts: int = int(_level_stat(level_rounds, id, level_key))
-    var level_clears: int = int(_level_stat(level_wins, id, level_key))
-    _card("LEVEL %d RECORD" % played_level, "Best: %d  •  Attempts: %d  •  Clears: %d" % [level_best, level_attempts, level_clears])
-    if replay_notice != "":
-        _milestone_celebration(replay_notice)
-    var rounds_played: int = int(game_play_counts.get(id, 0))
-    _replay_progress_widget(id, rounds_played)
-    # Show the actual mini-game's fantasy art on its results screen.
-    # Reuse the same image used in the library and gameplay header.
-    var result_art_panel := PanelContainer.new()
-    var result_art_style := _lobby_card_style(Color("#ffd66e") if passed else Color("#9da7ed"))
-    result_art_style.content_margin_left = 5
-    result_art_style.content_margin_right = 5
-    result_art_style.content_margin_top = 5
-    result_art_style.content_margin_bottom = 5
-    result_art_panel.add_theme_stylebox_override("panel", result_art_style)
-    content.add_child(result_art_panel)
-    var result_art_stack := VBoxContainer.new()
-    result_art_stack.add_theme_constant_override("separation", 5)
-    result_art_panel.add_child(result_art_stack)
-    var result_art := TextureRect.new()
-    result_art.texture = load("res://assets/lobby/wide_card_%s.png" % id)
-    result_art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-    result_art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-    result_art.custom_minimum_size.y = 96
-    result_art.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-    result_art.mouse_filter = Control.MOUSE_FILTER_IGNORE
-    result_art_stack.add_child(result_art)
-    var result_banner := Label.new()
-    result_banner.text = "✦  VICTORY!  ✦" if passed else "✦  KEEP ADVENTURING!  ✦"
-    result_banner.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    result_banner.add_theme_font_size_override("font_size", 20)
-    result_banner.add_theme_color_override("font_color", Color("#ffe69b") if passed else Color("#c5d8ff"))
-    result_art_stack.add_child(result_banner)
-    var mastery_wins: int = int(game_win_counts.get(id, 0))
-    for tier in MASTERY_TIERS:
-        if passed and mastery_wins == int(tier["wins"]):
-            _card("NEW MASTERY RANK!", "%s reached %s mastery! Visit Games → Game Mastery to claim your reward." % [_game_name(id), str(tier["name"])])
-            break
-    if challenge_ready_notice != "":
-        # One compact, visually distinct alert, shown once after the round.
-        var reward_alert := PanelContainer.new()
-        reward_alert.add_theme_stylebox_override("panel", _style(Color("#164d48"), 18))
-        content.add_child(reward_alert)
-        var alert_column := VBoxContainer.new()
-        alert_column.add_theme_constant_override("separation", 7)
-        reward_alert.add_child(alert_column)
-        var alert_heading := Label.new()
-        alert_heading.text = "★  CHALLENGE REWARD READY!"
-        alert_heading.add_theme_font_size_override("font_size", 22)
-        alert_heading.add_theme_color_override("font_color", Color("#a7f3d0"))
-        alert_heading.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-        alert_column.add_child(alert_heading)
-        var alert_message := Label.new()
-        alert_message.text = challenge_ready_notice
-        alert_message.add_theme_font_size_override("font_size", 18)
-        alert_message.add_theme_color_override("font_color", Color("#e4fff4"))
-        alert_message.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-        alert_column.add_child(alert_message)
-        alert_column.add_child(_button("COLLECT REWARDS", _rewards_hub, Color("#34d399"), 52))
-        challenge_ready_notice = ""
-    if discovery_notice != "":
-        _card("FIRST PLAY BONUS!", discovery_notice)
-        discovery_notice = ""
-    if daily_feature_notice != "":
-        _card("DAILY DASH", daily_feature_notice)
-        daily_feature_notice = ""
-    if level_up_notice != "":
-        _card("NEW PLAYER LEVEL!", level_up_notice)
-        level_up_notice = ""
-    if not achievement_new.is_empty():
-        _card("NEW ACHIEVEMENT!", " • ".join(achievement_new) + "\\nBonus coins and XP added to your wallet.")
-    for mission in _mission_definitions():
-        var mission_id: String = str(mission["id"])
-        if not mission_claimed.has(mission_id) and int(mission_progress.get(mission_id, 0)) >= int(mission["target"]):
-            _card("DAILY MISSION COMPLETE!", "%s — claim your bonus in Daily Missions!" % str(mission["title"]))
-
-
-    var celebration := PanelContainer.new()
-    celebration.add_theme_stylebox_override("panel", _style(Color("#25234e"), 22))
-    content.add_child(celebration)
+    var hero := PanelContainer.new()
+    hero.name = "ResultHero"
+    var hero_style: StyleBoxFlat = _lobby_card_style(FantasyTheme.GOLD if passed else Color("#9da7ed"))
+    hero_style.set_border_width_all(3)
+    hero_style.border_color = FantasyTheme.GOLD if passed else Color("#9da7ed")
+    hero.add_theme_stylebox_override("panel", hero_style)
+    content.add_child(hero)
     var column := VBoxContainer.new()
-    column.add_theme_constant_override("separation", 9)
-    celebration.add_child(column)
+    column.add_theme_constant_override("separation", 10)
+    hero.add_child(column)
+    var art_path: String = "res://assets/lobby/wide_card_%s.png" % id
+    if not ResourceLoader.exists(art_path):
+        art_path = "res://assets/lobby/tile_%s.png" % id
+    if ResourceLoader.exists(art_path):
+        var art := TextureRect.new()
+        art.texture = load(art_path)
+        art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+        art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+        art.custom_minimum_size.y = 104
+        art.mouse_filter = Control.MOUSE_FILTER_IGNORE
+        column.add_child(art)
+    var headline := Label.new()
+    headline.name = "ResultHeadline"
+    headline.text = "✦  %s  ✦" % ResultsRules.headline(passed)
+    headline.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    headline.add_theme_font_size_override("font_size", 30)
+    headline.add_theme_color_override("font_color", Color("#ffe69b") if passed else Color("#c5d8ff"))
+    headline.add_theme_color_override("font_shadow_color", Color("#09062b"))
+    headline.add_theme_constant_override("shadow_offset_y", 2)
+    column.add_child(headline)
+    column.add_child(_pf_text(_game_name(id) + "  •  " + ResultsRules.subtitle(played_level, passed), 17, Color("#e4eaff"), true))
+    if record:
+        var best_row := HBoxContainer.new()
+        best_row.alignment = BoxContainer.ALIGNMENT_CENTER
+        var best_chip: Label = _pf_chip("NEW PERSONAL BEST!", "equipped")
+        best_chip.name = "BestChip"
+        best_chip.add_theme_font_size_override("font_size", 16)
+        best_row.add_child(best_chip)
+        column.add_child(best_row)
     var stars_row := HBoxContainer.new()
+    stars_row.name = "ResultStars"
     stars_row.alignment = BoxContainer.ALIGNMENT_CENTER
     stars_row.add_theme_constant_override("separation", 10)
     column.add_child(stars_row)
     for star_index in range(3):
+        var earned_star: bool = ResultsRules.star_earned(star_index, stars_earned)
         var star_icon := TextureRect.new()
-        star_icon.texture = preload("res://assets/ui/star_filled.png") if star_index < stars_earned else preload("res://assets/ui/star_empty.png")
-        star_icon.custom_minimum_size = Vector2(52, 52)
+        star_icon.name = "ResultStar_%d" % star_index
+        star_icon.texture = preload("res://assets/ui/star_filled.png") if earned_star else preload("res://assets/ui/star_empty.png")
+        star_icon.custom_minimum_size = Vector2(60, 60)
+        star_icon.pivot_offset = Vector2(30, 30)
         star_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
         star_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
         stars_row.add_child(star_icon)
-    var title := Label.new()
-    title.text = "NEW PERSONAL BEST!" if record else ("LEVEL CLEARED!" if passed else "KEEP PRACTICING!")
-    title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    title.add_theme_font_size_override("font_size", 23)
-    title.add_theme_color_override("font_color", Color("#8eeaff") if record else TEXT)
-    column.add_child(title)
-    var result := Label.new()
-    result.text = "%s  •  LEVEL %d\n\nSCORE  %d  /  GOAL %d\n\n+%d COINS     +%d XP" % [_game_name(id), played_level, score, goal, reward, earned_xp]
-    result.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    result.add_theme_font_size_override("font_size", 21)
-    result.add_theme_color_override("font_color", TEXT)
-    column.add_child(result)
-    # A visual goal meter helps players understand how close they were.
-    if id not in ["memory", "sort", "dots"]:
+        if earned_star and not reduce_motion:
+            star_icon.scale = Vector2(0.2, 0.2)
+            star_icon.modulate.a = 0.0
+            var pop := create_tween()
+            pop.set_parallel(true)
+            pop.tween_property(star_icon, "scale", Vector2.ONE, 0.35).set_delay(0.15 + 0.2 * star_index).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+            pop.tween_property(star_icon, "modulate:a", 1.0, 0.2).set_delay(0.15 + 0.2 * star_index)
+    column.add_child(_pf_text("SCORE  %d  /  GOAL %d" % [score, goal], 22, Color("#f7f0ff"), true))
+    if ResultsRules.has_goal_meter(id):
         var goal_meter := ProgressBar.new()
-        goal_meter.custom_minimum_size = Vector2(0, 24)
-        goal_meter.min_value = 0.0
+        goal_meter.name = "GoalMeter"
+        goal_meter.custom_minimum_size = Vector2(0, 22)
         goal_meter.max_value = 100.0
-        goal_meter.value = clampf(float(score) / float(maxi(goal, 1)) * 100.0, 0.0, 100.0)
+        goal_meter.value = ResultsRules.meter_value(score, goal)
         goal_meter.show_percentage = false
+        var meter_background := StyleBoxFlat.new()
+        meter_background.bg_color = Color("#1b173b")
+        meter_background.set_corner_radius_all(10)
+        goal_meter.add_theme_stylebox_override("background", meter_background)
+        goal_meter.add_theme_stylebox_override("fill", _earn_bar_fill(FantasyTheme.CYAN if passed else FantasyTheme.GOLD))
         column.add_child(goal_meter)
-        var goal_caption := Label.new()
-        goal_caption.text = "%d%% of level goal" % int(round(float(score) / float(maxi(goal, 1)) * 100.0))
-        goal_caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-        goal_caption.add_theme_font_size_override("font_size", 14)
-        goal_caption.add_theme_color_override("font_color", Color("#b9c7ec"))
-        column.add_child(goal_caption)
-    var tip := Label.new()
-    tip.text = _result_tip(id, passed, stars_earned)
-    tip.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    tip.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-    tip.add_theme_font_size_override("font_size", 16)
-    tip.add_theme_color_override("font_color", Color("#b9c7ec"))
-    column.add_child(tip)
-    celebration.modulate.a = 0.0
-    celebration.scale = Vector2(0.94, 0.94)
-    var reveal := create_tween()
-    reveal.set_parallel(true)
-    reveal.tween_property(celebration, "modulate:a", 1.0, 0.42)
-    reveal.tween_property(celebration, "scale", Vector2.ONE, 0.42).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-    # Confetti is drawn above the results without blocking buttons or scrolling.
+        column.add_child(_pf_text("%d%% of level goal" % ResultsRules.goal_percent(score, goal), 14, Color("#b9c7ec"), true))
+    var reward_row: HBoxContainer = _earn_reward_row(reward, earned_xp)
+    reward_row.name = "ResultRewards"
+    reward_row.alignment = BoxContainer.ALIGNMENT_CENTER
+    column.add_child(reward_row)
+    var level_key: String = str(played_level)
+    column.add_child(_pf_text("Level %d record: best %d  •  %d attempts  •  %d clears" % [played_level, int(_level_stat(level_records, id, level_key)), int(_level_stat(level_rounds, id, level_key)), int(_level_stat(level_wins, id, level_key))], 13, MUTED, true))
+    column.add_child(_pf_text(_result_tip(id, passed, stars_earned), 15, Color("#b9c7ec"), true))
+    if not reduce_motion:
+        hero.modulate.a = 0.0
+        var reveal := create_tween()
+        reveal.tween_property(hero, "modulate:a", 1.0, 0.3)
+    # ---- actions first ----
+    for action in ResultsRules.actions(passed, id):
+        match action:
+            "next":
+                var next_button := _button("NEXT LEVEL", func(): launch(id), ACCENT, 60)
+                next_button.name = "NextButton"
+                next_button.icon = preload("res://assets/ui/next_level.png")
+                next_button.icon_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+                next_button.expand_icon = true
+                content.add_child(next_button)
+            "song":
+                content.add_child(_button("PLAY SONG AGAIN", func(): _play_completed_rhythm_song(played_level), PANEL2, 52))
+            "retry":
+                var retry_button := _button("↻ RETRY LEVEL %d" % played_level, func(): _retry_level(id, played_level), PANEL2, 56)
+                retry_button.name = "RetryButton"
+                content.add_child(retry_button)
+            "home":
+                var home_button := _menu_button("BACK TO MINIVERSE", home, PANEL2, "home")
+                home_button.name = "HomeButton"
+                content.add_child(home_button)
+    _result_ad_button(reward)
+    # ---- what you earned ----
+    _result_notices(id, passed)
     if passed:
+        _haptic(60)
+    if passed and not reduce_motion:
         var confetti := RewardConfetti.new()
         confetti.effect_style = equipped_effect
         confetti.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
         confetti.mouse_filter = Control.MOUSE_FILTER_IGNORE
         add_child(confetti)
     if id == "rhythm" and passed:
-        var song_label := Label.new()
-        song_label.text = "Your completed song is playing!"
-        song_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-        content.add_child(song_label)
-        content.add_child(_button("PLAY SONG AGAIN", func(): _play_completed_rhythm_song(played_level), PANEL2))
         _play_completed_rhythm_song(played_level)
-    if passed:
-        var next_button := _button("NEXT LEVEL", func(): launch(id), ACCENT)
-        next_button.icon = preload("res://assets/ui/next_level.png")
-        next_button.icon_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-        next_button.expand_icon = true
-        content.add_child(next_button)
-    content.add_child(_button("RETRY LEVEL %d" % played_level, func(): _retry_level(id, played_level), PANEL2))
 
-    content.add_child(_menu_button("BACK TO MINIVERSE", home, PANEL2, "home"))
+
+# Every one-time notice from the round as a compact card; each is shown once and cleared.
+func _result_notices(id: String, passed: bool) -> void:
+    if level_up_notice != "":
+        _fantasy_reward_card("NEW PLAYER LEVEL!", level_up_notice, "ready")
+        level_up_notice = ""
+    if not achievement_new.is_empty():
+        _fantasy_reward_card("NEW ACHIEVEMENT!", " • ".join(achievement_new) + "\nBonus coins and XP added to your wallet.", "ready")
+    var mastery_wins: int = int(game_win_counts.get(id, 0))
+    for tier in MASTERY_TIERS:
+        if passed and mastery_wins == int(tier["wins"]):
+            _fantasy_reward_card("NEW MASTERY RANK!", "%s reached %s mastery! Claim your reward in Profile > Progress." % [_game_name(id), str(tier["name"])], "ready")
+            break
+    if replay_notice != "":
+        _milestone_celebration(replay_notice)
+    if discovery_notice != "":
+        _fantasy_reward_card("FIRST PLAY BONUS!", discovery_notice, "ready")
+        discovery_notice = ""
+    if daily_feature_notice != "":
+        _fantasy_reward_card("DAILY DASH", daily_feature_notice, "ready")
+        daily_feature_notice = ""
+    for mission in _mission_definitions():
+        var mission_id: String = str(mission["id"])
+        if not mission_claimed.has(mission_id) and int(mission_progress.get(mission_id, 0)) >= int(mission["target"]):
+            _fantasy_reward_card("DAILY MISSION COMPLETE!", "%s. Claim your bonus in Daily Missions." % str(mission["title"]), "ready")
+    if challenge_ready_notice != "":
+        _fantasy_reward_card("CHALLENGE REWARD READY!", challenge_ready_notice, "ready")
+        var collect_button := _button("COLLECT REWARDS", _rewards_hub, Color("#34d399"), 52)
+        collect_button.name = "CollectButton"
+        content.add_child(collect_button)
+        challenge_ready_notice = ""
+    _replay_progress_widget(id, int(game_play_counts.get(id, 0)))
+
 
 func _result_tip(id: String, passed: bool, stars_earned: int) -> String:
     if passed:
@@ -4776,24 +6729,79 @@ func _apply_level_rewards() -> void:
     _grant_milestone_cosmetics(true)
 
 
+const SAVE_VERSION := 2
+
+# Crash-safe save: write a temp file, verify it parses, keep the previous save as a
+# backup, then swap it into place. A failed or interrupted write never destroys progress.
+func _write_save_safely(sv_text: String) -> void:
+    var sv_tmp := "miniverse_save.json.tmp"
+    var sv_main := "miniverse_save.json"
+    var sv_bak := "miniverse_save.json.bak"
+    var sv_file := FileAccess.open("user://" + sv_tmp, FileAccess.WRITE)
+    if sv_file == null:
+        push_warning("MiniVerse: could not open temporary save file; progress not saved this time.")
+        return
+    sv_file.store_string(sv_text)
+    sv_file.close()
+    var sv_check := FileAccess.open("user://" + sv_tmp, FileAccess.READ)
+    if sv_check == null:
+        return
+    var sv_parsed = JSON.parse_string(sv_check.get_as_text())
+    sv_check.close()
+    var sv_dir := DirAccess.open("user://")
+    if typeof(sv_parsed) != TYPE_DICTIONARY or sv_dir == null:
+        push_warning("MiniVerse: temporary save failed verification; keeping the previous save.")
+        if sv_dir != null:
+            sv_dir.remove(sv_tmp)
+        return
+    if sv_dir.file_exists(sv_main):
+        if sv_dir.file_exists(sv_bak):
+            sv_dir.remove(sv_bak)
+        sv_dir.copy("user://" + sv_main, "user://" + sv_bak)
+        sv_dir.remove(sv_main)
+    if sv_dir.rename(sv_tmp, sv_main) != OK:
+        # Last resort: restore from the verified temp file contents.
+        var sv_direct := FileAccess.open("user://" + sv_main, FileAccess.WRITE)
+        if sv_direct != null:
+            sv_direct.store_string(sv_text)
+            sv_direct.close()
+
+func _read_save_dictionary(sv_path: String):
+    if not FileAccess.file_exists(sv_path):
+        return null
+    var sv_file := FileAccess.open(sv_path, FileAccess.READ)
+    if sv_file == null:
+        return null
+    var sv_data = JSON.parse_string(sv_file.get_as_text())
+    sv_file.close()
+    if typeof(sv_data) == TYPE_DICTIONARY:
+        return sv_data
+    return null
+
 func _save():
     _apply_level_rewards()
     _grant_milestone_cosmetics()
-    var f := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
-    if f:
-        f.store_string(JSON.stringify({"coins":coins,"xp":xp,"level":level,"xp_curve_version":2,"last_rewarded_level":last_rewarded_level,"best_scores":best_scores,"best_stars":best_stars,"level_records":level_records,"level_rounds":level_rounds,"level_wins":level_wins,"replay_milestones_claimed":replay_milestones_claimed,"recent_games":recent_games,"favorite_games":favorite_games,"discovery_rewards_claimed":discovery_rewards_claimed,"collection_milestones_claimed":collection_milestones_claimed,"seen_tutorials":seen_tutorials,"sound_enabled":sound_enabled,"show_background_glow":show_background_glow,"compact_menus":compact_menus,"show_header_tagline":show_header_tagline,"equipped_background":equipped_background,"equipped_banner":equipped_banner,"equipped_banner_decoration":equipped_banner_decoration,"custom_player_name":custom_player_name,"custom_player_motto":custom_player_motto,"equipped_name_style":equipped_name_style,"showcased_badge":showcased_badge,"showcased_game":showcased_game,"owned_name_styles":owned_name_styles,"owned_banner_decorations":owned_banner_decorations,"banner_animation_enabled":banner_animation_enabled,"owned_backgrounds":owned_backgrounds,"owned_banners":owned_banners,"achievement_claimed":achievement_claimed,"total_games_played":total_games_played,"total_wins":total_wins,"game_play_counts":game_play_counts,"game_win_counts":game_win_counts,"mastery_rewards_claimed":mastery_rewards_claimed,"game_achievement_claimed":game_achievement_claimed,"owned_themes":owned_themes,"equipped_theme":equipped_theme,"owned_avatars":owned_avatars,"equipped_avatar":equipped_avatar,"owned_avatar_frames":owned_avatar_frames,"equipped_avatar_frame":equipped_avatar_frame,"equipped_profile_badge":equipped_profile_badge,"cosmetic_rewards_claimed":cosmetic_rewards_claimed,"owned_effects":owned_effects,"equipped_effect":equipped_effect,"mission_day":mission_day,"mission_progress":mission_progress,"mission_claimed":mission_claimed,"daily_bonus_progress":daily_bonus_progress,"daily_bonus_claimed":daily_bonus_claimed,"login_last_claim":login_last_claim,"login_streak":login_streak,"login_total_claims":login_total_claims,"equipped_title":equipped_title,"weekly_key":weekly_key,"weekly_progress":weekly_progress,"weekly_claimed":weekly_claimed,"weekly_games":weekly_games,"challenge_streak":challenge_streak,"challenge_streak_last_day":challenge_streak_last_day,"daily_feature_reward_day":daily_feature_reward_day,"daily_feature_history":daily_feature_history}))
-        f.close()
+    _write_save_safely(JSON.stringify({"save_version":SAVE_VERSION,"coins":coins,"xp":xp,"level":level,"xp_curve_version":2,"last_rewarded_level":last_rewarded_level,"best_scores":best_scores,"best_stars":best_stars,"level_records":level_records,"level_rounds":level_rounds,"level_wins":level_wins,"level_stars":level_stars,"replay_milestones_claimed":replay_milestones_claimed,"recent_games":recent_games,"favorite_games":favorite_games,"discovery_rewards_claimed":discovery_rewards_claimed,"collection_milestones_claimed":collection_milestones_claimed,"seen_tutorials":seen_tutorials,"sound_enabled":sound_enabled,"master_volume":master_volume,"haptics_enabled":haptics_enabled,"reduce_motion":reduce_motion,"show_background_glow":show_background_glow,"compact_menus":compact_menus,"show_header_tagline":show_header_tagline,"equipped_background":equipped_background,"equipped_banner":equipped_banner,"equipped_banner_decoration":equipped_banner_decoration,"custom_player_name":custom_player_name,"custom_player_motto":custom_player_motto,"equipped_name_style":equipped_name_style,"showcased_badge":showcased_badge,"showcased_game":showcased_game,"owned_name_styles":owned_name_styles,"owned_banner_decorations":owned_banner_decorations,"banner_animation_enabled":banner_animation_enabled,"owned_backgrounds":owned_backgrounds,"owned_banners":owned_banners,"achievement_claimed":achievement_claimed,"total_games_played":total_games_played,"total_wins":total_wins,"game_play_counts":game_play_counts,"game_win_counts":game_win_counts,"mastery_rewards_claimed":mastery_rewards_claimed,"game_achievement_claimed":game_achievement_claimed,"owned_themes":owned_themes,"equipped_theme":equipped_theme,"owned_avatars":owned_avatars,"equipped_avatar":equipped_avatar,"owned_avatar_frames":owned_avatar_frames,"equipped_avatar_frame":equipped_avatar_frame,"equipped_profile_badge":equipped_profile_badge,"cosmetic_rewards_claimed":cosmetic_rewards_claimed,"owned_effects":owned_effects,"equipped_effect":equipped_effect,"mission_day":mission_day,"mission_progress":mission_progress,"mission_claimed":mission_claimed,"daily_bonus_progress":daily_bonus_progress,"daily_bonus_claimed":daily_bonus_claimed,"login_last_claim":login_last_claim,"login_streak":login_streak,"login_total_claims":login_total_claims,"equipped_title":equipped_title,"weekly_key":weekly_key,"weekly_progress":weekly_progress,"weekly_claimed":weekly_claimed,"weekly_games":weekly_games,"challenge_streak":challenge_streak,"challenge_streak_last_day":challenge_streak_last_day,"daily_feature_reward_day":daily_feature_reward_day,"daily_feature_history":daily_feature_history,"purchase_ledger":purchase_ledger,"ad_state":ad_state}))
 
 func _load_save():
-    if not FileAccess.file_exists(SAVE_PATH): return
-    var f := FileAccess.open(SAVE_PATH, FileAccess.READ)
-    if not f: return
-    var data = JSON.parse_string(f.get_as_text())
-    f.close()
+    var data = _read_save_dictionary(SAVE_PATH)
+    if data == null:
+        # Missing or unreadable main save: recover from the automatic backup if one exists.
+        data = _read_save_dictionary(SAVE_PATH + ".bak")
+        if data != null:
+            push_warning("MiniVerse: main save unreadable; restored from backup.")
+    elif not data.has("save_version"):
+        # First load of a pre-v2 save: keep an untouched copy of the original file.
+        var sv_dir := DirAccess.open("user://")
+        if sv_dir != null and not sv_dir.file_exists("miniverse_save.pre_v2.json"):
+            sv_dir.copy("user://miniverse_save.json", "user://miniverse_save.pre_v2.json")
     if typeof(data) == TYPE_DICTIONARY:
         level_records = data.get("level_records", {})
         level_rounds = data.get("level_rounds", {})
         level_wins = data.get("level_wins", {})
+        level_stars = data.get("level_stars", {})
+        if typeof(level_stars) != TYPE_DICTIONARY:
+            level_stars = {}
         replay_milestones_claimed = data.get("replay_milestones_claimed", {})
         if typeof(level_records) != TYPE_DICTIONARY:
             level_records = {}
@@ -4807,6 +6815,8 @@ func _load_save():
         daily_feature_history = data.get("daily_feature_history", {})
         if typeof(daily_feature_history) != TYPE_DICTIONARY:
             daily_feature_history = {}
+        purchase_ledger = MonetizationRules.clean_ledger(data.get("purchase_ledger", []))
+        ad_state = MonetizationRules.clean_ad_state(data.get("ad_state", {}))
         login_last_claim = str(data.get("login_last_claim", ""))
         login_streak = int(data.get("login_streak", 0))
         login_total_claims = int(data.get("login_total_claims", 0))
@@ -4825,6 +6835,9 @@ func _load_save():
         daily_bonus_claimed = bool(data.get("daily_bonus_claimed", false))
         _mission_reset_if_needed()
         sound_enabled = bool(data.get("sound_enabled", true))
+        master_volume = clampi(int(data.get("master_volume", 100)), 0, 100)
+        haptics_enabled = bool(data.get("haptics_enabled", true))
+        reduce_motion = bool(data.get("reduce_motion", false))
         show_background_glow = bool(data.get("show_background_glow", true))
         compact_menus = bool(data.get("compact_menus", false))
         show_header_tagline = bool(data.get("show_header_tagline", true))

@@ -1,0 +1,26 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+QA_PASS isolated user-data directory
+QA_PASS the game is in the registry
+QA_PASS blocks level data passes validation (50 levels)
+QA_PASS the game allows 50 levels and is a converted game
+QA_PASS level 1 is Tutorial, level 50 is Master and pays more
+QA_PASS the game builds and follows the game contract
+QA_PASS the game starts level 1 and is running
+QA_PASS the board has its blocked squares
+QA_PASS a piece is anchored on its first square in reading order
+QA_PASS a piece drops onto free squares
+QA_PASS pieces cannot overlap or hang off the board
+QA_PASS lifting a piece frees its squares
+QA_PASS all 50 stored solutions fill their board
+QA_PASS level 1 starts with every piece in the tray
+QA_PASS tapping the board with no piece chosen does nothing
+QA_PASS tapping a piece chooses it, tapping again lets go
+QA_PASS tapping the board drops the chosen piece
+QA_PASS tapping a placed piece lifts it back (and counts as a move)
+QA_PASS RESET empties the board and the move count
+QA_PASS placing every piece finishes the level at par for 500 points
+QA_PASS stars: par = 3, a few extra moves = 2, many = 1
+QA_PASS level 50 is a 6x6 board with ten pieces and four blocked squares
+QA_PASS the game starts on levels 1, 8, 16, 27, 38 and 50
+QA_ALL_PASS newgame_blocks

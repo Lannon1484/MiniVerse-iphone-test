@@ -1,0 +1,25 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+QA_PASS isolated user-data directory
+QA_PASS the game is in the registry
+QA_PASS rally level data passes validation (50 levels)
+QA_PASS the game allows 50 levels and is a converted game
+QA_PASS level 1 is Tutorial, level 50 is Master and pays more
+QA_PASS the game builds and follows the game contract
+QA_PASS the game starts level 1 and is running
+QA_PASS the bolt bounces off the edge of the board
+QA_PASS the bolt bounces off a wall
+QA_PASS bouncing never changes the bolt's speed
+QA_PASS the bolt collects a gem it passes through
+QA_PASS the bolt is spent after its last bounce
+QA_PASS the aiming path starts at the launcher and shows more bounces with more help
+QA_PASS all 50 stored shot lists collect every gem at par
+QA_PASS level 1 starts with every gem and plenty of aiming help
+QA_PASS dragging down fires up; a tiny drag is ignored
+QA_PASS a shot counts, and you cannot fire while the bolt is flying
+QA_PASS the stored shot collects every gem at par for 500 points
+QA_PASS stars: par = 3, a shot more = 2, many = 1
+QA_PASS using every shot without collecting the gems ends the level, unfinished
+QA_PASS level 50 has many gems and walls, a par of 3 and no aiming help
+QA_PASS the game starts on levels 1, 8, 16, 27, 38 and 50
+QA_ALL_PASS newgame_rally

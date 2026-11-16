@@ -1,0 +1,156 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+QA_PASS isolated user-data directory
+QA_PASS fresh sandbox
+QA_PASS fast first completion pays
+QA_PASS fast duplicate completion blocked
+QA_PASS fast new game instance pays normally
+QA_PASS merge first completion pays
+QA_PASS merge duplicate completion blocked
+QA_PASS merge new game instance pays normally
+QA_PASS stack first completion pays
+QA_PASS stack duplicate completion blocked
+QA_PASS stack new game instance pays normally
+QA_PASS memory first completion pays
+QA_PASS memory duplicate completion blocked
+QA_PASS memory new game instance pays normally
+QA_PASS whack first completion pays
+QA_PASS whack duplicate completion blocked
+QA_PASS whack new game instance pays normally
+QA_PASS sort first completion pays
+QA_PASS sort duplicate completion blocked
+QA_PASS sort new game instance pays normally
+QA_PASS snake first completion pays
+QA_PASS snake duplicate completion blocked
+QA_PASS snake new game instance pays normally
+QA_PASS dots first completion pays
+QA_PASS dots duplicate completion blocked
+QA_PASS dots new game instance pays normally
+QA_PASS hopper first completion pays
+QA_PASS hopper duplicate completion blocked
+QA_PASS hopper new game instance pays normally
+QA_PASS rhythm first completion pays
+QA_PASS rhythm duplicate completion blocked
+QA_PASS rhythm new game instance pays normally
+QA_PASS dodge first completion pays
+QA_PASS dodge duplicate completion blocked
+QA_PASS dodge new game instance pays normally
+QA_PASS slide first completion pays
+QA_PASS slide duplicate completion blocked
+QA_PASS slide new game instance pays normally
+QA_PASS fruit first completion pays
+QA_PASS fruit duplicate completion blocked
+QA_PASS fruit new game instance pays normally
+QA_PASS bubble first completion pays
+QA_PASS bubble duplicate completion blocked
+QA_PASS bubble new game instance pays normally
+QA_PASS runner first completion pays
+QA_PASS runner duplicate completion blocked
+QA_PASS runner new game instance pays normally
+QA_PASS gems first completion pays
+QA_PASS gems duplicate completion blocked
+QA_PASS gems new game instance pays normally
+QA_PASS forge first completion pays
+QA_PASS forge duplicate completion blocked
+QA_PASS forge new game instance pays normally
+QA_PASS pulse first completion pays
+QA_PASS pulse duplicate completion blocked
+QA_PASS pulse new game instance pays normally
+QA_PASS clock first completion pays
+QA_PASS clock duplicate completion blocked
+QA_PASS clock new game instance pays normally
+QA_PASS lights first completion pays
+QA_PASS lights duplicate completion blocked
+QA_PASS lights new game instance pays normally
+QA_PASS pipes first completion pays
+QA_PASS pipes duplicate completion blocked
+QA_PASS pipes new game instance pays normally
+QA_PASS slicer first completion pays
+QA_PASS slicer duplicate completion blocked
+QA_PASS slicer new game instance pays normally
+QA_PASS echo first completion pays
+QA_PASS echo duplicate completion blocked
+QA_PASS echo new game instance pays normally
+QA_PASS flood first completion pays
+QA_PASS flood duplicate completion blocked
+QA_PASS flood new game instance pays normally
+QA_PASS glide first completion pays
+QA_PASS glide duplicate completion blocked
+QA_PASS glide new game instance pays normally
+QA_PASS mender first completion pays
+QA_PASS mender duplicate completion blocked
+QA_PASS mender new game instance pays normally
+QA_PASS lift first completion pays
+QA_PASS lift duplicate completion blocked
+QA_PASS lift new game instance pays normally
+QA_PASS sorter first completion pays
+QA_PASS sorter duplicate completion blocked
+QA_PASS sorter new game instance pays normally
+QA_PASS flash first completion pays
+QA_PASS flash duplicate completion blocked
+QA_PASS flash new game instance pays normally
+QA_PASS swap first completion pays
+QA_PASS swap duplicate completion blocked
+QA_PASS swap new game instance pays normally
+QA_PASS mirror first completion pays
+QA_PASS mirror duplicate completion blocked
+QA_PASS mirror new game instance pays normally
+QA_PASS runes first completion pays
+QA_PASS runes duplicate completion blocked
+QA_PASS runes new game instance pays normally
+QA_PASS trail first completion pays
+QA_PASS trail duplicate completion blocked
+QA_PASS trail new game instance pays normally
+QA_PASS blocks first completion pays
+QA_PASS blocks duplicate completion blocked
+QA_PASS blocks new game instance pays normally
+QA_PASS orbit first completion pays
+QA_PASS orbit duplicate completion blocked
+QA_PASS orbit new game instance pays normally
+QA_PASS cove first completion pays
+QA_PASS cove duplicate completion blocked
+QA_PASS cove new game instance pays normally
+QA_PASS golf first completion pays
+QA_PASS golf duplicate completion blocked
+QA_PASS golf new game instance pays normally
+QA_PASS bricks first completion pays
+QA_PASS bricks duplicate completion blocked
+QA_PASS bricks new game instance pays normally
+QA_PASS sprites first completion pays
+QA_PASS sprites duplicate completion blocked
+QA_PASS sprites new game instance pays normally
+QA_PASS rally first completion pays
+QA_PASS rally duplicate completion blocked
+QA_PASS rally new game instance pays normally
+QA_PASS guard first completion pays
+QA_PASS guard duplicate completion blocked
+QA_PASS guard new game instance pays normally
+QA_PASS maze first completion pays
+QA_PASS maze duplicate completion blocked
+QA_PASS maze new game instance pays normally
+QA_PASS herd first completion pays
+QA_PASS herd duplicate completion blocked
+QA_PASS herd new game instance pays normally
+QA_PASS lane first completion pays
+QA_PASS lane duplicate completion blocked
+QA_PASS lane new game instance pays normally
+QA_PASS bumper first completion pays
+QA_PASS bumper duplicate completion blocked
+QA_PASS bumper new game instance pays normally
+QA_PASS claw first completion pays
+QA_PASS claw duplicate completion blocked
+QA_PASS claw new game instance pays normally
+QA_PASS pyramid first completion pays
+QA_PASS pyramid duplicate completion blocked
+QA_PASS pyramid new game instance pays normally
+QA_PASS blend first completion pays
+QA_PASS blend duplicate completion blocked
+QA_PASS blend new game instance pays normally
+QA_PASS bridges first completion pays
+QA_PASS bridges duplicate completion blocked
+QA_PASS bridges new game instance pays normally
+QA_PASS dice first completion pays
+QA_PASS dice duplicate completion blocked
+QA_PASS dice new game instance pays normally
+QA_PASS single-payment results persist after reload
+QA_RESULT=PASS 50 games; duplicate signals blocked, legitimate new rounds rewarded

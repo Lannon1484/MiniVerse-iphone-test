@@ -1,0 +1,1557 @@
+{
+ "schema": 1,
+ "game": "dodge",
+ "level_count": 50,
+ "levels": [
+  {
+   "level": 1,
+   "tier": "Tutorial",
+   "objective": "Tutorial: survive 10 seconds",
+   "params": {
+    "round_length": 20,
+    "spawn_start": 0.95,
+    "spawn_min": 0.8,
+    "spawn_decay": 0.01,
+    "speed_start": 160.0,
+    "speed_gain": 3.0,
+    "aim_chance": 0.0,
+    "aim_spread": 0.16,
+    "drift_chance": 0.0,
+    "drift_speed": 0.05,
+    "wave_interval": 0.0,
+    "wave_gap": 0,
+    "wave_tight": 0.0
+   },
+   "goal_score": 10,
+   "stars": {
+    "two_score": 10,
+    "three_score": 20
+   },
+   "rewards": {
+    "first_clear_coins": 17
+   },
+   "unlock": {
+    "requires_level": 0
+   }
+  },
+  {
+   "level": 2,
+   "tier": "Tutorial",
+   "objective": "Tutorial: survive 10 seconds",
+   "params": {
+    "round_length": 21,
+    "spawn_start": 0.931,
+    "spawn_min": 0.776,
+    "spawn_decay": 0.0101,
+    "speed_start": 166.8,
+    "speed_gain": 3.16,
+    "aim_chance": 0.0,
+    "aim_spread": 0.156,
+    "drift_chance": 0.0,
+    "drift_speed": 0.057,
+    "wave_interval": 0.0,
+    "wave_gap": 0,
+    "wave_tight": 0.0
+   },
+   "goal_score": 10,
+   "stars": {
+    "two_score": 10,
+    "three_score": 21
+   },
+   "rewards": {
+    "first_clear_coins": 19
+   },
+   "unlock": {
+    "requires_level": 1
+   }
+  },
+  {
+   "level": 3,
+   "tier": "Tutorial",
+   "objective": "Tutorial: survive 10 seconds",
+   "params": {
+    "round_length": 21,
+    "spawn_start": 0.915,
+    "spawn_min": 0.757,
+    "spawn_decay": 0.0103,
+    "speed_start": 172.2,
+    "speed_gain": 3.3,
+    "aim_chance": 0.0,
+    "aim_spread": 0.153,
+    "drift_chance": 0.0,
+    "drift_speed": 0.063,
+    "wave_interval": 0.0,
+    "wave_gap": 0,
+    "wave_tight": 0.0
+   },
+   "goal_score": 10,
+   "stars": {
+    "two_score": 10,
+    "three_score": 21
+   },
+   "rewards": {
+    "first_clear_coins": 21
+   },
+   "unlock": {
+    "requires_level": 2
+   }
+  },
+  {
+   "level": 4,
+   "tier": "Tutorial",
+   "objective": "Tutorial: survive 11 seconds",
+   "params": {
+    "round_length": 22,
+    "spawn_start": 0.901,
+    "spawn_min": 0.739,
+    "spawn_decay": 0.0104,
+    "speed_start": 177.2,
+    "speed_gain": 3.42,
+    "aim_chance": 0.0,
+    "aim_spread": 0.15,
+    "drift_chance": 0.0,
+    "drift_speed": 0.069,
+    "wave_interval": 0.0,
+    "wave_gap": 0,
+    "wave_tight": 0.0
+   },
+   "goal_score": 11,
+   "stars": {
+    "two_score": 11,
+    "three_score": 22
+   },
+   "rewards": {
+    "first_clear_coins": 23
+   },
+   "unlock": {
+    "requires_level": 3
+   }
+  },
+  {
+   "level": 5,
+   "tier": "Tutorial",
+   "objective": "Tutorial: survive 11 seconds",
+   "params": {
+    "round_length": 22,
+    "spawn_start": 0.887,
+    "spawn_min": 0.723,
+    "spawn_decay": 0.0105,
+    "speed_start": 182.0,
+    "speed_gain": 3.53,
+    "aim_chance": 0.0,
+    "aim_spread": 0.147,
+    "drift_chance": 0.0,
+    "drift_speed": 0.074,
+    "wave_interval": 0.0,
+    "wave_gap": 0,
+    "wave_tight": 0.0
+   },
+   "goal_score": 11,
+   "stars": {
+    "two_score": 11,
+    "three_score": 22
+   },
+   "rewards": {
+    "first_clear_coins": 25
+   },
+   "unlock": {
+    "requires_level": 4
+   }
+  },
+  {
+   "level": 6,
+   "tier": "Easy",
+   "objective": "Easy: survive 12 seconds (aimed hazards)",
+   "params": {
+    "round_length": 23,
+    "spawn_start": 0.874,
+    "spawn_min": 0.707,
+    "spawn_decay": 0.0106,
+    "speed_start": 186.6,
+    "speed_gain": 3.65,
+    "aim_chance": 0.05,
+    "aim_spread": 0.144,
+    "drift_chance": 0.0,
+    "drift_speed": 0.079,
+    "wave_interval": 0.0,
+    "wave_gap": 0,
+    "wave_tight": 0.0
+   },
+   "goal_score": 12,
+   "stars": {
+    "two_score": 12,
+    "three_score": 23
+   },
+   "rewards": {
+    "first_clear_coins": 27
+   },
+   "unlock": {
+    "requires_level": 5
+   }
+  },
+  {
+   "level": 7,
+   "tier": "Easy",
+   "objective": "Easy: survive 13 seconds (aimed hazards)",
+   "params": {
+    "round_length": 24,
+    "spawn_start": 0.861,
+    "spawn_min": 0.691,
+    "spawn_decay": 0.0107,
+    "speed_start": 191.0,
+    "speed_gain": 3.76,
+    "aim_chance": 0.061,
+    "aim_spread": 0.142,
+    "drift_chance": 0.0,
+    "drift_speed": 0.084,
+    "wave_interval": 0.0,
+    "wave_gap": 0,
+    "wave_tight": 0.0
+   },
+   "goal_score": 13,
+   "stars": {
+    "two_score": 13,
+    "three_score": 24
+   },
+   "rewards": {
+    "first_clear_coins": 29
+   },
+   "unlock": {
+    "requires_level": 6
+   }
+  },
+  {
+   "level": 8,
+   "tier": "Easy",
+   "objective": "Easy: survive 13 seconds (aimed hazards)",
+   "params": {
+    "round_length": 24,
+    "spawn_start": 0.849,
+    "spawn_min": 0.676,
+    "spawn_decay": 0.0108,
+    "speed_start": 195.4,
+    "speed_gain": 3.86,
+    "aim_chance": 0.073,
+    "aim_spread": 0.139,
+    "drift_chance": 0.0,
+    "drift_speed": 0.088,
+    "wave_interval": 0.0,
+    "wave_gap": 0,
+    "wave_tight": 0.0
+   },
+   "goal_score": 13,
+   "stars": {
+    "two_score": 13,
+    "three_score": 24
+   },
+   "rewards": {
+    "first_clear_coins": 31
+   },
+   "unlock": {
+    "requires_level": 7
+   }
+  },
+  {
+   "level": 9,
+   "tier": "Easy",
+   "objective": "Easy: survive 14 seconds (aimed hazards)",
+   "params": {
+    "round_length": 25,
+    "spawn_start": 0.836,
+    "spawn_min": 0.661,
+    "spawn_decay": 0.0109,
+    "speed_start": 199.6,
+    "speed_gain": 3.96,
+    "aim_chance": 0.084,
+    "aim_spread": 0.136,
+    "drift_chance": 0.0,
+    "drift_speed": 0.093,
+    "wave_interval": 0.0,
+    "wave_gap": 0,
+    "wave_tight": 0.0
+   },
+   "goal_score": 14,
+   "stars": {
+    "two_score": 14,
+    "three_score": 25
+   },
+   "rewards": {
+    "first_clear_coins": 33
+   },
+   "unlock": {
+    "requires_level": 8
+   }
+  },
+  {
+   "level": 10,
+   "tier": "Easy",
+   "objective": "Easy: survive 14 seconds (aimed hazards)",
+   "params": {
+    "round_length": 26,
+    "spawn_start": 0.824,
+    "spawn_min": 0.646,
+    "spawn_decay": 0.0109,
+    "speed_start": 203.8,
+    "speed_gain": 4.07,
+    "aim_chance": 0.095,
+    "aim_spread": 0.134,
+    "drift_chance": 0.0,
+    "drift_speed": 0.097,
+    "wave_interval": 0.0,
+    "wave_gap": 0,
+    "wave_tight": 0.0
+   },
+   "goal_score": 14,
+   "stars": {
+    "two_score": 14,
+    "three_score": 26
+   },
+   "rewards": {
+    "first_clear_coins": 85
+   },
+   "unlock": {
+    "requires_level": 9
+   }
+  },
+  {
+   "level": 11,
+   "tier": "Normal",
+   "objective": "Normal: survive 15 seconds (aimed hazards)",
+   "params": {
+    "round_length": 26,
+    "spawn_start": 0.813,
+    "spawn_min": 0.632,
+    "spawn_decay": 0.011,
+    "speed_start": 207.9,
+    "speed_gain": 4.17,
+    "aim_chance": 0.107,
+    "aim_spread": 0.132,
+    "drift_chance": 0.0,
+    "drift_speed": 0.102,
+    "wave_interval": 0.0,
+    "wave_gap": 0,
+    "wave_tight": 0.0
+   },
+   "goal_score": 15,
+   "stars": {
+    "two_score": 15,
+    "three_score": 26
+   },
+   "rewards": {
+    "first_clear_coins": 37
+   },
+   "unlock": {
+    "requires_level": 10
+   }
+  },
+  {
+   "level": 12,
+   "tier": "Normal",
+   "objective": "Normal: survive 15 seconds (aimed hazards, drifting hazards)",
+   "params": {
+    "round_length": 27,
+    "spawn_start": 0.801,
+    "spawn_min": 0.617,
+    "spawn_decay": 0.0111,
+    "speed_start": 212.0,
+    "speed_gain": 4.26,
+    "aim_chance": 0.118,
+    "aim_spread": 0.129,
+    "drift_chance": 0.05,
+    "drift_speed": 0.106,
+    "wave_interval": 0.0,
+    "wave_gap": 0,
+    "wave_tight": 0.0
+   },
+   "goal_score": 15,
+   "stars": {
+    "two_score": 15,
+    "three_score": 27
+   },
+   "rewards": {
+    "first_clear_coins": 39
+   },
+   "unlock": {
+    "requires_level": 11
+   }
+  },
+  {
+   "level": 13,
+   "tier": "Normal",
+   "objective": "Normal: survive 16 seconds (aimed hazards, drifting hazards)",
+   "params": {
+    "round_length": 27,
+    "spawn_start": 0.79,
+    "spawn_min": 0.603,
+    "spawn_decay": 0.0112,
+    "speed_start": 216.0,
+    "speed_gain": 4.36,
+    "aim_chance": 0.13,
+    "aim_spread": 0.127,
+    "drift_chance": 0.061,
+    "drift_speed": 0.11,
+    "wave_interval": 0.0,
+    "wave_gap": 0,
+    "wave_tight": 0.0
+   },
+   "goal_score": 16,
+   "stars": {
+    "two_score": 16,
+    "three_score": 27
+   },
+   "rewards": {
+    "first_clear_coins": 41
+   },
+   "unlock": {
+    "requires_level": 12
+   }
+  },
+  {
+   "level": 14,
+   "tier": "Normal",
+   "objective": "Normal: survive 16 seconds (aimed hazards, drifting hazards)",
+   "params": {
+    "round_length": 28,
+    "spawn_start": 0.778,
+    "spawn_min": 0.59,
+    "spawn_decay": 0.0113,
+    "speed_start": 219.9,
+    "speed_gain": 4.46,
+    "aim_chance": 0.141,
+    "aim_spread": 0.124,
+    "drift_chance": 0.071,
+    "drift_speed": 0.115,
+    "wave_interval": 0.0,
+    "wave_gap": 0,
+    "wave_tight": 0.0
+   },
+   "goal_score": 16,
+   "stars": {
+    "two_score": 16,
+    "three_score": 28
+   },
+   "rewards": {
+    "first_clear_coins": 43
+   },
+   "unlock": {
+    "requires_level": 13
+   }
+  },
+  {
+   "level": 15,
+   "tier": "Normal",
+   "objective": "Normal: survive 17 seconds (aimed hazards, drifting hazards)",
+   "params": {
+    "round_length": 29,
+    "spawn_start": 0.767,
+    "spawn_min": 0.576,
+    "spawn_decay": 0.0114,
+    "speed_start": 223.8,
+    "speed_gain": 4.55,
+    "aim_chance": 0.152,
+    "aim_spread": 0.122,
+    "drift_chance": 0.082,
+    "drift_speed": 0.119,
+    "wave_interval": 0.0,
+    "wave_gap": 0,
+    "wave_tight": 0.0
+   },
+   "goal_score": 17,
+   "stars": {
+    "two_score": 17,
+    "three_score": 29
+   },
+   "rewards": {
+    "first_clear_coins": 45
+   },
+   "unlock": {
+    "requires_level": 14
+   }
+  },
+  {
+   "level": 16,
+   "tier": "Normal",
+   "objective": "Normal: survive 18 seconds (aimed hazards, drifting hazards)",
+   "params": {
+    "round_length": 29,
+    "spawn_start": 0.756,
+    "spawn_min": 0.562,
+    "spawn_decay": 0.0115,
+    "speed_start": 227.6,
+    "speed_gain": 4.65,
+    "aim_chance": 0.164,
+    "aim_spread": 0.12,
+    "drift_chance": 0.092,
+    "drift_speed": 0.123,
+    "wave_interval": 0.0,
+    "wave_gap": 0,
+    "wave_tight": 0.0
+   },
+   "goal_score": 18,
+   "stars": {
+    "two_score": 18,
+    "three_score": 29
+   },
+   "rewards": {
+    "first_clear_coins": 47
+   },
+   "unlock": {
+    "requires_level": 15
+   }
+  },
+  {
+   "level": 17,
+   "tier": "Normal",
+   "objective": "Normal: survive 18 seconds (aimed hazards, drifting hazards)",
+   "params": {
+    "round_length": 30,
+    "spawn_start": 0.745,
+    "spawn_min": 0.549,
+    "spawn_decay": 0.0115,
+    "speed_start": 231.5,
+    "speed_gain": 4.74,
+    "aim_chance": 0.175,
+    "aim_spread": 0.118,
+    "drift_chance": 0.103,
+    "drift_speed": 0.127,
+    "wave_interval": 0.0,
+    "wave_gap": 0,
+    "wave_tight": 0.0
+   },
+   "goal_score": 18,
+   "stars": {
+    "two_score": 18,
+    "three_score": 30
+   },
+   "rewards": {
+    "first_clear_coins": 49
+   },
+   "unlock": {
+    "requires_level": 16
+   }
+  },
+  {
+   "level": 18,
+   "tier": "Normal",
+   "objective": "Normal: survive 19 seconds (aimed hazards, drifting hazards)",
+   "params": {
+    "round_length": 30,
+    "spawn_start": 0.734,
+    "spawn_min": 0.536,
+    "spawn_decay": 0.0116,
+    "speed_start": 235.2,
+    "speed_gain": 4.83,
+    "aim_chance": 0.186,
+    "aim_spread": 0.115,
+    "drift_chance": 0.113,
+    "drift_speed": 0.131,
+    "wave_interval": 0.0,
+    "wave_gap": 0,
+    "wave_tight": 0.0
+   },
+   "goal_score": 19,
+   "stars": {
+    "two_score": 19,
+    "three_score": 30
+   },
+   "rewards": {
+    "first_clear_coins": 51
+   },
+   "unlock": {
+    "requires_level": 17
+   }
+  },
+  {
+   "level": 19,
+   "tier": "Normal",
+   "objective": "Normal: survive 20 seconds (aimed hazards, drifting hazards)",
+   "params": {
+    "round_length": 31,
+    "spawn_start": 0.724,
+    "spawn_min": 0.523,
+    "spawn_decay": 0.0117,
+    "speed_start": 239.0,
+    "speed_gain": 4.92,
+    "aim_chance": 0.198,
+    "aim_spread": 0.113,
+    "drift_chance": 0.124,
+    "drift_speed": 0.135,
+    "wave_interval": 0.0,
+    "wave_gap": 0,
+    "wave_tight": 0.0
+   },
+   "goal_score": 20,
+   "stars": {
+    "two_score": 20,
+    "three_score": 31
+   },
+   "rewards": {
+    "first_clear_coins": 53
+   },
+   "unlock": {
+    "requires_level": 18
+   }
+  },
+  {
+   "level": 20,
+   "tier": "Normal",
+   "objective": "Normal: survive 20 seconds (aimed hazards, drifting hazards)",
+   "params": {
+    "round_length": 32,
+    "spawn_start": 0.713,
+    "spawn_min": 0.509,
+    "spawn_decay": 0.0118,
+    "speed_start": 242.7,
+    "speed_gain": 5.01,
+    "aim_chance": 0.209,
+    "aim_spread": 0.111,
+    "drift_chance": 0.134,
+    "drift_speed": 0.139,
+    "wave_interval": 0.0,
+    "wave_gap": 0,
+    "wave_tight": 0.0
+   },
+   "goal_score": 20,
+   "stars": {
+    "two_score": 20,
+    "three_score": 32
+   },
+   "rewards": {
+    "first_clear_coins": 105
+   },
+   "unlock": {
+    "requires_level": 19
+   }
+  },
+  {
+   "level": 21,
+   "tier": "Challenging",
+   "objective": "Challenging: survive 21 seconds (aimed hazards, drifting hazards, hazard walls)",
+   "params": {
+    "round_length": 32,
+    "spawn_start": 0.703,
+    "spawn_min": 0.497,
+    "spawn_decay": 0.0119,
+    "speed_start": 246.4,
+    "speed_gain": 5.1,
+    "aim_chance": 0.22,
+    "aim_spread": 0.109,
+    "drift_chance": 0.145,
+    "drift_speed": 0.143,
+    "wave_interval": 6.5,
+    "wave_gap": 3,
+    "wave_tight": 0.0
+   },
+   "goal_score": 21,
+   "stars": {
+    "two_score": 21,
+    "three_score": 32
+   },
+   "rewards": {
+    "first_clear_coins": 57
+   },
+   "unlock": {
+    "requires_level": 20
+   }
+  },
+  {
+   "level": 22,
+   "tier": "Challenging",
+   "objective": "Challenging: survive 22 seconds (aimed hazards, drifting hazards, hazard walls)",
+   "params": {
+    "round_length": 33,
+    "spawn_start": 0.692,
+    "spawn_min": 0.484,
+    "spawn_decay": 0.0119,
+    "speed_start": 250.0,
+    "speed_gain": 5.19,
+    "aim_chance": 0.232,
+    "aim_spread": 0.106,
+    "drift_chance": 0.155,
+    "drift_speed": 0.147,
+    "wave_interval": 6.38,
+    "wave_gap": 3,
+    "wave_tight": 0.0
+   },
+   "goal_score": 22,
+   "stars": {
+    "two_score": 22,
+    "three_score": 33
+   },
+   "rewards": {
+    "first_clear_coins": 59
+   },
+   "unlock": {
+    "requires_level": 21
+   }
+  },
+  {
+   "level": 23,
+   "tier": "Challenging",
+   "objective": "Challenging: survive 22 seconds (aimed hazards, drifting hazards, hazard walls)",
+   "params": {
+    "round_length": 33,
+    "spawn_start": 0.682,
+    "spawn_min": 0.471,
+    "spawn_decay": 0.012,
+    "speed_start": 253.7,
+    "speed_gain": 5.28,
+    "aim_chance": 0.243,
+    "aim_spread": 0.104,
+    "drift_chance": 0.166,
+    "drift_speed": 0.151,
+    "wave_interval": 6.26,
+    "wave_gap": 3,
+    "wave_tight": 0.0
+   },
+   "goal_score": 22,
+   "stars": {
+    "two_score": 22,
+    "three_score": 33
+   },
+   "rewards": {
+    "first_clear_coins": 61
+   },
+   "unlock": {
+    "requires_level": 22
+   }
+  },
+  {
+   "level": 24,
+   "tier": "Challenging",
+   "objective": "Challenging: survive 23 seconds (aimed hazards, drifting hazards, hazard walls)",
+   "params": {
+    "round_length": 34,
+    "spawn_start": 0.671,
+    "spawn_min": 0.458,
+    "spawn_decay": 0.0121,
+    "speed_start": 257.3,
+    "speed_gain": 5.37,
+    "aim_chance": 0.255,
+    "aim_spread": 0.102,
+    "drift_chance": 0.176,
+    "drift_speed": 0.155,
+    "wave_interval": 6.14,
+    "wave_gap": 3,
+    "wave_tight": 0.0
+   },
+   "goal_score": 23,
+   "stars": {
+    "two_score": 23,
+    "three_score": 34
+   },
+   "rewards": {
+    "first_clear_coins": 63
+   },
+   "unlock": {
+    "requires_level": 23
+   }
+  },
+  {
+   "level": 25,
+   "tier": "Challenging",
+   "objective": "Challenging: survive 24 seconds (aimed hazards, drifting hazards, hazard walls)",
+   "params": {
+    "round_length": 35,
+    "spawn_start": 0.661,
+    "spawn_min": 0.446,
+    "spawn_decay": 0.0122,
+    "speed_start": 260.9,
+    "speed_gain": 5.45,
+    "aim_chance": 0.266,
+    "aim_spread": 0.1,
+    "drift_chance": 0.187,
+    "drift_speed": 0.159,
+    "wave_interval": 6.02,
+    "wave_gap": 3,
+    "wave_tight": 0.0
+   },
+   "goal_score": 24,
+   "stars": {
+    "two_score": 24,
+    "three_score": 35
+   },
+   "rewards": {
+    "first_clear_coins": 65
+   },
+   "unlock": {
+    "requires_level": 24
+   }
+  },
+  {
+   "level": 26,
+   "tier": "Challenging",
+   "objective": "Challenging: survive 24 seconds (aimed hazards, drifting hazards, hazard walls)",
+   "params": {
+    "round_length": 35,
+    "spawn_start": 0.651,
+    "spawn_min": 0.433,
+    "spawn_decay": 0.0123,
+    "speed_start": 264.4,
+    "speed_gain": 5.54,
+    "aim_chance": 0.277,
+    "aim_spread": 0.098,
+    "drift_chance": 0.197,
+    "drift_speed": 0.163,
+    "wave_interval": 5.9,
+    "wave_gap": 3,
+    "wave_tight": 0.0
+   },
+   "goal_score": 24,
+   "stars": {
+    "two_score": 24,
+    "three_score": 35
+   },
+   "rewards": {
+    "first_clear_coins": 67
+   },
+   "unlock": {
+    "requires_level": 25
+   }
+  },
+  {
+   "level": 27,
+   "tier": "Challenging",
+   "objective": "Challenging: survive 25 seconds (aimed hazards, drifting hazards, hazard walls)",
+   "params": {
+    "round_length": 36,
+    "spawn_start": 0.641,
+    "spawn_min": 0.421,
+    "spawn_decay": 0.0123,
+    "speed_start": 268.0,
+    "speed_gain": 5.63,
+    "aim_chance": 0.289,
+    "aim_spread": 0.096,
+    "drift_chance": 0.208,
+    "drift_speed": 0.167,
+    "wave_interval": 5.78,
+    "wave_gap": 3,
+    "wave_tight": 0.0
+   },
+   "goal_score": 25,
+   "stars": {
+    "two_score": 25,
+    "three_score": 36
+   },
+   "rewards": {
+    "first_clear_coins": 69
+   },
+   "unlock": {
+    "requires_level": 26
+   }
+  },
+  {
+   "level": 28,
+   "tier": "Challenging",
+   "objective": "Challenging: survive 26 seconds (aimed hazards, drifting hazards, hazard walls)",
+   "params": {
+    "round_length": 37,
+    "spawn_start": 0.631,
+    "spawn_min": 0.408,
+    "spawn_decay": 0.0124,
+    "speed_start": 271.5,
+    "speed_gain": 5.71,
+    "aim_chance": 0.3,
+    "aim_spread": 0.094,
+    "drift_chance": 0.218,
+    "drift_speed": 0.171,
+    "wave_interval": 5.66,
+    "wave_gap": 3,
+    "wave_tight": 0.0
+   },
+   "goal_score": 26,
+   "stars": {
+    "two_score": 26,
+    "three_score": 37
+   },
+   "rewards": {
+    "first_clear_coins": 71
+   },
+   "unlock": {
+    "requires_level": 27
+   }
+  },
+  {
+   "level": 29,
+   "tier": "Challenging",
+   "objective": "Challenging: survive 26 seconds (aimed hazards, drifting hazards, hazard walls)",
+   "params": {
+    "round_length": 37,
+    "spawn_start": 0.621,
+    "spawn_min": 0.396,
+    "spawn_decay": 0.0125,
+    "speed_start": 275.0,
+    "speed_gain": 5.8,
+    "aim_chance": 0.311,
+    "aim_spread": 0.092,
+    "drift_chance": 0.229,
+    "drift_speed": 0.174,
+    "wave_interval": 5.53,
+    "wave_gap": 3,
+    "wave_tight": 0.0
+   },
+   "goal_score": 26,
+   "stars": {
+    "two_score": 26,
+    "three_score": 37
+   },
+   "rewards": {
+    "first_clear_coins": 73
+   },
+   "unlock": {
+    "requires_level": 28
+   }
+  },
+  {
+   "level": 30,
+   "tier": "Challenging",
+   "objective": "Challenging: survive 27 seconds (aimed hazards, drifting hazards, hazard walls)",
+   "params": {
+    "round_length": 38,
+    "spawn_start": 0.611,
+    "spawn_min": 0.384,
+    "spawn_decay": 0.0126,
+    "speed_start": 278.5,
+    "speed_gain": 5.88,
+    "aim_chance": 0.323,
+    "aim_spread": 0.09,
+    "drift_chance": 0.239,
+    "drift_speed": 0.178,
+    "wave_interval": 5.41,
+    "wave_gap": 3,
+    "wave_tight": 0.0
+   },
+   "goal_score": 27,
+   "stars": {
+    "two_score": 27,
+    "three_score": 38
+   },
+   "rewards": {
+    "first_clear_coins": 125
+   },
+   "unlock": {
+    "requires_level": 29
+   }
+  },
+  {
+   "level": 31,
+   "tier": "Hard",
+   "objective": "Hard: survive 28 seconds (aimed hazards, drifting hazards, hazard walls)",
+   "params": {
+    "round_length": 38,
+    "spawn_start": 0.601,
+    "spawn_min": 0.372,
+    "spawn_decay": 0.0126,
+    "speed_start": 281.9,
+    "speed_gain": 5.97,
+    "aim_chance": 0.334,
+    "aim_spread": 0.088,
+    "drift_chance": 0.25,
+    "drift_speed": 0.182,
+    "wave_interval": 5.29,
+    "wave_gap": 2,
+    "wave_tight": 0.0
+   },
+   "goal_score": 28,
+   "stars": {
+    "two_score": 28,
+    "three_score": 38
+   },
+   "rewards": {
+    "first_clear_coins": 77
+   },
+   "unlock": {
+    "requires_level": 30
+   }
+  },
+  {
+   "level": 32,
+   "tier": "Hard",
+   "objective": "Hard: survive 29 seconds (aimed hazards, drifting hazards, hazard walls)",
+   "params": {
+    "round_length": 39,
+    "spawn_start": 0.591,
+    "spawn_min": 0.36,
+    "spawn_decay": 0.0127,
+    "speed_start": 285.4,
+    "speed_gain": 6.05,
+    "aim_chance": 0.345,
+    "aim_spread": 0.085,
+    "drift_chance": 0.261,
+    "drift_speed": 0.186,
+    "wave_interval": 5.17,
+    "wave_gap": 2,
+    "wave_tight": 0.0
+   },
+   "goal_score": 29,
+   "stars": {
+    "two_score": 29,
+    "three_score": 39
+   },
+   "rewards": {
+    "first_clear_coins": 79
+   },
+   "unlock": {
+    "requires_level": 31
+   }
+  },
+  {
+   "level": 33,
+   "tier": "Hard",
+   "objective": "Hard: survive 30 seconds (aimed hazards, drifting hazards, hazard walls)",
+   "params": {
+    "round_length": 40,
+    "spawn_start": 0.581,
+    "spawn_min": 0.347,
+    "spawn_decay": 0.0128,
+    "speed_start": 288.8,
+    "speed_gain": 6.13,
+    "aim_chance": 0.357,
+    "aim_spread": 0.083,
+    "drift_chance": 0.271,
+    "drift_speed": 0.189,
+    "wave_interval": 5.05,
+    "wave_gap": 2,
+    "wave_tight": 0.0
+   },
+   "goal_score": 30,
+   "stars": {
+    "two_score": 30,
+    "three_score": 40
+   },
+   "rewards": {
+    "first_clear_coins": 81
+   },
+   "unlock": {
+    "requires_level": 32
+   }
+  },
+  {
+   "level": 34,
+   "tier": "Hard",
+   "objective": "Hard: survive 30 seconds (aimed hazards, drifting hazards, hazard walls)",
+   "params": {
+    "round_length": 40,
+    "spawn_start": 0.571,
+    "spawn_min": 0.336,
+    "spawn_decay": 0.0129,
+    "speed_start": 292.2,
+    "speed_gain": 6.22,
+    "aim_chance": 0.368,
+    "aim_spread": 0.081,
+    "drift_chance": 0.282,
+    "drift_speed": 0.193,
+    "wave_interval": 4.93,
+    "wave_gap": 2,
+    "wave_tight": 0.0
+   },
+   "goal_score": 30,
+   "stars": {
+    "two_score": 30,
+    "three_score": 40
+   },
+   "rewards": {
+    "first_clear_coins": 83
+   },
+   "unlock": {
+    "requires_level": 33
+   }
+  },
+  {
+   "level": 35,
+   "tier": "Hard",
+   "objective": "Hard: survive 31 seconds (aimed hazards, drifting hazards, hazard walls)",
+   "params": {
+    "round_length": 41,
+    "spawn_start": 0.562,
+    "spawn_min": 0.324,
+    "spawn_decay": 0.0129,
+    "speed_start": 295.6,
+    "speed_gain": 6.3,
+    "aim_chance": 0.38,
+    "aim_spread": 0.079,
+    "drift_chance": 0.292,
+    "drift_speed": 0.197,
+    "wave_interval": 4.81,
+    "wave_gap": 2,
+    "wave_tight": 0.0
+   },
+   "goal_score": 31,
+   "stars": {
+    "two_score": 31,
+    "three_score": 41
+   },
+   "rewards": {
+    "first_clear_coins": 85
+   },
+   "unlock": {
+    "requires_level": 34
+   }
+  },
+  {
+   "level": 36,
+   "tier": "Hard",
+   "objective": "Hard: survive 32 seconds (aimed hazards, drifting hazards, hazard walls)",
+   "params": {
+    "round_length": 41,
+    "spawn_start": 0.552,
+    "spawn_min": 0.312,
+    "spawn_decay": 0.013,
+    "speed_start": 299.0,
+    "speed_gain": 6.38,
+    "aim_chance": 0.391,
+    "aim_spread": 0.077,
+    "drift_chance": 0.303,
+    "drift_speed": 0.2,
+    "wave_interval": 4.69,
+    "wave_gap": 2,
+    "wave_tight": 0.0
+   },
+   "goal_score": 32,
+   "stars": {
+    "two_score": 32,
+    "three_score": 41
+   },
+   "rewards": {
+    "first_clear_coins": 87
+   },
+   "unlock": {
+    "requires_level": 35
+   }
+  },
+  {
+   "level": 37,
+   "tier": "Hard",
+   "objective": "Hard: survive 33 seconds (aimed hazards, drifting hazards, hazard walls)",
+   "params": {
+    "round_length": 42,
+    "spawn_start": 0.542,
+    "spawn_min": 0.3,
+    "spawn_decay": 0.0131,
+    "speed_start": 302.4,
+    "speed_gain": 6.46,
+    "aim_chance": 0.402,
+    "aim_spread": 0.075,
+    "drift_chance": 0.313,
+    "drift_speed": 0.204,
+    "wave_interval": 4.57,
+    "wave_gap": 2,
+    "wave_tight": 0.0
+   },
+   "goal_score": 33,
+   "stars": {
+    "two_score": 33,
+    "three_score": 42
+   },
+   "rewards": {
+    "first_clear_coins": 89
+   },
+   "unlock": {
+    "requires_level": 36
+   }
+  },
+  {
+   "level": 38,
+   "tier": "Hard",
+   "objective": "Hard: survive 34 seconds (aimed hazards, drifting hazards, hazard walls)",
+   "params": {
+    "round_length": 43,
+    "spawn_start": 0.533,
+    "spawn_min": 0.288,
+    "spawn_decay": 0.0132,
+    "speed_start": 305.7,
+    "speed_gain": 6.54,
+    "aim_chance": 0.414,
+    "aim_spread": 0.073,
+    "drift_chance": 0.324,
+    "drift_speed": 0.208,
+    "wave_interval": 4.45,
+    "wave_gap": 2,
+    "wave_tight": 0.0
+   },
+   "goal_score": 34,
+   "stars": {
+    "two_score": 34,
+    "three_score": 43
+   },
+   "rewards": {
+    "first_clear_coins": 91
+   },
+   "unlock": {
+    "requires_level": 37
+   }
+  },
+  {
+   "level": 39,
+   "tier": "Hard",
+   "objective": "Hard: survive 34 seconds (aimed hazards, drifting hazards, hazard walls)",
+   "params": {
+    "round_length": 43,
+    "spawn_start": 0.523,
+    "spawn_min": 0.276,
+    "spawn_decay": 0.0132,
+    "speed_start": 309.0,
+    "speed_gain": 6.63,
+    "aim_chance": 0.425,
+    "aim_spread": 0.071,
+    "drift_chance": 0.334,
+    "drift_speed": 0.211,
+    "wave_interval": 4.33,
+    "wave_gap": 2,
+    "wave_tight": 0.0
+   },
+   "goal_score": 34,
+   "stars": {
+    "two_score": 34,
+    "three_score": 43
+   },
+   "rewards": {
+    "first_clear_coins": 93
+   },
+   "unlock": {
+    "requires_level": 38
+   }
+  },
+  {
+   "level": 40,
+   "tier": "Hard",
+   "objective": "Hard: survive 34 seconds (aimed hazards, drifting hazards, hazard walls)",
+   "params": {
+    "round_length": 44,
+    "spawn_start": 0.513,
+    "spawn_min": 0.265,
+    "spawn_decay": 0.0133,
+    "speed_start": 312.4,
+    "speed_gain": 6.71,
+    "aim_chance": 0.436,
+    "aim_spread": 0.069,
+    "drift_chance": 0.345,
+    "drift_speed": 0.215,
+    "wave_interval": 4.21,
+    "wave_gap": 2,
+    "wave_tight": 0.0
+   },
+   "goal_score": 34,
+   "stars": {
+    "two_score": 34,
+    "three_score": 44
+   },
+   "rewards": {
+    "first_clear_coins": 145
+   },
+   "unlock": {
+    "requires_level": 39
+   }
+  },
+  {
+   "level": 41,
+   "tier": "Expert",
+   "objective": "Expert: survive 34 seconds (aimed hazards, drifting hazards, hazard walls)",
+   "params": {
+    "round_length": 44,
+    "spawn_start": 0.504,
+    "spawn_min": 0.253,
+    "spawn_decay": 0.0134,
+    "speed_start": 315.7,
+    "speed_gain": 6.79,
+    "aim_chance": 0.448,
+    "aim_spread": 0.067,
+    "drift_chance": 0.355,
+    "drift_speed": 0.218,
+    "wave_interval": 4.09,
+    "wave_gap": 2,
+    "wave_tight": 0.1
+   },
+   "goal_score": 34,
+   "stars": {
+    "two_score": 34,
+    "three_score": 44
+   },
+   "rewards": {
+    "first_clear_coins": 97
+   },
+   "unlock": {
+    "requires_level": 40
+   }
+  },
+  {
+   "level": 42,
+   "tier": "Expert",
+   "objective": "Expert: survive 34 seconds (aimed hazards, drifting hazards, hazard walls)",
+   "params": {
+    "round_length": 45,
+    "spawn_start": 0.495,
+    "spawn_min": 0.241,
+    "spawn_decay": 0.0134,
+    "speed_start": 319.0,
+    "speed_gain": 6.87,
+    "aim_chance": 0.459,
+    "aim_spread": 0.065,
+    "drift_chance": 0.366,
+    "drift_speed": 0.222,
+    "wave_interval": 3.97,
+    "wave_gap": 2,
+    "wave_tight": 0.17
+   },
+   "goal_score": 34,
+   "stars": {
+    "two_score": 34,
+    "three_score": 45
+   },
+   "rewards": {
+    "first_clear_coins": 99
+   },
+   "unlock": {
+    "requires_level": 41
+   }
+  },
+  {
+   "level": 43,
+   "tier": "Expert",
+   "objective": "Expert: survive 34 seconds (aimed hazards, drifting hazards, hazard walls)",
+   "params": {
+    "round_length": 46,
+    "spawn_start": 0.485,
+    "spawn_min": 0.23,
+    "spawn_decay": 0.0135,
+    "speed_start": 322.3,
+    "speed_gain": 6.95,
+    "aim_chance": 0.47,
+    "aim_spread": 0.064,
+    "drift_chance": 0.376,
+    "drift_speed": 0.225,
+    "wave_interval": 3.84,
+    "wave_gap": 2,
+    "wave_tight": 0.23
+   },
+   "goal_score": 34,
+   "stars": {
+    "two_score": 34,
+    "three_score": 46
+   },
+   "rewards": {
+    "first_clear_coins": 101
+   },
+   "unlock": {
+    "requires_level": 42
+   }
+  },
+  {
+   "level": 44,
+   "tier": "Expert",
+   "objective": "Expert: survive 34 seconds (aimed hazards, drifting hazards, hazard walls)",
+   "params": {
+    "round_length": 46,
+    "spawn_start": 0.476,
+    "spawn_min": 0.218,
+    "spawn_decay": 0.0136,
+    "speed_start": 325.6,
+    "speed_gain": 7.03,
+    "aim_chance": 0.482,
+    "aim_spread": 0.062,
+    "drift_chance": 0.387,
+    "drift_speed": 0.229,
+    "wave_interval": 3.72,
+    "wave_gap": 2,
+    "wave_tight": 0.3
+   },
+   "goal_score": 34,
+   "stars": {
+    "two_score": 34,
+    "three_score": 46
+   },
+   "rewards": {
+    "first_clear_coins": 103
+   },
+   "unlock": {
+    "requires_level": 43
+   }
+  },
+  {
+   "level": 45,
+   "tier": "Expert",
+   "objective": "Expert: survive 34 seconds (aimed hazards, drifting hazards, hazard walls)",
+   "params": {
+    "round_length": 47,
+    "spawn_start": 0.466,
+    "spawn_min": 0.207,
+    "spawn_decay": 0.0137,
+    "speed_start": 328.8,
+    "speed_gain": 7.11,
+    "aim_chance": 0.493,
+    "aim_spread": 0.06,
+    "drift_chance": 0.397,
+    "drift_speed": 0.233,
+    "wave_interval": 3.6,
+    "wave_gap": 2,
+    "wave_tight": 0.37
+   },
+   "goal_score": 34,
+   "stars": {
+    "two_score": 34,
+    "three_score": 47
+   },
+   "rewards": {
+    "first_clear_coins": 105
+   },
+   "unlock": {
+    "requires_level": 44
+   }
+  },
+  {
+   "level": 46,
+   "tier": "Expert",
+   "objective": "Expert: survive 34 seconds (aimed hazards, drifting hazards, hazard walls)",
+   "params": {
+    "round_length": 48,
+    "spawn_start": 0.457,
+    "spawn_min": 0.195,
+    "spawn_decay": 0.0137,
+    "speed_start": 332.1,
+    "speed_gain": 7.19,
+    "aim_chance": 0.505,
+    "aim_spread": 0.058,
+    "drift_chance": 0.408,
+    "drift_speed": 0.236,
+    "wave_interval": 3.48,
+    "wave_gap": 2,
+    "wave_tight": 0.43
+   },
+   "goal_score": 34,
+   "stars": {
+    "two_score": 34,
+    "three_score": 48
+   },
+   "rewards": {
+    "first_clear_coins": 107
+   },
+   "unlock": {
+    "requires_level": 45
+   }
+  },
+  {
+   "level": 47,
+   "tier": "Expert",
+   "objective": "Expert: survive 34 seconds (aimed hazards, drifting hazards, hazard walls)",
+   "params": {
+    "round_length": 48,
+    "spawn_start": 0.448,
+    "spawn_min": 0.184,
+    "spawn_decay": 0.0138,
+    "speed_start": 335.3,
+    "speed_gain": 7.26,
+    "aim_chance": 0.516,
+    "aim_spread": 0.056,
+    "drift_chance": 0.418,
+    "drift_speed": 0.24,
+    "wave_interval": 3.36,
+    "wave_gap": 2,
+    "wave_tight": 0.5
+   },
+   "goal_score": 34,
+   "stars": {
+    "two_score": 34,
+    "three_score": 48
+   },
+   "rewards": {
+    "first_clear_coins": 109
+   },
+   "unlock": {
+    "requires_level": 46
+   }
+  },
+  {
+   "level": 48,
+   "tier": "Expert",
+   "objective": "Expert: survive 34 seconds (aimed hazards, drifting hazards, hazard walls)",
+   "params": {
+    "round_length": 49,
+    "spawn_start": 0.438,
+    "spawn_min": 0.173,
+    "spawn_decay": 0.0139,
+    "speed_start": 338.6,
+    "speed_gain": 7.34,
+    "aim_chance": 0.527,
+    "aim_spread": 0.054,
+    "drift_chance": 0.429,
+    "drift_speed": 0.243,
+    "wave_interval": 3.24,
+    "wave_gap": 2,
+    "wave_tight": 0.57
+   },
+   "goal_score": 34,
+   "stars": {
+    "two_score": 34,
+    "three_score": 49
+   },
+   "rewards": {
+    "first_clear_coins": 111
+   },
+   "unlock": {
+    "requires_level": 47
+   }
+  },
+  {
+   "level": 49,
+   "tier": "Expert",
+   "objective": "Expert: survive 34 seconds (aimed hazards, drifting hazards, hazard walls)",
+   "params": {
+    "round_length": 49,
+    "spawn_start": 0.429,
+    "spawn_min": 0.161,
+    "spawn_decay": 0.0139,
+    "speed_start": 341.8,
+    "speed_gain": 7.42,
+    "aim_chance": 0.539,
+    "aim_spread": 0.052,
+    "drift_chance": 0.439,
+    "drift_speed": 0.247,
+    "wave_interval": 3.12,
+    "wave_gap": 2,
+    "wave_tight": 0.63
+   },
+   "goal_score": 34,
+   "stars": {
+    "two_score": 34,
+    "three_score": 49
+   },
+   "rewards": {
+    "first_clear_coins": 113
+   },
+   "unlock": {
+    "requires_level": 48
+   }
+  },
+  {
+   "level": 50,
+   "tier": "Master",
+   "objective": "Master: survive 34 seconds (aimed hazards, drifting hazards, hazard walls)",
+   "params": {
+    "round_length": 50,
+    "spawn_start": 0.42,
+    "spawn_min": 0.15,
+    "spawn_decay": 0.014,
+    "speed_start": 345.0,
+    "speed_gain": 7.5,
+    "aim_chance": 0.55,
+    "aim_spread": 0.05,
+    "drift_chance": 0.45,
+    "drift_speed": 0.25,
+    "wave_interval": 3.0,
+    "wave_gap": 2,
+    "wave_tight": 0.7
+   },
+   "goal_score": 34,
+   "stars": {
+    "two_score": 34,
+    "three_score": 50
+   },
+   "rewards": {
+    "first_clear_coins": 315
+   },
+   "unlock": {
+    "requires_level": 49
+   }
+  }
+ ]
+}

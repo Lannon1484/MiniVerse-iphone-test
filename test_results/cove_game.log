@@ -1,0 +1,24 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+QA_PASS isolated user-data directory
+QA_PASS the game is in the registry
+QA_PASS cove level data passes validation (50 levels)
+QA_PASS the game allows 50 levels and is a converted game
+QA_PASS level 1 is Tutorial, level 50 is Master and pays more
+QA_PASS the game builds and follows the game contract
+QA_PASS the game starts level 1 and is running
+QA_PASS the launch velocity lands the ball exactly where asked
+QA_PASS a ship sails in at its start time and out the other side
+QA_PASS lanes and total value
+QA_PASS level 1 starts with all its ships and shots
+QA_PASS dragging up and to the right aims up and to the right
+QA_PASS a very long drag is capped at the cannon's top speed
+QA_PASS a release fires one ball, then the cannon reloads
+QA_PASS a bot that leads the ships clears level 1 with three stars of score
+QA_PASS stars: goal = 2, the three-star score = 3, below the goal = 1
+QA_PASS the bot also clears level 25 (the goal is reachable)
+QA_PASS the bot also clears level 50 (the goal is reachable)
+QA_PASS running out of shots ends the round, unfinished
+QA_PASS level 50 has many small, fast ships
+QA_PASS the game starts on levels 1, 8, 16, 27, 38 and 50
+QA_ALL_PASS newgame_cove

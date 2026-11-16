@@ -1,0 +1,1407 @@
+{
+ "schema": 1,
+ "game": "pulse",
+ "level_count": 50,
+ "levels": [
+  {
+   "level": 1,
+   "tier": "Tutorial",
+   "objective": "Tutorial: 30 seconds, up to 1 bubble at once, score 100+",
+   "params": {
+    "round_seconds": 30.0,
+    "shrink_time": 1.9,
+    "max_active": 1,
+    "spawn_gap": 1.5,
+    "bubble_size": 112,
+    "good_window": 0.3,
+    "perfect_window": 0.14,
+    "decoy_chance": 0.0,
+    "decoy_penalty": 0,
+    "drift_speed": 0
+   },
+   "goal_score": 100,
+   "stars": {
+    "two_score": 100,
+    "three_score": 195
+   },
+   "rewards": {
+    "first_clear_coins": 17
+   },
+   "unlock": {
+    "requires_level": 0
+   }
+  },
+  {
+   "level": 2,
+   "tier": "Tutorial",
+   "objective": "Tutorial: 29.8 seconds, up to 1 bubble at once, score 100+",
+   "params": {
+    "round_seconds": 29.8,
+    "shrink_time": 1.88,
+    "max_active": 1,
+    "spawn_gap": 1.48,
+    "bubble_size": 111,
+    "good_window": 0.297,
+    "perfect_window": 0.138,
+    "decoy_chance": 0.0,
+    "decoy_penalty": 0,
+    "drift_speed": 0
+   },
+   "goal_score": 100,
+   "stars": {
+    "two_score": 100,
+    "three_score": 200
+   },
+   "rewards": {
+    "first_clear_coins": 19
+   },
+   "unlock": {
+    "requires_level": 1
+   }
+  },
+  {
+   "level": 3,
+   "tier": "Tutorial",
+   "objective": "Tutorial: 29.6 seconds, up to 1 bubble at once, score 105+",
+   "params": {
+    "round_seconds": 29.6,
+    "shrink_time": 1.86,
+    "max_active": 1,
+    "spawn_gap": 1.46,
+    "bubble_size": 110,
+    "good_window": 0.293,
+    "perfect_window": 0.137,
+    "decoy_chance": 0.0,
+    "decoy_penalty": 0,
+    "drift_speed": 0
+   },
+   "goal_score": 105,
+   "stars": {
+    "two_score": 105,
+    "three_score": 200
+   },
+   "rewards": {
+    "first_clear_coins": 21
+   },
+   "unlock": {
+    "requires_level": 2
+   }
+  },
+  {
+   "level": 4,
+   "tier": "Tutorial",
+   "objective": "Tutorial: 29.4 seconds, up to 1 bubble at once, score 105+",
+   "params": {
+    "round_seconds": 29.4,
+    "shrink_time": 1.84,
+    "max_active": 1,
+    "spawn_gap": 1.44,
+    "bubble_size": 110,
+    "good_window": 0.29,
+    "perfect_window": 0.135,
+    "decoy_chance": 0.0,
+    "decoy_penalty": 0,
+    "drift_speed": 0
+   },
+   "goal_score": 105,
+   "stars": {
+    "two_score": 105,
+    "three_score": 205
+   },
+   "rewards": {
+    "first_clear_coins": 23
+   },
+   "unlock": {
+    "requires_level": 3
+   }
+  },
+  {
+   "level": 5,
+   "tier": "Tutorial",
+   "objective": "Tutorial: 29.2 seconds, up to 1 bubble at once, score 110+",
+   "params": {
+    "round_seconds": 29.2,
+    "shrink_time": 1.82,
+    "max_active": 1,
+    "spawn_gap": 1.42,
+    "bubble_size": 109,
+    "good_window": 0.287,
+    "perfect_window": 0.133,
+    "decoy_chance": 0.0,
+    "decoy_penalty": 0,
+    "drift_speed": 0
+   },
+   "goal_score": 110,
+   "stars": {
+    "two_score": 110,
+    "three_score": 205
+   },
+   "rewards": {
+    "first_clear_coins": 25
+   },
+   "unlock": {
+    "requires_level": 4
+   }
+  },
+  {
+   "level": 6,
+   "tier": "Easy",
+   "objective": "Easy: 29 seconds, up to 2 bubbles at once, score 205+",
+   "params": {
+    "round_seconds": 29.0,
+    "shrink_time": 1.8,
+    "max_active": 2,
+    "spawn_gap": 1.4,
+    "bubble_size": 108,
+    "good_window": 0.284,
+    "perfect_window": 0.131,
+    "decoy_chance": 0.0,
+    "decoy_penalty": 0,
+    "drift_speed": 0
+   },
+   "goal_score": 205,
+   "stars": {
+    "two_score": 205,
+    "three_score": 380
+   },
+   "rewards": {
+    "first_clear_coins": 27
+   },
+   "unlock": {
+    "requires_level": 5
+   }
+  },
+  {
+   "level": 7,
+   "tier": "Easy",
+   "objective": "Easy: 28.8 seconds, up to 2 bubbles at once, score 210+",
+   "params": {
+    "round_seconds": 28.8,
+    "shrink_time": 1.78,
+    "max_active": 2,
+    "spawn_gap": 1.38,
+    "bubble_size": 107,
+    "good_window": 0.28,
+    "perfect_window": 0.13,
+    "decoy_chance": 0.0,
+    "decoy_penalty": 0,
+    "drift_speed": 0
+   },
+   "goal_score": 210,
+   "stars": {
+    "two_score": 210,
+    "three_score": 385
+   },
+   "rewards": {
+    "first_clear_coins": 29
+   },
+   "unlock": {
+    "requires_level": 6
+   }
+  },
+  {
+   "level": 8,
+   "tier": "Easy",
+   "objective": "Easy: 28.6 seconds, up to 2 bubbles at once, score 215+",
+   "params": {
+    "round_seconds": 28.6,
+    "shrink_time": 1.76,
+    "max_active": 2,
+    "spawn_gap": 1.36,
+    "bubble_size": 106,
+    "good_window": 0.277,
+    "perfect_window": 0.128,
+    "decoy_chance": 0.0,
+    "decoy_penalty": 0,
+    "drift_speed": 0
+   },
+   "goal_score": 215,
+   "stars": {
+    "two_score": 215,
+    "three_score": 390
+   },
+   "rewards": {
+    "first_clear_coins": 31
+   },
+   "unlock": {
+    "requires_level": 7
+   }
+  },
+  {
+   "level": 9,
+   "tier": "Easy",
+   "objective": "Easy: 28.4 seconds, up to 2 bubbles at once, score 220+",
+   "params": {
+    "round_seconds": 28.4,
+    "shrink_time": 1.74,
+    "max_active": 2,
+    "spawn_gap": 1.34,
+    "bubble_size": 105,
+    "good_window": 0.274,
+    "perfect_window": 0.126,
+    "decoy_chance": 0.0,
+    "decoy_penalty": 0,
+    "drift_speed": 0
+   },
+   "goal_score": 220,
+   "stars": {
+    "two_score": 220,
+    "three_score": 395
+   },
+   "rewards": {
+    "first_clear_coins": 33
+   },
+   "unlock": {
+    "requires_level": 8
+   }
+  },
+  {
+   "level": 10,
+   "tier": "Easy",
+   "objective": "Easy: 28.2 seconds, up to 2 bubbles at once, score 225+",
+   "params": {
+    "round_seconds": 28.2,
+    "shrink_time": 1.73,
+    "max_active": 2,
+    "spawn_gap": 1.33,
+    "bubble_size": 105,
+    "good_window": 0.271,
+    "perfect_window": 0.124,
+    "decoy_chance": 0.0,
+    "decoy_penalty": 0,
+    "drift_speed": 0
+   },
+   "goal_score": 225,
+   "stars": {
+    "two_score": 225,
+    "three_score": 400
+   },
+   "rewards": {
+    "first_clear_coins": 85
+   },
+   "unlock": {
+    "requires_level": 9
+   }
+  },
+  {
+   "level": 11,
+   "tier": "Normal",
+   "objective": "Normal: 28 seconds, up to 2 bubbles at once, score 230+, avoid the grey X bubbles",
+   "params": {
+    "round_seconds": 28.0,
+    "shrink_time": 1.71,
+    "max_active": 2,
+    "spawn_gap": 1.31,
+    "bubble_size": 104,
+    "good_window": 0.267,
+    "perfect_window": 0.123,
+    "decoy_chance": 0.05,
+    "decoy_penalty": 20,
+    "drift_speed": 0
+   },
+   "goal_score": 230,
+   "stars": {
+    "two_score": 230,
+    "three_score": 405
+   },
+   "rewards": {
+    "first_clear_coins": 37
+   },
+   "unlock": {
+    "requires_level": 10
+   }
+  },
+  {
+   "level": 12,
+   "tier": "Normal",
+   "objective": "Normal: 27.8 seconds, up to 2 bubbles at once, score 245+, avoid the grey X bubbles",
+   "params": {
+    "round_seconds": 27.8,
+    "shrink_time": 1.69,
+    "max_active": 2,
+    "spawn_gap": 1.29,
+    "bubble_size": 103,
+    "good_window": 0.264,
+    "perfect_window": 0.121,
+    "decoy_chance": 0.06,
+    "decoy_penalty": 20,
+    "drift_speed": 0
+   },
+   "goal_score": 245,
+   "stars": {
+    "two_score": 245,
+    "three_score": 435
+   },
+   "rewards": {
+    "first_clear_coins": 39
+   },
+   "unlock": {
+    "requires_level": 11
+   }
+  },
+  {
+   "level": 13,
+   "tier": "Normal",
+   "objective": "Normal: 27.6 seconds, up to 2 bubbles at once, score 250+, avoid the grey X bubbles",
+   "params": {
+    "round_seconds": 27.6,
+    "shrink_time": 1.67,
+    "max_active": 2,
+    "spawn_gap": 1.27,
+    "bubble_size": 102,
+    "good_window": 0.261,
+    "perfect_window": 0.119,
+    "decoy_chance": 0.06,
+    "decoy_penalty": 20,
+    "drift_speed": 0
+   },
+   "goal_score": 250,
+   "stars": {
+    "two_score": 250,
+    "three_score": 440
+   },
+   "rewards": {
+    "first_clear_coins": 41
+   },
+   "unlock": {
+    "requires_level": 12
+   }
+  },
+  {
+   "level": 14,
+   "tier": "Normal",
+   "objective": "Normal: 27.3 seconds, up to 2 bubbles at once, score 260+, avoid the grey X bubbles",
+   "params": {
+    "round_seconds": 27.3,
+    "shrink_time": 1.65,
+    "max_active": 2,
+    "spawn_gap": 1.25,
+    "bubble_size": 101,
+    "good_window": 0.258,
+    "perfect_window": 0.117,
+    "decoy_chance": 0.07,
+    "decoy_penalty": 20,
+    "drift_speed": 0
+   },
+   "goal_score": 260,
+   "stars": {
+    "two_score": 260,
+    "three_score": 445
+   },
+   "rewards": {
+    "first_clear_coins": 43
+   },
+   "unlock": {
+    "requires_level": 13
+   }
+  },
+  {
+   "level": 15,
+   "tier": "Normal",
+   "objective": "Normal: 27.1 seconds, up to 3 bubbles at once, score 265+, avoid the grey X bubbles",
+   "params": {
+    "round_seconds": 27.1,
+    "shrink_time": 1.63,
+    "max_active": 3,
+    "spawn_gap": 1.23,
+    "bubble_size": 101,
+    "good_window": 0.254,
+    "perfect_window": 0.116,
+    "decoy_chance": 0.08,
+    "decoy_penalty": 20,
+    "drift_speed": 0
+   },
+   "goal_score": 265,
+   "stars": {
+    "two_score": 265,
+    "three_score": 450
+   },
+   "rewards": {
+    "first_clear_coins": 45
+   },
+   "unlock": {
+    "requires_level": 14
+   }
+  },
+  {
+   "level": 16,
+   "tier": "Normal",
+   "objective": "Normal: 26.9 seconds, up to 3 bubbles at once, score 270+, avoid the grey X bubbles",
+   "params": {
+    "round_seconds": 26.9,
+    "shrink_time": 1.61,
+    "max_active": 3,
+    "spawn_gap": 1.21,
+    "bubble_size": 100,
+    "good_window": 0.251,
+    "perfect_window": 0.114,
+    "decoy_chance": 0.08,
+    "decoy_penalty": 20,
+    "drift_speed": 0
+   },
+   "goal_score": 270,
+   "stars": {
+    "two_score": 270,
+    "three_score": 455
+   },
+   "rewards": {
+    "first_clear_coins": 47
+   },
+   "unlock": {
+    "requires_level": 15
+   }
+  },
+  {
+   "level": 17,
+   "tier": "Normal",
+   "objective": "Normal: 26.7 seconds, up to 3 bubbles at once, score 275+, avoid the grey X bubbles",
+   "params": {
+    "round_seconds": 26.7,
+    "shrink_time": 1.59,
+    "max_active": 3,
+    "spawn_gap": 1.19,
+    "bubble_size": 99,
+    "good_window": 0.248,
+    "perfect_window": 0.112,
+    "decoy_chance": 0.09,
+    "decoy_penalty": 20,
+    "drift_speed": 0
+   },
+   "goal_score": 275,
+   "stars": {
+    "two_score": 275,
+    "three_score": 460
+   },
+   "rewards": {
+    "first_clear_coins": 49
+   },
+   "unlock": {
+    "requires_level": 16
+   }
+  },
+  {
+   "level": 18,
+   "tier": "Normal",
+   "objective": "Normal: 26.5 seconds, up to 3 bubbles at once, score 295+, avoid the grey X bubbles",
+   "params": {
+    "round_seconds": 26.5,
+    "shrink_time": 1.57,
+    "max_active": 3,
+    "spawn_gap": 1.17,
+    "bubble_size": 98,
+    "good_window": 0.244,
+    "perfect_window": 0.111,
+    "decoy_chance": 0.09,
+    "decoy_penalty": 20,
+    "drift_speed": 0
+   },
+   "goal_score": 295,
+   "stars": {
+    "two_score": 295,
+    "three_score": 490
+   },
+   "rewards": {
+    "first_clear_coins": 51
+   },
+   "unlock": {
+    "requires_level": 17
+   }
+  },
+  {
+   "level": 19,
+   "tier": "Normal",
+   "objective": "Normal: 26.3 seconds, up to 3 bubbles at once, score 300+, avoid the grey X bubbles",
+   "params": {
+    "round_seconds": 26.3,
+    "shrink_time": 1.55,
+    "max_active": 3,
+    "spawn_gap": 1.15,
+    "bubble_size": 97,
+    "good_window": 0.241,
+    "perfect_window": 0.109,
+    "decoy_chance": 0.1,
+    "decoy_penalty": 20,
+    "drift_speed": 0
+   },
+   "goal_score": 300,
+   "stars": {
+    "two_score": 300,
+    "three_score": 500
+   },
+   "rewards": {
+    "first_clear_coins": 53
+   },
+   "unlock": {
+    "requires_level": 18
+   }
+  },
+  {
+   "level": 20,
+   "tier": "Normal",
+   "objective": "Normal: 26.1 seconds, up to 3 bubbles at once, score 305+, avoid the grey X bubbles",
+   "params": {
+    "round_seconds": 26.1,
+    "shrink_time": 1.53,
+    "max_active": 3,
+    "spawn_gap": 1.13,
+    "bubble_size": 96,
+    "good_window": 0.238,
+    "perfect_window": 0.107,
+    "decoy_chance": 0.11,
+    "decoy_penalty": 20,
+    "drift_speed": 0
+   },
+   "goal_score": 305,
+   "stars": {
+    "two_score": 305,
+    "three_score": 505
+   },
+   "rewards": {
+    "first_clear_coins": 105
+   },
+   "unlock": {
+    "requires_level": 19
+   }
+  },
+  {
+   "level": 21,
+   "tier": "Challenging",
+   "objective": "Challenging: 25.9 seconds, up to 3 bubbles at once, score 310+, avoid the grey X bubbles, bubbles drift",
+   "params": {
+    "round_seconds": 25.9,
+    "shrink_time": 1.51,
+    "max_active": 3,
+    "spawn_gap": 1.11,
+    "bubble_size": 96,
+    "good_window": 0.235,
+    "perfect_window": 0.105,
+    "decoy_chance": 0.11,
+    "decoy_penalty": 20,
+    "drift_speed": 10
+   },
+   "goal_score": 310,
+   "stars": {
+    "two_score": 310,
+    "three_score": 510
+   },
+   "rewards": {
+    "first_clear_coins": 57
+   },
+   "unlock": {
+    "requires_level": 20
+   }
+  },
+  {
+   "level": 22,
+   "tier": "Challenging",
+   "objective": "Challenging: 25.7 seconds, up to 3 bubbles at once, score 315+, avoid the grey X bubbles, bubbles drift",
+   "params": {
+    "round_seconds": 25.7,
+    "shrink_time": 1.49,
+    "max_active": 3,
+    "spawn_gap": 1.09,
+    "bubble_size": 95,
+    "good_window": 0.231,
+    "perfect_window": 0.104,
+    "decoy_chance": 0.12,
+    "decoy_penalty": 20,
+    "drift_speed": 12
+   },
+   "goal_score": 315,
+   "stars": {
+    "two_score": 315,
+    "three_score": 515
+   },
+   "rewards": {
+    "first_clear_coins": 59
+   },
+   "unlock": {
+    "requires_level": 21
+   }
+  },
+  {
+   "level": 23,
+   "tier": "Challenging",
+   "objective": "Challenging: 25.5 seconds, up to 3 bubbles at once, score 340+, avoid the grey X bubbles, bubbles drift",
+   "params": {
+    "round_seconds": 25.5,
+    "shrink_time": 1.47,
+    "max_active": 3,
+    "spawn_gap": 1.07,
+    "bubble_size": 94,
+    "good_window": 0.228,
+    "perfect_window": 0.102,
+    "decoy_chance": 0.13,
+    "decoy_penalty": 20,
+    "drift_speed": 13
+   },
+   "goal_score": 340,
+   "stars": {
+    "two_score": 340,
+    "three_score": 545
+   },
+   "rewards": {
+    "first_clear_coins": 61
+   },
+   "unlock": {
+    "requires_level": 22
+   }
+  },
+  {
+   "level": 24,
+   "tier": "Challenging",
+   "objective": "Challenging: 25.3 seconds, up to 3 bubbles at once, score 345+, avoid the grey X bubbles, bubbles drift",
+   "params": {
+    "round_seconds": 25.3,
+    "shrink_time": 1.45,
+    "max_active": 3,
+    "spawn_gap": 1.05,
+    "bubble_size": 93,
+    "good_window": 0.225,
+    "perfect_window": 0.1,
+    "decoy_chance": 0.13,
+    "decoy_penalty": 20,
+    "drift_speed": 15
+   },
+   "goal_score": 345,
+   "stars": {
+    "two_score": 345,
+    "three_score": 555
+   },
+   "rewards": {
+    "first_clear_coins": 63
+   },
+   "unlock": {
+    "requires_level": 23
+   }
+  },
+  {
+   "level": 25,
+   "tier": "Challenging",
+   "objective": "Challenging: 25.1 seconds, up to 3 bubbles at once, score 350+, avoid the grey X bubbles, bubbles drift",
+   "params": {
+    "round_seconds": 25.1,
+    "shrink_time": 1.43,
+    "max_active": 3,
+    "spawn_gap": 1.03,
+    "bubble_size": 92,
+    "good_window": 0.222,
+    "perfect_window": 0.098,
+    "decoy_chance": 0.14,
+    "decoy_penalty": 20,
+    "drift_speed": 16
+   },
+   "goal_score": 350,
+   "stars": {
+    "two_score": 350,
+    "three_score": 560
+   },
+   "rewards": {
+    "first_clear_coins": 65
+   },
+   "unlock": {
+    "requires_level": 24
+   }
+  },
+  {
+   "level": 26,
+   "tier": "Challenging",
+   "objective": "Challenging: 24.9 seconds, up to 3 bubbles at once, score 355+, avoid the grey X bubbles, bubbles drift",
+   "params": {
+    "round_seconds": 24.9,
+    "shrink_time": 1.42,
+    "max_active": 3,
+    "spawn_gap": 1.02,
+    "bubble_size": 92,
+    "good_window": 0.218,
+    "perfect_window": 0.097,
+    "decoy_chance": 0.15,
+    "decoy_penalty": 20,
+    "drift_speed": 18
+   },
+   "goal_score": 355,
+   "stars": {
+    "two_score": 355,
+    "three_score": 565
+   },
+   "rewards": {
+    "first_clear_coins": 67
+   },
+   "unlock": {
+    "requires_level": 25
+   }
+  },
+  {
+   "level": 27,
+   "tier": "Challenging",
+   "objective": "Challenging: 24.7 seconds, up to 3 bubbles at once, score 380+, avoid the grey X bubbles, bubbles drift",
+   "params": {
+    "round_seconds": 24.7,
+    "shrink_time": 1.4,
+    "max_active": 3,
+    "spawn_gap": 1.0,
+    "bubble_size": 91,
+    "good_window": 0.215,
+    "perfect_window": 0.095,
+    "decoy_chance": 0.15,
+    "decoy_penalty": 20,
+    "drift_speed": 19
+   },
+   "goal_score": 380,
+   "stars": {
+    "two_score": 380,
+    "three_score": 600
+   },
+   "rewards": {
+    "first_clear_coins": 69
+   },
+   "unlock": {
+    "requires_level": 26
+   }
+  },
+  {
+   "level": 28,
+   "tier": "Challenging",
+   "objective": "Challenging: 24.5 seconds, up to 3 bubbles at once, score 385+, avoid the grey X bubbles, bubbles drift",
+   "params": {
+    "round_seconds": 24.5,
+    "shrink_time": 1.38,
+    "max_active": 3,
+    "spawn_gap": 0.98,
+    "bubble_size": 90,
+    "good_window": 0.212,
+    "perfect_window": 0.093,
+    "decoy_chance": 0.16,
+    "decoy_penalty": 20,
+    "drift_speed": 21
+   },
+   "goal_score": 385,
+   "stars": {
+    "two_score": 385,
+    "three_score": 605
+   },
+   "rewards": {
+    "first_clear_coins": 71
+   },
+   "unlock": {
+    "requires_level": 27
+   }
+  },
+  {
+   "level": 29,
+   "tier": "Challenging",
+   "objective": "Challenging: 24.3 seconds, up to 4 bubbles at once, score 390+, avoid the grey X bubbles, bubbles drift",
+   "params": {
+    "round_seconds": 24.3,
+    "shrink_time": 1.36,
+    "max_active": 4,
+    "spawn_gap": 0.96,
+    "bubble_size": 89,
+    "good_window": 0.209,
+    "perfect_window": 0.091,
+    "decoy_chance": 0.17,
+    "decoy_penalty": 20,
+    "drift_speed": 22
+   },
+   "goal_score": 390,
+   "stars": {
+    "two_score": 390,
+    "three_score": 610
+   },
+   "rewards": {
+    "first_clear_coins": 73
+   },
+   "unlock": {
+    "requires_level": 28
+   }
+  },
+  {
+   "level": 30,
+   "tier": "Challenging",
+   "objective": "Challenging: 24.1 seconds, up to 4 bubbles at once, score 400+, avoid the grey X bubbles, bubbles drift",
+   "params": {
+    "round_seconds": 24.1,
+    "shrink_time": 1.34,
+    "max_active": 4,
+    "spawn_gap": 0.94,
+    "bubble_size": 88,
+    "good_window": 0.205,
+    "perfect_window": 0.09,
+    "decoy_chance": 0.17,
+    "decoy_penalty": 20,
+    "drift_speed": 24
+   },
+   "goal_score": 400,
+   "stars": {
+    "two_score": 400,
+    "three_score": 615
+   },
+   "rewards": {
+    "first_clear_coins": 125
+   },
+   "unlock": {
+    "requires_level": 29
+   }
+  },
+  {
+   "level": 31,
+   "tier": "Hard",
+   "objective": "Hard: 23.9 seconds, up to 4 bubbles at once, score 425+, avoid the grey X bubbles, bubbles drift",
+   "params": {
+    "round_seconds": 23.9,
+    "shrink_time": 1.32,
+    "max_active": 4,
+    "spawn_gap": 0.92,
+    "bubble_size": 88,
+    "good_window": 0.202,
+    "perfect_window": 0.088,
+    "decoy_chance": 0.18,
+    "decoy_penalty": 20,
+    "drift_speed": 26
+   },
+   "goal_score": 425,
+   "stars": {
+    "two_score": 425,
+    "three_score": 650
+   },
+   "rewards": {
+    "first_clear_coins": 77
+   },
+   "unlock": {
+    "requires_level": 30
+   }
+  },
+  {
+   "level": 32,
+   "tier": "Hard",
+   "objective": "Hard: 23.7 seconds, up to 4 bubbles at once, score 430+, avoid the grey X bubbles, bubbles drift",
+   "params": {
+    "round_seconds": 23.7,
+    "shrink_time": 1.3,
+    "max_active": 4,
+    "spawn_gap": 0.9,
+    "bubble_size": 87,
+    "good_window": 0.199,
+    "perfect_window": 0.086,
+    "decoy_chance": 0.18,
+    "decoy_penalty": 20,
+    "drift_speed": 27
+   },
+   "goal_score": 430,
+   "stars": {
+    "two_score": 430,
+    "three_score": 660
+   },
+   "rewards": {
+    "first_clear_coins": 79
+   },
+   "unlock": {
+    "requires_level": 31
+   }
+  },
+  {
+   "level": 33,
+   "tier": "Hard",
+   "objective": "Hard: 23.5 seconds, up to 4 bubbles at once, score 435+, avoid the grey X bubbles, bubbles drift",
+   "params": {
+    "round_seconds": 23.5,
+    "shrink_time": 1.28,
+    "max_active": 4,
+    "spawn_gap": 0.88,
+    "bubble_size": 86,
+    "good_window": 0.196,
+    "perfect_window": 0.084,
+    "decoy_chance": 0.19,
+    "decoy_penalty": 20,
+    "drift_speed": 29
+   },
+   "goal_score": 435,
+   "stars": {
+    "two_score": 435,
+    "three_score": 665
+   },
+   "rewards": {
+    "first_clear_coins": 81
+   },
+   "unlock": {
+    "requires_level": 32
+   }
+  },
+  {
+   "level": 34,
+   "tier": "Hard",
+   "objective": "Hard: 23.3 seconds, up to 4 bubbles at once, score 460+, avoid the grey X bubbles, bubbles drift",
+   "params": {
+    "round_seconds": 23.3,
+    "shrink_time": 1.26,
+    "max_active": 4,
+    "spawn_gap": 0.86,
+    "bubble_size": 85,
+    "good_window": 0.192,
+    "perfect_window": 0.083,
+    "decoy_chance": 0.2,
+    "decoy_penalty": 20,
+    "drift_speed": 30
+   },
+   "goal_score": 460,
+   "stars": {
+    "two_score": 460,
+    "three_score": 700
+   },
+   "rewards": {
+    "first_clear_coins": 83
+   },
+   "unlock": {
+    "requires_level": 33
+   }
+  },
+  {
+   "level": 35,
+   "tier": "Hard",
+   "objective": "Hard: 23.1 seconds, up to 4 bubbles at once, score 470+, avoid the grey X bubbles, bubbles drift",
+   "params": {
+    "round_seconds": 23.1,
+    "shrink_time": 1.24,
+    "max_active": 4,
+    "spawn_gap": 0.84,
+    "bubble_size": 84,
+    "good_window": 0.189,
+    "perfect_window": 0.081,
+    "decoy_chance": 0.2,
+    "decoy_penalty": 20,
+    "drift_speed": 32
+   },
+   "goal_score": 470,
+   "stars": {
+    "two_score": 470,
+    "three_score": 705
+   },
+   "rewards": {
+    "first_clear_coins": 85
+   },
+   "unlock": {
+    "requires_level": 34
+   }
+  },
+  {
+   "level": 36,
+   "tier": "Hard",
+   "objective": "Hard: 22.9 seconds, up to 4 bubbles at once, score 495+, avoid the grey X bubbles, bubbles drift",
+   "params": {
+    "round_seconds": 22.9,
+    "shrink_time": 1.22,
+    "max_active": 4,
+    "spawn_gap": 0.82,
+    "bubble_size": 83,
+    "good_window": 0.186,
+    "perfect_window": 0.079,
+    "decoy_chance": 0.21,
+    "decoy_penalty": 20,
+    "drift_speed": 33
+   },
+   "goal_score": 495,
+   "stars": {
+    "two_score": 495,
+    "three_score": 745
+   },
+   "rewards": {
+    "first_clear_coins": 87
+   },
+   "unlock": {
+    "requires_level": 35
+   }
+  },
+  {
+   "level": 37,
+   "tier": "Hard",
+   "objective": "Hard: 22.7 seconds, up to 4 bubbles at once, score 505+, avoid the grey X bubbles, bubbles drift",
+   "params": {
+    "round_seconds": 22.7,
+    "shrink_time": 1.2,
+    "max_active": 4,
+    "spawn_gap": 0.8,
+    "bubble_size": 83,
+    "good_window": 0.182,
+    "perfect_window": 0.078,
+    "decoy_chance": 0.22,
+    "decoy_penalty": 20,
+    "drift_speed": 35
+   },
+   "goal_score": 505,
+   "stars": {
+    "two_score": 505,
+    "three_score": 750
+   },
+   "rewards": {
+    "first_clear_coins": 89
+   },
+   "unlock": {
+    "requires_level": 36
+   }
+  },
+  {
+   "level": 38,
+   "tier": "Hard",
+   "objective": "Hard: 22.4 seconds, up to 4 bubbles at once, score 510+, avoid the grey X bubbles, bubbles drift",
+   "params": {
+    "round_seconds": 22.4,
+    "shrink_time": 1.18,
+    "max_active": 4,
+    "spawn_gap": 0.78,
+    "bubble_size": 82,
+    "good_window": 0.179,
+    "perfect_window": 0.076,
+    "decoy_chance": 0.22,
+    "decoy_penalty": 20,
+    "drift_speed": 36
+   },
+   "goal_score": 510,
+   "stars": {
+    "two_score": 510,
+    "three_score": 760
+   },
+   "rewards": {
+    "first_clear_coins": 91
+   },
+   "unlock": {
+    "requires_level": 37
+   }
+  },
+  {
+   "level": 39,
+   "tier": "Hard",
+   "objective": "Hard: 22.2 seconds, up to 4 bubbles at once, score 540+, avoid the grey X bubbles, bubbles drift",
+   "params": {
+    "round_seconds": 22.2,
+    "shrink_time": 1.16,
+    "max_active": 4,
+    "spawn_gap": 0.76,
+    "bubble_size": 81,
+    "good_window": 0.176,
+    "perfect_window": 0.074,
+    "decoy_chance": 0.23,
+    "decoy_penalty": 20,
+    "drift_speed": 38
+   },
+   "goal_score": 540,
+   "stars": {
+    "two_score": 540,
+    "three_score": 795
+   },
+   "rewards": {
+    "first_clear_coins": 93
+   },
+   "unlock": {
+    "requires_level": 38
+   }
+  },
+  {
+   "level": 40,
+   "tier": "Hard",
+   "objective": "Hard: 22 seconds, up to 4 bubbles at once, score 545+, avoid the grey X bubbles, bubbles drift",
+   "params": {
+    "round_seconds": 22.0,
+    "shrink_time": 1.14,
+    "max_active": 4,
+    "spawn_gap": 0.74,
+    "bubble_size": 80,
+    "good_window": 0.173,
+    "perfect_window": 0.072,
+    "decoy_chance": 0.24,
+    "decoy_penalty": 20,
+    "drift_speed": 39
+   },
+   "goal_score": 545,
+   "stars": {
+    "two_score": 545,
+    "three_score": 805
+   },
+   "rewards": {
+    "first_clear_coins": 145
+   },
+   "unlock": {
+    "requires_level": 39
+   }
+  },
+  {
+   "level": 41,
+   "tier": "Expert",
+   "objective": "Expert: 21.8 seconds, up to 4 bubbles at once, score 575+, avoid the grey X bubbles, bubbles drift",
+   "params": {
+    "round_seconds": 21.8,
+    "shrink_time": 1.12,
+    "max_active": 4,
+    "spawn_gap": 0.72,
+    "bubble_size": 79,
+    "good_window": 0.169,
+    "perfect_window": 0.071,
+    "decoy_chance": 0.24,
+    "decoy_penalty": 20,
+    "drift_speed": 41
+   },
+   "goal_score": 575,
+   "stars": {
+    "two_score": 575,
+    "three_score": 840
+   },
+   "rewards": {
+    "first_clear_coins": 97
+   },
+   "unlock": {
+    "requires_level": 40
+   }
+  },
+  {
+   "level": 42,
+   "tier": "Expert",
+   "objective": "Expert: 21.6 seconds, up to 4 bubbles at once, score 580+, avoid the grey X bubbles, bubbles drift",
+   "params": {
+    "round_seconds": 21.6,
+    "shrink_time": 1.11,
+    "max_active": 4,
+    "spawn_gap": 0.71,
+    "bubble_size": 79,
+    "good_window": 0.166,
+    "perfect_window": 0.069,
+    "decoy_chance": 0.25,
+    "decoy_penalty": 20,
+    "drift_speed": 43
+   },
+   "goal_score": 580,
+   "stars": {
+    "two_score": 580,
+    "three_score": 850
+   },
+   "rewards": {
+    "first_clear_coins": 99
+   },
+   "unlock": {
+    "requires_level": 41
+   }
+  },
+  {
+   "level": 43,
+   "tier": "Expert",
+   "objective": "Expert: 21.4 seconds, up to 4 bubbles at once, score 610+, avoid the grey X bubbles, bubbles drift",
+   "params": {
+    "round_seconds": 21.4,
+    "shrink_time": 1.09,
+    "max_active": 4,
+    "spawn_gap": 0.69,
+    "bubble_size": 78,
+    "good_window": 0.163,
+    "perfect_window": 0.067,
+    "decoy_chance": 0.26,
+    "decoy_penalty": 20,
+    "drift_speed": 44
+   },
+   "goal_score": 610,
+   "stars": {
+    "two_score": 610,
+    "three_score": 890
+   },
+   "rewards": {
+    "first_clear_coins": 101
+   },
+   "unlock": {
+    "requires_level": 42
+   }
+  },
+  {
+   "level": 44,
+   "tier": "Expert",
+   "objective": "Expert: 21.2 seconds, up to 4 bubbles at once, score 620+, avoid the grey X bubbles, bubbles drift",
+   "params": {
+    "round_seconds": 21.2,
+    "shrink_time": 1.07,
+    "max_active": 4,
+    "spawn_gap": 0.67,
+    "bubble_size": 77,
+    "good_window": 0.16,
+    "perfect_window": 0.065,
+    "decoy_chance": 0.26,
+    "decoy_penalty": 20,
+    "drift_speed": 46
+   },
+   "goal_score": 620,
+   "stars": {
+    "two_score": 620,
+    "three_score": 900
+   },
+   "rewards": {
+    "first_clear_coins": 103
+   },
+   "unlock": {
+    "requires_level": 43
+   }
+  },
+  {
+   "level": 45,
+   "tier": "Expert",
+   "objective": "Expert: 21 seconds, up to 4 bubbles at once, score 650+, avoid the grey X bubbles, bubbles drift",
+   "params": {
+    "round_seconds": 21.0,
+    "shrink_time": 1.05,
+    "max_active": 4,
+    "spawn_gap": 0.65,
+    "bubble_size": 76,
+    "good_window": 0.156,
+    "perfect_window": 0.064,
+    "decoy_chance": 0.27,
+    "decoy_penalty": 20,
+    "drift_speed": 47
+   },
+   "goal_score": 650,
+   "stars": {
+    "two_score": 650,
+    "three_score": 940
+   },
+   "rewards": {
+    "first_clear_coins": 105
+   },
+   "unlock": {
+    "requires_level": 44
+   }
+  },
+  {
+   "level": 46,
+   "tier": "Expert",
+   "objective": "Expert: 20.8 seconds, up to 4 bubbles at once, score 660+, avoid the grey X bubbles, bubbles drift",
+   "params": {
+    "round_seconds": 20.8,
+    "shrink_time": 1.03,
+    "max_active": 4,
+    "spawn_gap": 0.63,
+    "bubble_size": 75,
+    "good_window": 0.153,
+    "perfect_window": 0.062,
+    "decoy_chance": 0.27,
+    "decoy_penalty": 20,
+    "drift_speed": 49
+   },
+   "goal_score": 660,
+   "stars": {
+    "two_score": 660,
+    "three_score": 945
+   },
+   "rewards": {
+    "first_clear_coins": 107
+   },
+   "unlock": {
+    "requires_level": 45
+   }
+  },
+  {
+   "level": 47,
+   "tier": "Expert",
+   "objective": "Expert: 20.6 seconds, up to 4 bubbles at once, score 690+, avoid the grey X bubbles, bubbles drift",
+   "params": {
+    "round_seconds": 20.6,
+    "shrink_time": 1.01,
+    "max_active": 4,
+    "spawn_gap": 0.61,
+    "bubble_size": 74,
+    "good_window": 0.15,
+    "perfect_window": 0.06,
+    "decoy_chance": 0.28,
+    "decoy_penalty": 20,
+    "drift_speed": 50
+   },
+   "goal_score": 690,
+   "stars": {
+    "two_score": 690,
+    "three_score": 990
+   },
+   "rewards": {
+    "first_clear_coins": 109
+   },
+   "unlock": {
+    "requires_level": 46
+   }
+  },
+  {
+   "level": 48,
+   "tier": "Expert",
+   "objective": "Expert: 20.4 seconds, up to 4 bubbles at once, score 720+, avoid the grey X bubbles, bubbles drift",
+   "params": {
+    "round_seconds": 20.4,
+    "shrink_time": 0.99,
+    "max_active": 4,
+    "spawn_gap": 0.59,
+    "bubble_size": 74,
+    "good_window": 0.147,
+    "perfect_window": 0.058,
+    "decoy_chance": 0.29,
+    "decoy_penalty": 20,
+    "drift_speed": 52
+   },
+   "goal_score": 720,
+   "stars": {
+    "two_score": 720,
+    "three_score": 1030
+   },
+   "rewards": {
+    "first_clear_coins": 111
+   },
+   "unlock": {
+    "requires_level": 47
+   }
+  },
+  {
+   "level": 49,
+   "tier": "Expert",
+   "objective": "Expert: 20.2 seconds, up to 4 bubbles at once, score 755+, avoid the grey X bubbles, bubbles drift",
+   "params": {
+    "round_seconds": 20.2,
+    "shrink_time": 0.97,
+    "max_active": 4,
+    "spawn_gap": 0.57,
+    "bubble_size": 73,
+    "good_window": 0.143,
+    "perfect_window": 0.057,
+    "decoy_chance": 0.29,
+    "decoy_penalty": 20,
+    "drift_speed": 53
+   },
+   "goal_score": 755,
+   "stars": {
+    "two_score": 755,
+    "three_score": 1070
+   },
+   "rewards": {
+    "first_clear_coins": 113
+   },
+   "unlock": {
+    "requires_level": 48
+   }
+  },
+  {
+   "level": 50,
+   "tier": "Master",
+   "objective": "Master: 20 seconds, up to 4 bubbles at once, score 785+, avoid the grey X bubbles, bubbles drift",
+   "params": {
+    "round_seconds": 20.0,
+    "shrink_time": 0.95,
+    "max_active": 4,
+    "spawn_gap": 0.55,
+    "bubble_size": 72,
+    "good_window": 0.14,
+    "perfect_window": 0.055,
+    "decoy_chance": 0.3,
+    "decoy_penalty": 20,
+    "drift_speed": 55
+   },
+   "goal_score": 785,
+   "stars": {
+    "two_score": 785,
+    "three_score": 1115
+   },
+   "rewards": {
+    "first_clear_coins": 315
+   },
+   "unlock": {
+    "requires_level": 49
+   }
+  }
+ ]
+}

@@ -1,0 +1,9423 @@
+{
+ "schema": 1,
+ "game": "rhythm",
+ "level_count": 50,
+ "levels": [
+  {
+   "level": 1,
+   "tier": "Tutorial",
+   "objective": "Tutorial: score 520 with 10 notes on 2 lanes",
+   "params": {
+    "beat_interval": 1.12,
+    "hit_window": 0.52,
+    "perfect_window": 0.22,
+    "travel_time": 2.4,
+    "lanes": 2,
+    "max_jump": 1,
+    "offbeat_chance": 0.0,
+    "chord_chance": 0.0,
+    "note_total": 10,
+    "chart": [
+     [
+      0.0,
+      0
+     ],
+     [
+      1.0,
+      1
+     ],
+     [
+      2.0,
+      0
+     ],
+     [
+      3.0,
+      1
+     ],
+     [
+      4.0,
+      0
+     ],
+     [
+      5.0,
+      1
+     ],
+     [
+      6.0,
+      0
+     ],
+     [
+      7.0,
+      1
+     ],
+     [
+      8.0,
+      0
+     ],
+     [
+      9.0,
+      1
+     ]
+    ],
+    "max_score": 1165
+   },
+   "goal_score": 520,
+   "stars": {
+    "two_score": 520,
+    "three_score": 1130
+   },
+   "rewards": {
+    "first_clear_coins": 17
+   },
+   "unlock": {
+    "requires_level": 0
+   }
+  },
+  {
+   "level": 2,
+   "tier": "Tutorial",
+   "objective": "Tutorial: score 660 with 12 notes on 2 lanes",
+   "params": {
+    "beat_interval": 1.098,
+    "hit_window": 0.502,
+    "perfect_window": 0.213,
+    "travel_time": 2.38,
+    "lanes": 2,
+    "max_jump": 1,
+    "offbeat_chance": 0.0,
+    "chord_chance": 0.0,
+    "note_total": 12,
+    "chart": [
+     [
+      0.0,
+      0
+     ],
+     [
+      1.0,
+      0
+     ],
+     [
+      2.0,
+      1
+     ],
+     [
+      3.0,
+      1
+     ],
+     [
+      4.0,
+      0
+     ],
+     [
+      5.0,
+      0
+     ],
+     [
+      6.0,
+      1
+     ],
+     [
+      7.0,
+      1
+     ],
+     [
+      8.0,
+      0
+     ],
+     [
+      9.0,
+      0
+     ],
+     [
+      10.0,
+      1
+     ],
+     [
+      11.0,
+      1
+     ]
+    ],
+    "max_score": 1434
+   },
+   "goal_score": 660,
+   "stars": {
+    "two_score": 660,
+    "three_score": 1390
+   },
+   "rewards": {
+    "first_clear_coins": 19
+   },
+   "unlock": {
+    "requires_level": 1
+   }
+  },
+  {
+   "level": 3,
+   "tier": "Tutorial",
+   "objective": "Tutorial: score 730 with 13 notes on 2 lanes",
+   "params": {
+    "beat_interval": 1.08,
+    "hit_window": 0.489,
+    "perfect_window": 0.207,
+    "travel_time": 2.36,
+    "lanes": 2,
+    "max_jump": 1,
+    "offbeat_chance": 0.0,
+    "chord_chance": 0.0,
+    "note_total": 13,
+    "chart": [
+     [
+      0.0,
+      0
+     ],
+     [
+      1.0,
+      0
+     ],
+     [
+      2.0,
+      0
+     ],
+     [
+      3.0,
+      1
+     ],
+     [
+      4.0,
+      0
+     ],
+     [
+      5.0,
+      0
+     ],
+     [
+      6.0,
+      1
+     ],
+     [
+      7.0,
+      0
+     ],
+     [
+      8.0,
+      0
+     ],
+     [
+      9.0,
+      0
+     ],
+     [
+      10.0,
+      0
+     ],
+     [
+      11.0,
+      0
+     ],
+     [
+      12.0,
+      1
+     ]
+    ],
+    "max_score": 1573
+   },
+   "goal_score": 730,
+   "stars": {
+    "two_score": 730,
+    "three_score": 1520
+   },
+   "rewards": {
+    "first_clear_coins": 21
+   },
+   "unlock": {
+    "requires_level": 2
+   }
+  },
+  {
+   "level": 4,
+   "tier": "Tutorial",
+   "objective": "Tutorial: score 880 with 15 notes on 2 lanes",
+   "params": {
+    "beat_interval": 1.062,
+    "hit_window": 0.478,
+    "perfect_window": 0.202,
+    "travel_time": 2.34,
+    "lanes": 2,
+    "max_jump": 1,
+    "offbeat_chance": 0.0,
+    "chord_chance": 0.0,
+    "note_total": 15,
+    "chart": [
+     [
+      0.0,
+      0
+     ],
+     [
+      1.0,
+      0
+     ],
+     [
+      2.0,
+      1
+     ],
+     [
+      3.0,
+      1
+     ],
+     [
+      4.0,
+      1
+     ],
+     [
+      5.0,
+      1
+     ],
+     [
+      6.0,
+      1
+     ],
+     [
+      7.0,
+      1
+     ],
+     [
+      8.0,
+      0
+     ],
+     [
+      9.0,
+      0
+     ],
+     [
+      10.0,
+      1
+     ],
+     [
+      11.0,
+      0
+     ],
+     [
+      12.0,
+      0
+     ],
+     [
+      13.0,
+      0
+     ],
+     [
+      14.0,
+      0
+     ]
+    ],
+    "max_score": 1860
+   },
+   "goal_score": 880,
+   "stars": {
+    "two_score": 880,
+    "three_score": 1800
+   },
+   "rewards": {
+    "first_clear_coins": 23
+   },
+   "unlock": {
+    "requires_level": 3
+   }
+  },
+  {
+   "level": 5,
+   "tier": "Tutorial",
+   "objective": "Tutorial: score 960 with 16 notes on 3 lanes",
+   "params": {
+    "beat_interval": 1.044,
+    "hit_window": 0.467,
+    "perfect_window": 0.198,
+    "travel_time": 2.31,
+    "lanes": 3,
+    "max_jump": 1,
+    "offbeat_chance": 0.0,
+    "chord_chance": 0.0,
+    "note_total": 16,
+    "chart": [
+     [
+      0.0,
+      0
+     ],
+     [
+      1.0,
+      0
+     ],
+     [
+      2.0,
+      0
+     ],
+     [
+      3.0,
+      1
+     ],
+     [
+      4.0,
+      1
+     ],
+     [
+      5.0,
+      1
+     ],
+     [
+      6.0,
+      1
+     ],
+     [
+      7.0,
+      1
+     ],
+     [
+      8.0,
+      1
+     ],
+     [
+      9.0,
+      2
+     ],
+     [
+      10.0,
+      1
+     ],
+     [
+      11.0,
+      2
+     ],
+     [
+      12.0,
+      1
+     ],
+     [
+      13.0,
+      1
+     ],
+     [
+      14.0,
+      0
+     ],
+     [
+      15.0,
+      0
+     ]
+    ],
+    "max_score": 2008
+   },
+   "goal_score": 960,
+   "stars": {
+    "two_score": 960,
+    "three_score": 1940
+   },
+   "rewards": {
+    "first_clear_coins": 25
+   },
+   "unlock": {
+    "requires_level": 4
+   }
+  },
+  {
+   "level": 6,
+   "tier": "Easy",
+   "objective": "Easy: score 1050 with 17 notes on 3 lanes",
+   "params": {
+    "beat_interval": 1.028,
+    "hit_window": 0.456,
+    "perfect_window": 0.193,
+    "travel_time": 2.29,
+    "lanes": 3,
+    "max_jump": 1,
+    "offbeat_chance": 0.0,
+    "chord_chance": 0.0,
+    "note_total": 17,
+    "chart": [
+     [
+      0.0,
+      2
+     ],
+     [
+      1.0,
+      2
+     ],
+     [
+      2.0,
+      1
+     ],
+     [
+      3.0,
+      1
+     ],
+     [
+      4.0,
+      1
+     ],
+     [
+      5.0,
+      1
+     ],
+     [
+      6.0,
+      0
+     ],
+     [
+      7.0,
+      0
+     ],
+     [
+      8.0,
+      0
+     ],
+     [
+      9.0,
+      0
+     ],
+     [
+      10.0,
+      1
+     ],
+     [
+      11.0,
+      0
+     ],
+     [
+      12.0,
+      0
+     ],
+     [
+      13.0,
+      0
+     ],
+     [
+      14.0,
+      0
+     ],
+     [
+      15.0,
+      0
+     ],
+     [
+      16.0,
+      1
+     ]
+    ],
+    "max_score": 2159
+   },
+   "goal_score": 1050,
+   "stars": {
+    "two_score": 1050,
+    "three_score": 2090
+   },
+   "rewards": {
+    "first_clear_coins": 27
+   },
+   "unlock": {
+    "requires_level": 5
+   }
+  },
+  {
+   "level": 7,
+   "tier": "Easy",
+   "objective": "Easy: score 1140 with 18 notes on 3 lanes",
+   "params": {
+    "beat_interval": 1.011,
+    "hit_window": 0.446,
+    "perfect_window": 0.189,
+    "travel_time": 2.27,
+    "lanes": 3,
+    "max_jump": 1,
+    "offbeat_chance": 0.0,
+    "chord_chance": 0.0,
+    "note_total": 18,
+    "chart": [
+     [
+      0.0,
+      2
+     ],
+     [
+      1.0,
+      1
+     ],
+     [
+      2.0,
+      1
+     ],
+     [
+      3.0,
+      0
+     ],
+     [
+      4.0,
+      0
+     ],
+     [
+      5.0,
+      1
+     ],
+     [
+      6.0,
+      0
+     ],
+     [
+      7.0,
+      0
+     ],
+     [
+      8.0,
+      0
+     ],
+     [
+      9.0,
+      1
+     ],
+     [
+      10.0,
+      2
+     ],
+     [
+      11.0,
+      2
+     ],
+     [
+      12.0,
+      1
+     ],
+     [
+      13.0,
+      0
+     ],
+     [
+      14.0,
+      0
+     ],
+     [
+      15.0,
+      1
+     ],
+     [
+      16.0,
+      1
+     ],
+     [
+      17.0,
+      2
+     ]
+    ],
+    "max_score": 2313
+   },
+   "goal_score": 1140,
+   "stars": {
+    "two_score": 1140,
+    "three_score": 2240
+   },
+   "rewards": {
+    "first_clear_coins": 29
+   },
+   "unlock": {
+    "requires_level": 6
+   }
+  },
+  {
+   "level": 8,
+   "tier": "Easy",
+   "objective": "Easy: score 1320 with 20 notes on 3 lanes",
+   "params": {
+    "beat_interval": 0.995,
+    "hit_window": 0.437,
+    "perfect_window": 0.185,
+    "travel_time": 2.25,
+    "lanes": 3,
+    "max_jump": 1,
+    "offbeat_chance": 0.0,
+    "chord_chance": 0.0,
+    "note_total": 20,
+    "chart": [
+     [
+      0.0,
+      2
+     ],
+     [
+      1.0,
+      2
+     ],
+     [
+      2.0,
+      1
+     ],
+     [
+      3.0,
+      1
+     ],
+     [
+      4.0,
+      2
+     ],
+     [
+      5.0,
+      2
+     ],
+     [
+      6.0,
+      1
+     ],
+     [
+      7.0,
+      1
+     ],
+     [
+      8.0,
+      2
+     ],
+     [
+      9.0,
+      2
+     ],
+     [
+      10.0,
+      2
+     ],
+     [
+      11.0,
+      2
+     ],
+     [
+      12.0,
+      2
+     ],
+     [
+      13.0,
+      2
+     ],
+     [
+      14.0,
+      1
+     ],
+     [
+      15.0,
+      2
+     ],
+     [
+      16.0,
+      1
+     ],
+     [
+      17.0,
+      0
+     ],
+     [
+      18.0,
+      1
+     ],
+     [
+      19.0,
+      2
+     ]
+    ],
+    "max_score": 2630
+   },
+   "goal_score": 1320,
+   "stars": {
+    "two_score": 1320,
+    "three_score": 2550
+   },
+   "rewards": {
+    "first_clear_coins": 31
+   },
+   "unlock": {
+    "requires_level": 7
+   }
+  },
+  {
+   "level": 9,
+   "tier": "Easy",
+   "objective": "Easy: score 1420 with 21 notes on 3 lanes",
+   "params": {
+    "beat_interval": 0.979,
+    "hit_window": 0.427,
+    "perfect_window": 0.181,
+    "travel_time": 2.23,
+    "lanes": 3,
+    "max_jump": 2,
+    "offbeat_chance": 0.0,
+    "chord_chance": 0.0,
+    "note_total": 21,
+    "chart": [
+     [
+      0.0,
+      0
+     ],
+     [
+      1.0,
+      1
+     ],
+     [
+      2.0,
+      2
+     ],
+     [
+      3.0,
+      0
+     ],
+     [
+      4.0,
+      2
+     ],
+     [
+      5.0,
+      1
+     ],
+     [
+      6.0,
+      0
+     ],
+     [
+      7.0,
+      2
+     ],
+     [
+      8.0,
+      0
+     ],
+     [
+      9.0,
+      1
+     ],
+     [
+      10.0,
+      1
+     ],
+     [
+      11.0,
+      2
+     ],
+     [
+      12.0,
+      1
+     ],
+     [
+      13.0,
+      2
+     ],
+     [
+      14.0,
+      1
+     ],
+     [
+      15.0,
+      0
+     ],
+     [
+      16.0,
+      1
+     ],
+     [
+      17.0,
+      1
+     ],
+     [
+      18.0,
+      0
+     ],
+     [
+      19.0,
+      1
+     ],
+     [
+      20.0,
+      0
+     ]
+    ],
+    "max_score": 2793
+   },
+   "goal_score": 1420,
+   "stars": {
+    "two_score": 1420,
+    "three_score": 2700
+   },
+   "rewards": {
+    "first_clear_coins": 33
+   },
+   "unlock": {
+    "requires_level": 8
+   }
+  },
+  {
+   "level": 10,
+   "tier": "Easy",
+   "objective": "Easy: score 1520 with 22 notes on 3 lanes",
+   "params": {
+    "beat_interval": 0.963,
+    "hit_window": 0.418,
+    "perfect_window": 0.177,
+    "travel_time": 2.21,
+    "lanes": 3,
+    "max_jump": 2,
+    "offbeat_chance": 0.0,
+    "chord_chance": 0.0,
+    "note_total": 22,
+    "chart": [
+     [
+      0.0,
+      2
+     ],
+     [
+      1.0,
+      1
+     ],
+     [
+      2.0,
+      2
+     ],
+     [
+      3.0,
+      1
+     ],
+     [
+      4.0,
+      0
+     ],
+     [
+      5.0,
+      1
+     ],
+     [
+      6.0,
+      2
+     ],
+     [
+      7.0,
+      2
+     ],
+     [
+      8.0,
+      1
+     ],
+     [
+      9.0,
+      2
+     ],
+     [
+      10.0,
+      0
+     ],
+     [
+      11.0,
+      2
+     ],
+     [
+      12.0,
+      0
+     ],
+     [
+      13.0,
+      2
+     ],
+     [
+      14.0,
+      0
+     ],
+     [
+      15.0,
+      0
+     ],
+     [
+      16.0,
+      2
+     ],
+     [
+      17.0,
+      1
+     ],
+     [
+      18.0,
+      0
+     ],
+     [
+      19.0,
+      0
+     ],
+     [
+      20.0,
+      2
+     ],
+     [
+      21.0,
+      2
+     ]
+    ],
+    "max_score": 2959
+   },
+   "goal_score": 1520,
+   "stars": {
+    "two_score": 1520,
+    "three_score": 2870
+   },
+   "rewards": {
+    "first_clear_coins": 85
+   },
+   "unlock": {
+    "requires_level": 9
+   }
+  },
+  {
+   "level": 11,
+   "tier": "Normal",
+   "objective": "Normal: score 1630 with 23 notes on 3 lanes (off-beat notes)",
+   "params": {
+    "beat_interval": 0.948,
+    "hit_window": 0.409,
+    "perfect_window": 0.174,
+    "travel_time": 2.19,
+    "lanes": 3,
+    "max_jump": 2,
+    "offbeat_chance": 0.05,
+    "chord_chance": 0.0,
+    "note_total": 23,
+    "chart": [
+     [
+      0.0,
+      2
+     ],
+     [
+      1.0,
+      0
+     ],
+     [
+      2.0,
+      2
+     ],
+     [
+      3.0,
+      0
+     ],
+     [
+      4.0,
+      0
+     ],
+     [
+      5.0,
+      0
+     ],
+     [
+      6.0,
+      1
+     ],
+     [
+      7.0,
+      1
+     ],
+     [
+      8.0,
+      2
+     ],
+     [
+      9.0,
+      2
+     ],
+     [
+      10.0,
+      0
+     ],
+     [
+      11.0,
+      2
+     ],
+     [
+      12.0,
+      1
+     ],
+     [
+      13.0,
+      2
+     ],
+     [
+      14.0,
+      1
+     ],
+     [
+      15.0,
+      0
+     ],
+     [
+      16.0,
+      1
+     ],
+     [
+      17.0,
+      1
+     ],
+     [
+      18.0,
+      1
+     ],
+     [
+      18.5,
+      2
+     ],
+     [
+      19.5,
+      0
+     ],
+     [
+      20.5,
+      1
+     ],
+     [
+      21.5,
+      2
+     ]
+    ],
+    "max_score": 3128
+   },
+   "goal_score": 1630,
+   "stars": {
+    "two_score": 1630,
+    "three_score": 3030
+   },
+   "rewards": {
+    "first_clear_coins": 37
+   },
+   "unlock": {
+    "requires_level": 10
+   }
+  },
+  {
+   "level": 12,
+   "tier": "Normal",
+   "objective": "Normal: score 1740 with 24 notes on 3 lanes (off-beat notes)",
+   "params": {
+    "beat_interval": 0.932,
+    "hit_window": 0.4,
+    "perfect_window": 0.17,
+    "travel_time": 2.16,
+    "lanes": 3,
+    "max_jump": 2,
+    "offbeat_chance": 0.056,
+    "chord_chance": 0.0,
+    "note_total": 24,
+    "chart": [
+     [
+      0.0,
+      0
+     ],
+     [
+      1.0,
+      0
+     ],
+     [
+      2.0,
+      0
+     ],
+     [
+      3.0,
+      0
+     ],
+     [
+      4.0,
+      1
+     ],
+     [
+      5.0,
+      2
+     ],
+     [
+      6.0,
+      0
+     ],
+     [
+      7.0,
+      1
+     ],
+     [
+      8.0,
+      0
+     ],
+     [
+      9.0,
+      0
+     ],
+     [
+      10.0,
+      0
+     ],
+     [
+      11.0,
+      2
+     ],
+     [
+      12.0,
+      2
+     ],
+     [
+      13.0,
+      1
+     ],
+     [
+      13.5,
+      2
+     ],
+     [
+      14.5,
+      0
+     ],
+     [
+      15.0,
+      2
+     ],
+     [
+      16.0,
+      2
+     ],
+     [
+      17.0,
+      2
+     ],
+     [
+      18.0,
+      1
+     ],
+     [
+      19.0,
+      1
+     ],
+     [
+      20.0,
+      2
+     ],
+     [
+      21.0,
+      1
+     ],
+     [
+      22.0,
+      0
+     ]
+    ],
+    "max_score": 3300
+   },
+   "goal_score": 1740,
+   "stars": {
+    "two_score": 1740,
+    "three_score": 3200
+   },
+   "rewards": {
+    "first_clear_coins": 39
+   },
+   "unlock": {
+    "requires_level": 11
+   }
+  },
+  {
+   "level": 13,
+   "tier": "Normal",
+   "objective": "Normal: score 1860 with 25 notes on 4 lanes (off-beat notes)",
+   "params": {
+    "beat_interval": 0.917,
+    "hit_window": 0.392,
+    "perfect_window": 0.166,
+    "travel_time": 2.14,
+    "lanes": 4,
+    "max_jump": 2,
+    "offbeat_chance": 0.063,
+    "chord_chance": 0.0,
+    "note_total": 25,
+    "chart": [
+     [
+      0.0,
+      1
+     ],
+     [
+      1.0,
+      3
+     ],
+     [
+      2.0,
+      1
+     ],
+     [
+      3.0,
+      3
+     ],
+     [
+      4.0,
+      1
+     ],
+     [
+      5.0,
+      2
+     ],
+     [
+      5.5,
+      1
+     ],
+     [
+      6.5,
+      1
+     ],
+     [
+      7.5,
+      2
+     ],
+     [
+      8.5,
+      0
+     ],
+     [
+      9.5,
+      0
+     ],
+     [
+      10.5,
+      0
+     ],
+     [
+      11.5,
+      0
+     ],
+     [
+      12.5,
+      0
+     ],
+     [
+      13.5,
+      2
+     ],
+     [
+      14.5,
+      1
+     ],
+     [
+      15.0,
+      0
+     ],
+     [
+      16.0,
+      0
+     ],
+     [
+      17.0,
+      2
+     ],
+     [
+      17.5,
+      1
+     ],
+     [
+      18.5,
+      1
+     ],
+     [
+      19.5,
+      1
+     ],
+     [
+      20.5,
+      3
+     ],
+     [
+      21.5,
+      1
+     ],
+     [
+      22.5,
+      1
+     ]
+    ],
+    "max_score": 3475
+   },
+   "goal_score": 1860,
+   "stars": {
+    "two_score": 1860,
+    "three_score": 3370
+   },
+   "rewards": {
+    "first_clear_coins": 41
+   },
+   "unlock": {
+    "requires_level": 12
+   }
+  },
+  {
+   "level": 14,
+   "tier": "Normal",
+   "objective": "Normal: score 1980 with 26 notes on 4 lanes (off-beat notes)",
+   "params": {
+    "beat_interval": 0.902,
+    "hit_window": 0.383,
+    "perfect_window": 0.163,
+    "travel_time": 2.12,
+    "lanes": 4,
+    "max_jump": 2,
+    "offbeat_chance": 0.069,
+    "chord_chance": 0.0,
+    "note_total": 26,
+    "chart": [
+     [
+      0.0,
+      2
+     ],
+     [
+      1.0,
+      0
+     ],
+     [
+      2.0,
+      2
+     ],
+     [
+      3.0,
+      3
+     ],
+     [
+      4.0,
+      3
+     ],
+     [
+      5.0,
+      2
+     ],
+     [
+      5.5,
+      0
+     ],
+     [
+      6.5,
+      2
+     ],
+     [
+      7.5,
+      1
+     ],
+     [
+      8.5,
+      1
+     ],
+     [
+      9.5,
+      1
+     ],
+     [
+      10.5,
+      3
+     ],
+     [
+      11.5,
+      1
+     ],
+     [
+      12.5,
+      3
+     ],
+     [
+      13.5,
+      1
+     ],
+     [
+      14.5,
+      2
+     ],
+     [
+      15.5,
+      0
+     ],
+     [
+      16.5,
+      2
+     ],
+     [
+      17.5,
+      2
+     ],
+     [
+      18.5,
+      1
+     ],
+     [
+      19.5,
+      1
+     ],
+     [
+      20.5,
+      2
+     ],
+     [
+      21.5,
+      0
+     ],
+     [
+      22.5,
+      1
+     ],
+     [
+      23.5,
+      1
+     ],
+     [
+      24.5,
+      3
+     ]
+    ],
+    "max_score": 3650
+   },
+   "goal_score": 1980,
+   "stars": {
+    "two_score": 1980,
+    "three_score": 3540
+   },
+   "rewards": {
+    "first_clear_coins": 43
+   },
+   "unlock": {
+    "requires_level": 13
+   }
+  },
+  {
+   "level": 15,
+   "tier": "Normal",
+   "objective": "Normal: score 2100 with 27 notes on 4 lanes (off-beat notes)",
+   "params": {
+    "beat_interval": 0.887,
+    "hit_window": 0.375,
+    "perfect_window": 0.159,
+    "travel_time": 2.1,
+    "lanes": 4,
+    "max_jump": 2,
+    "offbeat_chance": 0.076,
+    "chord_chance": 0.0,
+    "note_total": 27,
+    "chart": [
+     [
+      0.0,
+      0
+     ],
+     [
+      1.0,
+      1
+     ],
+     [
+      2.0,
+      2
+     ],
+     [
+      3.0,
+      1
+     ],
+     [
+      4.0,
+      1
+     ],
+     [
+      5.0,
+      1
+     ],
+     [
+      5.5,
+      2
+     ],
+     [
+      6.5,
+      1
+     ],
+     [
+      7.5,
+      3
+     ],
+     [
+      8.0,
+      1
+     ],
+     [
+      9.0,
+      2
+     ],
+     [
+      10.0,
+      0
+     ],
+     [
+      11.0,
+      0
+     ],
+     [
+      12.0,
+      0
+     ],
+     [
+      13.0,
+      0
+     ],
+     [
+      14.0,
+      1
+     ],
+     [
+      15.0,
+      0
+     ],
+     [
+      16.0,
+      2
+     ],
+     [
+      16.5,
+      0
+     ],
+     [
+      17.5,
+      2
+     ],
+     [
+      18.5,
+      1
+     ],
+     [
+      19.5,
+      0
+     ],
+     [
+      20.5,
+      0
+     ],
+     [
+      21.5,
+      0
+     ],
+     [
+      22.5,
+      2
+     ],
+     [
+      23.5,
+      3
+     ],
+     [
+      24.5,
+      3
+     ]
+    ],
+    "max_score": 3825
+   },
+   "goal_score": 2100,
+   "stars": {
+    "two_score": 2100,
+    "three_score": 3710
+   },
+   "rewards": {
+    "first_clear_coins": 45
+   },
+   "unlock": {
+    "requires_level": 14
+   }
+  },
+  {
+   "level": 16,
+   "tier": "Normal",
+   "objective": "Normal: score 2230 with 28 notes on 4 lanes (off-beat notes)",
+   "params": {
+    "beat_interval": 0.872,
+    "hit_window": 0.367,
+    "perfect_window": 0.156,
+    "travel_time": 2.08,
+    "lanes": 4,
+    "max_jump": 2,
+    "offbeat_chance": 0.082,
+    "chord_chance": 0.0,
+    "note_total": 28,
+    "chart": [
+     [
+      0.0,
+      1
+     ],
+     [
+      1.0,
+      3
+     ],
+     [
+      2.0,
+      2
+     ],
+     [
+      3.0,
+      1
+     ],
+     [
+      4.0,
+      3
+     ],
+     [
+      5.0,
+      3
+     ],
+     [
+      6.0,
+      3
+     ],
+     [
+      7.0,
+      2
+     ],
+     [
+      8.0,
+      1
+     ],
+     [
+      9.0,
+      0
+     ],
+     [
+      10.0,
+      0
+     ],
+     [
+      11.0,
+      1
+     ],
+     [
+      12.0,
+      3
+     ],
+     [
+      13.0,
+      3
+     ],
+     [
+      14.0,
+      1
+     ],
+     [
+      15.0,
+      1
+     ],
+     [
+      16.0,
+      0
+     ],
+     [
+      17.0,
+      2
+     ],
+     [
+      18.0,
+      1
+     ],
+     [
+      19.0,
+      0
+     ],
+     [
+      20.0,
+      1
+     ],
+     [
+      21.0,
+      0
+     ],
+     [
+      22.0,
+      2
+     ],
+     [
+      23.0,
+      1
+     ],
+     [
+      24.0,
+      3
+     ],
+     [
+      25.0,
+      3
+     ],
+     [
+      26.0,
+      3
+     ],
+     [
+      27.0,
+      2
+     ]
+    ],
+    "max_score": 4000
+   },
+   "goal_score": 2230,
+   "stars": {
+    "two_score": 2230,
+    "three_score": 3880
+   },
+   "rewards": {
+    "first_clear_coins": 47
+   },
+   "unlock": {
+    "requires_level": 15
+   }
+  },
+  {
+   "level": 17,
+   "tier": "Normal",
+   "objective": "Normal: score 2360 with 29 notes on 4 lanes (off-beat notes)",
+   "params": {
+    "beat_interval": 0.857,
+    "hit_window": 0.359,
+    "perfect_window": 0.153,
+    "travel_time": 2.06,
+    "lanes": 4,
+    "max_jump": 2,
+    "offbeat_chance": 0.088,
+    "chord_chance": 0.0,
+    "note_total": 29,
+    "chart": [
+     [
+      0.0,
+      3
+     ],
+     [
+      1.0,
+      3
+     ],
+     [
+      2.0,
+      2
+     ],
+     [
+      3.0,
+      0
+     ],
+     [
+      4.0,
+      1
+     ],
+     [
+      4.5,
+      2
+     ],
+     [
+      5.5,
+      0
+     ],
+     [
+      6.5,
+      1
+     ],
+     [
+      7.5,
+      3
+     ],
+     [
+      8.5,
+      3
+     ],
+     [
+      9.5,
+      3
+     ],
+     [
+      10.5,
+      3
+     ],
+     [
+      11.5,
+      1
+     ],
+     [
+      12.5,
+      1
+     ],
+     [
+      13.5,
+      3
+     ],
+     [
+      14.0,
+      1
+     ],
+     [
+      15.0,
+      0
+     ],
+     [
+      16.0,
+      0
+     ],
+     [
+      17.0,
+      2
+     ],
+     [
+      18.0,
+      1
+     ],
+     [
+      19.0,
+      2
+     ],
+     [
+      20.0,
+      0
+     ],
+     [
+      21.0,
+      2
+     ],
+     [
+      21.5,
+      1
+     ],
+     [
+      22.5,
+      3
+     ],
+     [
+      23.5,
+      2
+     ],
+     [
+      24.5,
+      0
+     ],
+     [
+      25.5,
+      0
+     ],
+     [
+      26.5,
+      1
+     ]
+    ],
+    "max_score": 4175
+   },
+   "goal_score": 2360,
+   "stars": {
+    "two_score": 2360,
+    "three_score": 4040
+   },
+   "rewards": {
+    "first_clear_coins": 49
+   },
+   "unlock": {
+    "requires_level": 16
+   }
+  },
+  {
+   "level": 18,
+   "tier": "Normal",
+   "objective": "Normal: score 2490 with 30 notes on 4 lanes (off-beat notes)",
+   "params": {
+    "beat_interval": 0.842,
+    "hit_window": 0.351,
+    "perfect_window": 0.149,
+    "travel_time": 2.04,
+    "lanes": 4,
+    "max_jump": 2,
+    "offbeat_chance": 0.095,
+    "chord_chance": 0.0,
+    "note_total": 30,
+    "chart": [
+     [
+      0.0,
+      3
+     ],
+     [
+      1.0,
+      2
+     ],
+     [
+      1.5,
+      3
+     ],
+     [
+      2.5,
+      2
+     ],
+     [
+      3.5,
+      3
+     ],
+     [
+      4.5,
+      2
+     ],
+     [
+      5.5,
+      2
+     ],
+     [
+      6.5,
+      2
+     ],
+     [
+      7.5,
+      2
+     ],
+     [
+      8.5,
+      3
+     ],
+     [
+      9.5,
+      3
+     ],
+     [
+      10.5,
+      1
+     ],
+     [
+      11.5,
+      3
+     ],
+     [
+      12.5,
+      2
+     ],
+     [
+      13.5,
+      0
+     ],
+     [
+      14.5,
+      0
+     ],
+     [
+      15.5,
+      1
+     ],
+     [
+      16.5,
+      2
+     ],
+     [
+      17.5,
+      0
+     ],
+     [
+      18.0,
+      1
+     ],
+     [
+      19.0,
+      2
+     ],
+     [
+      20.0,
+      2
+     ],
+     [
+      21.0,
+      0
+     ],
+     [
+      22.0,
+      2
+     ],
+     [
+      23.0,
+      0
+     ],
+     [
+      24.0,
+      2
+     ],
+     [
+      25.0,
+      0
+     ],
+     [
+      26.0,
+      2
+     ],
+     [
+      27.0,
+      0
+     ],
+     [
+      28.0,
+      2
+     ]
+    ],
+    "max_score": 4350
+   },
+   "goal_score": 2490,
+   "stars": {
+    "two_score": 2490,
+    "three_score": 4210
+   },
+   "rewards": {
+    "first_clear_coins": 51
+   },
+   "unlock": {
+    "requires_level": 17
+   }
+  },
+  {
+   "level": 19,
+   "tier": "Normal",
+   "objective": "Normal: score 2620 with 31 notes on 4 lanes (off-beat notes)",
+   "params": {
+    "beat_interval": 0.828,
+    "hit_window": 0.343,
+    "perfect_window": 0.146,
+    "travel_time": 2.01,
+    "lanes": 4,
+    "max_jump": 2,
+    "offbeat_chance": 0.101,
+    "chord_chance": 0.0,
+    "note_total": 31,
+    "chart": [
+     [
+      0.0,
+      3
+     ],
+     [
+      1.0,
+      2
+     ],
+     [
+      2.0,
+      3
+     ],
+     [
+      3.0,
+      3
+     ],
+     [
+      4.0,
+      3
+     ],
+     [
+      5.0,
+      1
+     ],
+     [
+      6.0,
+      1
+     ],
+     [
+      7.0,
+      3
+     ],
+     [
+      8.0,
+      2
+     ],
+     [
+      9.0,
+      0
+     ],
+     [
+      10.0,
+      1
+     ],
+     [
+      11.0,
+      3
+     ],
+     [
+      12.0,
+      3
+     ],
+     [
+      13.0,
+      2
+     ],
+     [
+      13.5,
+      1
+     ],
+     [
+      14.5,
+      0
+     ],
+     [
+      15.5,
+      0
+     ],
+     [
+      16.5,
+      1
+     ],
+     [
+      17.5,
+      2
+     ],
+     [
+      18.5,
+      1
+     ],
+     [
+      19.5,
+      3
+     ],
+     [
+      20.5,
+      1
+     ],
+     [
+      21.5,
+      1
+     ],
+     [
+      22.5,
+      2
+     ],
+     [
+      23.5,
+      1
+     ],
+     [
+      24.5,
+      2
+     ],
+     [
+      25.5,
+      2
+     ],
+     [
+      26.5,
+      3
+     ],
+     [
+      27.5,
+      2
+     ],
+     [
+      28.0,
+      1
+     ],
+     [
+      29.0,
+      0
+     ]
+    ],
+    "max_score": 4525
+   },
+   "goal_score": 2620,
+   "stars": {
+    "two_score": 2620,
+    "three_score": 4380
+   },
+   "rewards": {
+    "first_clear_coins": 53
+   },
+   "unlock": {
+    "requires_level": 18
+   }
+  },
+  {
+   "level": 20,
+   "tier": "Normal",
+   "objective": "Normal: score 2750 with 32 notes on 4 lanes (off-beat notes)",
+   "params": {
+    "beat_interval": 0.813,
+    "hit_window": 0.335,
+    "perfect_window": 0.143,
+    "travel_time": 1.99,
+    "lanes": 4,
+    "max_jump": 2,
+    "offbeat_chance": 0.108,
+    "chord_chance": 0.0,
+    "note_total": 32,
+    "chart": [
+     [
+      0.0,
+      2
+     ],
+     [
+      1.0,
+      1
+     ],
+     [
+      2.0,
+      1
+     ],
+     [
+      3.0,
+      1
+     ],
+     [
+      4.0,
+      0
+     ],
+     [
+      5.0,
+      2
+     ],
+     [
+      6.0,
+      3
+     ],
+     [
+      7.0,
+      1
+     ],
+     [
+      8.0,
+      3
+     ],
+     [
+      9.0,
+      1
+     ],
+     [
+      10.0,
+      1
+     ],
+     [
+      11.0,
+      0
+     ],
+     [
+      11.5,
+      1
+     ],
+     [
+      12.5,
+      0
+     ],
+     [
+      13.5,
+      0
+     ],
+     [
+      14.0,
+      1
+     ],
+     [
+      15.0,
+      0
+     ],
+     [
+      16.0,
+      1
+     ],
+     [
+      17.0,
+      2
+     ],
+     [
+      17.5,
+      1
+     ],
+     [
+      18.5,
+      3
+     ],
+     [
+      19.0,
+      1
+     ],
+     [
+      20.0,
+      3
+     ],
+     [
+      21.0,
+      3
+     ],
+     [
+      22.0,
+      3
+     ],
+     [
+      23.0,
+      2
+     ],
+     [
+      23.5,
+      1
+     ],
+     [
+      24.5,
+      3
+     ],
+     [
+      25.5,
+      3
+     ],
+     [
+      26.5,
+      2
+     ],
+     [
+      27.5,
+      3
+     ],
+     [
+      28.5,
+      2
+     ]
+    ],
+    "max_score": 4700
+   },
+   "goal_score": 2750,
+   "stars": {
+    "two_score": 2750,
+    "three_score": 4550
+   },
+   "rewards": {
+    "first_clear_coins": 105
+   },
+   "unlock": {
+    "requires_level": 19
+   }
+  },
+  {
+   "level": 21,
+   "tier": "Challenging",
+   "objective": "Challenging: score 2880 with 33 notes on 4 lanes (off-beat notes, chords)",
+   "params": {
+    "beat_interval": 0.799,
+    "hit_window": 0.327,
+    "perfect_window": 0.139,
+    "travel_time": 1.97,
+    "lanes": 4,
+    "max_jump": 3,
+    "offbeat_chance": 0.114,
+    "chord_chance": 0.04,
+    "note_total": 33,
+    "chart": [
+     [
+      0.0,
+      0
+     ],
+     [
+      1.0,
+      3
+     ],
+     [
+      2.0,
+      3
+     ],
+     [
+      2.5,
+      0
+     ],
+     [
+      3.0,
+      2
+     ],
+     [
+      4.0,
+      2
+     ],
+     [
+      5.0,
+      0
+     ],
+     [
+      6.0,
+      1
+     ],
+     [
+      7.0,
+      3
+     ],
+     [
+      8.0,
+      2
+     ],
+     [
+      9.0,
+      3
+     ],
+     [
+      10.0,
+      3
+     ],
+     [
+      11.0,
+      3
+     ],
+     [
+      12.0,
+      3
+     ],
+     [
+      13.0,
+      1
+     ],
+     [
+      14.0,
+      0
+     ],
+     [
+      15.0,
+      2
+     ],
+     [
+      16.0,
+      1
+     ],
+     [
+      17.0,
+      1
+     ],
+     [
+      18.0,
+      2
+     ],
+     [
+      18.5,
+      0
+     ],
+     [
+      19.0,
+      1
+     ],
+     [
+      20.0,
+      3
+     ],
+     [
+      21.0,
+      0
+     ],
+     [
+      22.0,
+      0
+     ],
+     [
+      23.0,
+      0
+     ],
+     [
+      24.0,
+      3
+     ],
+     [
+      25.0,
+      1
+     ],
+     [
+      25.5,
+      0
+     ],
+     [
+      26.5,
+      3
+     ],
+     [
+      27.5,
+      3
+     ],
+     [
+      28.5,
+      3
+     ],
+     [
+      29.5,
+      3
+     ]
+    ],
+    "max_score": 4875
+   },
+   "goal_score": 2880,
+   "stars": {
+    "two_score": 2880,
+    "three_score": 4720
+   },
+   "rewards": {
+    "first_clear_coins": 57
+   },
+   "unlock": {
+    "requires_level": 20
+   }
+  },
+  {
+   "level": 22,
+   "tier": "Challenging",
+   "objective": "Challenging: score 3190 with 36 notes on 4 lanes (off-beat notes, chords)",
+   "params": {
+    "beat_interval": 0.784,
+    "hit_window": 0.319,
+    "perfect_window": 0.136,
+    "travel_time": 1.95,
+    "lanes": 4,
+    "max_jump": 3,
+    "offbeat_chance": 0.121,
+    "chord_chance": 0.044,
+    "note_total": 34,
+    "chart": [
+     [
+      0.0,
+      0
+     ],
+     [
+      1.0,
+      2
+     ],
+     [
+      2.0,
+      3
+     ],
+     [
+      2.0,
+      0
+     ],
+     [
+      3.0,
+      3
+     ],
+     [
+      4.0,
+      3
+     ],
+     [
+      5.0,
+      0
+     ],
+     [
+      6.0,
+      0
+     ],
+     [
+      7.0,
+      3
+     ],
+     [
+      8.0,
+      3
+     ],
+     [
+      9.0,
+      0
+     ],
+     [
+      10.0,
+      3
+     ],
+     [
+      10.5,
+      1
+     ],
+     [
+      11.5,
+      0
+     ],
+     [
+      12.5,
+      1
+     ],
+     [
+      13.5,
+      3
+     ],
+     [
+      14.5,
+      2
+     ],
+     [
+      15.5,
+      0
+     ],
+     [
+      16.5,
+      1
+     ],
+     [
+      17.0,
+      2
+     ],
+     [
+      18.0,
+      2
+     ],
+     [
+      19.0,
+      3
+     ],
+     [
+      20.0,
+      3
+     ],
+     [
+      20.0,
+      2
+     ],
+     [
+      21.0,
+      2
+     ],
+     [
+      22.0,
+      1
+     ],
+     [
+      23.0,
+      0
+     ],
+     [
+      24.0,
+      2
+     ],
+     [
+      25.0,
+      3
+     ],
+     [
+      25.5,
+      1
+     ],
+     [
+      26.0,
+      0
+     ],
+     [
+      26.5,
+      1
+     ],
+     [
+      27.5,
+      3
+     ],
+     [
+      28.5,
+      2
+     ],
+     [
+      29.5,
+      1
+     ],
+     [
+      30.5,
+      0
+     ]
+    ],
+    "max_score": 5400
+   },
+   "goal_score": 3190,
+   "stars": {
+    "two_score": 3190,
+    "three_score": 5230
+   },
+   "rewards": {
+    "first_clear_coins": 59
+   },
+   "unlock": {
+    "requires_level": 21
+   }
+  },
+  {
+   "level": 23,
+   "tier": "Challenging",
+   "objective": "Challenging: score 3190 with 36 notes on 4 lanes (off-beat notes, chords)",
+   "params": {
+    "beat_interval": 0.77,
+    "hit_window": 0.312,
+    "perfect_window": 0.133,
+    "travel_time": 1.93,
+    "lanes": 4,
+    "max_jump": 3,
+    "offbeat_chance": 0.127,
+    "chord_chance": 0.048,
+    "note_total": 35,
+    "chart": [
+     [
+      0.0,
+      0
+     ],
+     [
+      1.0,
+      2
+     ],
+     [
+      2.0,
+      3
+     ],
+     [
+      3.0,
+      1
+     ],
+     [
+      4.0,
+      3
+     ],
+     [
+      4.5,
+      2
+     ],
+     [
+      5.5,
+      2
+     ],
+     [
+      6.5,
+      2
+     ],
+     [
+      7.5,
+      0
+     ],
+     [
+      8.5,
+      0
+     ],
+     [
+      9.5,
+      2
+     ],
+     [
+      10.5,
+      1
+     ],
+     [
+      11.5,
+      2
+     ],
+     [
+      12.0,
+      0
+     ],
+     [
+      13.0,
+      2
+     ],
+     [
+      14.0,
+      0
+     ],
+     [
+      14.5,
+      2
+     ],
+     [
+      15.5,
+      0
+     ],
+     [
+      16.5,
+      2
+     ],
+     [
+      17.5,
+      3
+     ],
+     [
+      18.5,
+      2
+     ],
+     [
+      19.5,
+      0
+     ],
+     [
+      19.5,
+      1
+     ],
+     [
+      20.5,
+      2
+     ],
+     [
+      21.5,
+      3
+     ],
+     [
+      22.5,
+      0
+     ],
+     [
+      23.5,
+      3
+     ],
+     [
+      24.5,
+      3
+     ],
+     [
+      25.5,
+      0
+     ],
+     [
+      26.5,
+      1
+     ],
+     [
+      27.5,
+      3
+     ],
+     [
+      28.5,
+      1
+     ],
+     [
+      29.0,
+      3
+     ],
+     [
+      30.0,
+      1
+     ],
+     [
+      31.0,
+      1
+     ],
+     [
+      32.0,
+      2
+     ]
+    ],
+    "max_score": 5400
+   },
+   "goal_score": 3190,
+   "stars": {
+    "two_score": 3190,
+    "three_score": 5230
+   },
+   "rewards": {
+    "first_clear_coins": 61
+   },
+   "unlock": {
+    "requires_level": 22
+   }
+  },
+  {
+   "level": 24,
+   "tier": "Challenging",
+   "objective": "Challenging: score 3400 with 38 notes on 4 lanes (off-beat notes, chords)",
+   "params": {
+    "beat_interval": 0.755,
+    "hit_window": 0.304,
+    "perfect_window": 0.13,
+    "travel_time": 1.91,
+    "lanes": 4,
+    "max_jump": 3,
+    "offbeat_chance": 0.133,
+    "chord_chance": 0.052,
+    "note_total": 36,
+    "chart": [
+     [
+      0.0,
+      0
+     ],
+     [
+      1.0,
+      1
+     ],
+     [
+      2.0,
+      1
+     ],
+     [
+      2.5,
+      3
+     ],
+     [
+      3.5,
+      2
+     ],
+     [
+      4.5,
+      0
+     ],
+     [
+      5.5,
+      3
+     ],
+     [
+      6.5,
+      3
+     ],
+     [
+      7.5,
+      3
+     ],
+     [
+      8.5,
+      2
+     ],
+     [
+      8.5,
+      0
+     ],
+     [
+      9.5,
+      0
+     ],
+     [
+      10.5,
+      3
+     ],
+     [
+      11.5,
+      0
+     ],
+     [
+      12.5,
+      2
+     ],
+     [
+      13.0,
+      0
+     ],
+     [
+      14.0,
+      2
+     ],
+     [
+      15.0,
+      2
+     ],
+     [
+      16.0,
+      3
+     ],
+     [
+      17.0,
+      1
+     ],
+     [
+      18.0,
+      0
+     ],
+     [
+      19.0,
+      2
+     ],
+     [
+      20.0,
+      2
+     ],
+     [
+      21.0,
+      2
+     ],
+     [
+      21.5,
+      0
+     ],
+     [
+      22.5,
+      3
+     ],
+     [
+      22.5,
+      1
+     ],
+     [
+      23.5,
+      2
+     ],
+     [
+      24.5,
+      0
+     ],
+     [
+      25.5,
+      2
+     ],
+     [
+      26.5,
+      0
+     ],
+     [
+      27.5,
+      3
+     ],
+     [
+      28.5,
+      0
+     ],
+     [
+      29.0,
+      2
+     ],
+     [
+      30.0,
+      0
+     ],
+     [
+      31.0,
+      1
+     ],
+     [
+      32.0,
+      2
+     ],
+     [
+      33.0,
+      0
+     ]
+    ],
+    "max_score": 5750
+   },
+   "goal_score": 3400,
+   "stars": {
+    "two_score": 3400,
+    "three_score": 5570
+   },
+   "rewards": {
+    "first_clear_coins": 63
+   },
+   "unlock": {
+    "requires_level": 23
+   }
+  },
+  {
+   "level": 25,
+   "tier": "Challenging",
+   "objective": "Challenging: score 3400 with 38 notes on 4 lanes (off-beat notes, chords)",
+   "params": {
+    "beat_interval": 0.741,
+    "hit_window": 0.297,
+    "perfect_window": 0.127,
+    "travel_time": 1.89,
+    "lanes": 4,
+    "max_jump": 3,
+    "offbeat_chance": 0.14,
+    "chord_chance": 0.057,
+    "note_total": 37,
+    "chart": [
+     [
+      0.0,
+      1
+     ],
+     [
+      1.0,
+      0
+     ],
+     [
+      1.5,
+      1
+     ],
+     [
+      2.5,
+      0
+     ],
+     [
+      3.5,
+      2
+     ],
+     [
+      4.5,
+      3
+     ],
+     [
+      5.5,
+      1
+     ],
+     [
+      6.5,
+      0
+     ],
+     [
+      7.5,
+      0
+     ],
+     [
+      8.5,
+      3
+     ],
+     [
+      9.5,
+      1
+     ],
+     [
+      10.5,
+      1
+     ],
+     [
+      11.0,
+      3
+     ],
+     [
+      12.0,
+      1
+     ],
+     [
+      13.0,
+      3
+     ],
+     [
+      13.0,
+      1
+     ],
+     [
+      13.5,
+      2
+     ],
+     [
+      14.5,
+      3
+     ],
+     [
+      15.5,
+      0
+     ],
+     [
+      16.5,
+      1
+     ],
+     [
+      17.0,
+      2
+     ],
+     [
+      17.5,
+      1
+     ],
+     [
+      18.5,
+      1
+     ],
+     [
+      19.5,
+      0
+     ],
+     [
+      20.0,
+      3
+     ],
+     [
+      21.0,
+      0
+     ],
+     [
+      22.0,
+      1
+     ],
+     [
+      23.0,
+      2
+     ],
+     [
+      24.0,
+      1
+     ],
+     [
+      25.0,
+      1
+     ],
+     [
+      25.5,
+      2
+     ],
+     [
+      26.5,
+      1
+     ],
+     [
+      27.5,
+      3
+     ],
+     [
+      28.0,
+      1
+     ],
+     [
+      29.0,
+      0
+     ],
+     [
+      29.5,
+      2
+     ],
+     [
+      30.5,
+      0
+     ],
+     [
+      31.5,
+      1
+     ]
+    ],
+    "max_score": 5750
+   },
+   "goal_score": 3400,
+   "stars": {
+    "two_score": 3400,
+    "three_score": 5570
+   },
+   "rewards": {
+    "first_clear_coins": 65
+   },
+   "unlock": {
+    "requires_level": 24
+   }
+  },
+  {
+   "level": 26,
+   "tier": "Challenging",
+   "objective": "Challenging: score 3500 with 39 notes on 4 lanes (off-beat notes, chords)",
+   "params": {
+    "beat_interval": 0.727,
+    "hit_window": 0.289,
+    "perfect_window": 0.124,
+    "travel_time": 1.86,
+    "lanes": 4,
+    "max_jump": 3,
+    "offbeat_chance": 0.146,
+    "chord_chance": 0.061,
+    "note_total": 38,
+    "chart": [
+     [
+      0.0,
+      0
+     ],
+     [
+      1.0,
+      3
+     ],
+     [
+      2.0,
+      3
+     ],
+     [
+      3.0,
+      3
+     ],
+     [
+      4.0,
+      1
+     ],
+     [
+      5.0,
+      3
+     ],
+     [
+      6.0,
+      1
+     ],
+     [
+      7.0,
+      2
+     ],
+     [
+      7.5,
+      1
+     ],
+     [
+      8.5,
+      2
+     ],
+     [
+      9.5,
+      3
+     ],
+     [
+      10.0,
+      2
+     ],
+     [
+      11.0,
+      1
+     ],
+     [
+      11.5,
+      0
+     ],
+     [
+      12.5,
+      3
+     ],
+     [
+      13.0,
+      2
+     ],
+     [
+      14.0,
+      3
+     ],
+     [
+      15.0,
+      2
+     ],
+     [
+      16.0,
+      0
+     ],
+     [
+      17.0,
+      2
+     ],
+     [
+      18.0,
+      2
+     ],
+     [
+      19.0,
+      0
+     ],
+     [
+      20.0,
+      3
+     ],
+     [
+      21.0,
+      3
+     ],
+     [
+      22.0,
+      3
+     ],
+     [
+      23.0,
+      2
+     ],
+     [
+      24.0,
+      2
+     ],
+     [
+      25.0,
+      1
+     ],
+     [
+      26.0,
+      1
+     ],
+     [
+      27.0,
+      2
+     ],
+     [
+      27.5,
+      3
+     ],
+     [
+      28.5,
+      2
+     ],
+     [
+      29.5,
+      0
+     ],
+     [
+      30.5,
+      1
+     ],
+     [
+      31.0,
+      3
+     ],
+     [
+      32.0,
+      2
+     ],
+     [
+      32.0,
+      0
+     ],
+     [
+      33.0,
+      1
+     ],
+     [
+      34.0,
+      0
+     ]
+    ],
+    "max_score": 5925
+   },
+   "goal_score": 3500,
+   "stars": {
+    "two_score": 3500,
+    "three_score": 5740
+   },
+   "rewards": {
+    "first_clear_coins": 67
+   },
+   "unlock": {
+    "requires_level": 25
+   }
+  },
+  {
+   "level": 27,
+   "tier": "Challenging",
+   "objective": "Challenging: score 3610 with 40 notes on 4 lanes (off-beat notes, chords)",
+   "params": {
+    "beat_interval": 0.713,
+    "hit_window": 0.282,
+    "perfect_window": 0.121,
+    "travel_time": 1.84,
+    "lanes": 4,
+    "max_jump": 3,
+    "offbeat_chance": 0.153,
+    "chord_chance": 0.065,
+    "note_total": 39,
+    "chart": [
+     [
+      0.0,
+      2
+     ],
+     [
+      1.0,
+      3
+     ],
+     [
+      2.0,
+      0
+     ],
+     [
+      3.0,
+      0
+     ],
+     [
+      4.0,
+      3
+     ],
+     [
+      5.0,
+      1
+     ],
+     [
+      6.0,
+      2
+     ],
+     [
+      7.0,
+      2
+     ],
+     [
+      8.0,
+      0
+     ],
+     [
+      9.0,
+      0
+     ],
+     [
+      9.5,
+      2
+     ],
+     [
+      10.5,
+      2
+     ],
+     [
+      11.5,
+      2
+     ],
+     [
+      12.5,
+      3
+     ],
+     [
+      13.0,
+      2
+     ],
+     [
+      13.5,
+      0
+     ],
+     [
+      14.5,
+      0
+     ],
+     [
+      15.5,
+      0
+     ],
+     [
+      16.5,
+      2
+     ],
+     [
+      17.5,
+      2
+     ],
+     [
+      18.0,
+      3
+     ],
+     [
+      19.0,
+      1
+     ],
+     [
+      20.0,
+      3
+     ],
+     [
+      21.0,
+      2
+     ],
+     [
+      22.0,
+      2
+     ],
+     [
+      22.0,
+      0
+     ],
+     [
+      23.0,
+      3
+     ],
+     [
+      24.0,
+      0
+     ],
+     [
+      25.0,
+      1
+     ],
+     [
+      26.0,
+      1
+     ],
+     [
+      26.5,
+      2
+     ],
+     [
+      27.5,
+      1
+     ],
+     [
+      28.5,
+      1
+     ],
+     [
+      29.5,
+      0
+     ],
+     [
+      30.5,
+      1
+     ],
+     [
+      31.0,
+      0
+     ],
+     [
+      32.0,
+      1
+     ],
+     [
+      33.0,
+      2
+     ],
+     [
+      34.0,
+      3
+     ],
+     [
+      34.5,
+      0
+     ]
+    ],
+    "max_score": 6100
+   },
+   "goal_score": 3610,
+   "stars": {
+    "two_score": 3610,
+    "three_score": 5910
+   },
+   "rewards": {
+    "first_clear_coins": 69
+   },
+   "unlock": {
+    "requires_level": 26
+   }
+  },
+  {
+   "level": 28,
+   "tier": "Challenging",
+   "objective": "Challenging: score 3710 with 41 notes on 4 lanes (off-beat notes, chords)",
+   "params": {
+    "beat_interval": 0.699,
+    "hit_window": 0.275,
+    "perfect_window": 0.118,
+    "travel_time": 1.82,
+    "lanes": 4,
+    "max_jump": 3,
+    "offbeat_chance": 0.159,
+    "chord_chance": 0.069,
+    "note_total": 40,
+    "chart": [
+     [
+      0.0,
+      1
+     ],
+     [
+      0.5,
+      2
+     ],
+     [
+      1.5,
+      0
+     ],
+     [
+      2.5,
+      0
+     ],
+     [
+      3.5,
+      0
+     ],
+     [
+      4.5,
+      1
+     ],
+     [
+      5.5,
+      1
+     ],
+     [
+      6.5,
+      1
+     ],
+     [
+      7.5,
+      3
+     ],
+     [
+      8.0,
+      2
+     ],
+     [
+      9.0,
+      1
+     ],
+     [
+      10.0,
+      2
+     ],
+     [
+      11.0,
+      1
+     ],
+     [
+      12.0,
+      0
+     ],
+     [
+      12.0,
+      2
+     ],
+     [
+      13.0,
+      2
+     ],
+     [
+      14.0,
+      3
+     ],
+     [
+      14.5,
+      1
+     ],
+     [
+      15.5,
+      2
+     ],
+     [
+      16.5,
+      0
+     ],
+     [
+      17.5,
+      0
+     ],
+     [
+      18.5,
+      0
+     ],
+     [
+      19.5,
+      2
+     ],
+     [
+      20.0,
+      1
+     ],
+     [
+      21.0,
+      2
+     ],
+     [
+      22.0,
+      1
+     ],
+     [
+      23.0,
+      2
+     ],
+     [
+      24.0,
+      3
+     ],
+     [
+      25.0,
+      2
+     ],
+     [
+      26.0,
+      2
+     ],
+     [
+      26.5,
+      1
+     ],
+     [
+      27.5,
+      0
+     ],
+     [
+      28.5,
+      2
+     ],
+     [
+      29.5,
+      2
+     ],
+     [
+      30.5,
+      1
+     ],
+     [
+      31.5,
+      3
+     ],
+     [
+      32.5,
+      0
+     ],
+     [
+      33.5,
+      3
+     ],
+     [
+      34.5,
+      0
+     ],
+     [
+      35.5,
+      3
+     ],
+     [
+      36.0,
+      2
+     ]
+    ],
+    "max_score": 6275
+   },
+   "goal_score": 3710,
+   "stars": {
+    "two_score": 3710,
+    "three_score": 6080
+   },
+   "rewards": {
+    "first_clear_coins": 71
+   },
+   "unlock": {
+    "requires_level": 27
+   }
+  },
+  {
+   "level": 29,
+   "tier": "Challenging",
+   "objective": "Challenging: score 4020 with 44 notes on 4 lanes (off-beat notes, chords)",
+   "params": {
+    "beat_interval": 0.685,
+    "hit_window": 0.268,
+    "perfect_window": 0.115,
+    "travel_time": 1.8,
+    "lanes": 4,
+    "max_jump": 3,
+    "offbeat_chance": 0.165,
+    "chord_chance": 0.073,
+    "note_total": 41,
+    "chart": [
+     [
+      0.0,
+      1
+     ],
+     [
+      1.0,
+      3
+     ],
+     [
+      2.0,
+      2
+     ],
+     [
+      3.0,
+      2
+     ],
+     [
+      4.0,
+      0
+     ],
+     [
+      5.0,
+      0
+     ],
+     [
+      6.0,
+      1
+     ],
+     [
+      7.0,
+      3
+     ],
+     [
+      8.0,
+      3
+     ],
+     [
+      8.5,
+      0
+     ],
+     [
+      9.5,
+      1
+     ],
+     [
+      10.5,
+      3
+     ],
+     [
+      11.5,
+      2
+     ],
+     [
+      12.5,
+      1
+     ],
+     [
+      13.5,
+      3
+     ],
+     [
+      14.5,
+      2
+     ],
+     [
+      15.5,
+      0
+     ],
+     [
+      16.5,
+      0
+     ],
+     [
+      17.0,
+      3
+     ],
+     [
+      18.0,
+      2
+     ],
+     [
+      19.0,
+      3
+     ],
+     [
+      20.0,
+      2
+     ],
+     [
+      20.0,
+      0
+     ],
+     [
+      21.0,
+      3
+     ],
+     [
+      21.0,
+      2
+     ],
+     [
+      21.5,
+      0
+     ],
+     [
+      22.5,
+      3
+     ],
+     [
+      23.5,
+      2
+     ],
+     [
+      24.0,
+      3
+     ],
+     [
+      25.0,
+      2
+     ],
+     [
+      26.0,
+      1
+     ],
+     [
+      27.0,
+      0
+     ],
+     [
+      28.0,
+      0
+     ],
+     [
+      29.0,
+      0
+     ],
+     [
+      30.0,
+      0
+     ],
+     [
+      31.0,
+      1
+     ],
+     [
+      31.0,
+      2
+     ],
+     [
+      31.5,
+      0
+     ],
+     [
+      32.5,
+      0
+     ],
+     [
+      33.5,
+      2
+     ],
+     [
+      34.5,
+      3
+     ],
+     [
+      35.5,
+      2
+     ],
+     [
+      36.5,
+      0
+     ],
+     [
+      37.5,
+      2
+     ]
+    ],
+    "max_score": 6800
+   },
+   "goal_score": 4020,
+   "stars": {
+    "two_score": 4020,
+    "three_score": 6590
+   },
+   "rewards": {
+    "first_clear_coins": 73
+   },
+   "unlock": {
+    "requires_level": 28
+   }
+  },
+  {
+   "level": 30,
+   "tier": "Challenging",
+   "objective": "Challenging: score 4020 with 44 notes on 4 lanes (off-beat notes, chords)",
+   "params": {
+    "beat_interval": 0.671,
+    "hit_window": 0.26,
+    "perfect_window": 0.112,
+    "travel_time": 1.78,
+    "lanes": 4,
+    "max_jump": 3,
+    "offbeat_chance": 0.172,
+    "chord_chance": 0.077,
+    "note_total": 42,
+    "chart": [
+     [
+      0.0,
+      3
+     ],
+     [
+      1.0,
+      3
+     ],
+     [
+      2.0,
+      1
+     ],
+     [
+      3.0,
+      2
+     ],
+     [
+      4.0,
+      2
+     ],
+     [
+      5.0,
+      1
+     ],
+     [
+      5.0,
+      2
+     ],
+     [
+      6.0,
+      1
+     ],
+     [
+      6.5,
+      2
+     ],
+     [
+      7.5,
+      3
+     ],
+     [
+      8.5,
+      0
+     ],
+     [
+      9.0,
+      1
+     ],
+     [
+      10.0,
+      3
+     ],
+     [
+      11.0,
+      2
+     ],
+     [
+      12.0,
+      0
+     ],
+     [
+      13.0,
+      1
+     ],
+     [
+      14.0,
+      1
+     ],
+     [
+      15.0,
+      2
+     ],
+     [
+      16.0,
+      1
+     ],
+     [
+      17.0,
+      1
+     ],
+     [
+      18.0,
+      3
+     ],
+     [
+      19.0,
+      2
+     ],
+     [
+      19.5,
+      3
+     ],
+     [
+      20.5,
+      1
+     ],
+     [
+      21.5,
+      0
+     ],
+     [
+      22.5,
+      3
+     ],
+     [
+      23.5,
+      0
+     ],
+     [
+      24.5,
+      0
+     ],
+     [
+      24.5,
+      3
+     ],
+     [
+      25.5,
+      2
+     ],
+     [
+      26.5,
+      0
+     ],
+     [
+      27.5,
+      2
+     ],
+     [
+      28.5,
+      3
+     ],
+     [
+      29.5,
+      0
+     ],
+     [
+      30.0,
+      3
+     ],
+     [
+      31.0,
+      2
+     ],
+     [
+      32.0,
+      0
+     ],
+     [
+      33.0,
+      2
+     ],
+     [
+      34.0,
+      1
+     ],
+     [
+      35.0,
+      3
+     ],
+     [
+      36.0,
+      3
+     ],
+     [
+      37.0,
+      2
+     ],
+     [
+      38.0,
+      3
+     ],
+     [
+      39.0,
+      0
+     ]
+    ],
+    "max_score": 6800
+   },
+   "goal_score": 4020,
+   "stars": {
+    "two_score": 4020,
+    "three_score": 6590
+   },
+   "rewards": {
+    "first_clear_coins": 125
+   },
+   "unlock": {
+    "requires_level": 29
+   }
+  },
+  {
+   "level": 31,
+   "tier": "Hard",
+   "objective": "Hard: score 4440 with 48 notes on 4 lanes (off-beat notes, chords)",
+   "params": {
+    "beat_interval": 0.657,
+    "hit_window": 0.253,
+    "perfect_window": 0.109,
+    "travel_time": 1.76,
+    "lanes": 4,
+    "max_jump": 3,
+    "offbeat_chance": 0.178,
+    "chord_chance": 0.081,
+    "note_total": 43,
+    "chart": [
+     [
+      0.0,
+      0
+     ],
+     [
+      0.5,
+      2
+     ],
+     [
+      1.5,
+      0
+     ],
+     [
+      2.5,
+      0
+     ],
+     [
+      3.5,
+      3
+     ],
+     [
+      4.5,
+      0
+     ],
+     [
+      5.5,
+      0
+     ],
+     [
+      6.5,
+      1
+     ],
+     [
+      7.0,
+      2
+     ],
+     [
+      7.5,
+      0
+     ],
+     [
+      8.5,
+      0
+     ],
+     [
+      9.5,
+      1
+     ],
+     [
+      10.5,
+      2
+     ],
+     [
+      11.5,
+      2
+     ],
+     [
+      12.5,
+      2
+     ],
+     [
+      13.5,
+      1
+     ],
+     [
+      14.5,
+      1
+     ],
+     [
+      15.5,
+      2
+     ],
+     [
+      16.5,
+      1
+     ],
+     [
+      17.5,
+      1
+     ],
+     [
+      17.5,
+      3
+     ],
+     [
+      18.5,
+      2
+     ],
+     [
+      18.5,
+      0
+     ],
+     [
+      19.0,
+      1
+     ],
+     [
+      20.0,
+      1
+     ],
+     [
+      21.0,
+      0
+     ],
+     [
+      22.0,
+      0
+     ],
+     [
+      22.5,
+      1
+     ],
+     [
+      23.5,
+      2
+     ],
+     [
+      24.5,
+      3
+     ],
+     [
+      25.0,
+      1
+     ],
+     [
+      26.0,
+      3
+     ],
+     [
+      27.0,
+      3
+     ],
+     [
+      27.0,
+      1
+     ],
+     [
+      28.0,
+      0
+     ],
+     [
+      28.0,
+      2
+     ],
+     [
+      28.5,
+      1
+     ],
+     [
+      29.5,
+      0
+     ],
+     [
+      30.0,
+      2
+     ],
+     [
+      31.0,
+      0
+     ],
+     [
+      32.0,
+      1
+     ],
+     [
+      32.5,
+      3
+     ],
+     [
+      33.0,
+      1
+     ],
+     [
+      34.0,
+      2
+     ],
+     [
+      35.0,
+      1
+     ],
+     [
+      36.0,
+      2
+     ],
+     [
+      37.0,
+      1
+     ],
+     [
+      37.0,
+      3
+     ]
+    ],
+    "max_score": 7500
+   },
+   "goal_score": 4440,
+   "stars": {
+    "two_score": 4440,
+    "three_score": 7270
+   },
+   "rewards": {
+    "first_clear_coins": 77
+   },
+   "unlock": {
+    "requires_level": 30
+   }
+  },
+  {
+   "level": 32,
+   "tier": "Hard",
+   "objective": "Hard: score 4540 with 49 notes on 4 lanes (off-beat notes, chords)",
+   "params": {
+    "beat_interval": 0.643,
+    "hit_window": 0.246,
+    "perfect_window": 0.106,
+    "travel_time": 1.74,
+    "lanes": 4,
+    "max_jump": 3,
+    "offbeat_chance": 0.185,
+    "chord_chance": 0.086,
+    "note_total": 44,
+    "chart": [
+     [
+      0.0,
+      0
+     ],
+     [
+      1.0,
+      2
+     ],
+     [
+      2.0,
+      0
+     ],
+     [
+      2.0,
+      1
+     ],
+     [
+      3.0,
+      2
+     ],
+     [
+      4.0,
+      1
+     ],
+     [
+      5.0,
+      0
+     ],
+     [
+      5.5,
+      1
+     ],
+     [
+      6.5,
+      1
+     ],
+     [
+      7.5,
+      2
+     ],
+     [
+      7.5,
+      3
+     ],
+     [
+      8.5,
+      1
+     ],
+     [
+      9.0,
+      3
+     ],
+     [
+      10.0,
+      2
+     ],
+     [
+      11.0,
+      1
+     ],
+     [
+      12.0,
+      3
+     ],
+     [
+      13.0,
+      2
+     ],
+     [
+      14.0,
+      1
+     ],
+     [
+      15.0,
+      1
+     ],
+     [
+      15.5,
+      2
+     ],
+     [
+      16.5,
+      1
+     ],
+     [
+      17.5,
+      1
+     ],
+     [
+      18.5,
+      1
+     ],
+     [
+      19.5,
+      0
+     ],
+     [
+      20.5,
+      2
+     ],
+     [
+      21.5,
+      2
+     ],
+     [
+      22.0,
+      0
+     ],
+     [
+      22.0,
+      3
+     ],
+     [
+      23.0,
+      3
+     ],
+     [
+      23.0,
+      0
+     ],
+     [
+      24.0,
+      1
+     ],
+     [
+      25.0,
+      2
+     ],
+     [
+      26.0,
+      1
+     ],
+     [
+      27.0,
+      3
+     ],
+     [
+      27.0,
+      2
+     ],
+     [
+      27.5,
+      1
+     ],
+     [
+      28.0,
+      3
+     ],
+     [
+      29.0,
+      0
+     ],
+     [
+      30.0,
+      2
+     ],
+     [
+      31.0,
+      1
+     ],
+     [
+      32.0,
+      1
+     ],
+     [
+      32.5,
+      2
+     ],
+     [
+      33.5,
+      2
+     ],
+     [
+      34.5,
+      3
+     ],
+     [
+      35.5,
+      0
+     ],
+     [
+      36.5,
+      0
+     ],
+     [
+      37.5,
+      2
+     ],
+     [
+      38.5,
+      3
+     ],
+     [
+      39.0,
+      2
+     ]
+    ],
+    "max_score": 7675
+   },
+   "goal_score": 4540,
+   "stars": {
+    "two_score": 4540,
+    "three_score": 7440
+   },
+   "rewards": {
+    "first_clear_coins": 79
+   },
+   "unlock": {
+    "requires_level": 31
+   }
+  },
+  {
+   "level": 33,
+   "tier": "Hard",
+   "objective": "Hard: score 4540 with 47 notes on 4 lanes (off-beat notes, chords)",
+   "params": {
+    "beat_interval": 0.629,
+    "hit_window": 0.239,
+    "perfect_window": 0.103,
+    "travel_time": 1.71,
+    "lanes": 4,
+    "max_jump": 3,
+    "offbeat_chance": 0.191,
+    "chord_chance": 0.09,
+    "note_total": 45,
+    "chart": [
+     [
+      0.0,
+      2
+     ],
+     [
+      1.0,
+      1
+     ],
+     [
+      2.0,
+      2
+     ],
+     [
+      3.0,
+      0
+     ],
+     [
+      3.5,
+      2
+     ],
+     [
+      4.0,
+      1
+     ],
+     [
+      5.0,
+      2
+     ],
+     [
+      6.0,
+      2
+     ],
+     [
+      6.5,
+      1
+     ],
+     [
+      7.5,
+      2
+     ],
+     [
+      8.5,
+      2
+     ],
+     [
+      9.5,
+      1
+     ],
+     [
+      10.5,
+      2
+     ],
+     [
+      10.5,
+      3
+     ],
+     [
+      11.5,
+      1
+     ],
+     [
+      12.5,
+      0
+     ],
+     [
+      13.5,
+      1
+     ],
+     [
+      14.5,
+      3
+     ],
+     [
+      15.5,
+      2
+     ],
+     [
+      16.5,
+      3
+     ],
+     [
+      17.5,
+      2
+     ],
+     [
+      18.5,
+      1
+     ],
+     [
+      19.5,
+      2
+     ],
+     [
+      20.5,
+      0
+     ],
+     [
+      21.5,
+      0
+     ],
+     [
+      22.5,
+      1
+     ],
+     [
+      23.5,
+      2
+     ],
+     [
+      24.5,
+      1
+     ],
+     [
+      25.5,
+      1
+     ],
+     [
+      26.5,
+      0
+     ],
+     [
+      27.5,
+      2
+     ],
+     [
+      28.5,
+      0
+     ],
+     [
+      29.5,
+      1
+     ],
+     [
+      30.5,
+      0
+     ],
+     [
+      31.5,
+      1
+     ],
+     [
+      32.5,
+      1
+     ],
+     [
+      32.5,
+      0
+     ],
+     [
+      33.5,
+      2
+     ],
+     [
+      34.5,
+      1
+     ],
+     [
+      35.5,
+      3
+     ],
+     [
+      36.5,
+      0
+     ],
+     [
+      37.5,
+      1
+     ],
+     [
+      38.5,
+      1
+     ],
+     [
+      39.0,
+      0
+     ],
+     [
+      39.5,
+      2
+     ],
+     [
+      40.5,
+      2
+     ],
+     [
+      41.5,
+      1
+     ]
+    ],
+    "max_score": 7325
+   },
+   "goal_score": 4540,
+   "stars": {
+    "two_score": 4540,
+    "three_score": 7100
+   },
+   "rewards": {
+    "first_clear_coins": 81
+   },
+   "unlock": {
+    "requires_level": 32
+   }
+  },
+  {
+   "level": 34,
+   "tier": "Hard",
+   "objective": "Hard: score 4540 with 49 notes on 4 lanes (off-beat notes, chords)",
+   "params": {
+    "beat_interval": 0.616,
+    "hit_window": 0.232,
+    "perfect_window": 0.1,
+    "travel_time": 1.69,
+    "lanes": 4,
+    "max_jump": 3,
+    "offbeat_chance": 0.197,
+    "chord_chance": 0.094,
+    "note_total": 46,
+    "chart": [
+     [
+      0.0,
+      3
+     ],
+     [
+      1.0,
+      0
+     ],
+     [
+      1.5,
+      3
+     ],
+     [
+      2.5,
+      2
+     ],
+     [
+      2.5,
+      1
+     ],
+     [
+      3.0,
+      3
+     ],
+     [
+      4.0,
+      3
+     ],
+     [
+      5.0,
+      3
+     ],
+     [
+      6.0,
+      2
+     ],
+     [
+      7.0,
+      3
+     ],
+     [
+      8.0,
+      1
+     ],
+     [
+      9.0,
+      0
+     ],
+     [
+      10.0,
+      2
+     ],
+     [
+      11.0,
+      2
+     ],
+     [
+      11.5,
+      0
+     ],
+     [
+      12.5,
+      3
+     ],
+     [
+      13.5,
+      2
+     ],
+     [
+      14.5,
+      3
+     ],
+     [
+      15.5,
+      1
+     ],
+     [
+      15.5,
+      0
+     ],
+     [
+      16.5,
+      1
+     ],
+     [
+      17.0,
+      2
+     ],
+     [
+      18.0,
+      2
+     ],
+     [
+      19.0,
+      2
+     ],
+     [
+      20.0,
+      1
+     ],
+     [
+      21.0,
+      2
+     ],
+     [
+      21.5,
+      1
+     ],
+     [
+      22.5,
+      1
+     ],
+     [
+      23.0,
+      3
+     ],
+     [
+      24.0,
+      3
+     ],
+     [
+      25.0,
+      0
+     ],
+     [
+      26.0,
+      2
+     ],
+     [
+      26.0,
+      0
+     ],
+     [
+      27.0,
+      1
+     ],
+     [
+      28.0,
+      0
+     ],
+     [
+      29.0,
+      0
+     ],
+     [
+      30.0,
+      2
+     ],
+     [
+      30.5,
+      0
+     ],
+     [
+      31.5,
+      0
+     ],
+     [
+      32.5,
+      3
+     ],
+     [
+      33.5,
+      0
+     ],
+     [
+      34.5,
+      0
+     ],
+     [
+      35.5,
+      3
+     ],
+     [
+      36.5,
+      0
+     ],
+     [
+      37.5,
+      1
+     ],
+     [
+      38.5,
+      0
+     ],
+     [
+      39.5,
+      3
+     ],
+     [
+      40.5,
+      2
+     ],
+     [
+      41.0,
+      0
+     ]
+    ],
+    "max_score": 7675
+   },
+   "goal_score": 4540,
+   "stars": {
+    "two_score": 4540,
+    "three_score": 7440
+   },
+   "rewards": {
+    "first_clear_coins": 83
+   },
+   "unlock": {
+    "requires_level": 33
+   }
+  },
+  {
+   "level": 35,
+   "tier": "Hard",
+   "objective": "Hard: score 4850 with 52 notes on 4 lanes (off-beat notes, chords)",
+   "params": {
+    "beat_interval": 0.602,
+    "hit_window": 0.225,
+    "perfect_window": 0.097,
+    "travel_time": 1.67,
+    "lanes": 4,
+    "max_jump": 3,
+    "offbeat_chance": 0.204,
+    "chord_chance": 0.098,
+    "note_total": 47,
+    "chart": [
+     [
+      0.0,
+      2
+     ],
+     [
+      0.5,
+      3
+     ],
+     [
+      1.5,
+      1
+     ],
+     [
+      2.5,
+      2
+     ],
+     [
+      3.0,
+      0
+     ],
+     [
+      3.0,
+      3
+     ],
+     [
+      4.0,
+      2
+     ],
+     [
+      5.0,
+      3
+     ],
+     [
+      6.0,
+      2
+     ],
+     [
+      7.0,
+      3
+     ],
+     [
+      8.0,
+      3
+     ],
+     [
+      9.0,
+      0
+     ],
+     [
+      9.0,
+      2
+     ],
+     [
+      10.0,
+      2
+     ],
+     [
+      10.5,
+      0
+     ],
+     [
+      11.0,
+      2
+     ],
+     [
+      12.0,
+      0
+     ],
+     [
+      13.0,
+      0
+     ],
+     [
+      14.0,
+      2
+     ],
+     [
+      15.0,
+      3
+     ],
+     [
+      16.0,
+      3
+     ],
+     [
+      16.5,
+      1
+     ],
+     [
+      17.5,
+      0
+     ],
+     [
+      18.5,
+      3
+     ],
+     [
+      18.5,
+      0
+     ],
+     [
+      19.5,
+      1
+     ],
+     [
+      20.5,
+      0
+     ],
+     [
+      21.5,
+      3
+     ],
+     [
+      22.5,
+      0
+     ],
+     [
+      22.5,
+      1
+     ],
+     [
+      23.5,
+      2
+     ],
+     [
+      24.5,
+      2
+     ],
+     [
+      25.5,
+      2
+     ],
+     [
+      25.5,
+      0
+     ],
+     [
+      26.5,
+      3
+     ],
+     [
+      27.0,
+      1
+     ],
+     [
+      28.0,
+      2
+     ],
+     [
+      29.0,
+      2
+     ],
+     [
+      30.0,
+      3
+     ],
+     [
+      31.0,
+      0
+     ],
+     [
+      32.0,
+      3
+     ],
+     [
+      33.0,
+      1
+     ],
+     [
+      34.0,
+      1
+     ],
+     [
+      34.5,
+      2
+     ],
+     [
+      35.5,
+      2
+     ],
+     [
+      36.5,
+      2
+     ],
+     [
+      37.0,
+      3
+     ],
+     [
+      38.0,
+      0
+     ],
+     [
+      38.5,
+      3
+     ],
+     [
+      39.5,
+      1
+     ],
+     [
+      40.5,
+      3
+     ],
+     [
+      41.5,
+      1
+     ]
+    ],
+    "max_score": 8200
+   },
+   "goal_score": 4850,
+   "stars": {
+    "two_score": 4850,
+    "three_score": 7910
+   },
+   "rewards": {
+    "first_clear_coins": 85
+   },
+   "unlock": {
+    "requires_level": 34
+   }
+  },
+  {
+   "level": 36,
+   "tier": "Hard",
+   "objective": "Hard: score 4850 with 52 notes on 4 lanes (off-beat notes, chords)",
+   "params": {
+    "beat_interval": 0.588,
+    "hit_window": 0.218,
+    "perfect_window": 0.094,
+    "travel_time": 1.65,
+    "lanes": 4,
+    "max_jump": 3,
+    "offbeat_chance": 0.21,
+    "chord_chance": 0.102,
+    "note_total": 48,
+    "chart": [
+     [
+      0.0,
+      2
+     ],
+     [
+      1.0,
+      1
+     ],
+     [
+      2.0,
+      1
+     ],
+     [
+      3.0,
+      2
+     ],
+     [
+      3.5,
+      3
+     ],
+     [
+      4.0,
+      0
+     ],
+     [
+      4.0,
+      1
+     ],
+     [
+      5.0,
+      2
+     ],
+     [
+      6.0,
+      2
+     ],
+     [
+      7.0,
+      1
+     ],
+     [
+      8.0,
+      2
+     ],
+     [
+      9.0,
+      3
+     ],
+     [
+      9.0,
+      1
+     ],
+     [
+      10.0,
+      1
+     ],
+     [
+      11.0,
+      2
+     ],
+     [
+      12.0,
+      0
+     ],
+     [
+      12.5,
+      2
+     ],
+     [
+      13.5,
+      3
+     ],
+     [
+      14.5,
+      3
+     ],
+     [
+      15.5,
+      3
+     ],
+     [
+      16.0,
+      1
+     ],
+     [
+      17.0,
+      1
+     ],
+     [
+      18.0,
+      1
+     ],
+     [
+      19.0,
+      3
+     ],
+     [
+      20.0,
+      0
+     ],
+     [
+      20.5,
+      2
+     ],
+     [
+      21.0,
+      0
+     ],
+     [
+      21.5,
+      3
+     ],
+     [
+      22.5,
+      3
+     ],
+     [
+      23.5,
+      2
+     ],
+     [
+      24.5,
+      2
+     ],
+     [
+      25.5,
+      1
+     ],
+     [
+      25.5,
+      0
+     ],
+     [
+      26.5,
+      0
+     ],
+     [
+      27.5,
+      2
+     ],
+     [
+      28.5,
+      1
+     ],
+     [
+      29.5,
+      0
+     ],
+     [
+      30.5,
+      3
+     ],
+     [
+      31.5,
+      2
+     ],
+     [
+      32.5,
+      2
+     ],
+     [
+      33.5,
+      1
+     ],
+     [
+      33.5,
+      3
+     ],
+     [
+      34.5,
+      2
+     ],
+     [
+      35.5,
+      0
+     ],
+     [
+      36.5,
+      0
+     ],
+     [
+      37.5,
+      3
+     ],
+     [
+      38.5,
+      1
+     ],
+     [
+      39.5,
+      0
+     ],
+     [
+      40.5,
+      0
+     ],
+     [
+      41.5,
+      1
+     ],
+     [
+      42.0,
+      0
+     ],
+     [
+      43.0,
+      3
+     ]
+    ],
+    "max_score": 8200
+   },
+   "goal_score": 4850,
+   "stars": {
+    "two_score": 4850,
+    "three_score": 7870
+   },
+   "rewards": {
+    "first_clear_coins": 87
+   },
+   "unlock": {
+    "requires_level": 35
+   }
+  },
+  {
+   "level": 37,
+   "tier": "Hard",
+   "objective": "Hard: score 4950 with 53 notes on 4 lanes (off-beat notes, chords)",
+   "params": {
+    "beat_interval": 0.574,
+    "hit_window": 0.211,
+    "perfect_window": 0.091,
+    "travel_time": 1.63,
+    "lanes": 4,
+    "max_jump": 3,
+    "offbeat_chance": 0.217,
+    "chord_chance": 0.106,
+    "note_total": 48,
+    "chart": [
+     [
+      0.0,
+      3
+     ],
+     [
+      1.0,
+      2
+     ],
+     [
+      2.0,
+      1
+     ],
+     [
+      3.0,
+      3
+     ],
+     [
+      4.0,
+      1
+     ],
+     [
+      5.0,
+      2
+     ],
+     [
+      5.5,
+      1
+     ],
+     [
+      6.0,
+      0
+     ],
+     [
+      7.0,
+      3
+     ],
+     [
+      8.0,
+      0
+     ],
+     [
+      9.0,
+      3
+     ],
+     [
+      10.0,
+      1
+     ],
+     [
+      11.0,
+      3
+     ],
+     [
+      12.0,
+      2
+     ],
+     [
+      13.0,
+      3
+     ],
+     [
+      14.0,
+      0
+     ],
+     [
+      15.0,
+      3
+     ],
+     [
+      15.5,
+      1
+     ],
+     [
+      16.5,
+      0
+     ],
+     [
+      17.5,
+      3
+     ],
+     [
+      18.5,
+      0
+     ],
+     [
+      19.5,
+      3
+     ],
+     [
+      19.5,
+      0
+     ],
+     [
+      20.5,
+      3
+     ],
+     [
+      21.5,
+      1
+     ],
+     [
+      22.5,
+      2
+     ],
+     [
+      23.0,
+      1
+     ],
+     [
+      24.0,
+      0
+     ],
+     [
+      25.0,
+      0
+     ],
+     [
+      25.5,
+      3
+     ],
+     [
+      25.5,
+      1
+     ],
+     [
+      26.5,
+      0
+     ],
+     [
+      27.5,
+      0
+     ],
+     [
+      28.5,
+      0
+     ],
+     [
+      29.5,
+      3
+     ],
+     [
+      30.0,
+      1
+     ],
+     [
+      30.5,
+      3
+     ],
+     [
+      31.5,
+      0
+     ],
+     [
+      31.5,
+      3
+     ],
+     [
+      32.0,
+      2
+     ],
+     [
+      32.5,
+      0
+     ],
+     [
+      33.5,
+      3
+     ],
+     [
+      33.5,
+      0
+     ],
+     [
+      34.5,
+      3
+     ],
+     [
+      35.0,
+      0
+     ],
+     [
+      36.0,
+      1
+     ],
+     [
+      37.0,
+      2
+     ],
+     [
+      38.0,
+      2
+     ],
+     [
+      38.0,
+      3
+     ],
+     [
+      39.0,
+      3
+     ],
+     [
+      40.0,
+      3
+     ],
+     [
+      40.5,
+      1
+     ],
+     [
+      41.0,
+      2
+     ]
+    ],
+    "max_score": 8375
+   },
+   "goal_score": 4950,
+   "stars": {
+    "two_score": 4950,
+    "three_score": 7990
+   },
+   "rewards": {
+    "first_clear_coins": 89
+   },
+   "unlock": {
+    "requires_level": 36
+   }
+  },
+  {
+   "level": 38,
+   "tier": "Hard",
+   "objective": "Hard: score 5160 with 55 notes on 4 lanes (off-beat notes, chords)",
+   "params": {
+    "beat_interval": 0.561,
+    "hit_window": 0.204,
+    "perfect_window": 0.088,
+    "travel_time": 1.61,
+    "lanes": 4,
+    "max_jump": 3,
+    "offbeat_chance": 0.223,
+    "chord_chance": 0.11,
+    "note_total": 49,
+    "chart": [
+     [
+      0.0,
+      0
+     ],
+     [
+      1.0,
+      3
+     ],
+     [
+      2.0,
+      3
+     ],
+     [
+      3.0,
+      2
+     ],
+     [
+      4.0,
+      0
+     ],
+     [
+      5.0,
+      2
+     ],
+     [
+      6.0,
+      2
+     ],
+     [
+      6.5,
+      3
+     ],
+     [
+      7.5,
+      2
+     ],
+     [
+      8.5,
+      3
+     ],
+     [
+      9.5,
+      0
+     ],
+     [
+      10.5,
+      2
+     ],
+     [
+      11.5,
+      1
+     ],
+     [
+      12.0,
+      3
+     ],
+     [
+      13.0,
+      2
+     ],
+     [
+      14.0,
+      1
+     ],
+     [
+      15.0,
+      1
+     ],
+     [
+      16.0,
+      2
+     ],
+     [
+      16.5,
+      3
+     ],
+     [
+      17.5,
+      0
+     ],
+     [
+      18.0,
+      3
+     ],
+     [
+      19.0,
+      1
+     ],
+     [
+      19.5,
+      3
+     ],
+     [
+      20.5,
+      0
+     ],
+     [
+      21.5,
+      3
+     ],
+     [
+      22.0,
+      2
+     ],
+     [
+      23.0,
+      1
+     ],
+     [
+      24.0,
+      0
+     ],
+     [
+      25.0,
+      3
+     ],
+     [
+      26.0,
+      3
+     ],
+     [
+      27.0,
+      2
+     ],
+     [
+      27.0,
+      1
+     ],
+     [
+      28.0,
+      3
+     ],
+     [
+      29.0,
+      2
+     ],
+     [
+      29.0,
+      3
+     ],
+     [
+      30.0,
+      0
+     ],
+     [
+      31.0,
+      0
+     ],
+     [
+      31.0,
+      3
+     ],
+     [
+      32.0,
+      2
+     ],
+     [
+      33.0,
+      1
+     ],
+     [
+      33.0,
+      2
+     ],
+     [
+      34.0,
+      0
+     ],
+     [
+      34.0,
+      3
+     ],
+     [
+      35.0,
+      1
+     ],
+     [
+      35.5,
+      2
+     ],
+     [
+      36.0,
+      1
+     ],
+     [
+      36.0,
+      3
+     ],
+     [
+      37.0,
+      2
+     ],
+     [
+      38.0,
+      3
+     ],
+     [
+      39.0,
+      2
+     ],
+     [
+      40.0,
+      3
+     ],
+     [
+      40.5,
+      2
+     ],
+     [
+      41.0,
+      1
+     ],
+     [
+      42.0,
+      3
+     ],
+     [
+      42.5,
+      0
+     ]
+    ],
+    "max_score": 8725
+   },
+   "goal_score": 5160,
+   "stars": {
+    "two_score": 5160,
+    "three_score": 8290
+   },
+   "rewards": {
+    "first_clear_coins": 91
+   },
+   "unlock": {
+    "requires_level": 37
+   }
+  },
+  {
+   "level": 39,
+   "tier": "Hard",
+   "objective": "Hard: score 5470 with 58 notes on 4 lanes (off-beat notes, chords)",
+   "params": {
+    "beat_interval": 0.547,
+    "hit_window": 0.198,
+    "perfect_window": 0.085,
+    "travel_time": 1.59,
+    "lanes": 4,
+    "max_jump": 3,
+    "offbeat_chance": 0.229,
+    "chord_chance": 0.114,
+    "note_total": 50,
+    "chart": [
+     [
+      0.0,
+      1
+     ],
+     [
+      1.0,
+      2
+     ],
+     [
+      1.0,
+      0
+     ],
+     [
+      2.0,
+      3
+     ],
+     [
+      3.0,
+      2
+     ],
+     [
+      4.0,
+      1
+     ],
+     [
+      4.5,
+      0
+     ],
+     [
+      5.5,
+      0
+     ],
+     [
+      6.0,
+      2
+     ],
+     [
+      7.0,
+      0
+     ],
+     [
+      8.0,
+      2
+     ],
+     [
+      9.0,
+      0
+     ],
+     [
+      10.0,
+      1
+     ],
+     [
+      11.0,
+      2
+     ],
+     [
+      12.0,
+      1
+     ],
+     [
+      12.0,
+      0
+     ],
+     [
+      12.5,
+      3
+     ],
+     [
+      13.0,
+      2
+     ],
+     [
+      14.0,
+      2
+     ],
+     [
+      15.0,
+      0
+     ],
+     [
+      16.0,
+      3
+     ],
+     [
+      17.0,
+      3
+     ],
+     [
+      17.5,
+      0
+     ],
+     [
+      18.5,
+      3
+     ],
+     [
+      19.5,
+      1
+     ],
+     [
+      20.5,
+      2
+     ],
+     [
+      21.5,
+      1
+     ],
+     [
+      22.5,
+      2
+     ],
+     [
+      23.5,
+      2
+     ],
+     [
+      24.5,
+      1
+     ],
+     [
+      25.5,
+      1
+     ],
+     [
+      26.5,
+      0
+     ],
+     [
+      27.5,
+      2
+     ],
+     [
+      27.5,
+      1
+     ],
+     [
+      28.5,
+      1
+     ],
+     [
+      29.5,
+      2
+     ],
+     [
+      30.5,
+      3
+     ],
+     [
+      31.5,
+      0
+     ],
+     [
+      31.5,
+      2
+     ],
+     [
+      32.5,
+      3
+     ],
+     [
+      32.5,
+      0
+     ],
+     [
+      33.5,
+      2
+     ],
+     [
+      33.5,
+      3
+     ],
+     [
+      34.5,
+      3
+     ],
+     [
+      35.5,
+      1
+     ],
+     [
+      36.5,
+      0
+     ],
+     [
+      37.5,
+      1
+     ],
+     [
+      38.0,
+      2
+     ],
+     [
+      39.0,
+      2
+     ],
+     [
+      39.5,
+      1
+     ],
+     [
+      40.5,
+      1
+     ],
+     [
+      41.5,
+      1
+     ],
+     [
+      41.5,
+      0
+     ],
+     [
+      42.0,
+      3
+     ],
+     [
+      43.0,
+      3
+     ],
+     [
+      43.0,
+      1
+     ],
+     [
+      43.5,
+      0
+     ],
+     [
+      44.5,
+      0
+     ]
+    ],
+    "max_score": 9250
+   },
+   "goal_score": 5470,
+   "stars": {
+    "two_score": 5470,
+    "three_score": 8740
+   },
+   "rewards": {
+    "first_clear_coins": 93
+   },
+   "unlock": {
+    "requires_level": 38
+   }
+  },
+  {
+   "level": 40,
+   "tier": "Hard",
+   "objective": "Hard: score 5470 with 57 notes on 4 lanes (off-beat notes, chords)",
+   "params": {
+    "beat_interval": 0.534,
+    "hit_window": 0.191,
+    "perfect_window": 0.083,
+    "travel_time": 1.56,
+    "lanes": 4,
+    "max_jump": 3,
+    "offbeat_chance": 0.236,
+    "chord_chance": 0.119,
+    "note_total": 51,
+    "chart": [
+     [
+      0.0,
+      0
+     ],
+     [
+      1.0,
+      0
+     ],
+     [
+      2.0,
+      2
+     ],
+     [
+      3.0,
+      1
+     ],
+     [
+      4.0,
+      1
+     ],
+     [
+      5.0,
+      2
+     ],
+     [
+      6.0,
+      3
+     ],
+     [
+      7.0,
+      1
+     ],
+     [
+      7.5,
+      0
+     ],
+     [
+      8.0,
+      3
+     ],
+     [
+      8.5,
+      2
+     ],
+     [
+      9.5,
+      2
+     ],
+     [
+      10.0,
+      3
+     ],
+     [
+      11.0,
+      0
+     ],
+     [
+      11.0,
+      1
+     ],
+     [
+      12.0,
+      3
+     ],
+     [
+      12.0,
+      0
+     ],
+     [
+      13.0,
+      3
+     ],
+     [
+      14.0,
+      0
+     ],
+     [
+      14.5,
+      1
+     ],
+     [
+      15.0,
+      2
+     ],
+     [
+      15.5,
+      0
+     ],
+     [
+      15.5,
+      1
+     ],
+     [
+      16.5,
+      1
+     ],
+     [
+      17.5,
+      0
+     ],
+     [
+      18.0,
+      1
+     ],
+     [
+      19.0,
+      2
+     ],
+     [
+      20.0,
+      0
+     ],
+     [
+      20.5,
+      2
+     ],
+     [
+      21.5,
+      2
+     ],
+     [
+      22.5,
+      3
+     ],
+     [
+      23.5,
+      1
+     ],
+     [
+      24.0,
+      0
+     ],
+     [
+      24.5,
+      2
+     ],
+     [
+      25.0,
+      0
+     ],
+     [
+      26.0,
+      3
+     ],
+     [
+      27.0,
+      2
+     ],
+     [
+      28.0,
+      0
+     ],
+     [
+      29.0,
+      1
+     ],
+     [
+      30.0,
+      2
+     ],
+     [
+      30.0,
+      0
+     ],
+     [
+      31.0,
+      0
+     ],
+     [
+      31.5,
+      3
+     ],
+     [
+      31.5,
+      1
+     ],
+     [
+      32.5,
+      2
+     ],
+     [
+      32.5,
+      3
+     ],
+     [
+      33.5,
+      3
+     ],
+     [
+      34.5,
+      1
+     ],
+     [
+      35.5,
+      3
+     ],
+     [
+      36.5,
+      0
+     ],
+     [
+      37.5,
+      2
+     ],
+     [
+      38.5,
+      2
+     ],
+     [
+      39.5,
+      0
+     ],
+     [
+      40.5,
+      3
+     ],
+     [
+      41.5,
+      3
+     ],
+     [
+      42.5,
+      1
+     ],
+     [
+      43.5,
+      0
+     ]
+    ],
+    "max_score": 9075
+   },
+   "goal_score": 5470,
+   "stars": {
+    "two_score": 5470,
+    "three_score": 8520
+   },
+   "rewards": {
+    "first_clear_coins": 145
+   },
+   "unlock": {
+    "requires_level": 39
+   }
+  },
+  {
+   "level": 41,
+   "tier": "Expert",
+   "objective": "Expert: score 5470 with 57 notes on 4 lanes (off-beat notes, chords)",
+   "params": {
+    "beat_interval": 0.52,
+    "hit_window": 0.184,
+    "perfect_window": 0.08,
+    "travel_time": 1.54,
+    "lanes": 4,
+    "max_jump": 3,
+    "offbeat_chance": 0.242,
+    "chord_chance": 0.123,
+    "note_total": 52,
+    "chart": [
+     [
+      0.0,
+      0
+     ],
+     [
+      0.5,
+      2
+     ],
+     [
+      1.5,
+      1
+     ],
+     [
+      2.0,
+      2
+     ],
+     [
+      3.0,
+      0
+     ],
+     [
+      3.5,
+      2
+     ],
+     [
+      4.0,
+      0
+     ],
+     [
+      5.0,
+      2
+     ],
+     [
+      6.0,
+      2
+     ],
+     [
+      7.0,
+      1
+     ],
+     [
+      8.0,
+      2
+     ],
+     [
+      9.0,
+      0
+     ],
+     [
+      10.0,
+      1
+     ],
+     [
+      11.0,
+      1
+     ],
+     [
+      12.0,
+      3
+     ],
+     [
+      12.5,
+      2
+     ],
+     [
+      13.5,
+      0
+     ],
+     [
+      14.0,
+      1
+     ],
+     [
+      14.5,
+      0
+     ],
+     [
+      15.5,
+      1
+     ],
+     [
+      16.5,
+      0
+     ],
+     [
+      17.5,
+      3
+     ],
+     [
+      17.5,
+      0
+     ],
+     [
+      18.5,
+      0
+     ],
+     [
+      19.5,
+      1
+     ],
+     [
+      19.5,
+      3
+     ],
+     [
+      20.5,
+      1
+     ],
+     [
+      21.5,
+      0
+     ],
+     [
+      22.5,
+      1
+     ],
+     [
+      23.5,
+      0
+     ],
+     [
+      24.5,
+      0
+     ],
+     [
+      25.5,
+      0
+     ],
+     [
+      26.5,
+      2
+     ],
+     [
+      27.5,
+      1
+     ],
+     [
+      28.5,
+      3
+     ],
+     [
+      29.5,
+      2
+     ],
+     [
+      30.5,
+      0
+     ],
+     [
+      31.5,
+      2
+     ],
+     [
+      32.0,
+      1
+     ],
+     [
+      33.0,
+      2
+     ],
+     [
+      34.0,
+      1
+     ],
+     [
+      35.0,
+      2
+     ],
+     [
+      36.0,
+      1
+     ],
+     [
+      37.0,
+      2
+     ],
+     [
+      38.0,
+      2
+     ],
+     [
+      39.0,
+      3
+     ],
+     [
+      39.5,
+      0
+     ],
+     [
+      39.5,
+      2
+     ],
+     [
+      40.5,
+      2
+     ],
+     [
+      41.5,
+      3
+     ],
+     [
+      42.5,
+      3
+     ],
+     [
+      42.5,
+      2
+     ],
+     [
+      43.0,
+      0
+     ],
+     [
+      44.0,
+      1
+     ],
+     [
+      45.0,
+      2
+     ],
+     [
+      46.0,
+      2
+     ],
+     [
+      46.0,
+      3
+     ]
+    ],
+    "max_score": 9075
+   },
+   "goal_score": 5470,
+   "stars": {
+    "two_score": 5470,
+    "three_score": 8390
+   },
+   "rewards": {
+    "first_clear_coins": 97
+   },
+   "unlock": {
+    "requires_level": 40
+   }
+  },
+  {
+   "level": 42,
+   "tier": "Expert",
+   "objective": "Expert: score 5570 with 59 notes on 4 lanes (off-beat notes, chords)",
+   "params": {
+    "beat_interval": 0.507,
+    "hit_window": 0.177,
+    "perfect_window": 0.077,
+    "travel_time": 1.52,
+    "lanes": 4,
+    "max_jump": 3,
+    "offbeat_chance": 0.249,
+    "chord_chance": 0.127,
+    "note_total": 53,
+    "chart": [
+     [
+      0.0,
+      2
+     ],
+     [
+      0.5,
+      1
+     ],
+     [
+      1.0,
+      3
+     ],
+     [
+      2.0,
+      0
+     ],
+     [
+      3.0,
+      2
+     ],
+     [
+      4.0,
+      1
+     ],
+     [
+      5.0,
+      2
+     ],
+     [
+      5.5,
+      1
+     ],
+     [
+      6.5,
+      0
+     ],
+     [
+      7.5,
+      2
+     ],
+     [
+      8.5,
+      1
+     ],
+     [
+      9.5,
+      2
+     ],
+     [
+      10.5,
+      0
+     ],
+     [
+      11.0,
+      1
+     ],
+     [
+      12.0,
+      2
+     ],
+     [
+      13.0,
+      2
+     ],
+     [
+      14.0,
+      3
+     ],
+     [
+      15.0,
+      0
+     ],
+     [
+      16.0,
+      0
+     ],
+     [
+      17.0,
+      3
+     ],
+     [
+      18.0,
+      3
+     ],
+     [
+      18.0,
+      1
+     ],
+     [
+      18.5,
+      2
+     ],
+     [
+      19.5,
+      0
+     ],
+     [
+      20.0,
+      1
+     ],
+     [
+      21.0,
+      2
+     ],
+     [
+      22.0,
+      1
+     ],
+     [
+      22.5,
+      0
+     ],
+     [
+      23.0,
+      1
+     ],
+     [
+      24.0,
+      1
+     ],
+     [
+      25.0,
+      3
+     ],
+     [
+      25.0,
+      1
+     ],
+     [
+      26.0,
+      1
+     ],
+     [
+      27.0,
+      0
+     ],
+     [
+      27.0,
+      1
+     ],
+     [
+      27.5,
+      2
+     ],
+     [
+      28.0,
+      0
+     ],
+     [
+      28.0,
+      1
+     ],
+     [
+      29.0,
+      3
+     ],
+     [
+      30.0,
+      3
+     ],
+     [
+      31.0,
+      3
+     ],
+     [
+      31.5,
+      1
+     ],
+     [
+      32.0,
+      2
+     ],
+     [
+      33.0,
+      2
+     ],
+     [
+      33.5,
+      3
+     ],
+     [
+      34.0,
+      0
+     ],
+     [
+      34.0,
+      2
+     ],
+     [
+      35.0,
+      2
+     ],
+     [
+      35.0,
+      0
+     ],
+     [
+      36.0,
+      1
+     ],
+     [
+      37.0,
+      0
+     ],
+     [
+      38.0,
+      3
+     ],
+     [
+      39.0,
+      1
+     ],
+     [
+      40.0,
+      3
+     ],
+     [
+      41.0,
+      3
+     ],
+     [
+      42.0,
+      0
+     ],
+     [
+      43.0,
+      1
+     ],
+     [
+      44.0,
+      3
+     ],
+     [
+      44.5,
+      0
+     ]
+    ],
+    "max_score": 9425
+   },
+   "goal_score": 5570,
+   "stars": {
+    "two_score": 5570,
+    "three_score": 8540
+   },
+   "rewards": {
+    "first_clear_coins": 99
+   },
+   "unlock": {
+    "requires_level": 41
+   }
+  },
+  {
+   "level": 43,
+   "tier": "Expert",
+   "objective": "Expert: score 5570 with 58 notes on 4 lanes (off-beat notes, chords)",
+   "params": {
+    "beat_interval": 0.493,
+    "hit_window": 0.171,
+    "perfect_window": 0.074,
+    "travel_time": 1.5,
+    "lanes": 4,
+    "max_jump": 3,
+    "offbeat_chance": 0.255,
+    "chord_chance": 0.131,
+    "note_total": 54,
+    "chart": [
+     [
+      0.0,
+      1
+     ],
+     [
+      1.0,
+      1
+     ],
+     [
+      1.0,
+      3
+     ],
+     [
+      2.0,
+      0
+     ],
+     [
+      3.0,
+      1
+     ],
+     [
+      3.5,
+      3
+     ],
+     [
+      4.5,
+      2
+     ],
+     [
+      5.0,
+      1
+     ],
+     [
+      6.0,
+      2
+     ],
+     [
+      7.0,
+      1
+     ],
+     [
+      7.5,
+      0
+     ],
+     [
+      8.5,
+      0
+     ],
+     [
+      9.5,
+      1
+     ],
+     [
+      10.5,
+      2
+     ],
+     [
+      11.0,
+      1
+     ],
+     [
+      12.0,
+      0
+     ],
+     [
+      13.0,
+      2
+     ],
+     [
+      14.0,
+      1
+     ],
+     [
+      14.0,
+      2
+     ],
+     [
+      15.0,
+      3
+     ],
+     [
+      15.0,
+      0
+     ],
+     [
+      15.5,
+      1
+     ],
+     [
+      16.0,
+      2
+     ],
+     [
+      17.0,
+      3
+     ],
+     [
+      17.5,
+      1
+     ],
+     [
+      18.5,
+      0
+     ],
+     [
+      19.0,
+      2
+     ],
+     [
+      20.0,
+      1
+     ],
+     [
+      21.0,
+      0
+     ],
+     [
+      21.5,
+      3
+     ],
+     [
+      22.5,
+      1
+     ],
+     [
+      23.0,
+      3
+     ],
+     [
+      24.0,
+      2
+     ],
+     [
+      24.5,
+      0
+     ],
+     [
+      25.0,
+      2
+     ],
+     [
+      26.0,
+      0
+     ],
+     [
+      27.0,
+      2
+     ],
+     [
+      27.5,
+      3
+     ],
+     [
+      28.5,
+      1
+     ],
+     [
+      29.0,
+      3
+     ],
+     [
+      30.0,
+      3
+     ],
+     [
+      31.0,
+      0
+     ],
+     [
+      32.0,
+      3
+     ],
+     [
+      32.0,
+      0
+     ],
+     [
+      33.0,
+      0
+     ],
+     [
+      33.5,
+      3
+     ],
+     [
+      34.5,
+      1
+     ],
+     [
+      35.0,
+      3
+     ],
+     [
+      36.0,
+      1
+     ],
+     [
+      37.0,
+      3
+     ],
+     [
+      38.0,
+      0
+     ],
+     [
+      38.5,
+      3
+     ],
+     [
+      39.5,
+      1
+     ],
+     [
+      40.5,
+      3
+     ],
+     [
+      41.5,
+      3
+     ],
+     [
+      42.5,
+      3
+     ],
+     [
+      43.0,
+      1
+     ],
+     [
+      44.0,
+      0
+     ]
+    ],
+    "max_score": 9250
+   },
+   "goal_score": 5570,
+   "stars": {
+    "two_score": 5570,
+    "three_score": 8180
+   },
+   "rewards": {
+    "first_clear_coins": 101
+   },
+   "unlock": {
+    "requires_level": 42
+   }
+  },
+  {
+   "level": 44,
+   "tier": "Expert",
+   "objective": "Expert: score 5990 with 63 notes on 4 lanes (off-beat notes, chords)",
+   "params": {
+    "beat_interval": 0.48,
+    "hit_window": 0.164,
+    "perfect_window": 0.071,
+    "travel_time": 1.48,
+    "lanes": 4,
+    "max_jump": 3,
+    "offbeat_chance": 0.262,
+    "chord_chance": 0.135,
+    "note_total": 55,
+    "chart": [
+     [
+      0.0,
+      3
+     ],
+     [
+      0.0,
+      1
+     ],
+     [
+      1.0,
+      1
+     ],
+     [
+      2.0,
+      2
+     ],
+     [
+      3.0,
+      0
+     ],
+     [
+      3.5,
+      2
+     ],
+     [
+      4.5,
+      3
+     ],
+     [
+      5.5,
+      1
+     ],
+     [
+      6.5,
+      2
+     ],
+     [
+      7.5,
+      0
+     ],
+     [
+      8.5,
+      1
+     ],
+     [
+      9.0,
+      2
+     ],
+     [
+      9.5,
+      3
+     ],
+     [
+      10.5,
+      3
+     ],
+     [
+      11.5,
+      3
+     ],
+     [
+      12.0,
+      1
+     ],
+     [
+      13.0,
+      0
+     ],
+     [
+      14.0,
+      2
+     ],
+     [
+      15.0,
+      2
+     ],
+     [
+      16.0,
+      1
+     ],
+     [
+      17.0,
+      1
+     ],
+     [
+      18.0,
+      1
+     ],
+     [
+      18.0,
+      2
+     ],
+     [
+      19.0,
+      0
+     ],
+     [
+      19.5,
+      2
+     ],
+     [
+      20.5,
+      0
+     ],
+     [
+      21.5,
+      2
+     ],
+     [
+      22.5,
+      3
+     ],
+     [
+      23.5,
+      1
+     ],
+     [
+      24.5,
+      0
+     ],
+     [
+      25.0,
+      2
+     ],
+     [
+      26.0,
+      1
+     ],
+     [
+      27.0,
+      1
+     ],
+     [
+      28.0,
+      1
+     ],
+     [
+      29.0,
+      2
+     ],
+     [
+      29.5,
+      3
+     ],
+     [
+      30.5,
+      0
+     ],
+     [
+      31.0,
+      3
+     ],
+     [
+      31.5,
+      2
+     ],
+     [
+      32.0,
+      3
+     ],
+     [
+      32.5,
+      1
+     ],
+     [
+      33.5,
+      1
+     ],
+     [
+      34.0,
+      0
+     ],
+     [
+      35.0,
+      0
+     ],
+     [
+      35.5,
+      2
+     ],
+     [
+      35.5,
+      3
+     ],
+     [
+      36.0,
+      1
+     ],
+     [
+      37.0,
+      1
+     ],
+     [
+      37.0,
+      2
+     ],
+     [
+      37.5,
+      0
+     ],
+     [
+      38.5,
+      0
+     ],
+     [
+      39.5,
+      0
+     ],
+     [
+      39.5,
+      1
+     ],
+     [
+      40.5,
+      0
+     ],
+     [
+      41.0,
+      1
+     ],
+     [
+      41.0,
+      3
+     ],
+     [
+      41.5,
+      2
+     ],
+     [
+      42.5,
+      0
+     ],
+     [
+      42.5,
+      3
+     ],
+     [
+      43.5,
+      1
+     ],
+     [
+      44.5,
+      2
+     ],
+     [
+      45.5,
+      0
+     ],
+     [
+      45.5,
+      3
+     ]
+    ],
+    "max_score": 10125
+   },
+   "goal_score": 5990,
+   "stars": {
+    "two_score": 5990,
+    "three_score": 8690
+   },
+   "rewards": {
+    "first_clear_coins": 103
+   },
+   "unlock": {
+    "requires_level": 43
+   }
+  },
+  {
+   "level": 45,
+   "tier": "Expert",
+   "objective": "Expert: score 6090 with 64 notes on 4 lanes (off-beat notes, chords)",
+   "params": {
+    "beat_interval": 0.466,
+    "hit_window": 0.158,
+    "perfect_window": 0.069,
+    "travel_time": 1.46,
+    "lanes": 4,
+    "max_jump": 3,
+    "offbeat_chance": 0.268,
+    "chord_chance": 0.139,
+    "note_total": 56,
+    "chart": [
+     [
+      0.0,
+      1
+     ],
+     [
+      1.0,
+      1
+     ],
+     [
+      2.0,
+      0
+     ],
+     [
+      2.0,
+      1
+     ],
+     [
+      2.5,
+      2
+     ],
+     [
+      3.5,
+      0
+     ],
+     [
+      4.5,
+      3
+     ],
+     [
+      5.0,
+      0
+     ],
+     [
+      6.0,
+      2
+     ],
+     [
+      6.0,
+      0
+     ],
+     [
+      7.0,
+      1
+     ],
+     [
+      8.0,
+      1
+     ],
+     [
+      9.0,
+      3
+     ],
+     [
+      10.0,
+      2
+     ],
+     [
+      10.5,
+      3
+     ],
+     [
+      10.5,
+      1
+     ],
+     [
+      11.5,
+      2
+     ],
+     [
+      12.5,
+      0
+     ],
+     [
+      13.5,
+      2
+     ],
+     [
+      14.5,
+      3
+     ],
+     [
+      15.0,
+      1
+     ],
+     [
+      16.0,
+      3
+     ],
+     [
+      16.0,
+      0
+     ],
+     [
+      17.0,
+      1
+     ],
+     [
+      18.0,
+      2
+     ],
+     [
+      19.0,
+      2
+     ],
+     [
+      19.5,
+      3
+     ],
+     [
+      20.0,
+      1
+     ],
+     [
+      21.0,
+      3
+     ],
+     [
+      21.0,
+      1
+     ],
+     [
+      22.0,
+      1
+     ],
+     [
+      22.5,
+      3
+     ],
+     [
+      23.0,
+      1
+     ],
+     [
+      24.0,
+      2
+     ],
+     [
+      25.0,
+      0
+     ],
+     [
+      26.0,
+      2
+     ],
+     [
+      26.0,
+      0
+     ],
+     [
+      26.5,
+      1
+     ],
+     [
+      27.0,
+      0
+     ],
+     [
+      28.0,
+      0
+     ],
+     [
+      29.0,
+      2
+     ],
+     [
+      30.0,
+      1
+     ],
+     [
+      31.0,
+      0
+     ],
+     [
+      31.0,
+      2
+     ],
+     [
+      32.0,
+      3
+     ],
+     [
+      33.0,
+      1
+     ],
+     [
+      34.0,
+      0
+     ],
+     [
+      34.5,
+      1
+     ],
+     [
+      35.5,
+      0
+     ],
+     [
+      36.5,
+      3
+     ],
+     [
+      37.5,
+      0
+     ],
+     [
+      38.5,
+      2
+     ],
+     [
+      39.5,
+      0
+     ],
+     [
+      40.5,
+      3
+     ],
+     [
+      41.0,
+      1
+     ],
+     [
+      41.5,
+      0
+     ],
+     [
+      42.5,
+      0
+     ],
+     [
+      43.5,
+      1
+     ],
+     [
+      43.5,
+      0
+     ],
+     [
+      44.5,
+      1
+     ],
+     [
+      45.5,
+      0
+     ],
+     [
+      46.5,
+      2
+     ],
+     [
+      47.5,
+      0
+     ],
+     [
+      48.5,
+      3
+     ]
+    ],
+    "max_score": 10300
+   },
+   "goal_score": 6090,
+   "stars": {
+    "two_score": 6090,
+    "three_score": 8530
+   },
+   "rewards": {
+    "first_clear_coins": 105
+   },
+   "unlock": {
+    "requires_level": 44
+   }
+  },
+  {
+   "level": 46,
+   "tier": "Expert",
+   "objective": "Expert: score 6090 with 63 notes on 4 lanes (off-beat notes, chords)",
+   "params": {
+    "beat_interval": 0.453,
+    "hit_window": 0.151,
+    "perfect_window": 0.066,
+    "travel_time": 1.44,
+    "lanes": 4,
+    "max_jump": 3,
+    "offbeat_chance": 0.274,
+    "chord_chance": 0.143,
+    "note_total": 57,
+    "chart": [
+     [
+      0.0,
+      3
+     ],
+     [
+      0.0,
+      2
+     ],
+     [
+      1.0,
+      0
+     ],
+     [
+      2.0,
+      1
+     ],
+     [
+      3.0,
+      1
+     ],
+     [
+      3.0,
+      2
+     ],
+     [
+      3.5,
+      3
+     ],
+     [
+      4.5,
+      3
+     ],
+     [
+      5.5,
+      2
+     ],
+     [
+      6.0,
+      0
+     ],
+     [
+      7.0,
+      0
+     ],
+     [
+      8.0,
+      3
+     ],
+     [
+      9.0,
+      1
+     ],
+     [
+      10.0,
+      2
+     ],
+     [
+      11.0,
+      3
+     ],
+     [
+      12.0,
+      2
+     ],
+     [
+      12.5,
+      3
+     ],
+     [
+      13.5,
+      0
+     ],
+     [
+      14.0,
+      3
+     ],
+     [
+      15.0,
+      3
+     ],
+     [
+      15.5,
+      1
+     ],
+     [
+      15.5,
+      2
+     ],
+     [
+      16.0,
+      0
+     ],
+     [
+      17.0,
+      1
+     ],
+     [
+      18.0,
+      1
+     ],
+     [
+      19.0,
+      2
+     ],
+     [
+      20.0,
+      3
+     ],
+     [
+      21.0,
+      0
+     ],
+     [
+      22.0,
+      1
+     ],
+     [
+      22.0,
+      2
+     ],
+     [
+      22.5,
+      0
+     ],
+     [
+      23.5,
+      2
+     ],
+     [
+      24.5,
+      2
+     ],
+     [
+      25.0,
+      3
+     ],
+     [
+      26.0,
+      2
+     ],
+     [
+      27.0,
+      0
+     ],
+     [
+      28.0,
+      0
+     ],
+     [
+      28.5,
+      3
+     ],
+     [
+      29.5,
+      1
+     ],
+     [
+      30.0,
+      3
+     ],
+     [
+      31.0,
+      0
+     ],
+     [
+      32.0,
+      0
+     ],
+     [
+      32.5,
+      1
+     ],
+     [
+      33.5,
+      0
+     ],
+     [
+      34.0,
+      2
+     ],
+     [
+      35.0,
+      2
+     ],
+     [
+      36.0,
+      2
+     ],
+     [
+      36.5,
+      1
+     ],
+     [
+      37.5,
+      0
+     ],
+     [
+      38.5,
+      0
+     ],
+     [
+      39.5,
+      3
+     ],
+     [
+      40.0,
+      1
+     ],
+     [
+      40.5,
+      0
+     ],
+     [
+      41.5,
+      2
+     ],
+     [
+      42.5,
+      0
+     ],
+     [
+      43.0,
+      1
+     ],
+     [
+      44.0,
+      2
+     ],
+     [
+      44.0,
+      1
+     ],
+     [
+      45.0,
+      1
+     ],
+     [
+      46.0,
+      1
+     ],
+     [
+      47.0,
+      1
+     ],
+     [
+      48.0,
+      3
+     ],
+     [
+      48.0,
+      1
+     ]
+    ],
+    "max_score": 10125
+   },
+   "goal_score": 6090,
+   "stars": {
+    "two_score": 6090,
+    "three_score": 8070
+   },
+   "rewards": {
+    "first_clear_coins": 107
+   },
+   "unlock": {
+    "requires_level": 45
+   }
+  },
+  {
+   "level": 47,
+   "tier": "Expert",
+   "objective": "Expert: score 6200 with 65 notes on 4 lanes (off-beat notes, chords)",
+   "params": {
+    "beat_interval": 0.44,
+    "hit_window": 0.144,
+    "perfect_window": 0.063,
+    "travel_time": 1.41,
+    "lanes": 4,
+    "max_jump": 3,
+    "offbeat_chance": 0.281,
+    "chord_chance": 0.148,
+    "note_total": 57,
+    "chart": [
+     [
+      0.0,
+      0
+     ],
+     [
+      0.5,
+      2
+     ],
+     [
+      1.5,
+      2
+     ],
+     [
+      1.5,
+      0
+     ],
+     [
+      2.5,
+      2
+     ],
+     [
+      3.5,
+      3
+     ],
+     [
+      4.0,
+      2
+     ],
+     [
+      4.0,
+      1
+     ],
+     [
+      5.0,
+      2
+     ],
+     [
+      5.5,
+      1
+     ],
+     [
+      6.5,
+      1
+     ],
+     [
+      7.5,
+      3
+     ],
+     [
+      8.5,
+      0
+     ],
+     [
+      8.5,
+      3
+     ],
+     [
+      9.5,
+      3
+     ],
+     [
+      10.0,
+      2
+     ],
+     [
+      11.0,
+      2
+     ],
+     [
+      12.0,
+      3
+     ],
+     [
+      13.0,
+      0
+     ],
+     [
+      14.0,
+      2
+     ],
+     [
+      15.0,
+      3
+     ],
+     [
+      16.0,
+      0
+     ],
+     [
+      17.0,
+      0
+     ],
+     [
+      18.0,
+      3
+     ],
+     [
+      19.0,
+      1
+     ],
+     [
+      19.0,
+      3
+     ],
+     [
+      19.5,
+      0
+     ],
+     [
+      20.5,
+      3
+     ],
+     [
+      21.5,
+      1
+     ],
+     [
+      22.5,
+      1
+     ],
+     [
+      23.5,
+      3
+     ],
+     [
+      24.5,
+      1
+     ],
+     [
+      25.5,
+      1
+     ],
+     [
+      26.5,
+      1
+     ],
+     [
+      27.5,
+      3
+     ],
+     [
+      28.5,
+      0
+     ],
+     [
+      29.5,
+      3
+     ],
+     [
+      30.5,
+      1
+     ],
+     [
+      31.0,
+      2
+     ],
+     [
+      32.0,
+      2
+     ],
+     [
+      32.5,
+      1
+     ],
+     [
+      32.5,
+      0
+     ],
+     [
+      33.5,
+      2
+     ],
+     [
+      34.5,
+      2
+     ],
+     [
+      35.0,
+      3
+     ],
+     [
+      35.0,
+      1
+     ],
+     [
+      36.0,
+      2
+     ],
+     [
+      37.0,
+      1
+     ],
+     [
+      38.0,
+      1
+     ],
+     [
+      39.0,
+      2
+     ],
+     [
+      39.0,
+      1
+     ],
+     [
+      39.5,
+      0
+     ],
+     [
+      40.5,
+      1
+     ],
+     [
+      40.5,
+      0
+     ],
+     [
+      41.0,
+      3
+     ],
+     [
+      42.0,
+      2
+     ],
+     [
+      43.0,
+      0
+     ],
+     [
+      44.0,
+      1
+     ],
+     [
+      44.5,
+      0
+     ],
+     [
+      45.0,
+      3
+     ],
+     [
+      46.0,
+      2
+     ],
+     [
+      47.0,
+      1
+     ],
+     [
+      47.5,
+      3
+     ],
+     [
+      48.5,
+      3
+     ],
+     [
+      49.5,
+      1
+     ]
+    ],
+    "max_score": 10475
+   },
+   "goal_score": 6200,
+   "stars": {
+    "two_score": 6200,
+    "three_score": 8030
+   },
+   "rewards": {
+    "first_clear_coins": 109
+   },
+   "unlock": {
+    "requires_level": 46
+   }
+  },
+  {
+   "level": 48,
+   "tier": "Expert",
+   "objective": "Expert: score 6400 with 67 notes on 4 lanes (off-beat notes, chords)",
+   "params": {
+    "beat_interval": 0.427,
+    "hit_window": 0.138,
+    "perfect_window": 0.06,
+    "travel_time": 1.39,
+    "lanes": 4,
+    "max_jump": 3,
+    "offbeat_chance": 0.287,
+    "chord_chance": 0.152,
+    "note_total": 58,
+    "chart": [
+     [
+      0.0,
+      0
+     ],
+     [
+      0.5,
+      2
+     ],
+     [
+      1.0,
+      3
+     ],
+     [
+      2.0,
+      3
+     ],
+     [
+      2.0,
+      0
+     ],
+     [
+      3.0,
+      2
+     ],
+     [
+      4.0,
+      3
+     ],
+     [
+      4.5,
+      1
+     ],
+     [
+      5.0,
+      0
+     ],
+     [
+      6.0,
+      1
+     ],
+     [
+      6.0,
+      2
+     ],
+     [
+      7.0,
+      3
+     ],
+     [
+      8.0,
+      1
+     ],
+     [
+      9.0,
+      1
+     ],
+     [
+      9.5,
+      3
+     ],
+     [
+      10.0,
+      0
+     ],
+     [
+      11.0,
+      1
+     ],
+     [
+      11.5,
+      3
+     ],
+     [
+      12.0,
+      0
+     ],
+     [
+      13.0,
+      1
+     ],
+     [
+      14.0,
+      0
+     ],
+     [
+      14.5,
+      3
+     ],
+     [
+      14.5,
+      2
+     ],
+     [
+      15.5,
+      1
+     ],
+     [
+      16.5,
+      2
+     ],
+     [
+      17.5,
+      1
+     ],
+     [
+      18.5,
+      0
+     ],
+     [
+      19.5,
+      0
+     ],
+     [
+      20.5,
+      3
+     ],
+     [
+      20.5,
+      1
+     ],
+     [
+      21.5,
+      1
+     ],
+     [
+      21.5,
+      2
+     ],
+     [
+      22.5,
+      0
+     ],
+     [
+      23.5,
+      3
+     ],
+     [
+      24.5,
+      0
+     ],
+     [
+      25.5,
+      3
+     ],
+     [
+      25.5,
+      1
+     ],
+     [
+      26.5,
+      0
+     ],
+     [
+      27.0,
+      2
+     ],
+     [
+      27.0,
+      3
+     ],
+     [
+      27.5,
+      0
+     ],
+     [
+      28.5,
+      3
+     ],
+     [
+      29.5,
+      3
+     ],
+     [
+      30.0,
+      1
+     ],
+     [
+      31.0,
+      0
+     ],
+     [
+      32.0,
+      2
+     ],
+     [
+      32.0,
+      3
+     ],
+     [
+      32.5,
+      1
+     ],
+     [
+      33.0,
+      3
+     ],
+     [
+      33.5,
+      2
+     ],
+     [
+      34.5,
+      2
+     ],
+     [
+      35.5,
+      0
+     ],
+     [
+      36.5,
+      0
+     ],
+     [
+      37.5,
+      2
+     ],
+     [
+      38.5,
+      2
+     ],
+     [
+      39.5,
+      2
+     ],
+     [
+      40.5,
+      1
+     ],
+     [
+      41.5,
+      1
+     ],
+     [
+      42.0,
+      2
+     ],
+     [
+      43.0,
+      2
+     ],
+     [
+      43.0,
+      3
+     ],
+     [
+      43.5,
+      1
+     ],
+     [
+      44.5,
+      0
+     ],
+     [
+      45.5,
+      1
+     ],
+     [
+      46.0,
+      2
+     ],
+     [
+      47.0,
+      1
+     ],
+     [
+      47.5,
+      0
+     ]
+    ],
+    "max_score": 10825
+   },
+   "goal_score": 6400,
+   "stars": {
+    "two_score": 6400,
+    "three_score": 7920
+   },
+   "rewards": {
+    "first_clear_coins": 111
+   },
+   "unlock": {
+    "requires_level": 47
+   }
+  },
+  {
+   "level": 49,
+   "tier": "Expert",
+   "objective": "Expert: score 6400 with 66 notes on 4 lanes (off-beat notes, chords)",
+   "params": {
+    "beat_interval": 0.413,
+    "hit_window": 0.131,
+    "perfect_window": 0.058,
+    "travel_time": 1.37,
+    "lanes": 4,
+    "max_jump": 3,
+    "offbeat_chance": 0.294,
+    "chord_chance": 0.156,
+    "note_total": 59,
+    "chart": [
+     [
+      0.0,
+      1
+     ],
+     [
+      1.0,
+      2
+     ],
+     [
+      1.0,
+      3
+     ],
+     [
+      2.0,
+      3
+     ],
+     [
+      3.0,
+      3
+     ],
+     [
+      4.0,
+      3
+     ],
+     [
+      5.0,
+      0
+     ],
+     [
+      6.0,
+      2
+     ],
+     [
+      7.0,
+      0
+     ],
+     [
+      8.0,
+      1
+     ],
+     [
+      8.5,
+      3
+     ],
+     [
+      9.5,
+      2
+     ],
+     [
+      10.5,
+      3
+     ],
+     [
+      10.5,
+      1
+     ],
+     [
+      11.5,
+      1
+     ],
+     [
+      12.0,
+      0
+     ],
+     [
+      13.0,
+      0
+     ],
+     [
+      13.0,
+      3
+     ],
+     [
+      14.0,
+      3
+     ],
+     [
+      14.0,
+      1
+     ],
+     [
+      14.5,
+      0
+     ],
+     [
+      15.5,
+      0
+     ],
+     [
+      16.5,
+      2
+     ],
+     [
+      17.5,
+      0
+     ],
+     [
+      18.5,
+      0
+     ],
+     [
+      19.5,
+      0
+     ],
+     [
+      20.5,
+      3
+     ],
+     [
+      21.0,
+      0
+     ],
+     [
+      22.0,
+      1
+     ],
+     [
+      23.0,
+      2
+     ],
+     [
+      24.0,
+      1
+     ],
+     [
+      24.5,
+      0
+     ],
+     [
+      25.5,
+      0
+     ],
+     [
+      26.5,
+      1
+     ],
+     [
+      27.5,
+      3
+     ],
+     [
+      28.5,
+      0
+     ],
+     [
+      29.0,
+      3
+     ],
+     [
+      29.0,
+      2
+     ],
+     [
+      30.0,
+      3
+     ],
+     [
+      31.0,
+      3
+     ],
+     [
+      32.0,
+      0
+     ],
+     [
+      32.5,
+      3
+     ],
+     [
+      33.5,
+      0
+     ],
+     [
+      34.5,
+      0
+     ],
+     [
+      35.5,
+      1
+     ],
+     [
+      36.5,
+      1
+     ],
+     [
+      37.0,
+      3
+     ],
+     [
+      38.0,
+      0
+     ],
+     [
+      38.0,
+      3
+     ],
+     [
+      38.5,
+      1
+     ],
+     [
+      39.0,
+      0
+     ],
+     [
+      40.0,
+      1
+     ],
+     [
+      41.0,
+      0
+     ],
+     [
+      42.0,
+      0
+     ],
+     [
+      43.0,
+      2
+     ],
+     [
+      43.5,
+      1
+     ],
+     [
+      44.5,
+      3
+     ],
+     [
+      44.5,
+      0
+     ],
+     [
+      45.5,
+      2
+     ],
+     [
+      46.0,
+      1
+     ],
+     [
+      47.0,
+      3
+     ],
+     [
+      48.0,
+      0
+     ],
+     [
+      48.5,
+      1
+     ],
+     [
+      49.5,
+      0
+     ],
+     [
+      50.5,
+      0
+     ],
+     [
+      51.5,
+      3
+     ]
+    ],
+    "max_score": 10650
+   },
+   "goal_score": 6400,
+   "stars": {
+    "two_score": 6400,
+    "three_score": 7580
+   },
+   "rewards": {
+    "first_clear_coins": 113
+   },
+   "unlock": {
+    "requires_level": 48
+   }
+  },
+  {
+   "level": 50,
+   "tier": "Master",
+   "objective": "Master: score 6610 with 69 notes on 4 lanes (off-beat notes, chords)",
+   "params": {
+    "beat_interval": 0.4,
+    "hit_window": 0.125,
+    "perfect_window": 0.055,
+    "travel_time": 1.35,
+    "lanes": 4,
+    "max_jump": 3,
+    "offbeat_chance": 0.3,
+    "chord_chance": 0.16,
+    "note_total": 60,
+    "chart": [
+     [
+      0.0,
+      0
+     ],
+     [
+      0.0,
+      1
+     ],
+     [
+      0.5,
+      2
+     ],
+     [
+      1.5,
+      1
+     ],
+     [
+      1.5,
+      2
+     ],
+     [
+      2.5,
+      2
+     ],
+     [
+      3.0,
+      0
+     ],
+     [
+      3.5,
+      1
+     ],
+     [
+      4.5,
+      1
+     ],
+     [
+      5.5,
+      3
+     ],
+     [
+      5.5,
+      2
+     ],
+     [
+      6.5,
+      1
+     ],
+     [
+      7.5,
+      0
+     ],
+     [
+      8.5,
+      3
+     ],
+     [
+      9.5,
+      1
+     ],
+     [
+      10.5,
+      3
+     ],
+     [
+      11.0,
+      1
+     ],
+     [
+      12.0,
+      2
+     ],
+     [
+      13.0,
+      1
+     ],
+     [
+      13.0,
+      2
+     ],
+     [
+      14.0,
+      1
+     ],
+     [
+      15.0,
+      3
+     ],
+     [
+      15.5,
+      2
+     ],
+     [
+      16.0,
+      3
+     ],
+     [
+      17.0,
+      0
+     ],
+     [
+      18.0,
+      0
+     ],
+     [
+      19.0,
+      0
+     ],
+     [
+      20.0,
+      3
+     ],
+     [
+      21.0,
+      1
+     ],
+     [
+      22.0,
+      0
+     ],
+     [
+      23.0,
+      1
+     ],
+     [
+      24.0,
+      0
+     ],
+     [
+      24.5,
+      2
+     ],
+     [
+      25.5,
+      0
+     ],
+     [
+      26.5,
+      0
+     ],
+     [
+      27.5,
+      3
+     ],
+     [
+      27.5,
+      1
+     ],
+     [
+      28.0,
+      0
+     ],
+     [
+      29.0,
+      3
+     ],
+     [
+      30.0,
+      1
+     ],
+     [
+      30.5,
+      0
+     ],
+     [
+      30.5,
+      3
+     ],
+     [
+      31.5,
+      0
+     ],
+     [
+      32.0,
+      1
+     ],
+     [
+      33.0,
+      3
+     ],
+     [
+      34.0,
+      0
+     ],
+     [
+      34.5,
+      1
+     ],
+     [
+      35.5,
+      2
+     ],
+     [
+      35.5,
+      1
+     ],
+     [
+      36.0,
+      0
+     ],
+     [
+      36.5,
+      3
+     ],
+     [
+      37.5,
+      3
+     ],
+     [
+      38.5,
+      1
+     ],
+     [
+      39.5,
+      3
+     ],
+     [
+      40.0,
+      2
+     ],
+     [
+      40.5,
+      1
+     ],
+     [
+      41.5,
+      1
+     ],
+     [
+      42.5,
+      2
+     ],
+     [
+      42.5,
+      1
+     ],
+     [
+      43.5,
+      3
+     ],
+     [
+      44.5,
+      2
+     ],
+     [
+      44.5,
+      1
+     ],
+     [
+      45.5,
+      0
+     ],
+     [
+      46.5,
+      3
+     ],
+     [
+      47.0,
+      2
+     ],
+     [
+      48.0,
+      0
+     ],
+     [
+      49.0,
+      2
+     ],
+     [
+      50.0,
+      1
+     ],
+     [
+      51.0,
+      3
+     ]
+    ],
+    "max_score": 11175
+   },
+   "goal_score": 6610,
+   "stars": {
+    "two_score": 6610,
+    "three_score": 7730
+   },
+   "rewards": {
+    "first_clear_coins": 315
+   },
+   "unlock": {
+    "requires_level": 49
+   }
+  }
+ ]
+}

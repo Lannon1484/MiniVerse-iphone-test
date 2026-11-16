@@ -1,10 +1,36 @@
 extends Control
 
+const FantasyObjects = preload("res://scripts/fantasy_arcade_objects.gd")
+const Difficulty = preload("res://scripts/difficulty.gd")
+const LevelData = preload("res://scripts/level_data.gd")
+
 signal finished(game_id: String, score: int, extra: Dictionary)
 
 const ROUND_SECONDS := 40.0
-const BG := Color("#27164f")
-const FRUIT_COLORS := [Color("#ff638e"), Color("#ffd45f"), Color("#76e6aa"), Color("#ffac68")]
+const SWAY_AMP := 0.07
+const SWAY_W := 2.2
+const GOLD := Color("#ffd23d")
+
+# Level settings (from data/levels/fruit.json). Without level data these are the original rules.
+var level := 1
+var round_length := ROUND_SECONDS
+var goal := 0
+var three_score := 0
+var spawn_start := 0.82
+var spawn_min := 0.32
+var spawn_decay := 0.008
+var speed_start := 160.0
+var speed_gain := 4.0
+var bomb_start := 0.10
+var bomb_max := 0.24
+var bomb_ramp := 0.003
+var catch_half := 0.115
+var gold_chance := 0.0
+var gold_value := 30
+var sway_chance := 0.0
+var goal_reached := false
+const BG := Color("#211a45")
+const FRUIT_COLORS := [Color("#ff55cc"), Color("#ffd15a"), Color("#42d77d"), Color("#ff963a")]
 const BOMB_COLOR := Color("#35324c")
 
 var arena: Control
@@ -56,11 +82,54 @@ func start_game() -> void:
     var restart := Button.new()
     restart.text = "RESTART ROUND"
     restart.custom_minimum_size.y = 52
+    restart.add_theme_stylebox_override("normal", FantasyObjects.action_button(true))
+    restart.add_theme_stylebox_override("hover", FantasyObjects.surface(Color("#4796ff")))
+    restart.add_theme_stylebox_override("pressed", FantasyObjects.surface(Color("#1955ad")))
+    restart.add_theme_color_override("font_color", Color.WHITE)
     restart.pressed.connect(_restart)
     root.add_child(restart)
     _restart()
 
+func _load_level() -> void:
+    goal = 0
+    three_score = 0
+    round_length = ROUND_SECONDS
+    spawn_start = 0.82
+    spawn_min = 0.32
+    spawn_decay = 0.008
+    speed_start = 160.0
+    speed_gain = 4.0
+    bomb_start = 0.10
+    bomb_max = 0.24
+    bomb_ramp = 0.003
+    catch_half = 0.115
+    gold_chance = 0.0
+    gold_value = 30
+    sway_chance = 0.0
+    var cfg: Dictionary = LevelData.get_level("fruit", level)
+    var params: Dictionary = cfg.get("params", {})
+    if not params.has("round_length"):
+        return
+    goal = int(cfg.get("goal_score", 0))
+    three_score = int((cfg.get("stars", {}) as Dictionary).get("three_score", 0))
+    round_length = float(params["round_length"])
+    spawn_start = float(params["spawn_start"])
+    spawn_min = float(params["spawn_min"])
+    spawn_decay = float(params["spawn_decay"])
+    speed_start = float(params["speed_start"])
+    speed_gain = float(params["speed_gain"])
+    bomb_start = float(params["bomb_start"])
+    bomb_max = float(params["bomb_max"])
+    bomb_ramp = float(params["bomb_ramp"])
+    catch_half = float(params["catch_half"])
+    gold_chance = float(params["gold_chance"])
+    gold_value = int(params["gold_value"])
+    sway_chance = float(params["sway_chance"])
+
 func _restart() -> void:
+    level = Difficulty.level("fruit")
+    _load_level()
+    goal_reached = false
     objects.clear()
     player_x = 0.5
     elapsed = 0.0
@@ -107,20 +176,24 @@ func _process(delta: float) -> void:
     spawn_timer -= delta
     if spawn_timer <= 0.0:
         _spawn_object()
-        spawn_timer = maxf(0.32, 0.82 - elapsed * 0.008)
-    var speed: float = 160.0 + elapsed * 4.0
+        spawn_timer = maxf(spawn_min, spawn_start - elapsed * spawn_decay)
+    var speed: float = speed_start + elapsed * speed_gain
     var arena_height: float = maxf(arena.size.y, 1.0)
     for i in range(objects.size() - 1, -1, -1):
         var item: Dictionary = objects[i]
         item["y"] = float(item["y"]) + speed * delta / arena_height
+        if bool(item.get("sway", false)):
+            item["x"] = float(item["base"]) + SWAY_AMP * sin(float(item["phase"]) + elapsed * SWAY_W)
         objects[i] = item
-        if float(item["y"]) >= 0.86 and float(item["y"]) <= 0.97 and absf(float(item["x"]) - player_x) < 0.115:
+        if float(item["y"]) >= 0.86 and float(item["y"]) <= 0.97 and absf(float(item["x"]) - player_x) < catch_half:
             if bool(item["bomb"]):
                 bombs_hit += 1
                 objects.remove_at(i)
                 _finish()
                 return
-            score += 10
+            score += gold_value if bool(item.get("gold", false)) else 10
+            if goal > 0 and score >= goal:
+                goal_reached = true
             fruit_caught += 1
             catch_flash = 0.36
             catch_x = float(item["x"])
@@ -129,21 +202,32 @@ func _process(delta: float) -> void:
             objects.remove_at(i)
     _update_hud()
     arena.queue_redraw()
-    if elapsed >= ROUND_SECONDS:
+    if elapsed >= round_length:
         _finish()
 
 func _spawn_object() -> void:
-    var bomb_chance: float = minf(0.24, 0.10 + elapsed * 0.003)
+    var bomb_chance: float = minf(bomb_max, bomb_start + elapsed * bomb_ramp)
+    var x: float = rng.randf_range(0.10, 0.90)
+    var is_bomb: bool = rng.randf() < bomb_chance
+    var is_gold: bool = (not is_bomb) and gold_chance > 0.0 and rng.randf() < gold_chance
+    var sways: bool = sway_chance > 0.0 and rng.randf() < sway_chance
     objects.append({
-        "x": rng.randf_range(0.10, 0.90),
+        "x": x,
+        "base": x,
         "y": -0.05,
-        "bomb": rng.randf() < bomb_chance,
+        "bomb": is_bomb,
+        "gold": is_gold,
+        "sway": sways,
+        "phase": rng.randf_range(0.0, TAU),
         "color": rng.randi_range(0, FRUIT_COLORS.size() - 1)
     })
 
 func _update_hud() -> void:
     if is_instance_valid(hud):
-        hud.text = "SCORE %d    FRUIT %d    TIME %ds" % [score, fruit_caught, maxi(0, int(ceil(ROUND_SECONDS - elapsed)))]
+        if goal > 0:
+            hud.text = "SCORE %d / %d    FRUIT %d    TIME %ds" % [score, goal, fruit_caught, maxi(0, int(ceil(round_length - elapsed)))]
+        else:
+            hud.text = "SCORE %d    FRUIT %d    TIME %ds" % [score, fruit_caught, maxi(0, int(ceil(ROUND_SECONDS - elapsed)))]
 
 func _draw_arena() -> void:
     var w: float = arena.size.x
@@ -163,7 +247,7 @@ func _draw_arena() -> void:
             arena.draw_line(pos + Vector2(4, -16), pos + Vector2(11, -27), Color("#ffcd79"), 3.0)
         else:
             arena.draw_circle(pos, 21.0, Color("#ffe6a8"))
-            arena.draw_circle(pos, 18.0, FRUIT_COLORS[int(item["color"])])
+            arena.draw_circle(pos, 18.0, GOLD if bool(item.get("gold", false)) else FRUIT_COLORS[int(item["color"])])
             arena.draw_circle(pos + Vector2(-5, -6), 5.0, Color(1, 1, 1, 0.28))
             arena.draw_line(pos + Vector2(1, -18), pos + Vector2(5, -26), Color("#8ce9a0"), 4.0)
     if catch_flash > 0.0:
@@ -172,13 +256,14 @@ func _draw_arena() -> void:
         arena.draw_circle(sparkle_center, 32.0 * (1.0 - flash) + 9.0, Color("#ffe28c", 0.32 * flash))
         arena.draw_arc(sparkle_center, 30.0 * (1.0 - flash) + 12.0, 0.0, TAU, 32, Color("#fff4b9", flash), 3.0)
     var center := Vector2(player_x * w, h * 0.9)
-    arena.draw_rect(Rect2(center + Vector2(-39, -7), Vector2(78, 28)), Color("#9651ae"))
-    arena.draw_line(center + Vector2(-36, 14), center + Vector2(36, 14), Color("#ffe6aa"), 3.0)
-    arena.draw_rect(Rect2(center + Vector2(-43, -11), Vector2(86, 10)), Color("#ffcd79"))
-    arena.draw_arc(center + Vector2(0, -9), 38.0, PI, TAU, 24, Color("#ffe1a0"), 3.0)
+    var k: float = clampf(catch_half / 0.115, 0.55, 1.2)       # the basket shrinks with the catch zone
+    arena.draw_rect(Rect2(center + Vector2(-39, -7) * Vector2(k, 1.0), Vector2(78.0 * k, 28)), Color("#9651ae"))
+    arena.draw_line(center + Vector2(-36.0 * k, 14), center + Vector2(36.0 * k, 14), Color("#ffe6aa"), 3.0)
+    arena.draw_rect(Rect2(center + Vector2(-43.0 * k, -11), Vector2(86.0 * k, 10)), Color("#ffcd79"))
+    arena.draw_arc(center + Vector2(0, -9), 38.0 * k, PI, TAU, 24, Color("#ffe1a0"), 3.0)
 
 func _finish() -> void:
     if not running:
         return
     running = false
-    finished.emit("fruit", score, {"fruit_caught": fruit_caught, "bombs_hit": bombs_hit, "completed": bombs_hit == 0})
+    finished.emit("fruit", score, {"fruit_caught": fruit_caught, "bombs_hit": bombs_hit, "goal": goal, "completed": (score >= goal) if goal > 0 else bombs_hit == 0})

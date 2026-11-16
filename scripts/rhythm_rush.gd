@@ -1,6 +1,8 @@
 extends Control
+const FantasyObjects = preload("res://scripts/fantasy_arcade_objects.gd")
 const GameplayPop = preload("res://scripts/gameplay_pop.gd")
 const Difficulty = preload("res://scripts/difficulty.gd")
+const LevelData = preload("res://scripts/level_data.gd")
 signal finished(game_id: String, score: int, extra: Dictionary)
 const COLORS := [Color("#ff82bd"), Color("#76d9ff"), Color("#ffe18b"), Color("#a58bff")]
 # Early levels are slower and more forgiving; later rounds ramp up gently.
@@ -11,6 +13,9 @@ var hit_window := 0.30
 var perfect_window := 0.13
 var active_lanes := 2
 var travel_time := 2.2
+# Level data (Phase 31): goal 0 = this level has no data and the original generated notes are used.
+var goal := 0
+var three_score := 0
 # Original eight-note melody, played one note at a time by the player.
 const MELODY_SOUNDS := [
     preload("res://assets/sfx/melody_0.wav"),
@@ -85,6 +90,7 @@ func start_game() -> void:
     layout.add_child(controls)
     for i in range(4):
         var b := Button.new()
+        FantasyObjects.style_button(b, true)
         b.text = ["PINK", "BLUE", "GOLD", "PURPLE"][i]
         b.custom_minimum_size.y = 82
         b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -93,6 +99,7 @@ func start_game() -> void:
         b.pressed.connect(_hit.bind(i))
         controls.add_child(b)
     var restart := Button.new()
+    FantasyObjects.style_button(restart, false)
     restart.text = "RETRY LEVEL"
     restart.custom_minimum_size.y = 54
     restart.pressed.connect(_restart)
@@ -101,6 +108,13 @@ func start_game() -> void:
     _restart()
 
 func _restart() -> void:
+    goal = 0
+    three_score = 0
+    var cfg: Dictionary = LevelData.get_level("rhythm", level)
+    var params: Dictionary = cfg.get("params", {})
+    if params.has("chart"):
+        _restart_from_data(cfg)
+        return
     beat_interval = maxf(0.60, 1.12 - (level - 1) * 0.075)
     note_total = mini(48, 10 + (level - 1) * 4)
     # Larger timing window for beginner levels; gently narrows as skill grows.
@@ -132,6 +146,34 @@ func _restart() -> void:
     feedback.text = "LEVEL %d - %s: Catch notes to play the tune!" % [level, song_name]
     _refresh()
 
+# A level with data: tempo, windows and the whole note chart come from the level file.
+func _restart_from_data(cfg: Dictionary) -> void:
+    var params: Dictionary = cfg["params"]
+    goal = int(cfg.get("goal_score", 0))
+    three_score = int(cfg.get("stars", {}).get("three_score", goal))
+    beat_interval = float(params["beat_interval"])
+    hit_window = float(params["hit_window"])
+    perfect_window = float(params["perfect_window"])
+    travel_time = float(params["travel_time"])
+    active_lanes = int(params["lanes"])
+    elapsed = 0.0
+    score = 0
+    combo = 0
+    hits = 0
+    misses = 0
+    running = true
+    notes.clear()
+    var song_index: int = mini(level - 1, SONGS.size() - 1)
+    song_name = SONG_NAMES[song_index]
+    var song: Array = SONGS[song_index]
+    var chart: Array = params["chart"]
+    for i in range(chart.size()):
+        var entry: Array = chart[i]
+        notes.append({"lane": int(entry[1]), "time": 2.6 + float(entry[0]) * beat_interval, "state": 0, "pitch": int(song[i % song.size()])})
+    note_total = notes.size()
+    feedback.text = "LEVEL %d - %s: Score %d to clear it!" % [level, song_name, goal]
+    _refresh()
+
 func _process(delta: float) -> void:
     if not running:
         return
@@ -146,7 +188,7 @@ func _process(delta: float) -> void:
     if elapsed > float(notes.back()["time"]) + hit_window + 0.2:
         running = false
         feedback.text = "ROUND FINISHED! %d HIT / %d MISSED" % [hits, misses]
-        finished.emit("rhythm", score, {"hits": hits, "misses": misses, "notes": note_total})
+        finished.emit("rhythm", score, {"hits": hits, "misses": misses, "notes": note_total, "goal": goal})
     _refresh()
 
 func _unhandled_key_input(event: InputEvent) -> void:
@@ -201,7 +243,10 @@ func _hit(lane: int) -> void:
 
 func _refresh() -> void:
     if is_instance_valid(stats):
-        stats.text = "LV %d  %s  |  SCORE %d  COMBO %d  %d/%d" % [level, song_name, score, combo, hits + misses, note_total]
+        if goal > 0:
+            stats.text = "LV %d  %s  |  SCORE %d / %d  COMBO %d  %d/%d" % [level, song_name, score, goal, combo, hits + misses, note_total]
+        else:
+            stats.text = "LV %d  %s  |  SCORE %d  COMBO %d  %d/%d" % [level, song_name, score, combo, hits + misses, note_total]
     if is_instance_valid(arena):
         arena.queue_redraw()
 

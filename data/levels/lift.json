@@ -1,0 +1,2407 @@
+{
+ "schema": 1,
+ "game": "lift",
+ "level_count": 50,
+ "levels": [
+  {
+   "level": 1,
+   "tier": "Tutorial",
+   "objective": "Tutorial: fly through 4 of 8 cloud gates",
+   "params": {
+    "gates": 8,
+    "gate_gap": 250,
+    "spacing": 400,
+    "scroll_speed": 150,
+    "lift_speed": 400,
+    "gravity": 1000,
+    "centers": [
+     0.466,
+     0.586,
+     0.553,
+     0.475,
+     0.585,
+     0.616,
+     0.532,
+     0.639
+    ]
+   },
+   "goal_score": 40,
+   "stars": {
+    "two_score": 40,
+    "three_score": 60
+   },
+   "rewards": {
+    "first_clear_coins": 17
+   },
+   "unlock": {
+    "requires_level": 0
+   }
+  },
+  {
+   "level": 2,
+   "tier": "Tutorial",
+   "objective": "Tutorial: fly through 5 of 9 cloud gates",
+   "params": {
+    "gates": 9,
+    "gate_gap": 248,
+    "spacing": 398,
+    "scroll_speed": 152,
+    "lift_speed": 400,
+    "gravity": 1004,
+    "centers": [
+     0.556,
+     0.643,
+     0.573,
+     0.478,
+     0.564,
+     0.506,
+     0.537,
+     0.542,
+     0.617
+    ]
+   },
+   "goal_score": 50,
+   "stars": {
+    "two_score": 50,
+    "three_score": 70
+   },
+   "rewards": {
+    "first_clear_coins": 19
+   },
+   "unlock": {
+    "requires_level": 1
+   }
+  },
+  {
+   "level": 3,
+   "tier": "Tutorial",
+   "objective": "Tutorial: fly through 5 of 9 cloud gates",
+   "params": {
+    "gates": 9,
+    "gate_gap": 246,
+    "spacing": 396,
+    "scroll_speed": 154,
+    "lift_speed": 401,
+    "gravity": 1008,
+    "centers": [
+     0.421,
+     0.372,
+     0.323,
+     0.452,
+     0.482,
+     0.448,
+     0.326,
+     0.441,
+     0.52
+    ]
+   },
+   "goal_score": 50,
+   "stars": {
+    "two_score": 50,
+    "three_score": 70
+   },
+   "rewards": {
+    "first_clear_coins": 21
+   },
+   "unlock": {
+    "requires_level": 2
+   }
+  },
+  {
+   "level": 4,
+   "tier": "Tutorial",
+   "objective": "Tutorial: fly through 6 of 10 cloud gates",
+   "params": {
+    "gates": 10,
+    "gate_gap": 244,
+    "spacing": 394,
+    "scroll_speed": 156,
+    "lift_speed": 401,
+    "gravity": 1012,
+    "centers": [
+     0.421,
+     0.341,
+     0.3,
+     0.43,
+     0.474,
+     0.416,
+     0.511,
+     0.417,
+     0.431,
+     0.451
+    ]
+   },
+   "goal_score": 60,
+   "stars": {
+    "two_score": 60,
+    "three_score": 80
+   },
+   "rewards": {
+    "first_clear_coins": 23
+   },
+   "unlock": {
+    "requires_level": 3
+   }
+  },
+  {
+   "level": 5,
+   "tier": "Tutorial",
+   "objective": "Tutorial: fly through 6 of 10 cloud gates",
+   "params": {
+    "gates": 10,
+    "gate_gap": 242,
+    "spacing": 392,
+    "scroll_speed": 158,
+    "lift_speed": 402,
+    "gravity": 1016,
+    "centers": [
+     0.487,
+     0.505,
+     0.458,
+     0.447,
+     0.358,
+     0.3,
+     0.3,
+     0.366,
+     0.329,
+     0.3
+    ]
+   },
+   "goal_score": 60,
+   "stars": {
+    "two_score": 60,
+    "three_score": 80
+   },
+   "rewards": {
+    "first_clear_coins": 25
+   },
+   "unlock": {
+    "requires_level": 4
+   }
+  },
+  {
+   "level": 6,
+   "tier": "Easy",
+   "objective": "Easy: fly through 6 of 11 cloud gates",
+   "params": {
+    "gates": 11,
+    "gate_gap": 240,
+    "spacing": 390,
+    "scroll_speed": 160,
+    "lift_speed": 402,
+    "gravity": 1020,
+    "centers": [
+     0.511,
+     0.446,
+     0.391,
+     0.362,
+     0.449,
+     0.439,
+     0.433,
+     0.389,
+     0.3,
+     0.399,
+     0.521
+    ]
+   },
+   "goal_score": 60,
+   "stars": {
+    "two_score": 60,
+    "three_score": 90
+   },
+   "rewards": {
+    "first_clear_coins": 27
+   },
+   "unlock": {
+    "requires_level": 5
+   }
+  },
+  {
+   "level": 7,
+   "tier": "Easy",
+   "objective": "Easy: fly through 6 of 11 cloud gates",
+   "params": {
+    "gates": 11,
+    "gate_gap": 238,
+    "spacing": 388,
+    "scroll_speed": 162,
+    "lift_speed": 402,
+    "gravity": 1024,
+    "centers": [
+     0.502,
+     0.523,
+     0.525,
+     0.439,
+     0.405,
+     0.344,
+     0.306,
+     0.334,
+     0.314,
+     0.3,
+     0.435
+    ]
+   },
+   "goal_score": 60,
+   "stars": {
+    "two_score": 60,
+    "three_score": 90
+   },
+   "rewards": {
+    "first_clear_coins": 29
+   },
+   "unlock": {
+    "requires_level": 6
+   }
+  },
+  {
+   "level": 8,
+   "tier": "Easy",
+   "objective": "Easy: fly through 7 of 12 cloud gates",
+   "params": {
+    "gates": 12,
+    "gate_gap": 236,
+    "spacing": 386,
+    "scroll_speed": 164,
+    "lift_speed": 403,
+    "gravity": 1029,
+    "centers": [
+     0.64,
+     0.57,
+     0.664,
+     0.662,
+     0.653,
+     0.679,
+     0.7,
+     0.7,
+     0.576,
+     0.442,
+     0.304,
+     0.35
+    ]
+   },
+   "goal_score": 70,
+   "stars": {
+    "two_score": 70,
+    "three_score": 90
+   },
+   "rewards": {
+    "first_clear_coins": 31
+   },
+   "unlock": {
+    "requires_level": 7
+   }
+  },
+  {
+   "level": 9,
+   "tier": "Easy",
+   "objective": "Easy: fly through 8 of 13 cloud gates",
+   "params": {
+    "gates": 13,
+    "gate_gap": 234,
+    "spacing": 384,
+    "scroll_speed": 166,
+    "lift_speed": 403,
+    "gravity": 1033,
+    "centers": [
+     0.452,
+     0.312,
+     0.416,
+     0.482,
+     0.506,
+     0.449,
+     0.525,
+     0.374,
+     0.332,
+     0.332,
+     0.3,
+     0.411,
+     0.3
+    ]
+   },
+   "goal_score": 80,
+   "stars": {
+    "two_score": 80,
+    "three_score": 100
+   },
+   "rewards": {
+    "first_clear_coins": 33
+   },
+   "unlock": {
+    "requires_level": 8
+   }
+  },
+  {
+   "level": 10,
+   "tier": "Easy",
+   "objective": "Easy: fly through 8 of 13 cloud gates",
+   "params": {
+    "gates": 13,
+    "gate_gap": 232,
+    "spacing": 382,
+    "scroll_speed": 168,
+    "lift_speed": 404,
+    "gravity": 1037,
+    "centers": [
+     0.573,
+     0.574,
+     0.689,
+     0.7,
+     0.7,
+     0.7,
+     0.7,
+     0.7,
+     0.7,
+     0.557,
+     0.673,
+     0.612,
+     0.631
+    ]
+   },
+   "goal_score": 80,
+   "stars": {
+    "two_score": 80,
+    "three_score": 100
+   },
+   "rewards": {
+    "first_clear_coins": 85
+   },
+   "unlock": {
+    "requires_level": 9
+   }
+  },
+  {
+   "level": 11,
+   "tier": "Normal",
+   "objective": "Normal: fly through 8 of 14 cloud gates",
+   "params": {
+    "gates": 14,
+    "gate_gap": 230,
+    "spacing": 380,
+    "scroll_speed": 170,
+    "lift_speed": 404,
+    "gravity": 1041,
+    "centers": [
+     0.348,
+     0.503,
+     0.641,
+     0.51,
+     0.542,
+     0.636,
+     0.7,
+     0.7,
+     0.673,
+     0.7,
+     0.679,
+     0.7,
+     0.613,
+     0.655
+    ]
+   },
+   "goal_score": 80,
+   "stars": {
+    "two_score": 80,
+    "three_score": 110
+   },
+   "rewards": {
+    "first_clear_coins": 37
+   },
+   "unlock": {
+    "requires_level": 10
+   }
+  },
+  {
+   "level": 12,
+   "tier": "Normal",
+   "objective": "Normal: fly through 8 of 14 cloud gates",
+   "params": {
+    "gates": 14,
+    "gate_gap": 228,
+    "spacing": 378,
+    "scroll_speed": 172,
+    "lift_speed": 404,
+    "gravity": 1045,
+    "centers": [
+     0.413,
+     0.308,
+     0.473,
+     0.578,
+     0.549,
+     0.474,
+     0.428,
+     0.3,
+     0.435,
+     0.472,
+     0.457,
+     0.418,
+     0.368,
+     0.3
+    ]
+   },
+   "goal_score": 80,
+   "stars": {
+    "two_score": 80,
+    "three_score": 110
+   },
+   "rewards": {
+    "first_clear_coins": 39
+   },
+   "unlock": {
+    "requires_level": 11
+   }
+  },
+  {
+   "level": 13,
+   "tier": "Normal",
+   "objective": "Normal: fly through 9 of 15 cloud gates",
+   "params": {
+    "gates": 15,
+    "gate_gap": 226,
+    "spacing": 376,
+    "scroll_speed": 174,
+    "lift_speed": 405,
+    "gravity": 1049,
+    "centers": [
+     0.383,
+     0.399,
+     0.305,
+     0.3,
+     0.36,
+     0.346,
+     0.375,
+     0.5,
+     0.46,
+     0.377,
+     0.3,
+     0.317,
+     0.3,
+     0.303,
+     0.321
+    ]
+   },
+   "goal_score": 90,
+   "stars": {
+    "two_score": 90,
+    "three_score": 120
+   },
+   "rewards": {
+    "first_clear_coins": 41
+   },
+   "unlock": {
+    "requires_level": 12
+   }
+  },
+  {
+   "level": 14,
+   "tier": "Normal",
+   "objective": "Normal: fly through 9 of 15 cloud gates",
+   "params": {
+    "gates": 15,
+    "gate_gap": 223,
+    "spacing": 373,
+    "scroll_speed": 177,
+    "lift_speed": 405,
+    "gravity": 1053,
+    "centers": [
+     0.385,
+     0.306,
+     0.414,
+     0.374,
+     0.368,
+     0.52,
+     0.404,
+     0.3,
+     0.342,
+     0.4,
+     0.523,
+     0.426,
+     0.3,
+     0.424,
+     0.385
+    ]
+   },
+   "goal_score": 90,
+   "stars": {
+    "two_score": 90,
+    "three_score": 120
+   },
+   "rewards": {
+    "first_clear_coins": 43
+   },
+   "unlock": {
+    "requires_level": 13
+   }
+  },
+  {
+   "level": 15,
+   "tier": "Normal",
+   "objective": "Normal: fly through 10 of 16 cloud gates",
+   "params": {
+    "gates": 16,
+    "gate_gap": 221,
+    "spacing": 371,
+    "scroll_speed": 179,
+    "lift_speed": 406,
+    "gravity": 1057,
+    "centers": [
+     0.479,
+     0.463,
+     0.557,
+     0.546,
+     0.605,
+     0.501,
+     0.612,
+     0.7,
+     0.535,
+     0.447,
+     0.552,
+     0.387,
+     0.362,
+     0.3,
+     0.3,
+     0.3
+    ]
+   },
+   "goal_score": 100,
+   "stars": {
+    "two_score": 100,
+    "three_score": 130
+   },
+   "rewards": {
+    "first_clear_coins": 45
+   },
+   "unlock": {
+    "requires_level": 14
+   }
+  },
+  {
+   "level": 16,
+   "tier": "Normal",
+   "objective": "Normal: fly through 11 of 17 cloud gates",
+   "params": {
+    "gates": 17,
+    "gate_gap": 219,
+    "spacing": 369,
+    "scroll_speed": 181,
+    "lift_speed": 406,
+    "gravity": 1061,
+    "centers": [
+     0.483,
+     0.315,
+     0.453,
+     0.344,
+     0.37,
+     0.3,
+     0.3,
+     0.3,
+     0.315,
+     0.48,
+     0.339,
+     0.415,
+     0.515,
+     0.387,
+     0.484,
+     0.574,
+     0.615
+    ]
+   },
+   "goal_score": 110,
+   "stars": {
+    "two_score": 110,
+    "three_score": 140
+   },
+   "rewards": {
+    "first_clear_coins": 47
+   },
+   "unlock": {
+    "requires_level": 15
+   }
+  },
+  {
+   "level": 17,
+   "tier": "Normal",
+   "objective": "Normal: fly through 11 of 17 cloud gates",
+   "params": {
+    "gates": 17,
+    "gate_gap": 217,
+    "spacing": 367,
+    "scroll_speed": 183,
+    "lift_speed": 407,
+    "gravity": 1065,
+    "centers": [
+     0.346,
+     0.402,
+     0.348,
+     0.474,
+     0.328,
+     0.51,
+     0.557,
+     0.647,
+     0.623,
+     0.526,
+     0.511,
+     0.67,
+     0.502,
+     0.629,
+     0.452,
+     0.371,
+     0.429
+    ]
+   },
+   "goal_score": 110,
+   "stars": {
+    "two_score": 110,
+    "three_score": 140
+   },
+   "rewards": {
+    "first_clear_coins": 49
+   },
+   "unlock": {
+    "requires_level": 16
+   }
+  },
+  {
+   "level": 18,
+   "tier": "Normal",
+   "objective": "Normal: fly through 11 of 18 cloud gates",
+   "params": {
+    "gates": 18,
+    "gate_gap": 215,
+    "spacing": 365,
+    "scroll_speed": 185,
+    "lift_speed": 407,
+    "gravity": 1069,
+    "centers": [
+     0.382,
+     0.398,
+     0.315,
+     0.3,
+     0.478,
+     0.3,
+     0.365,
+     0.45,
+     0.487,
+     0.312,
+     0.408,
+     0.483,
+     0.382,
+     0.308,
+     0.334,
+     0.381,
+     0.312,
+     0.3
+    ]
+   },
+   "goal_score": 110,
+   "stars": {
+    "two_score": 110,
+    "three_score": 150
+   },
+   "rewards": {
+    "first_clear_coins": 51
+   },
+   "unlock": {
+    "requires_level": 17
+   }
+  },
+  {
+   "level": 19,
+   "tier": "Normal",
+   "objective": "Normal: fly through 11 of 18 cloud gates",
+   "params": {
+    "gates": 18,
+    "gate_gap": 213,
+    "spacing": 363,
+    "scroll_speed": 187,
+    "lift_speed": 407,
+    "gravity": 1073,
+    "centers": [
+     0.638,
+     0.486,
+     0.349,
+     0.3,
+     0.3,
+     0.34,
+     0.303,
+     0.475,
+     0.394,
+     0.3,
+     0.421,
+     0.572,
+     0.7,
+     0.684,
+     0.651,
+     0.7,
+     0.507,
+     0.677
+    ]
+   },
+   "goal_score": 110,
+   "stars": {
+    "two_score": 110,
+    "three_score": 150
+   },
+   "rewards": {
+    "first_clear_coins": 53
+   },
+   "unlock": {
+    "requires_level": 18
+   }
+  },
+  {
+   "level": 20,
+   "tier": "Normal",
+   "objective": "Normal: fly through 12 of 19 cloud gates",
+   "params": {
+    "gates": 19,
+    "gate_gap": 211,
+    "spacing": 361,
+    "scroll_speed": 189,
+    "lift_speed": 408,
+    "gravity": 1078,
+    "centers": [
+     0.322,
+     0.3,
+     0.3,
+     0.489,
+     0.499,
+     0.574,
+     0.487,
+     0.574,
+     0.468,
+     0.38,
+     0.44,
+     0.353,
+     0.474,
+     0.32,
+     0.357,
+     0.465,
+     0.338,
+     0.531,
+     0.579
+    ]
+   },
+   "goal_score": 120,
+   "stars": {
+    "two_score": 120,
+    "three_score": 160
+   },
+   "rewards": {
+    "first_clear_coins": 105
+   },
+   "unlock": {
+    "requires_level": 19
+   }
+  },
+  {
+   "level": 21,
+   "tier": "Challenging",
+   "objective": "Challenging: fly through 12 of 19 cloud gates",
+   "params": {
+    "gates": 19,
+    "gate_gap": 209,
+    "spacing": 359,
+    "scroll_speed": 191,
+    "lift_speed": 408,
+    "gravity": 1082,
+    "centers": [
+     0.365,
+     0.566,
+     0.603,
+     0.592,
+     0.592,
+     0.44,
+     0.495,
+     0.316,
+     0.418,
+     0.59,
+     0.562,
+     0.353,
+     0.384,
+     0.579,
+     0.582,
+     0.525,
+     0.519,
+     0.478,
+     0.3
+    ]
+   },
+   "goal_score": 120,
+   "stars": {
+    "two_score": 120,
+    "three_score": 160
+   },
+   "rewards": {
+    "first_clear_coins": 57
+   },
+   "unlock": {
+    "requires_level": 20
+   }
+  },
+  {
+   "level": 22,
+   "tier": "Challenging",
+   "objective": "Challenging: fly through 13 of 20 cloud gates",
+   "params": {
+    "gates": 20,
+    "gate_gap": 207,
+    "spacing": 357,
+    "scroll_speed": 193,
+    "lift_speed": 409,
+    "gravity": 1086,
+    "centers": [
+     0.406,
+     0.349,
+     0.422,
+     0.533,
+     0.7,
+     0.7,
+     0.7,
+     0.7,
+     0.7,
+     0.7,
+     0.635,
+     0.6,
+     0.657,
+     0.7,
+     0.7,
+     0.537,
+     0.561,
+     0.389,
+     0.368,
+     0.3
+    ]
+   },
+   "goal_score": 130,
+   "stars": {
+    "two_score": 130,
+    "three_score": 170
+   },
+   "rewards": {
+    "first_clear_coins": 59
+   },
+   "unlock": {
+    "requires_level": 21
+   }
+  },
+  {
+   "level": 23,
+   "tier": "Challenging",
+   "objective": "Challenging: fly through 14 of 21 cloud gates",
+   "params": {
+    "gates": 21,
+    "gate_gap": 205,
+    "spacing": 355,
+    "scroll_speed": 195,
+    "lift_speed": 409,
+    "gravity": 1090,
+    "centers": [
+     0.496,
+     0.3,
+     0.358,
+     0.576,
+     0.528,
+     0.441,
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.388,
+     0.3,
+     0.3,
+     0.513,
+     0.7,
+     0.7,
+     0.7,
+     0.542,
+     0.612,
+     0.511
+    ]
+   },
+   "goal_score": 140,
+   "stars": {
+    "two_score": 140,
+    "three_score": 180
+   },
+   "rewards": {
+    "first_clear_coins": 61
+   },
+   "unlock": {
+    "requires_level": 22
+   }
+  },
+  {
+   "level": 24,
+   "tier": "Challenging",
+   "objective": "Challenging: fly through 14 of 21 cloud gates",
+   "params": {
+    "gates": 21,
+    "gate_gap": 203,
+    "spacing": 353,
+    "scroll_speed": 197,
+    "lift_speed": 409,
+    "gravity": 1094,
+    "centers": [
+     0.52,
+     0.346,
+     0.406,
+     0.598,
+     0.7,
+     0.528,
+     0.493,
+     0.498,
+     0.386,
+     0.379,
+     0.447,
+     0.599,
+     0.517,
+     0.349,
+     0.373,
+     0.325,
+     0.436,
+     0.551,
+     0.685,
+     0.7,
+     0.611
+    ]
+   },
+   "goal_score": 140,
+   "stars": {
+    "two_score": 140,
+    "three_score": 180
+   },
+   "rewards": {
+    "first_clear_coins": 63
+   },
+   "unlock": {
+    "requires_level": 23
+   }
+  },
+  {
+   "level": 25,
+   "tier": "Challenging",
+   "objective": "Challenging: fly through 15 of 22 cloud gates",
+   "params": {
+    "gates": 22,
+    "gate_gap": 201,
+    "spacing": 351,
+    "scroll_speed": 199,
+    "lift_speed": 410,
+    "gravity": 1098,
+    "centers": [
+     0.425,
+     0.3,
+     0.408,
+     0.3,
+     0.3,
+     0.394,
+     0.412,
+     0.58,
+     0.454,
+     0.344,
+     0.567,
+     0.491,
+     0.7,
+     0.7,
+     0.7,
+     0.7,
+     0.7,
+     0.7,
+     0.7,
+     0.517,
+     0.42,
+     0.3
+    ]
+   },
+   "goal_score": 150,
+   "stars": {
+    "two_score": 150,
+    "three_score": 190
+   },
+   "rewards": {
+    "first_clear_coins": 65
+   },
+   "unlock": {
+    "requires_level": 24
+   }
+  },
+  {
+   "level": 26,
+   "tier": "Challenging",
+   "objective": "Challenging: fly through 15 of 22 cloud gates",
+   "params": {
+    "gates": 22,
+    "gate_gap": 199,
+    "spacing": 349,
+    "scroll_speed": 201,
+    "lift_speed": 410,
+    "gravity": 1102,
+    "centers": [
+     0.638,
+     0.505,
+     0.433,
+     0.573,
+     0.671,
+     0.7,
+     0.7,
+     0.669,
+     0.7,
+     0.7,
+     0.691,
+     0.692,
+     0.611,
+     0.425,
+     0.3,
+     0.392,
+     0.3,
+     0.485,
+     0.505,
+     0.7,
+     0.7,
+     0.7
+    ]
+   },
+   "goal_score": 150,
+   "stars": {
+    "two_score": 150,
+    "three_score": 190
+   },
+   "rewards": {
+    "first_clear_coins": 67
+   },
+   "unlock": {
+    "requires_level": 25
+   }
+  },
+  {
+   "level": 27,
+   "tier": "Challenging",
+   "objective": "Challenging: fly through 16 of 23 cloud gates",
+   "params": {
+    "gates": 23,
+    "gate_gap": 197,
+    "spacing": 347,
+    "scroll_speed": 203,
+    "lift_speed": 411,
+    "gravity": 1106,
+    "centers": [
+     0.603,
+     0.378,
+     0.586,
+     0.7,
+     0.7,
+     0.545,
+     0.433,
+     0.544,
+     0.68,
+     0.7,
+     0.495,
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.388,
+     0.3,
+     0.412,
+     0.481,
+     0.542,
+     0.312,
+     0.3,
+     0.344
+    ]
+   },
+   "goal_score": 160,
+   "stars": {
+    "two_score": 160,
+    "three_score": 200
+   },
+   "rewards": {
+    "first_clear_coins": 69
+   },
+   "unlock": {
+    "requires_level": 26
+   }
+  },
+  {
+   "level": 28,
+   "tier": "Challenging",
+   "objective": "Challenging: fly through 16 of 23 cloud gates",
+   "params": {
+    "gates": 23,
+    "gate_gap": 195,
+    "spacing": 345,
+    "scroll_speed": 205,
+    "lift_speed": 411,
+    "gravity": 1110,
+    "centers": [
+     0.456,
+     0.581,
+     0.689,
+     0.7,
+     0.661,
+     0.682,
+     0.55,
+     0.347,
+     0.3,
+     0.401,
+     0.593,
+     0.7,
+     0.508,
+     0.478,
+     0.456,
+     0.573,
+     0.432,
+     0.595,
+     0.377,
+     0.3,
+     0.3,
+     0.3,
+     0.508
+    ]
+   },
+   "goal_score": 160,
+   "stars": {
+    "two_score": 160,
+    "three_score": 200
+   },
+   "rewards": {
+    "first_clear_coins": 71
+   },
+   "unlock": {
+    "requires_level": 27
+   }
+  },
+  {
+   "level": 29,
+   "tier": "Challenging",
+   "objective": "Challenging: fly through 17 of 24 cloud gates",
+   "params": {
+    "gates": 24,
+    "gate_gap": 193,
+    "spacing": 343,
+    "scroll_speed": 207,
+    "lift_speed": 411,
+    "gravity": 1114,
+    "centers": [
+     0.473,
+     0.567,
+     0.7,
+     0.7,
+     0.7,
+     0.7,
+     0.7,
+     0.7,
+     0.7,
+     0.621,
+     0.7,
+     0.7,
+     0.664,
+     0.7,
+     0.7,
+     0.481,
+     0.466,
+     0.395,
+     0.487,
+     0.3,
+     0.544,
+     0.387,
+     0.602,
+     0.668
+    ]
+   },
+   "goal_score": 170,
+   "stars": {
+    "two_score": 170,
+    "three_score": 210
+   },
+   "rewards": {
+    "first_clear_coins": 73
+   },
+   "unlock": {
+    "requires_level": 28
+   }
+  },
+  {
+   "level": 30,
+   "tier": "Challenging",
+   "objective": "Challenging: fly through 17 of 25 cloud gates",
+   "params": {
+    "gates": 25,
+    "gate_gap": 191,
+    "spacing": 341,
+    "scroll_speed": 209,
+    "lift_speed": 412,
+    "gravity": 1118,
+    "centers": [
+     0.612,
+     0.419,
+     0.3,
+     0.517,
+     0.593,
+     0.67,
+     0.7,
+     0.7,
+     0.7,
+     0.656,
+     0.572,
+     0.595,
+     0.7,
+     0.639,
+     0.7,
+     0.653,
+     0.668,
+     0.436,
+     0.611,
+     0.463,
+     0.642,
+     0.7,
+     0.54,
+     0.389,
+     0.608
+    ]
+   },
+   "goal_score": 170,
+   "stars": {
+    "two_score": 170,
+    "three_score": 220
+   },
+   "rewards": {
+    "first_clear_coins": 125
+   },
+   "unlock": {
+    "requires_level": 29
+   }
+  },
+  {
+   "level": 31,
+   "tier": "Hard",
+   "objective": "Hard: fly through 18 of 25 cloud gates",
+   "params": {
+    "gates": 25,
+    "gate_gap": 189,
+    "spacing": 339,
+    "scroll_speed": 211,
+    "lift_speed": 412,
+    "gravity": 1122,
+    "centers": [
+     0.433,
+     0.328,
+     0.383,
+     0.3,
+     0.377,
+     0.365,
+     0.3,
+     0.3,
+     0.3,
+     0.329,
+     0.477,
+     0.7,
+     0.588,
+     0.426,
+     0.333,
+     0.317,
+     0.3,
+     0.327,
+     0.4,
+     0.625,
+     0.578,
+     0.534,
+     0.5,
+     0.666,
+     0.455
+    ]
+   },
+   "goal_score": 180,
+   "stars": {
+    "two_score": 180,
+    "three_score": 230
+   },
+   "rewards": {
+    "first_clear_coins": 77
+   },
+   "unlock": {
+    "requires_level": 30
+   }
+  },
+  {
+   "level": 32,
+   "tier": "Hard",
+   "objective": "Hard: fly through 18 of 26 cloud gates",
+   "params": {
+    "gates": 26,
+    "gate_gap": 187,
+    "spacing": 337,
+    "scroll_speed": 213,
+    "lift_speed": 413,
+    "gravity": 1127,
+    "centers": [
+     0.495,
+     0.339,
+     0.52,
+     0.315,
+     0.451,
+     0.595,
+     0.476,
+     0.337,
+     0.362,
+     0.442,
+     0.694,
+     0.631,
+     0.543,
+     0.646,
+     0.509,
+     0.513,
+     0.393,
+     0.642,
+     0.606,
+     0.7,
+     0.7,
+     0.498,
+     0.392,
+     0.626,
+     0.7,
+     0.7
+    ]
+   },
+   "goal_score": 180,
+   "stars": {
+    "two_score": 180,
+    "three_score": 240
+   },
+   "rewards": {
+    "first_clear_coins": 79
+   },
+   "unlock": {
+    "requires_level": 31
+   }
+  },
+  {
+   "level": 33,
+   "tier": "Hard",
+   "objective": "Hard: fly through 19 of 26 cloud gates",
+   "params": {
+    "gates": 26,
+    "gate_gap": 185,
+    "spacing": 335,
+    "scroll_speed": 215,
+    "lift_speed": 413,
+    "gravity": 1131,
+    "centers": [
+     0.34,
+     0.486,
+     0.554,
+     0.333,
+     0.322,
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.431,
+     0.535,
+     0.422,
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.375,
+     0.368,
+     0.489,
+     0.519,
+     0.683,
+     0.56,
+     0.69,
+     0.671
+    ]
+   },
+   "goal_score": 190,
+   "stars": {
+    "two_score": 190,
+    "three_score": 240
+   },
+   "rewards": {
+    "first_clear_coins": 81
+   },
+   "unlock": {
+    "requires_level": 32
+   }
+  },
+  {
+   "level": 34,
+   "tier": "Hard",
+   "objective": "Hard: fly through 19 of 27 cloud gates",
+   "params": {
+    "gates": 27,
+    "gate_gap": 183,
+    "spacing": 333,
+    "scroll_speed": 217,
+    "lift_speed": 413,
+    "gravity": 1135,
+    "centers": [
+     0.578,
+     0.516,
+     0.3,
+     0.322,
+     0.333,
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.313,
+     0.561,
+     0.587,
+     0.7,
+     0.632,
+     0.577,
+     0.489,
+     0.414,
+     0.675,
+     0.7,
+     0.498,
+     0.422,
+     0.487,
+     0.681,
+     0.528,
+     0.7,
+     0.689
+    ]
+   },
+   "goal_score": 190,
+   "stars": {
+    "two_score": 190,
+    "three_score": 250
+   },
+   "rewards": {
+    "first_clear_coins": 83
+   },
+   "unlock": {
+    "requires_level": 33
+   }
+  },
+  {
+   "level": 35,
+   "tier": "Hard",
+   "objective": "Hard: fly through 20 of 27 cloud gates",
+   "params": {
+    "gates": 27,
+    "gate_gap": 181,
+    "spacing": 331,
+    "scroll_speed": 219,
+    "lift_speed": 414,
+    "gravity": 1139,
+    "centers": [
+     0.499,
+     0.374,
+     0.491,
+     0.601,
+     0.411,
+     0.401,
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.422,
+     0.414,
+     0.48,
+     0.3,
+     0.419,
+     0.585,
+     0.345,
+     0.518,
+     0.556,
+     0.57,
+     0.7,
+     0.7,
+     0.651,
+     0.7,
+     0.7,
+     0.7,
+     0.561
+    ]
+   },
+   "goal_score": 200,
+   "stars": {
+    "two_score": 200,
+    "three_score": 250
+   },
+   "rewards": {
+    "first_clear_coins": 85
+   },
+   "unlock": {
+    "requires_level": 34
+   }
+  },
+  {
+   "level": 36,
+   "tier": "Hard",
+   "objective": "Hard: fly through 20 of 28 cloud gates",
+   "params": {
+    "gates": 28,
+    "gate_gap": 179,
+    "spacing": 329,
+    "scroll_speed": 221,
+    "lift_speed": 414,
+    "gravity": 1143,
+    "centers": [
+     0.304,
+     0.557,
+     0.7,
+     0.7,
+     0.52,
+     0.3,
+     0.3,
+     0.486,
+     0.7,
+     0.553,
+     0.7,
+     0.439,
+     0.3,
+     0.3,
+     0.301,
+     0.3,
+     0.412,
+     0.3,
+     0.3,
+     0.489,
+     0.7,
+     0.527,
+     0.689,
+     0.7,
+     0.605,
+     0.7,
+     0.666,
+     0.537
+    ]
+   },
+   "goal_score": 200,
+   "stars": {
+    "two_score": 200,
+    "three_score": 260
+   },
+   "rewards": {
+    "first_clear_coins": 87
+   },
+   "unlock": {
+    "requires_level": 35
+   }
+  },
+  {
+   "level": 37,
+   "tier": "Hard",
+   "objective": "Hard: fly through 21 of 29 cloud gates",
+   "params": {
+    "gates": 29,
+    "gate_gap": 177,
+    "spacing": 327,
+    "scroll_speed": 223,
+    "lift_speed": 415,
+    "gravity": 1147,
+    "centers": [
+     0.3,
+     0.399,
+     0.406,
+     0.514,
+     0.648,
+     0.7,
+     0.608,
+     0.651,
+     0.619,
+     0.7,
+     0.7,
+     0.7,
+     0.68,
+     0.605,
+     0.669,
+     0.68,
+     0.7,
+     0.599,
+     0.365,
+     0.558,
+     0.7,
+     0.581,
+     0.416,
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.386,
+     0.378
+    ]
+   },
+   "goal_score": 210,
+   "stars": {
+    "two_score": 210,
+    "three_score": 270
+   },
+   "rewards": {
+    "first_clear_coins": 89
+   },
+   "unlock": {
+    "requires_level": 36
+   }
+  },
+  {
+   "level": 38,
+   "tier": "Hard",
+   "objective": "Hard: fly through 22 of 29 cloud gates",
+   "params": {
+    "gates": 29,
+    "gate_gap": 174,
+    "spacing": 324,
+    "scroll_speed": 226,
+    "lift_speed": 415,
+    "gravity": 1151,
+    "centers": [
+     0.7,
+     0.577,
+     0.368,
+     0.3,
+     0.516,
+     0.459,
+     0.3,
+     0.448,
+     0.661,
+     0.69,
+     0.7,
+     0.668,
+     0.676,
+     0.7,
+     0.499,
+     0.366,
+     0.3,
+     0.327,
+     0.568,
+     0.46,
+     0.7,
+     0.454,
+     0.434,
+     0.595,
+     0.451,
+     0.524,
+     0.7,
+     0.7,
+     0.445
+    ]
+   },
+   "goal_score": 220,
+   "stars": {
+    "two_score": 220,
+    "three_score": 270
+   },
+   "rewards": {
+    "first_clear_coins": 91
+   },
+   "unlock": {
+    "requires_level": 37
+   }
+  },
+  {
+   "level": 39,
+   "tier": "Hard",
+   "objective": "Hard: fly through 22 of 30 cloud gates",
+   "params": {
+    "gates": 30,
+    "gate_gap": 172,
+    "spacing": 322,
+    "scroll_speed": 228,
+    "lift_speed": 416,
+    "gravity": 1155,
+    "centers": [
+     0.499,
+     0.331,
+     0.349,
+     0.487,
+     0.315,
+     0.488,
+     0.614,
+     0.7,
+     0.7,
+     0.7,
+     0.524,
+     0.3,
+     0.3,
+     0.491,
+     0.412,
+     0.484,
+     0.373,
+     0.479,
+     0.687,
+     0.7,
+     0.7,
+     0.7,
+     0.646,
+     0.5,
+     0.379,
+     0.372,
+     0.3,
+     0.419,
+     0.3,
+     0.305
+    ]
+   },
+   "goal_score": 220,
+   "stars": {
+    "two_score": 220,
+    "three_score": 280
+   },
+   "rewards": {
+    "first_clear_coins": 93
+   },
+   "unlock": {
+    "requires_level": 38
+   }
+  },
+  {
+   "level": 40,
+   "tier": "Hard",
+   "objective": "Hard: fly through 23 of 30 cloud gates",
+   "params": {
+    "gates": 30,
+    "gate_gap": 170,
+    "spacing": 320,
+    "scroll_speed": 230,
+    "lift_speed": 416,
+    "gravity": 1159,
+    "centers": [
+     0.58,
+     0.39,
+     0.656,
+     0.407,
+     0.686,
+     0.561,
+     0.382,
+     0.318,
+     0.43,
+     0.669,
+     0.449,
+     0.516,
+     0.697,
+     0.7,
+     0.7,
+     0.547,
+     0.573,
+     0.323,
+     0.596,
+     0.523,
+     0.3,
+     0.4,
+     0.424,
+     0.415,
+     0.619,
+     0.532,
+     0.497,
+     0.3,
+     0.493,
+     0.7
+    ]
+   },
+   "goal_score": 230,
+   "stars": {
+    "two_score": 230,
+    "three_score": 290
+   },
+   "rewards": {
+    "first_clear_coins": 145
+   },
+   "unlock": {
+    "requires_level": 39
+   }
+  },
+  {
+   "level": 41,
+   "tier": "Expert",
+   "objective": "Expert: fly through 24 of 31 cloud gates",
+   "params": {
+    "gates": 31,
+    "gate_gap": 168,
+    "spacing": 318,
+    "scroll_speed": 232,
+    "lift_speed": 416,
+    "gravity": 1163,
+    "centers": [
+     0.7,
+     0.679,
+     0.7,
+     0.7,
+     0.7,
+     0.517,
+     0.541,
+     0.561,
+     0.7,
+     0.499,
+     0.7,
+     0.426,
+     0.3,
+     0.545,
+     0.316,
+     0.3,
+     0.491,
+     0.659,
+     0.51,
+     0.373,
+     0.469,
+     0.696,
+     0.7,
+     0.645,
+     0.7,
+     0.443,
+     0.66,
+     0.431,
+     0.476,
+     0.356,
+     0.587
+    ]
+   },
+   "goal_score": 240,
+   "stars": {
+    "two_score": 240,
+    "three_score": 300
+   },
+   "rewards": {
+    "first_clear_coins": 97
+   },
+   "unlock": {
+    "requires_level": 40
+   }
+  },
+  {
+   "level": 42,
+   "tier": "Expert",
+   "objective": "Expert: fly through 24 of 31 cloud gates",
+   "params": {
+    "gates": 31,
+    "gate_gap": 166,
+    "spacing": 316,
+    "scroll_speed": 234,
+    "lift_speed": 417,
+    "gravity": 1167,
+    "centers": [
+     0.428,
+     0.3,
+     0.571,
+     0.436,
+     0.7,
+     0.7,
+     0.7,
+     0.402,
+     0.629,
+     0.649,
+     0.7,
+     0.652,
+     0.7,
+     0.564,
+     0.605,
+     0.448,
+     0.3,
+     0.3,
+     0.335,
+     0.606,
+     0.373,
+     0.31,
+     0.3,
+     0.405,
+     0.637,
+     0.7,
+     0.632,
+     0.7,
+     0.7,
+     0.612,
+     0.7
+    ]
+   },
+   "goal_score": 240,
+   "stars": {
+    "two_score": 240,
+    "three_score": 300
+   },
+   "rewards": {
+    "first_clear_coins": 99
+   },
+   "unlock": {
+    "requires_level": 41
+   }
+  },
+  {
+   "level": 43,
+   "tier": "Expert",
+   "objective": "Expert: fly through 25 of 32 cloud gates",
+   "params": {
+    "gates": 32,
+    "gate_gap": 164,
+    "spacing": 314,
+    "scroll_speed": 236,
+    "lift_speed": 417,
+    "gravity": 1171,
+    "centers": [
+     0.311,
+     0.446,
+     0.3,
+     0.3,
+     0.591,
+     0.344,
+     0.419,
+     0.505,
+     0.7,
+     0.524,
+     0.396,
+     0.3,
+     0.3,
+     0.352,
+     0.369,
+     0.35,
+     0.324,
+     0.31,
+     0.3,
+     0.3,
+     0.409,
+     0.493,
+     0.7,
+     0.7,
+     0.462,
+     0.3,
+     0.499,
+     0.7,
+     0.7,
+     0.7,
+     0.7,
+     0.7
+    ]
+   },
+   "goal_score": 250,
+   "stars": {
+    "two_score": 250,
+    "three_score": 310
+   },
+   "rewards": {
+    "first_clear_coins": 101
+   },
+   "unlock": {
+    "requires_level": 42
+   }
+  },
+  {
+   "level": 44,
+   "tier": "Expert",
+   "objective": "Expert: fly through 26 of 33 cloud gates",
+   "params": {
+    "gates": 33,
+    "gate_gap": 162,
+    "spacing": 312,
+    "scroll_speed": 238,
+    "lift_speed": 418,
+    "gravity": 1176,
+    "centers": [
+     0.7,
+     0.462,
+     0.3,
+     0.362,
+     0.3,
+     0.542,
+     0.592,
+     0.7,
+     0.522,
+     0.377,
+     0.599,
+     0.7,
+     0.7,
+     0.7,
+     0.435,
+     0.456,
+     0.635,
+     0.653,
+     0.7,
+     0.515,
+     0.569,
+     0.7,
+     0.7,
+     0.418,
+     0.3,
+     0.474,
+     0.7,
+     0.7,
+     0.7,
+     0.593,
+     0.469,
+     0.476,
+     0.631
+    ]
+   },
+   "goal_score": 260,
+   "stars": {
+    "two_score": 260,
+    "three_score": 320
+   },
+   "rewards": {
+    "first_clear_coins": 103
+   },
+   "unlock": {
+    "requires_level": 43
+   }
+  },
+  {
+   "level": 45,
+   "tier": "Expert",
+   "objective": "Expert: fly through 26 of 33 cloud gates",
+   "params": {
+    "gates": 33,
+    "gate_gap": 160,
+    "spacing": 310,
+    "scroll_speed": 240,
+    "lift_speed": 418,
+    "gravity": 1180,
+    "centers": [
+     0.356,
+     0.3,
+     0.482,
+     0.544,
+     0.537,
+     0.588,
+     0.7,
+     0.598,
+     0.426,
+     0.496,
+     0.3,
+     0.506,
+     0.3,
+     0.356,
+     0.3,
+     0.3,
+     0.477,
+     0.352,
+     0.397,
+     0.307,
+     0.408,
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.521,
+     0.3,
+     0.571,
+     0.3,
+     0.483,
+     0.3
+    ]
+   },
+   "goal_score": 260,
+   "stars": {
+    "two_score": 260,
+    "three_score": 320
+   },
+   "rewards": {
+    "first_clear_coins": 105
+   },
+   "unlock": {
+    "requires_level": 44
+   }
+  },
+  {
+   "level": 46,
+   "tier": "Expert",
+   "objective": "Expert: fly through 27 of 34 cloud gates",
+   "params": {
+    "gates": 34,
+    "gate_gap": 158,
+    "spacing": 308,
+    "scroll_speed": 242,
+    "lift_speed": 418,
+    "gravity": 1184,
+    "centers": [
+     0.6,
+     0.325,
+     0.472,
+     0.3,
+     0.422,
+     0.7,
+     0.7,
+     0.7,
+     0.484,
+     0.7,
+     0.669,
+     0.7,
+     0.398,
+     0.434,
+     0.534,
+     0.639,
+     0.633,
+     0.7,
+     0.548,
+     0.463,
+     0.411,
+     0.309,
+     0.3,
+     0.616,
+     0.696,
+     0.7,
+     0.467,
+     0.661,
+     0.644,
+     0.476,
+     0.654,
+     0.367,
+     0.404,
+     0.3
+    ]
+   },
+   "goal_score": 270,
+   "stars": {
+    "two_score": 270,
+    "three_score": 340
+   },
+   "rewards": {
+    "first_clear_coins": 107
+   },
+   "unlock": {
+    "requires_level": 45
+   }
+  },
+  {
+   "level": 47,
+   "tier": "Expert",
+   "objective": "Expert: fly through 27 of 34 cloud gates",
+   "params": {
+    "gates": 34,
+    "gate_gap": 156,
+    "spacing": 306,
+    "scroll_speed": 244,
+    "lift_speed": 419,
+    "gravity": 1188,
+    "centers": [
+     0.375,
+     0.3,
+     0.364,
+     0.3,
+     0.3,
+     0.569,
+     0.402,
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.322,
+     0.381,
+     0.534,
+     0.7,
+     0.7,
+     0.474,
+     0.334,
+     0.59,
+     0.583,
+     0.569,
+     0.522,
+     0.7,
+     0.542,
+     0.481,
+     0.454,
+     0.376,
+     0.3,
+     0.3,
+     0.499
+    ]
+   },
+   "goal_score": 270,
+   "stars": {
+    "two_score": 270,
+    "three_score": 340
+   },
+   "rewards": {
+    "first_clear_coins": 109
+   },
+   "unlock": {
+    "requires_level": 46
+   }
+  },
+  {
+   "level": 48,
+   "tier": "Expert",
+   "objective": "Expert: fly through 28 of 35 cloud gates",
+   "params": {
+    "gates": 35,
+    "gate_gap": 154,
+    "spacing": 304,
+    "scroll_speed": 246,
+    "lift_speed": 419,
+    "gravity": 1192,
+    "centers": [
+     0.473,
+     0.3,
+     0.3,
+     0.3,
+     0.3,
+     0.341,
+     0.3,
+     0.3,
+     0.3,
+     0.391,
+     0.661,
+     0.7,
+     0.555,
+     0.7,
+     0.7,
+     0.424,
+     0.362,
+     0.3,
+     0.362,
+     0.563,
+     0.435,
+     0.64,
+     0.619,
+     0.7,
+     0.371,
+     0.346,
+     0.417,
+     0.486,
+     0.3,
+     0.3,
+     0.603,
+     0.637,
+     0.685,
+     0.515,
+     0.7
+    ]
+   },
+   "goal_score": 280,
+   "stars": {
+    "two_score": 280,
+    "three_score": 350
+   },
+   "rewards": {
+    "first_clear_coins": 111
+   },
+   "unlock": {
+    "requires_level": 47
+   }
+  },
+  {
+   "level": 49,
+   "tier": "Expert",
+   "objective": "Expert: fly through 28 of 35 cloud gates",
+   "params": {
+    "gates": 35,
+    "gate_gap": 152,
+    "spacing": 302,
+    "scroll_speed": 248,
+    "lift_speed": 420,
+    "gravity": 1196,
+    "centers": [
+     0.7,
+     0.405,
+     0.305,
+     0.6,
+     0.3,
+     0.3,
+     0.3,
+     0.506,
+     0.3,
+     0.368,
+     0.3,
+     0.522,
+     0.7,
+     0.7,
+     0.7,
+     0.435,
+     0.3,
+     0.3,
+     0.341,
+     0.598,
+     0.7,
+     0.559,
+     0.602,
+     0.7,
+     0.7,
+     0.548,
+     0.59,
+     0.404,
+     0.7,
+     0.499,
+     0.672,
+     0.485,
+     0.355,
+     0.687,
+     0.7
+    ]
+   },
+   "goal_score": 280,
+   "stars": {
+    "two_score": 280,
+    "three_score": 350
+   },
+   "rewards": {
+    "first_clear_coins": 113
+   },
+   "unlock": {
+    "requires_level": 48
+   }
+  },
+  {
+   "level": 50,
+   "tier": "Master",
+   "objective": "Master: fly through 29 of 36 cloud gates",
+   "params": {
+    "gates": 36,
+    "gate_gap": 150,
+    "spacing": 300,
+    "scroll_speed": 250,
+    "lift_speed": 420,
+    "gravity": 1200,
+    "centers": [
+     0.7,
+     0.405,
+     0.3,
+     0.471,
+     0.393,
+     0.578,
+     0.422,
+     0.59,
+     0.563,
+     0.7,
+     0.7,
+     0.676,
+     0.639,
+     0.33,
+     0.3,
+     0.3,
+     0.3,
+     0.343,
+     0.3,
+     0.407,
+     0.3,
+     0.331,
+     0.569,
+     0.7,
+     0.7,
+     0.55,
+     0.527,
+     0.513,
+     0.477,
+     0.652,
+     0.7,
+     0.647,
+     0.7,
+     0.654,
+     0.618,
+     0.595
+    ]
+   },
+   "goal_score": 290,
+   "stars": {
+    "two_score": 290,
+    "three_score": 360
+   },
+   "rewards": {
+    "first_clear_coins": 315
+   },
+   "unlock": {
+    "requires_level": 49
+   }
+  }
+ ]
+}

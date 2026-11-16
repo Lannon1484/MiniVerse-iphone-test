@@ -1,0 +1,1207 @@
+{
+ "schema": 1,
+ "game": "mender",
+ "level_count": 50,
+ "levels": [
+  {
+   "level": 1,
+   "tier": "Tutorial",
+   "objective": "Tutorial: mend meteors for 30 seconds, 5 shields, score 55+",
+   "params": {
+    "round_seconds": 30.0,
+    "spawn_gap": 1.5,
+    "fall_speed": 110,
+    "meteor_size": 100,
+    "shields": 5,
+    "big_chance": 0.0
+   },
+   "goal_score": 55,
+   "stars": {
+    "two_score": 55,
+    "three_score": 95
+   },
+   "rewards": {
+    "first_clear_coins": 17
+   },
+   "unlock": {
+    "requires_level": 0
+   }
+  },
+  {
+   "level": 2,
+   "tier": "Tutorial",
+   "objective": "Tutorial: mend meteors for 29.8 seconds, 5 shields, score 60+",
+   "params": {
+    "round_seconds": 29.8,
+    "spawn_gap": 1.48,
+    "fall_speed": 114,
+    "meteor_size": 99,
+    "shields": 5,
+    "big_chance": 0.0
+   },
+   "goal_score": 60,
+   "stars": {
+    "two_score": 60,
+    "three_score": 95
+   },
+   "rewards": {
+    "first_clear_coins": 19
+   },
+   "unlock": {
+    "requires_level": 1
+   }
+  },
+  {
+   "level": 3,
+   "tier": "Tutorial",
+   "objective": "Tutorial: mend meteors for 29.7 seconds, 5 shields, score 60+",
+   "params": {
+    "round_seconds": 29.7,
+    "spawn_gap": 1.46,
+    "fall_speed": 119,
+    "meteor_size": 99,
+    "shields": 5,
+    "big_chance": 0.0
+   },
+   "goal_score": 60,
+   "stars": {
+    "two_score": 60,
+    "three_score": 95
+   },
+   "rewards": {
+    "first_clear_coins": 21
+   },
+   "unlock": {
+    "requires_level": 2
+   }
+  },
+  {
+   "level": 4,
+   "tier": "Tutorial",
+   "objective": "Tutorial: mend meteors for 29.5 seconds, 5 shields, score 60+",
+   "params": {
+    "round_seconds": 29.5,
+    "spawn_gap": 1.44,
+    "fall_speed": 123,
+    "meteor_size": 98,
+    "shields": 5,
+    "big_chance": 0.0
+   },
+   "goal_score": 60,
+   "stars": {
+    "two_score": 60,
+    "three_score": 100
+   },
+   "rewards": {
+    "first_clear_coins": 23
+   },
+   "unlock": {
+    "requires_level": 3
+   }
+  },
+  {
+   "level": 5,
+   "tier": "Tutorial",
+   "objective": "Tutorial: mend meteors for 29.3 seconds, 5 shields, score 60+",
+   "params": {
+    "round_seconds": 29.3,
+    "spawn_gap": 1.42,
+    "fall_speed": 128,
+    "meteor_size": 97,
+    "shields": 5,
+    "big_chance": 0.0
+   },
+   "goal_score": 60,
+   "stars": {
+    "two_score": 60,
+    "three_score": 100
+   },
+   "rewards": {
+    "first_clear_coins": 25
+   },
+   "unlock": {
+    "requires_level": 4
+   }
+  },
+  {
+   "level": 6,
+   "tier": "Easy",
+   "objective": "Easy: mend meteors for 29.2 seconds, 5 shields, score 65+",
+   "params": {
+    "round_seconds": 29.2,
+    "spawn_gap": 1.4,
+    "fall_speed": 132,
+    "meteor_size": 96,
+    "shields": 5,
+    "big_chance": 0.0
+   },
+   "goal_score": 65,
+   "stars": {
+    "two_score": 65,
+    "three_score": 100
+   },
+   "rewards": {
+    "first_clear_coins": 27
+   },
+   "unlock": {
+    "requires_level": 5
+   }
+  },
+  {
+   "level": 7,
+   "tier": "Easy",
+   "objective": "Easy: mend meteors for 29 seconds, 5 shields, score 65+",
+   "params": {
+    "round_seconds": 29.0,
+    "spawn_gap": 1.38,
+    "fall_speed": 137,
+    "meteor_size": 96,
+    "shields": 5,
+    "big_chance": 0.0
+   },
+   "goal_score": 65,
+   "stars": {
+    "two_score": 65,
+    "three_score": 100
+   },
+   "rewards": {
+    "first_clear_coins": 29
+   },
+   "unlock": {
+    "requires_level": 6
+   }
+  },
+  {
+   "level": 8,
+   "tier": "Easy",
+   "objective": "Easy: mend meteors for 28.9 seconds, 5 shields, score 70+",
+   "params": {
+    "round_seconds": 28.9,
+    "spawn_gap": 1.36,
+    "fall_speed": 141,
+    "meteor_size": 95,
+    "shields": 5,
+    "big_chance": 0.0
+   },
+   "goal_score": 70,
+   "stars": {
+    "two_score": 70,
+    "three_score": 110
+   },
+   "rewards": {
+    "first_clear_coins": 31
+   },
+   "unlock": {
+    "requires_level": 7
+   }
+  },
+  {
+   "level": 9,
+   "tier": "Easy",
+   "objective": "Easy: mend meteors for 28.7 seconds, 5 shields, score 70+",
+   "params": {
+    "round_seconds": 28.7,
+    "spawn_gap": 1.34,
+    "fall_speed": 146,
+    "meteor_size": 94,
+    "shields": 5,
+    "big_chance": 0.0
+   },
+   "goal_score": 70,
+   "stars": {
+    "two_score": 70,
+    "three_score": 110
+   },
+   "rewards": {
+    "first_clear_coins": 33
+   },
+   "unlock": {
+    "requires_level": 8
+   }
+  },
+  {
+   "level": 10,
+   "tier": "Easy",
+   "objective": "Easy: mend meteors for 28.5 seconds, 5 shields, score 70+, big meteors take two taps",
+   "params": {
+    "round_seconds": 28.5,
+    "spawn_gap": 1.33,
+    "fall_speed": 150,
+    "meteor_size": 93,
+    "shields": 5,
+    "big_chance": 0.1
+   },
+   "goal_score": 70,
+   "stars": {
+    "two_score": 70,
+    "three_score": 110
+   },
+   "rewards": {
+    "first_clear_coins": 85
+   },
+   "unlock": {
+    "requires_level": 9
+   }
+  },
+  {
+   "level": 11,
+   "tier": "Normal",
+   "objective": "Normal: mend meteors for 28.4 seconds, 4 shields, score 70+, big meteors take two taps",
+   "params": {
+    "round_seconds": 28.4,
+    "spawn_gap": 1.31,
+    "fall_speed": 155,
+    "meteor_size": 93,
+    "shields": 4,
+    "big_chance": 0.106
+   },
+   "goal_score": 70,
+   "stars": {
+    "two_score": 70,
+    "three_score": 110
+   },
+   "rewards": {
+    "first_clear_coins": 37
+   },
+   "unlock": {
+    "requires_level": 10
+   }
+  },
+  {
+   "level": 12,
+   "tier": "Normal",
+   "objective": "Normal: mend meteors for 28.2 seconds, 4 shields, score 75+, big meteors take two taps",
+   "params": {
+    "round_seconds": 28.2,
+    "spawn_gap": 1.29,
+    "fall_speed": 159,
+    "meteor_size": 92,
+    "shields": 4,
+    "big_chance": 0.113
+   },
+   "goal_score": 75,
+   "stars": {
+    "two_score": 75,
+    "three_score": 115
+   },
+   "rewards": {
+    "first_clear_coins": 39
+   },
+   "unlock": {
+    "requires_level": 11
+   }
+  },
+  {
+   "level": 13,
+   "tier": "Normal",
+   "objective": "Normal: mend meteors for 28 seconds, 4 shields, score 75+, big meteors take two taps",
+   "params": {
+    "round_seconds": 28.0,
+    "spawn_gap": 1.27,
+    "fall_speed": 164,
+    "meteor_size": 91,
+    "shields": 4,
+    "big_chance": 0.119
+   },
+   "goal_score": 75,
+   "stars": {
+    "two_score": 75,
+    "three_score": 115
+   },
+   "rewards": {
+    "first_clear_coins": 41
+   },
+   "unlock": {
+    "requires_level": 12
+   }
+  },
+  {
+   "level": 14,
+   "tier": "Normal",
+   "objective": "Normal: mend meteors for 27.9 seconds, 4 shields, score 80+, big meteors take two taps",
+   "params": {
+    "round_seconds": 27.9,
+    "spawn_gap": 1.25,
+    "fall_speed": 168,
+    "meteor_size": 90,
+    "shields": 4,
+    "big_chance": 0.125
+   },
+   "goal_score": 80,
+   "stars": {
+    "two_score": 80,
+    "three_score": 120
+   },
+   "rewards": {
+    "first_clear_coins": 43
+   },
+   "unlock": {
+    "requires_level": 13
+   }
+  },
+  {
+   "level": 15,
+   "tier": "Normal",
+   "objective": "Normal: mend meteors for 27.7 seconds, 4 shields, score 80+, big meteors take two taps",
+   "params": {
+    "round_seconds": 27.7,
+    "spawn_gap": 1.23,
+    "fall_speed": 173,
+    "meteor_size": 90,
+    "shields": 4,
+    "big_chance": 0.131
+   },
+   "goal_score": 80,
+   "stars": {
+    "two_score": 80,
+    "three_score": 125
+   },
+   "rewards": {
+    "first_clear_coins": 45
+   },
+   "unlock": {
+    "requires_level": 14
+   }
+  },
+  {
+   "level": 16,
+   "tier": "Normal",
+   "objective": "Normal: mend meteors for 27.6 seconds, 4 shields, score 80+, big meteors take two taps",
+   "params": {
+    "round_seconds": 27.6,
+    "spawn_gap": 1.21,
+    "fall_speed": 177,
+    "meteor_size": 89,
+    "shields": 4,
+    "big_chance": 0.138
+   },
+   "goal_score": 80,
+   "stars": {
+    "two_score": 80,
+    "three_score": 125
+   },
+   "rewards": {
+    "first_clear_coins": 47
+   },
+   "unlock": {
+    "requires_level": 15
+   }
+  },
+  {
+   "level": 17,
+   "tier": "Normal",
+   "objective": "Normal: mend meteors for 27.4 seconds, 4 shields, score 85+, big meteors take two taps",
+   "params": {
+    "round_seconds": 27.4,
+    "spawn_gap": 1.19,
+    "fall_speed": 182,
+    "meteor_size": 88,
+    "shields": 4,
+    "big_chance": 0.144
+   },
+   "goal_score": 85,
+   "stars": {
+    "two_score": 85,
+    "three_score": 125
+   },
+   "rewards": {
+    "first_clear_coins": 49
+   },
+   "unlock": {
+    "requires_level": 16
+   }
+  },
+  {
+   "level": 18,
+   "tier": "Normal",
+   "objective": "Normal: mend meteors for 27.2 seconds, 4 shields, score 85+, big meteors take two taps",
+   "params": {
+    "round_seconds": 27.2,
+    "spawn_gap": 1.17,
+    "fall_speed": 186,
+    "meteor_size": 88,
+    "shields": 4,
+    "big_chance": 0.15
+   },
+   "goal_score": 85,
+   "stars": {
+    "two_score": 85,
+    "three_score": 125
+   },
+   "rewards": {
+    "first_clear_coins": 51
+   },
+   "unlock": {
+    "requires_level": 17
+   }
+  },
+  {
+   "level": 19,
+   "tier": "Normal",
+   "objective": "Normal: mend meteors for 27.1 seconds, 4 shields, score 90+, big meteors take two taps",
+   "params": {
+    "round_seconds": 27.1,
+    "spawn_gap": 1.15,
+    "fall_speed": 191,
+    "meteor_size": 87,
+    "shields": 4,
+    "big_chance": 0.156
+   },
+   "goal_score": 90,
+   "stars": {
+    "two_score": 90,
+    "three_score": 135
+   },
+   "rewards": {
+    "first_clear_coins": 53
+   },
+   "unlock": {
+    "requires_level": 18
+   }
+  },
+  {
+   "level": 20,
+   "tier": "Normal",
+   "objective": "Normal: mend meteors for 26.9 seconds, 4 shields, score 90+, big meteors take two taps",
+   "params": {
+    "round_seconds": 26.9,
+    "spawn_gap": 1.13,
+    "fall_speed": 195,
+    "meteor_size": 86,
+    "shields": 4,
+    "big_chance": 0.163
+   },
+   "goal_score": 90,
+   "stars": {
+    "two_score": 90,
+    "three_score": 135
+   },
+   "rewards": {
+    "first_clear_coins": 105
+   },
+   "unlock": {
+    "requires_level": 19
+   }
+  },
+  {
+   "level": 21,
+   "tier": "Challenging",
+   "objective": "Challenging: mend meteors for 26.7 seconds, 4 shields, score 95+, big meteors take two taps",
+   "params": {
+    "round_seconds": 26.7,
+    "spawn_gap": 1.11,
+    "fall_speed": 200,
+    "meteor_size": 85,
+    "shields": 4,
+    "big_chance": 0.169
+   },
+   "goal_score": 95,
+   "stars": {
+    "two_score": 95,
+    "three_score": 135
+   },
+   "rewards": {
+    "first_clear_coins": 57
+   },
+   "unlock": {
+    "requires_level": 20
+   }
+  },
+  {
+   "level": 22,
+   "tier": "Challenging",
+   "objective": "Challenging: mend meteors for 26.6 seconds, 4 shields, score 100+, big meteors take two taps",
+   "params": {
+    "round_seconds": 26.6,
+    "spawn_gap": 1.09,
+    "fall_speed": 204,
+    "meteor_size": 85,
+    "shields": 4,
+    "big_chance": 0.175
+   },
+   "goal_score": 100,
+   "stars": {
+    "two_score": 100,
+    "three_score": 145
+   },
+   "rewards": {
+    "first_clear_coins": 59
+   },
+   "unlock": {
+    "requires_level": 21
+   }
+  },
+  {
+   "level": 23,
+   "tier": "Challenging",
+   "objective": "Challenging: mend meteors for 26.4 seconds, 4 shields, score 100+, big meteors take two taps",
+   "params": {
+    "round_seconds": 26.4,
+    "spawn_gap": 1.07,
+    "fall_speed": 209,
+    "meteor_size": 84,
+    "shields": 4,
+    "big_chance": 0.181
+   },
+   "goal_score": 100,
+   "stars": {
+    "two_score": 100,
+    "three_score": 145
+   },
+   "rewards": {
+    "first_clear_coins": 61
+   },
+   "unlock": {
+    "requires_level": 22
+   }
+  },
+  {
+   "level": 24,
+   "tier": "Challenging",
+   "objective": "Challenging: mend meteors for 26.2 seconds, 4 shields, score 100+, big meteors take two taps",
+   "params": {
+    "round_seconds": 26.2,
+    "spawn_gap": 1.05,
+    "fall_speed": 213,
+    "meteor_size": 83,
+    "shields": 4,
+    "big_chance": 0.188
+   },
+   "goal_score": 100,
+   "stars": {
+    "two_score": 100,
+    "three_score": 145
+   },
+   "rewards": {
+    "first_clear_coins": 63
+   },
+   "unlock": {
+    "requires_level": 23
+   }
+  },
+  {
+   "level": 25,
+   "tier": "Challenging",
+   "objective": "Challenging: mend meteors for 26.1 seconds, 4 shields, score 105+, big meteors take two taps",
+   "params": {
+    "round_seconds": 26.1,
+    "spawn_gap": 1.03,
+    "fall_speed": 218,
+    "meteor_size": 82,
+    "shields": 4,
+    "big_chance": 0.194
+   },
+   "goal_score": 105,
+   "stars": {
+    "two_score": 105,
+    "three_score": 150
+   },
+   "rewards": {
+    "first_clear_coins": 65
+   },
+   "unlock": {
+    "requires_level": 24
+   }
+  },
+  {
+   "level": 26,
+   "tier": "Challenging",
+   "objective": "Challenging: mend meteors for 25.9 seconds, 3 shields, score 105+, big meteors take two taps",
+   "params": {
+    "round_seconds": 25.9,
+    "spawn_gap": 1.02,
+    "fall_speed": 222,
+    "meteor_size": 82,
+    "shields": 3,
+    "big_chance": 0.2
+   },
+   "goal_score": 105,
+   "stars": {
+    "two_score": 105,
+    "three_score": 150
+   },
+   "rewards": {
+    "first_clear_coins": 67
+   },
+   "unlock": {
+    "requires_level": 25
+   }
+  },
+  {
+   "level": 27,
+   "tier": "Challenging",
+   "objective": "Challenging: mend meteors for 25.8 seconds, 3 shields, score 110+, big meteors take two taps",
+   "params": {
+    "round_seconds": 25.8,
+    "spawn_gap": 1.0,
+    "fall_speed": 227,
+    "meteor_size": 81,
+    "shields": 3,
+    "big_chance": 0.206
+   },
+   "goal_score": 110,
+   "stars": {
+    "two_score": 110,
+    "three_score": 160
+   },
+   "rewards": {
+    "first_clear_coins": 69
+   },
+   "unlock": {
+    "requires_level": 26
+   }
+  },
+  {
+   "level": 28,
+   "tier": "Challenging",
+   "objective": "Challenging: mend meteors for 25.6 seconds, 3 shields, score 110+, big meteors take two taps",
+   "params": {
+    "round_seconds": 25.6,
+    "spawn_gap": 0.98,
+    "fall_speed": 231,
+    "meteor_size": 80,
+    "shields": 3,
+    "big_chance": 0.212
+   },
+   "goal_score": 110,
+   "stars": {
+    "two_score": 110,
+    "three_score": 160
+   },
+   "rewards": {
+    "first_clear_coins": 71
+   },
+   "unlock": {
+    "requires_level": 27
+   }
+  },
+  {
+   "level": 29,
+   "tier": "Challenging",
+   "objective": "Challenging: mend meteors for 25.4 seconds, 3 shields, score 115+, big meteors take two taps",
+   "params": {
+    "round_seconds": 25.4,
+    "spawn_gap": 0.96,
+    "fall_speed": 236,
+    "meteor_size": 79,
+    "shields": 3,
+    "big_chance": 0.219
+   },
+   "goal_score": 115,
+   "stars": {
+    "two_score": 115,
+    "three_score": 160
+   },
+   "rewards": {
+    "first_clear_coins": 73
+   },
+   "unlock": {
+    "requires_level": 28
+   }
+  },
+  {
+   "level": 30,
+   "tier": "Challenging",
+   "objective": "Challenging: mend meteors for 25.3 seconds, 3 shields, score 120+, big meteors take two taps",
+   "params": {
+    "round_seconds": 25.3,
+    "spawn_gap": 0.94,
+    "fall_speed": 240,
+    "meteor_size": 79,
+    "shields": 3,
+    "big_chance": 0.225
+   },
+   "goal_score": 120,
+   "stars": {
+    "two_score": 120,
+    "three_score": 170
+   },
+   "rewards": {
+    "first_clear_coins": 125
+   },
+   "unlock": {
+    "requires_level": 29
+   }
+  },
+  {
+   "level": 31,
+   "tier": "Hard",
+   "objective": "Hard: mend meteors for 25.1 seconds, 3 shields, score 120+, big meteors take two taps",
+   "params": {
+    "round_seconds": 25.1,
+    "spawn_gap": 0.92,
+    "fall_speed": 245,
+    "meteor_size": 78,
+    "shields": 3,
+    "big_chance": 0.231
+   },
+   "goal_score": 120,
+   "stars": {
+    "two_score": 120,
+    "three_score": 170
+   },
+   "rewards": {
+    "first_clear_coins": 77
+   },
+   "unlock": {
+    "requires_level": 30
+   }
+  },
+  {
+   "level": 32,
+   "tier": "Hard",
+   "objective": "Hard: mend meteors for 24.9 seconds, 3 shields, score 120+, big meteors take two taps",
+   "params": {
+    "round_seconds": 24.9,
+    "spawn_gap": 0.9,
+    "fall_speed": 249,
+    "meteor_size": 77,
+    "shields": 3,
+    "big_chance": 0.237
+   },
+   "goal_score": 120,
+   "stars": {
+    "two_score": 120,
+    "three_score": 170
+   },
+   "rewards": {
+    "first_clear_coins": 79
+   },
+   "unlock": {
+    "requires_level": 31
+   }
+  },
+  {
+   "level": 33,
+   "tier": "Hard",
+   "objective": "Hard: mend meteors for 24.8 seconds, 3 shields, score 130+, big meteors take two taps",
+   "params": {
+    "round_seconds": 24.8,
+    "spawn_gap": 0.88,
+    "fall_speed": 254,
+    "meteor_size": 76,
+    "shields": 3,
+    "big_chance": 0.244
+   },
+   "goal_score": 130,
+   "stars": {
+    "two_score": 130,
+    "three_score": 180
+   },
+   "rewards": {
+    "first_clear_coins": 81
+   },
+   "unlock": {
+    "requires_level": 32
+   }
+  },
+  {
+   "level": 34,
+   "tier": "Hard",
+   "objective": "Hard: mend meteors for 24.6 seconds, 3 shields, score 130+, big meteors take two taps",
+   "params": {
+    "round_seconds": 24.6,
+    "spawn_gap": 0.86,
+    "fall_speed": 258,
+    "meteor_size": 76,
+    "shields": 3,
+    "big_chance": 0.25
+   },
+   "goal_score": 130,
+   "stars": {
+    "two_score": 130,
+    "three_score": 185
+   },
+   "rewards": {
+    "first_clear_coins": 83
+   },
+   "unlock": {
+    "requires_level": 33
+   }
+  },
+  {
+   "level": 35,
+   "tier": "Hard",
+   "objective": "Hard: mend meteors for 24.4 seconds, 3 shields, score 135+, big meteors take two taps",
+   "params": {
+    "round_seconds": 24.4,
+    "spawn_gap": 0.84,
+    "fall_speed": 263,
+    "meteor_size": 75,
+    "shields": 3,
+    "big_chance": 0.256
+   },
+   "goal_score": 135,
+   "stars": {
+    "two_score": 135,
+    "three_score": 190
+   },
+   "rewards": {
+    "first_clear_coins": 85
+   },
+   "unlock": {
+    "requires_level": 34
+   }
+  },
+  {
+   "level": 36,
+   "tier": "Hard",
+   "objective": "Hard: mend meteors for 24.3 seconds, 3 shields, score 140+, big meteors take two taps",
+   "params": {
+    "round_seconds": 24.3,
+    "spawn_gap": 0.82,
+    "fall_speed": 267,
+    "meteor_size": 74,
+    "shields": 3,
+    "big_chance": 0.262
+   },
+   "goal_score": 140,
+   "stars": {
+    "two_score": 140,
+    "three_score": 195
+   },
+   "rewards": {
+    "first_clear_coins": 87
+   },
+   "unlock": {
+    "requires_level": 35
+   }
+  },
+  {
+   "level": 37,
+   "tier": "Hard",
+   "objective": "Hard: mend meteors for 24.1 seconds, 3 shields, score 145+, big meteors take two taps",
+   "params": {
+    "round_seconds": 24.1,
+    "spawn_gap": 0.8,
+    "fall_speed": 272,
+    "meteor_size": 74,
+    "shields": 3,
+    "big_chance": 0.269
+   },
+   "goal_score": 145,
+   "stars": {
+    "two_score": 145,
+    "three_score": 200
+   },
+   "rewards": {
+    "first_clear_coins": 89
+   },
+   "unlock": {
+    "requires_level": 36
+   }
+  },
+  {
+   "level": 38,
+   "tier": "Hard",
+   "objective": "Hard: mend meteors for 24 seconds, 3 shields, score 145+, big meteors take two taps",
+   "params": {
+    "round_seconds": 24.0,
+    "spawn_gap": 0.78,
+    "fall_speed": 276,
+    "meteor_size": 73,
+    "shields": 3,
+    "big_chance": 0.275
+   },
+   "goal_score": 145,
+   "stars": {
+    "two_score": 145,
+    "three_score": 205
+   },
+   "rewards": {
+    "first_clear_coins": 91
+   },
+   "unlock": {
+    "requires_level": 37
+   }
+  },
+  {
+   "level": 39,
+   "tier": "Hard",
+   "objective": "Hard: mend meteors for 23.8 seconds, 3 shields, score 155+, big meteors take two taps",
+   "params": {
+    "round_seconds": 23.8,
+    "spawn_gap": 0.76,
+    "fall_speed": 281,
+    "meteor_size": 72,
+    "shields": 3,
+    "big_chance": 0.281
+   },
+   "goal_score": 155,
+   "stars": {
+    "two_score": 155,
+    "three_score": 210
+   },
+   "rewards": {
+    "first_clear_coins": 93
+   },
+   "unlock": {
+    "requires_level": 38
+   }
+  },
+  {
+   "level": 40,
+   "tier": "Hard",
+   "objective": "Hard: mend meteors for 23.6 seconds, 3 shields, score 155+, big meteors take two taps",
+   "params": {
+    "round_seconds": 23.6,
+    "spawn_gap": 0.74,
+    "fall_speed": 285,
+    "meteor_size": 71,
+    "shields": 3,
+    "big_chance": 0.287
+   },
+   "goal_score": 155,
+   "stars": {
+    "two_score": 155,
+    "three_score": 215
+   },
+   "rewards": {
+    "first_clear_coins": 145
+   },
+   "unlock": {
+    "requires_level": 39
+   }
+  },
+  {
+   "level": 41,
+   "tier": "Expert",
+   "objective": "Expert: mend meteors for 23.5 seconds, 2 shields, score 165+, big meteors take two taps",
+   "params": {
+    "round_seconds": 23.5,
+    "spawn_gap": 0.72,
+    "fall_speed": 290,
+    "meteor_size": 71,
+    "shields": 2,
+    "big_chance": 0.294
+   },
+   "goal_score": 165,
+   "stars": {
+    "two_score": 165,
+    "three_score": 225
+   },
+   "rewards": {
+    "first_clear_coins": 97
+   },
+   "unlock": {
+    "requires_level": 40
+   }
+  },
+  {
+   "level": 42,
+   "tier": "Expert",
+   "objective": "Expert: mend meteors for 23.3 seconds, 2 shields, score 165+, big meteors take two taps",
+   "params": {
+    "round_seconds": 23.3,
+    "spawn_gap": 0.71,
+    "fall_speed": 294,
+    "meteor_size": 70,
+    "shields": 2,
+    "big_chance": 0.3
+   },
+   "goal_score": 165,
+   "stars": {
+    "two_score": 165,
+    "three_score": 225
+   },
+   "rewards": {
+    "first_clear_coins": 99
+   },
+   "unlock": {
+    "requires_level": 41
+   }
+  },
+  {
+   "level": 43,
+   "tier": "Expert",
+   "objective": "Expert: mend meteors for 23.1 seconds, 2 shields, score 175+, big meteors take two taps",
+   "params": {
+    "round_seconds": 23.1,
+    "spawn_gap": 0.69,
+    "fall_speed": 299,
+    "meteor_size": 69,
+    "shields": 2,
+    "big_chance": 0.306
+   },
+   "goal_score": 175,
+   "stars": {
+    "two_score": 175,
+    "three_score": 235
+   },
+   "rewards": {
+    "first_clear_coins": 101
+   },
+   "unlock": {
+    "requires_level": 42
+   }
+  },
+  {
+   "level": 44,
+   "tier": "Expert",
+   "objective": "Expert: mend meteors for 23 seconds, 2 shields, score 180+, big meteors take two taps",
+   "params": {
+    "round_seconds": 23.0,
+    "spawn_gap": 0.67,
+    "fall_speed": 303,
+    "meteor_size": 68,
+    "shields": 2,
+    "big_chance": 0.312
+   },
+   "goal_score": 180,
+   "stars": {
+    "two_score": 180,
+    "three_score": 245
+   },
+   "rewards": {
+    "first_clear_coins": 103
+   },
+   "unlock": {
+    "requires_level": 43
+   }
+  },
+  {
+   "level": 45,
+   "tier": "Expert",
+   "objective": "Expert: mend meteors for 22.8 seconds, 2 shields, score 180+, big meteors take two taps",
+   "params": {
+    "round_seconds": 22.8,
+    "spawn_gap": 0.65,
+    "fall_speed": 308,
+    "meteor_size": 68,
+    "shields": 2,
+    "big_chance": 0.319
+   },
+   "goal_score": 180,
+   "stars": {
+    "two_score": 180,
+    "three_score": 245
+   },
+   "rewards": {
+    "first_clear_coins": 105
+   },
+   "unlock": {
+    "requires_level": 44
+   }
+  },
+  {
+   "level": 46,
+   "tier": "Expert",
+   "objective": "Expert: mend meteors for 22.7 seconds, 2 shields, score 190+, big meteors take two taps",
+   "params": {
+    "round_seconds": 22.7,
+    "spawn_gap": 0.63,
+    "fall_speed": 312,
+    "meteor_size": 67,
+    "shields": 2,
+    "big_chance": 0.325
+   },
+   "goal_score": 190,
+   "stars": {
+    "two_score": 190,
+    "three_score": 255
+   },
+   "rewards": {
+    "first_clear_coins": 107
+   },
+   "unlock": {
+    "requires_level": 45
+   }
+  },
+  {
+   "level": 47,
+   "tier": "Expert",
+   "objective": "Expert: mend meteors for 22.5 seconds, 2 shields, score 200+, big meteors take two taps",
+   "params": {
+    "round_seconds": 22.5,
+    "spawn_gap": 0.61,
+    "fall_speed": 317,
+    "meteor_size": 66,
+    "shields": 2,
+    "big_chance": 0.331
+   },
+   "goal_score": 200,
+   "stars": {
+    "two_score": 200,
+    "three_score": 265
+   },
+   "rewards": {
+    "first_clear_coins": 109
+   },
+   "unlock": {
+    "requires_level": 46
+   }
+  },
+  {
+   "level": 48,
+   "tier": "Expert",
+   "objective": "Expert: mend meteors for 22.3 seconds, 2 shields, score 205+, big meteors take two taps",
+   "params": {
+    "round_seconds": 22.3,
+    "spawn_gap": 0.59,
+    "fall_speed": 321,
+    "meteor_size": 65,
+    "shields": 2,
+    "big_chance": 0.337
+   },
+   "goal_score": 205,
+   "stars": {
+    "two_score": 205,
+    "three_score": 275
+   },
+   "rewards": {
+    "first_clear_coins": 111
+   },
+   "unlock": {
+    "requires_level": 47
+   }
+  },
+  {
+   "level": 49,
+   "tier": "Expert",
+   "objective": "Expert: mend meteors for 22.2 seconds, 2 shields, score 215+, big meteors take two taps",
+   "params": {
+    "round_seconds": 22.2,
+    "spawn_gap": 0.57,
+    "fall_speed": 326,
+    "meteor_size": 65,
+    "shields": 2,
+    "big_chance": 0.344
+   },
+   "goal_score": 215,
+   "stars": {
+    "two_score": 215,
+    "three_score": 285
+   },
+   "rewards": {
+    "first_clear_coins": 113
+   },
+   "unlock": {
+    "requires_level": 48
+   }
+  },
+  {
+   "level": 50,
+   "tier": "Master",
+   "objective": "Master: mend meteors for 22 seconds, 2 shields, score 220+, big meteors take two taps",
+   "params": {
+    "round_seconds": 22.0,
+    "spawn_gap": 0.55,
+    "fall_speed": 330,
+    "meteor_size": 64,
+    "shields": 2,
+    "big_chance": 0.35
+   },
+   "goal_score": 220,
+   "stars": {
+    "two_score": 220,
+    "three_score": 295
+   },
+   "rewards": {
+    "first_clear_coins": 315
+   },
+   "unlock": {
+    "requires_level": 49
+   }
+  }
+ ]
+}

@@ -1,0 +1,76 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+QA_PASS rhythm level data passes validation (50 levels)
+QA_PASS Rhythm Rush allows 50 levels
+QA_PASS perfect-run score follows the game's own scoring rule
+QA_PASS level 50 is faster, has tighter windows and a higher goal than level 1
+QA_PASS level 1 has 2 lanes and no chords, level 50 has 4 lanes and chords
+QA_PASS level 1 goal is reachable and never lower than the level before
+QA_PASS level 2 goal is reachable and never lower than the level before
+QA_PASS level 3 goal is reachable and never lower than the level before
+QA_PASS level 4 goal is reachable and never lower than the level before
+QA_PASS level 5 goal is reachable and never lower than the level before
+QA_PASS level 6 goal is reachable and never lower than the level before
+QA_PASS level 7 goal is reachable and never lower than the level before
+QA_PASS level 8 goal is reachable and never lower than the level before
+QA_PASS level 9 goal is reachable and never lower than the level before
+QA_PASS level 10 goal is reachable and never lower than the level before
+QA_PASS level 11 goal is reachable and never lower than the level before
+QA_PASS level 12 goal is reachable and never lower than the level before
+QA_PASS level 13 goal is reachable and never lower than the level before
+QA_PASS level 14 goal is reachable and never lower than the level before
+QA_PASS level 15 goal is reachable and never lower than the level before
+QA_PASS level 16 goal is reachable and never lower than the level before
+QA_PASS level 17 goal is reachable and never lower than the level before
+QA_PASS level 18 goal is reachable and never lower than the level before
+QA_PASS level 19 goal is reachable and never lower than the level before
+QA_PASS level 20 goal is reachable and never lower than the level before
+QA_PASS level 21 goal is reachable and never lower than the level before
+QA_PASS level 22 goal is reachable and never lower than the level before
+QA_PASS level 23 goal is reachable and never lower than the level before
+QA_PASS level 24 goal is reachable and never lower than the level before
+QA_PASS level 25 goal is reachable and never lower than the level before
+QA_PASS level 26 goal is reachable and never lower than the level before
+QA_PASS level 27 goal is reachable and never lower than the level before
+QA_PASS level 28 goal is reachable and never lower than the level before
+QA_PASS level 29 goal is reachable and never lower than the level before
+QA_PASS level 30 goal is reachable and never lower than the level before
+QA_PASS level 31 goal is reachable and never lower than the level before
+QA_PASS level 32 goal is reachable and never lower than the level before
+QA_PASS level 33 goal is reachable and never lower than the level before
+QA_PASS level 34 goal is reachable and never lower than the level before
+QA_PASS level 35 goal is reachable and never lower than the level before
+QA_PASS level 36 goal is reachable and never lower than the level before
+QA_PASS level 37 goal is reachable and never lower than the level before
+QA_PASS level 38 goal is reachable and never lower than the level before
+QA_PASS level 39 goal is reachable and never lower than the level before
+QA_PASS level 40 goal is reachable and never lower than the level before
+QA_PASS level 41 goal is reachable and never lower than the level before
+QA_PASS level 42 goal is reachable and never lower than the level before
+QA_PASS level 43 goal is reachable and never lower than the level before
+QA_PASS level 44 goal is reachable and never lower than the level before
+QA_PASS level 45 goal is reachable and never lower than the level before
+QA_PASS level 46 goal is reachable and never lower than the level before
+QA_PASS level 47 goal is reachable and never lower than the level before
+QA_PASS level 48 goal is reachable and never lower than the level before
+QA_PASS level 49 goal is reachable and never lower than the level before
+QA_PASS level 50 goal is reachable and never lower than the level before
+QA_PASS goal gives 2 stars, the 3-star score gives 3
+QA_PASS level 3 loads goal and 3-star score
+QA_PASS the note list is built from the stored chart
+QA_PASS level 3 loads its timing windows
+QA_PASS first note time and lane come from the chart
+QA_PASS a tap outside the hit window scores nothing
+QA_PASS a tap on the note scores a perfect hit
+QA_PASS an unplayed note is counted as a miss
+QA_PASS a perfect run scores exactly max_score
+QA_PASS a finished round reports score and goal
+QA_PASS a round with no taps scores 0
+QA_PASS level 50 loads 4 lanes, a long chart and tight windows
+QA_PASS level 50 contains chords (two notes at the same time)
+QA_PASS a level without data falls back to the original rules
+QA_ALL_PASS rhythm_levels
+WARNING: 19 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 6 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

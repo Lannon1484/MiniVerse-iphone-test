@@ -1,0 +1,4312 @@
+{
+ "schema": 1,
+ "game": "rally",
+ "level_count": 50,
+ "levels": [
+  {
+   "level": 1,
+   "tier": "Tutorial",
+   "objective": "Tutorial: collect all 2 gems in 1 shot",
+   "params": {
+    "start": [
+     174.0,
+     480.0
+    ],
+    "walls": [],
+    "gems": [
+     [
+      212.8,
+      236.5
+     ],
+     [
+      88.1,
+      386.7
+     ]
+    ],
+    "bounces": 5,
+    "assist": 3,
+    "par": 1,
+    "max_shots": 3,
+    "solution": [
+     [
+      -0.9382,
+      -0.3461
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 1,
+    "two_moves": 2
+   },
+   "rewards": {
+    "first_clear_coins": 17
+   },
+   "unlock": {
+    "requires_level": 0
+   }
+  },
+  {
+   "level": 2,
+   "tier": "Tutorial",
+   "objective": "Tutorial: collect all 2 gems in 1 shot",
+   "params": {
+    "start": [
+     245.0,
+     480.0
+    ],
+    "walls": [],
+    "gems": [
+     [
+      322.7,
+      275.3
+     ],
+     [
+      231.6,
+      463.8
+     ]
+    ],
+    "bounces": 5,
+    "assist": 3,
+    "par": 1,
+    "max_shots": 3,
+    "solution": [
+     [
+      -0.6388,
+      -0.7694
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 1,
+    "two_moves": 2
+   },
+   "rewards": {
+    "first_clear_coins": 19
+   },
+   "unlock": {
+    "requires_level": 1
+   }
+  },
+  {
+   "level": 3,
+   "tier": "Tutorial",
+   "objective": "Tutorial: collect all 2 gems in 1 shot",
+   "params": {
+    "start": [
+     187.0,
+     480.0
+    ],
+    "walls": [],
+    "gems": [
+     [
+      212.6,
+      57.5
+     ],
+     [
+      260.6,
+      426.4
+     ]
+    ],
+    "bounces": 5,
+    "assist": 3,
+    "par": 1,
+    "max_shots": 3,
+    "solution": [
+     [
+      0.8084,
+      -0.5886
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 1,
+    "two_moves": 2
+   },
+   "rewards": {
+    "first_clear_coins": 21
+   },
+   "unlock": {
+    "requires_level": 2
+   }
+  },
+  {
+   "level": 4,
+   "tier": "Tutorial",
+   "objective": "Tutorial: collect all 2 gems in 1 shot",
+   "params": {
+    "start": [
+     227.0,
+     480.0
+    ],
+    "walls": [
+     [
+      55.0,
+      350.0,
+      118.0,
+      18.0
+     ]
+    ],
+    "gems": [
+     [
+      125.0,
+      155.6
+     ],
+     [
+      100.9,
+      253.9
+     ]
+    ],
+    "bounces": 5,
+    "assist": 3,
+    "par": 1,
+    "max_shots": 3,
+    "solution": [
+     [
+      0.8609,
+      -0.5087
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 1,
+    "two_moves": 2
+   },
+   "rewards": {
+    "first_clear_coins": 23
+   },
+   "unlock": {
+    "requires_level": 3
+   }
+  },
+  {
+   "level": 5,
+   "tier": "Tutorial",
+   "objective": "Tutorial: collect all 3 gems in 1 shot",
+   "params": {
+    "start": [
+     93.0,
+     480.0
+    ],
+    "walls": [
+     [
+      214.0,
+      395.0,
+      65.0,
+      16.0
+     ]
+    ],
+    "gems": [
+     [
+      43.9,
+      71.7
+     ],
+     [
+      122.7,
+      196.8
+     ],
+     [
+      297.8,
+      453.8
+     ]
+    ],
+    "bounces": 5,
+    "assist": 3,
+    "par": 1,
+    "max_shots": 3,
+    "solution": [
+     [
+      -0.2925,
+      -0.9563
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 1,
+    "two_moves": 2
+   },
+   "rewards": {
+    "first_clear_coins": 25
+   },
+   "unlock": {
+    "requires_level": 4
+   }
+  },
+  {
+   "level": 6,
+   "tier": "Easy",
+   "objective": "Easy: collect all 3 gems in 1 shot",
+   "params": {
+    "start": [
+     148.0,
+     480.0
+    ],
+    "walls": [
+     [
+      161.0,
+      184.0,
+      19.0,
+      123.0
+     ],
+     [
+      265.0,
+      247.0,
+      16.0,
+      70.0
+     ]
+    ],
+    "gems": [
+     [
+      323.2,
+      142.8
+     ],
+     [
+      308.0,
+      314.7
+     ],
+     [
+      223.6,
+      323.2
+     ]
+    ],
+    "bounces": 5,
+    "assist": 3,
+    "par": 1,
+    "max_shots": 3,
+    "solution": [
+     [
+      0.1333,
+      -0.9911
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 1,
+    "two_moves": 2
+   },
+   "rewards": {
+    "first_clear_coins": 27
+   },
+   "unlock": {
+    "requires_level": 5
+   }
+  },
+  {
+   "level": 7,
+   "tier": "Easy",
+   "objective": "Easy: collect all 3 gems in 1 shot",
+   "params": {
+    "start": [
+     163.0,
+     480.0
+    ],
+    "walls": [
+     [
+      264.0,
+      122.0,
+      16.0,
+      79.0
+     ],
+     [
+      137.0,
+      168.0,
+      97.0,
+      16.0
+     ]
+    ],
+    "gems": [
+     [
+      230.9,
+      62.1
+     ],
+     [
+      310.9,
+      105.4
+     ],
+     [
+      92.2,
+      348.5
+     ]
+    ],
+    "bounces": 5,
+    "assist": 3,
+    "par": 1,
+    "max_shots": 3,
+    "solution": [
+     [
+      -0.8796,
+      -0.4757
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 1,
+    "two_moves": 2
+   },
+   "rewards": {
+    "first_clear_coins": 29
+   },
+   "unlock": {
+    "requires_level": 6
+   }
+  },
+  {
+   "level": 8,
+   "tier": "Easy",
+   "objective": "Easy: collect all 3 gems in 1 shot",
+   "params": {
+    "start": [
+     240.0,
+     480.0
+    ],
+    "walls": [
+     [
+      100.0,
+      362.0,
+      121.0,
+      21.0
+     ],
+     [
+      26.0,
+      242.0,
+      99.0,
+      17.0
+     ]
+    ],
+    "gems": [
+     [
+      251.9,
+      149.7
+     ],
+     [
+      289.3,
+      186.8
+     ],
+     [
+      234.4,
+      302.7
+     ]
+    ],
+    "bounces": 5,
+    "assist": 3,
+    "par": 1,
+    "max_shots": 3,
+    "solution": [
+     [
+      -0.1136,
+      -0.9935
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 1,
+    "two_moves": 2
+   },
+   "rewards": {
+    "first_clear_coins": 31
+   },
+   "unlock": {
+    "requires_level": 7
+   }
+  },
+  {
+   "level": 9,
+   "tier": "Easy",
+   "objective": "Easy: collect all 4 gems in 2 shots",
+   "params": {
+    "start": [
+     136.0,
+     480.0
+    ],
+    "walls": [
+     [
+      76.0,
+      380.0,
+      73.0,
+      18.0
+     ],
+     [
+      301.0,
+      263.0,
+      22.0,
+      98.0
+     ]
+    ],
+    "gems": [
+     [
+      307.6,
+      168.0
+     ],
+     [
+      127.9,
+      431.2
+     ],
+     [
+      293.7,
+      448.0
+     ],
+     [
+      89.8,
+      465.2
+     ]
+    ],
+    "bounces": 5,
+    "assist": 3,
+    "par": 2,
+    "max_shots": 4,
+    "solution": [
+     [
+      -0.0796,
+      -0.9968
+     ],
+     [
+      0.8206,
+      -0.5715
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 2,
+    "two_moves": 3
+   },
+   "rewards": {
+    "first_clear_coins": 33
+   },
+   "unlock": {
+    "requires_level": 8
+   }
+  },
+  {
+   "level": 10,
+   "tier": "Easy",
+   "objective": "Easy: collect all 4 gems in 2 shots",
+   "params": {
+    "start": [
+     265.0,
+     480.0
+    ],
+    "walls": [
+     [
+      55.0,
+      156.0,
+      128.0,
+      17.0
+     ],
+     [
+      32.0,
+      254.0,
+      100.0,
+      19.0
+     ]
+    ],
+    "gems": [
+     [
+      77.4,
+      84.8
+     ],
+     [
+      254.0,
+      131.6
+     ],
+     [
+      307.6,
+      272.9
+     ],
+     [
+      303.9,
+      328.8
+     ]
+    ],
+    "bounces": 5,
+    "assist": 3,
+    "par": 2,
+    "max_shots": 4,
+    "solution": [
+     [
+      0.6812,
+      -0.7321
+     ],
+     [
+      0.5526,
+      -0.8335
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 2,
+    "two_moves": 3
+   },
+   "rewards": {
+    "first_clear_coins": 85
+   },
+   "unlock": {
+    "requires_level": 9
+   }
+  },
+  {
+   "level": 11,
+   "tier": "Normal",
+   "objective": "Normal: collect all 4 gems in 2 shots",
+   "params": {
+    "start": [
+     110.0,
+     480.0
+    ],
+    "walls": [
+     [
+      189.0,
+      389.0,
+      87.0,
+      19.0
+     ],
+     [
+      261.0,
+      160.0,
+      16.0,
+      54.0
+     ]
+    ],
+    "gems": [
+     [
+      215.8,
+      229.8
+     ],
+     [
+      320.5,
+      311.9
+     ],
+     [
+      91.6,
+      326.7
+     ],
+     [
+      291.0,
+      474.0
+     ]
+    ],
+    "bounces": 6,
+    "assist": 2,
+    "par": 2,
+    "max_shots": 4,
+    "solution": [
+     [
+      -0.7886,
+      -0.6149
+     ],
+     [
+      0.5141,
+      -0.8577
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 2,
+    "two_moves": 3
+   },
+   "rewards": {
+    "first_clear_coins": 37
+   },
+   "unlock": {
+    "requires_level": 10
+   }
+  },
+  {
+   "level": 12,
+   "tier": "Normal",
+   "objective": "Normal: collect all 4 gems in 2 shots",
+   "params": {
+    "start": [
+     212.0,
+     480.0
+    ],
+    "walls": [
+     [
+      139.0,
+      296.0,
+      109.0,
+      17.0
+     ],
+     [
+      312.0,
+      306.0,
+      20.0,
+      101.0
+     ]
+    ],
+    "gems": [
+     [
+      88.8,
+      246.4
+     ],
+     [
+      189.4,
+      344.5
+     ],
+     [
+      50.2,
+      378.9
+     ],
+     [
+      282.3,
+      431.4
+     ]
+    ],
+    "bounces": 6,
+    "assist": 2,
+    "par": 2,
+    "max_shots": 4,
+    "solution": [
+     [
+      -0.1197,
+      -0.9928
+     ],
+     [
+      0.9754,
+      -0.2205
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 2,
+    "two_moves": 3
+   },
+   "rewards": {
+    "first_clear_coins": 39
+   },
+   "unlock": {
+    "requires_level": 11
+   }
+  },
+  {
+   "level": 13,
+   "tier": "Normal",
+   "objective": "Normal: collect all 4 gems in 2 shots",
+   "params": {
+    "start": [
+     205.0,
+     480.0
+    ],
+    "walls": [
+     [
+      284.0,
+      133.0,
+      17.0,
+      122.0
+     ],
+     [
+      200.0,
+      193.0,
+      19.0,
+      62.0
+     ]
+    ],
+    "gems": [
+     [
+      296.2,
+      88.9
+     ],
+     [
+      137.2,
+      378.8
+     ],
+     [
+      47.8,
+      382.1
+     ],
+     [
+      309.0,
+      472.4
+     ]
+    ],
+    "bounces": 6,
+    "assist": 2,
+    "par": 2,
+    "max_shots": 4,
+    "solution": [
+     [
+      0.5434,
+      -0.8395
+     ],
+     [
+      0.1608,
+      -0.987
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 2,
+    "two_moves": 3
+   },
+   "rewards": {
+    "first_clear_coins": 41
+   },
+   "unlock": {
+    "requires_level": 12
+   }
+  },
+  {
+   "level": 14,
+   "tier": "Normal",
+   "objective": "Normal: collect all 4 gems in 2 shots",
+   "params": {
+    "start": [
+     274.0,
+     480.0
+    ],
+    "walls": [
+     [
+      189.0,
+      164.0,
+      108.0,
+      24.0
+     ],
+     [
+      35.0,
+      318.0,
+      19.0,
+      60.0
+     ],
+     [
+      150.0,
+      227.0,
+      21.0,
+      81.0
+     ]
+    ],
+    "gems": [
+     [
+      187.1,
+      91.7
+     ],
+     [
+      110.7,
+      131.3
+     ],
+     [
+      197.6,
+      376.9
+     ],
+     [
+      101.3,
+      460.9
+     ]
+    ],
+    "bounces": 6,
+    "assist": 2,
+    "par": 2,
+    "max_shots": 4,
+    "solution": [
+     [
+      0.3358,
+      -0.9419
+     ],
+     [
+      0.4513,
+      -0.8924
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 2,
+    "two_moves": 3
+   },
+   "rewards": {
+    "first_clear_coins": 43
+   },
+   "unlock": {
+    "requires_level": 13
+   }
+  },
+  {
+   "level": 15,
+   "tier": "Normal",
+   "objective": "Normal: collect all 4 gems in 2 shots",
+   "params": {
+    "start": [
+     76.0,
+     480.0
+    ],
+    "walls": [
+     [
+      219.0,
+      110.0,
+      23.0,
+      51.0
+     ],
+     [
+      232.0,
+      358.0,
+      66.0,
+      21.0
+     ],
+     [
+      98.0,
+      338.0,
+      20.0,
+      88.0
+     ]
+    ],
+    "gems": [
+     [
+      174.3,
+      94.4
+     ],
+     [
+      138.4,
+      150.3
+     ],
+     [
+      57.8,
+      386.2
+     ],
+     [
+      139.3,
+      462.7
+     ]
+    ],
+    "bounces": 6,
+    "assist": 2,
+    "par": 2,
+    "max_shots": 4,
+    "solution": [
+     [
+      0.4089,
+      -0.9126
+     ],
+     [
+      -0.7881,
+      -0.6155
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 2,
+    "two_moves": 3
+   },
+   "rewards": {
+    "first_clear_coins": 45
+   },
+   "unlock": {
+    "requires_level": 14
+   }
+  },
+  {
+   "level": 16,
+   "tier": "Normal",
+   "objective": "Normal: collect all 4 gems in 2 shots",
+   "params": {
+    "start": [
+     213.0,
+     480.0
+    ],
+    "walls": [
+     [
+      135.0,
+      254.0,
+      17.0,
+      96.0
+     ],
+     [
+      168.0,
+      390.0,
+      67.0,
+      24.0
+     ],
+     [
+      196.0,
+      174.0,
+      114.0,
+      20.0
+     ]
+    ],
+    "gems": [
+     [
+      303.1,
+      136.8
+     ],
+     [
+      315.5,
+      224.1
+     ],
+     [
+      99.4,
+      274.7
+     ],
+     [
+      288.7,
+      340.1
+     ]
+    ],
+    "bounces": 6,
+    "assist": 2,
+    "par": 2,
+    "max_shots": 4,
+    "solution": [
+     [
+      -0.6065,
+      -0.7951
+     ],
+     [
+      0.2253,
+      -0.9743
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 2,
+    "two_moves": 3
+   },
+   "rewards": {
+    "first_clear_coins": 47
+   },
+   "unlock": {
+    "requires_level": 15
+   }
+  },
+  {
+   "level": 17,
+   "tier": "Normal",
+   "objective": "Normal: collect all 4 gems in 2 shots",
+   "params": {
+    "start": [
+     104.0,
+     480.0
+    ],
+    "walls": [
+     [
+      128.0,
+      354.0,
+      105.0,
+      21.0
+     ],
+     [
+      202.0,
+      158.0,
+      18.0,
+      76.0
+     ],
+     [
+      103.0,
+      405.0,
+      115.0,
+      18.0
+     ]
+    ],
+    "gems": [
+     [
+      304.6,
+      128.9
+     ],
+     [
+      81.1,
+      142.7
+     ],
+     [
+      166.9,
+      214.7
+     ],
+     [
+      123.9,
+      466.4
+     ]
+    ],
+    "bounces": 6,
+    "assist": 2,
+    "par": 2,
+    "max_shots": 4,
+    "solution": [
+     [
+      0.2274,
+      -0.9738
+     ],
+     [
+      -0.7664,
+      -0.6424
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 2,
+    "two_moves": 3
+   },
+   "rewards": {
+    "first_clear_coins": 49
+   },
+   "unlock": {
+    "requires_level": 16
+   }
+  },
+  {
+   "level": 18,
+   "tier": "Normal",
+   "objective": "Normal: collect all 4 gems in 2 shots",
+   "params": {
+    "start": [
+     102.0,
+     480.0
+    ],
+    "walls": [
+     [
+      120.0,
+      303.0,
+      22.0,
+      99.0
+     ],
+     [
+      86.0,
+      89.0,
+      117.0,
+      16.0
+     ],
+     [
+      242.0,
+      300.0,
+      62.0,
+      22.0
+     ]
+    ],
+    "gems": [
+     [
+      84.1,
+      220.0
+     ],
+     [
+      90.2,
+      293.4
+     ],
+     [
+      90.4,
+      451.0
+     ],
+     [
+      253.5,
+      464.6
+     ]
+    ],
+    "bounces": 6,
+    "assist": 2,
+    "par": 2,
+    "max_shots": 4,
+    "solution": [
+     [
+      0.7763,
+      -0.6304
+     ],
+     [
+      -0.0139,
+      -0.9999
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 2,
+    "two_moves": 3
+   },
+   "rewards": {
+    "first_clear_coins": 51
+   },
+   "unlock": {
+    "requires_level": 17
+   }
+  },
+  {
+   "level": 19,
+   "tier": "Normal",
+   "objective": "Normal: collect all 5 gems in 2 shots",
+   "params": {
+    "start": [
+     148.0,
+     480.0
+    ],
+    "walls": [
+     [
+      192.0,
+      134.0,
+      113.0,
+      18.0
+     ],
+     [
+      264.0,
+      281.0,
+      16.0,
+      70.0
+     ],
+     [
+      145.0,
+      282.0,
+      66.0,
+      17.0
+     ]
+    ],
+    "gems": [
+     [
+      195.7,
+      41.7
+     ],
+     [
+      247.4,
+      101.2
+     ],
+     [
+      136.6,
+      101.3
+     ],
+     [
+      41.0,
+      191.3
+     ],
+     [
+      225.9,
+      456.8
+     ]
+    ],
+    "bounces": 6,
+    "assist": 2,
+    "par": 2,
+    "max_shots": 4,
+    "solution": [
+     [
+      0.7039,
+      -0.7103
+     ],
+     [
+      -0.5264,
+      -0.8502
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 2,
+    "two_moves": 3
+   },
+   "rewards": {
+    "first_clear_coins": 53
+   },
+   "unlock": {
+    "requires_level": 18
+   }
+  },
+  {
+   "level": 20,
+   "tier": "Normal",
+   "objective": "Normal: collect all 5 gems in 2 shots",
+   "params": {
+    "start": [
+     232.0,
+     480.0
+    ],
+    "walls": [
+     [
+      132.0,
+      144.0,
+      59.0,
+      21.0
+     ],
+     [
+      82.0,
+      301.0,
+      20.0,
+      113.0
+     ],
+     [
+      249.0,
+      381.0,
+      68.0,
+      20.0
+     ]
+    ],
+    "gems": [
+     [
+      281.7,
+      67.2
+     ],
+     [
+      208.8,
+      241.9
+     ],
+     [
+      79.6,
+      254.8
+     ],
+     [
+      146.6,
+      285.1
+     ],
+     [
+      267.6,
+      447.8
+     ]
+    ],
+    "bounces": 6,
+    "assist": 2,
+    "par": 2,
+    "max_shots": 4,
+    "solution": [
+     [
+      -0.9115,
+      -0.4114
+     ],
+     [
+      -0.2365,
+      -0.9716
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 2,
+    "two_moves": 3
+   },
+   "rewards": {
+    "first_clear_coins": 105
+   },
+   "unlock": {
+    "requires_level": 19
+   }
+  },
+  {
+   "level": 21,
+   "tier": "Challenging",
+   "objective": "Challenging: collect all 5 gems in 2 shots",
+   "params": {
+    "start": [
+     260.0,
+     480.0
+    ],
+    "walls": [
+     [
+      228.0,
+      140.0,
+      18.0,
+      76.0
+     ],
+     [
+      310.0,
+      65.0,
+      16.0,
+      101.0
+     ],
+     [
+      26.0,
+      179.0,
+      73.0,
+      19.0
+     ]
+    ],
+    "gems": [
+     [
+      235.8,
+      83.7
+     ],
+     [
+      86.2,
+      130.4
+     ],
+     [
+      65.5,
+      311.5
+     ],
+     [
+      150.8,
+      324.5
+     ],
+     [
+      187.3,
+      364.9
+     ]
+    ],
+    "bounces": 6,
+    "assist": 2,
+    "par": 2,
+    "max_shots": 4,
+    "solution": [
+     [
+      0.916,
+      -0.4011
+     ],
+     [
+      -0.4607,
+      -0.8876
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 2,
+    "two_moves": 3
+   },
+   "rewards": {
+    "first_clear_coins": 57
+   },
+   "unlock": {
+    "requires_level": 20
+   }
+  },
+  {
+   "level": 22,
+   "tier": "Challenging",
+   "objective": "Challenging: collect all 5 gems in 2 shots",
+   "params": {
+    "start": [
+     80.0,
+     480.0
+    ],
+    "walls": [
+     [
+      218.0,
+      282.0,
+      17.0,
+      115.0
+     ],
+     [
+      281.0,
+      121.0,
+      17.0,
+      76.0
+     ],
+     [
+      122.0,
+      302.0,
+      51.0,
+      22.0
+     ],
+     [
+      131.0,
+      202.0,
+      55.0,
+      19.0
+     ]
+    ],
+    "gems": [
+     [
+      242.0,
+      43.8
+     ],
+     [
+      47.6,
+      291.2
+     ],
+     [
+      317.1,
+      341.2
+     ],
+     [
+      263.5,
+      370.4
+     ],
+     [
+      171.4,
+      370.5
+     ]
+    ],
+    "bounces": 6,
+    "assist": 2,
+    "par": 2,
+    "max_shots": 4,
+    "solution": [
+     [
+      0.842,
+      -0.5395
+     ],
+     [
+      0.9578,
+      -0.2874
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 2,
+    "two_moves": 3
+   },
+   "rewards": {
+    "first_clear_coins": 59
+   },
+   "unlock": {
+    "requires_level": 21
+   }
+  },
+  {
+   "level": 23,
+   "tier": "Challenging",
+   "objective": "Challenging: collect all 5 gems in 2 shots",
+   "params": {
+    "start": [
+     191.0,
+     480.0
+    ],
+    "walls": [
+     [
+      147.0,
+      126.0,
+      118.0,
+      17.0
+     ],
+     [
+      165.0,
+      306.0,
+      65.0,
+      18.0
+     ],
+     [
+      165.0,
+      219.0,
+      103.0,
+      20.0
+     ],
+     [
+      82.0,
+      258.0,
+      20.0,
+      116.0
+     ]
+    ],
+    "gems": [
+     [
+      80.3,
+      63.6
+     ],
+     [
+      203.1,
+      173.6
+     ],
+     [
+      310.2,
+      236.2
+     ],
+     [
+      244.4,
+      452.1
+     ],
+     [
+      194.6,
+      465.9
+     ]
+    ],
+    "bounces": 6,
+    "assist": 2,
+    "par": 2,
+    "max_shots": 4,
+    "solution": [
+     [
+      0.1898,
+      -0.9818
+     ],
+     [
+      0.6633,
+      -0.7483
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 2,
+    "two_moves": 3
+   },
+   "rewards": {
+    "first_clear_coins": 61
+   },
+   "unlock": {
+    "requires_level": 22
+   }
+  },
+  {
+   "level": 24,
+   "tier": "Challenging",
+   "objective": "Challenging: collect all 5 gems in 2 shots",
+   "params": {
+    "start": [
+     149.0,
+     480.0
+    ],
+    "walls": [
+     [
+      185.0,
+      281.0,
+      105.0,
+      17.0
+     ],
+     [
+      232.0,
+      191.0,
+      98.0,
+      16.0
+     ],
+     [
+      97.0,
+      298.0,
+      62.0,
+      16.0
+     ],
+     [
+      28.0,
+      192.0,
+      23.0,
+      81.0
+     ]
+    ],
+    "gems": [
+     [
+      147.3,
+      44.1
+     ],
+     [
+      98.3,
+      186.4
+     ],
+     [
+      212.8,
+      371.6
+     ],
+     [
+      63.3,
+      394.7
+     ],
+     [
+      186.1,
+      468.8
+     ]
+    ],
+    "bounces": 6,
+    "assist": 2,
+    "par": 2,
+    "max_shots": 4,
+    "solution": [
+     [
+      -0.8564,
+      -0.5163
+     ],
+     [
+      -0.3256,
+      -0.9455
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 2,
+    "two_moves": 3
+   },
+   "rewards": {
+    "first_clear_coins": 63
+   },
+   "unlock": {
+    "requires_level": 23
+   }
+  },
+  {
+   "level": 25,
+   "tier": "Challenging",
+   "objective": "Challenging: collect all 5 gems in 2 shots",
+   "params": {
+    "start": [
+     189.0,
+     480.0
+    ],
+    "walls": [
+     [
+      77.0,
+      163.0,
+      16.0,
+      129.0
+     ],
+     [
+      136.0,
+      325.0,
+      128.0,
+      16.0
+     ],
+     [
+      224.0,
+      243.0,
+      92.0,
+      20.0
+     ],
+     [
+      171.0,
+      194.0,
+      80.0,
+      16.0
+     ]
+    ],
+    "gems": [
+     [
+      213.7,
+      47.2
+     ],
+     [
+      41.5,
+      57.9
+     ],
+     [
+      110.1,
+      105.7
+     ],
+     [
+      48.1,
+      147.5
+     ],
+     [
+      49.4,
+      257.7
+     ]
+    ],
+    "bounces": 6,
+    "assist": 2,
+    "par": 2,
+    "max_shots": 4,
+    "solution": [
+     [
+      -0.3756,
+      -0.9268
+     ],
+     [
+      -0.8712,
+      -0.491
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 2,
+    "two_moves": 3
+   },
+   "rewards": {
+    "first_clear_coins": 65
+   },
+   "unlock": {
+    "requires_level": 24
+   }
+  },
+  {
+   "level": 26,
+   "tier": "Challenging",
+   "objective": "Challenging: collect all 6 gems in 2 shots",
+   "params": {
+    "start": [
+     244.0,
+     480.0
+    ],
+    "walls": [
+     [
+      26.0,
+      274.0,
+      63.0,
+      17.0
+     ],
+     [
+      161.0,
+      243.0,
+      17.0,
+      85.0
+     ],
+     [
+      155.0,
+      92.0,
+      22.0,
+      121.0
+     ],
+     [
+      222.0,
+      186.0,
+      64.0,
+      18.0
+     ]
+    ],
+    "gems": [
+     [
+      59.7,
+      101.0
+     ],
+     [
+      253.0,
+      122.4
+     ],
+     [
+      82.1,
+      199.0
+     ],
+     [
+      305.4,
+      308.1
+     ],
+     [
+      119.9,
+      312.7
+     ],
+     [
+      181.8,
+      357.0
+     ]
+    ],
+    "bounces": 7,
+    "assist": 1,
+    "par": 2,
+    "max_shots": 4,
+    "solution": [
+     [
+      -0.9299,
+      -0.3677
+     ],
+     [
+      0.4833,
+      -0.8755
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 2,
+    "two_moves": 3
+   },
+   "rewards": {
+    "first_clear_coins": 67
+   },
+   "unlock": {
+    "requires_level": 25
+   }
+  },
+  {
+   "level": 27,
+   "tier": "Challenging",
+   "objective": "Challenging: collect all 6 gems in 3 shots",
+   "params": {
+    "start": [
+     262.0,
+     480.0
+    ],
+    "walls": [
+     [
+      55.0,
+      279.0,
+      75.0,
+      24.0
+     ],
+     [
+      96.0,
+      336.0,
+      102.0,
+      17.0
+     ],
+     [
+      193.0,
+      273.0,
+      124.0,
+      16.0
+     ],
+     [
+      207.0,
+      401.0,
+      128.0,
+      21.0
+     ]
+    ],
+    "gems": [
+     [
+      306.8,
+      317.0
+     ],
+     [
+      229.2,
+      330.1
+     ],
+     [
+      116.7,
+      387.9
+     ],
+     [
+      220.3,
+      452.5
+     ],
+     [
+      282.8,
+      454.9
+     ],
+     [
+      121.1,
+      465.2
+     ]
+    ],
+    "bounces": 7,
+    "assist": 1,
+    "par": 3,
+    "max_shots": 5,
+    "solution": [
+     [
+      0.9645,
+      -0.264
+     ],
+     [
+      0.3461,
+      -0.9382
+     ],
+     [
+      0.4775,
+      -0.8787
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 3,
+    "two_moves": 4
+   },
+   "rewards": {
+    "first_clear_coins": 69
+   },
+   "unlock": {
+    "requires_level": 26
+   }
+  },
+  {
+   "level": 28,
+   "tier": "Challenging",
+   "objective": "Challenging: collect all 6 gems in 3 shots",
+   "params": {
+    "start": [
+     85.0,
+     480.0
+    ],
+    "walls": [
+     [
+      273.0,
+      187.0,
+      21.0,
+      98.0
+     ],
+     [
+      155.0,
+      367.0,
+      117.0,
+      22.0
+     ],
+     [
+      126.0,
+      207.0,
+      20.0,
+      94.0
+     ],
+     [
+      188.0,
+      218.0,
+      18.0,
+      103.0
+     ]
+    ],
+    "gems": [
+     [
+      156.6,
+      78.4
+     ],
+     [
+      47.8,
+      288.8
+     ],
+     [
+      248.7,
+      322.6
+     ],
+     [
+      56.9,
+      421.5
+     ],
+     [
+      249.2,
+      453.5
+     ],
+     [
+      175.0,
+      463.8
+     ]
+    ],
+    "bounces": 7,
+    "assist": 1,
+    "par": 3,
+    "max_shots": 5,
+    "solution": [
+     [
+      -0.9654,
+      -0.2606
+     ],
+     [
+      -0.0679,
+      -0.9977
+     ],
+     [
+      -0.6421,
+      -0.7666
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 3,
+    "two_moves": 4
+   },
+   "rewards": {
+    "first_clear_coins": 71
+   },
+   "unlock": {
+    "requires_level": 27
+   }
+  },
+  {
+   "level": 29,
+   "tier": "Challenging",
+   "objective": "Challenging: collect all 6 gems in 3 shots",
+   "params": {
+    "start": [
+     121.0,
+     480.0
+    ],
+    "walls": [
+     [
+      64.0,
+      226.0,
+      84.0,
+      24.0
+     ],
+     [
+      146.0,
+      345.0,
+      91.0,
+      23.0
+     ],
+     [
+      123.0,
+      275.0,
+      123.0,
+      23.0
+     ],
+     [
+      275.0,
+      199.0,
+      20.0,
+      76.0
+     ]
+    ],
+    "gems": [
+     [
+      153.2,
+      86.6
+     ],
+     [
+      89.4,
+      318.9
+     ],
+     [
+      278.6,
+      332.7
+     ],
+     [
+      94.0,
+      405.5
+     ],
+     [
+      268.8,
+      449.3
+     ],
+     [
+      101.1,
+      454.5
+     ]
+    ],
+    "bounces": 7,
+    "assist": 1,
+    "par": 3,
+    "max_shots": 5,
+    "solution": [
+     [
+      -0.8828,
+      -0.4697
+     ],
+     [
+      -0.0206,
+      -0.9998
+     ],
+     [
+      -0.8113,
+      -0.5846
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 3,
+    "two_moves": 4
+   },
+   "rewards": {
+    "first_clear_coins": 73
+   },
+   "unlock": {
+    "requires_level": 28
+   }
+  },
+  {
+   "level": 30,
+   "tier": "Challenging",
+   "objective": "Challenging: collect all 6 gems in 3 shots",
+   "params": {
+    "start": [
+     149.0,
+     480.0
+    ],
+    "walls": [
+     [
+      217.0,
+      237.0,
+      20.0,
+      96.0
+     ],
+     [
+      65.0,
+      405.0,
+      87.0,
+      20.0
+     ],
+     [
+      282.0,
+      217.0,
+      18.0,
+      83.0
+     ],
+     [
+      152.0,
+      96.0,
+      68.0,
+      20.0
+     ],
+     [
+      105.0,
+      140.0,
+      107.0,
+      18.0
+     ]
+    ],
+    "gems": [
+     [
+      276.6,
+      130.7
+     ],
+     [
+      107.8,
+      317.8
+     ],
+     [
+      59.5,
+      329.5
+     ],
+     [
+      149.8,
+      344.4
+     ],
+     [
+      263.9,
+      345.3
+     ],
+     [
+      307.6,
+      380.3
+     ]
+    ],
+    "bounces": 7,
+    "assist": 1,
+    "par": 3,
+    "max_shots": 5,
+    "solution": [
+     [
+      -0.7797,
+      -0.6261
+     ],
+     [
+      -0.5267,
+      -0.8501
+     ],
+     [
+      0.67,
+      -0.7424
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 3,
+    "two_moves": 4
+   },
+   "rewards": {
+    "first_clear_coins": 125
+   },
+   "unlock": {
+    "requires_level": 29
+   }
+  },
+  {
+   "level": 31,
+   "tier": "Hard",
+   "objective": "Hard: collect all 6 gems in 3 shots",
+   "params": {
+    "start": [
+     288.0,
+     480.0
+    ],
+    "walls": [
+     [
+      265.0,
+      168.0,
+      70.0,
+      24.0
+     ],
+     [
+      76.0,
+      372.0,
+      56.0,
+      24.0
+     ],
+     [
+      76.0,
+      305.0,
+      120.0,
+      20.0
+     ],
+     [
+      199.0,
+      241.0,
+      96.0,
+      20.0
+     ],
+     [
+      97.0,
+      145.0,
+      17.0,
+      109.0
+     ]
+    ],
+    "gems": [
+     [
+      236.9,
+      208.3
+     ],
+     [
+      49.3,
+      269.5
+     ],
+     [
+      289.0,
+      306.6
+     ],
+     [
+      244.7,
+      346.4
+     ],
+     [
+      43.9,
+      374.1
+     ],
+     [
+      36.5,
+      466.4
+     ]
+    ],
+    "bounces": 7,
+    "assist": 1,
+    "par": 3,
+    "max_shots": 5,
+    "solution": [
+     [
+      0.6008,
+      -0.7994
+     ],
+     [
+      0.9292,
+      -0.3697
+     ],
+     [
+      0.9463,
+      -0.3234
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 3,
+    "two_moves": 4
+   },
+   "rewards": {
+    "first_clear_coins": 77
+   },
+   "unlock": {
+    "requires_level": 30
+   }
+  },
+  {
+   "level": 32,
+   "tier": "Hard",
+   "objective": "Hard: collect all 6 gems in 3 shots",
+   "params": {
+    "start": [
+     79.0,
+     480.0
+    ],
+    "walls": [
+     [
+      116.0,
+      98.0,
+      23.0,
+      97.0
+     ],
+     [
+      301.0,
+      271.0,
+      18.0,
+      107.0
+     ],
+     [
+      261.0,
+      100.0,
+      24.0,
+      94.0
+     ],
+     [
+      170.0,
+      379.0,
+      103.0,
+      24.0
+     ],
+     [
+      45.0,
+      72.0,
+      17.0,
+      95.0
+     ]
+    ],
+    "gems": [
+     [
+      169.2,
+      158.0
+     ],
+     [
+      49.5,
+      194.3
+     ],
+     [
+      275.5,
+      237.0
+     ],
+     [
+      37.8,
+      291.6
+     ],
+     [
+      210.6,
+      304.9
+     ],
+     [
+      78.3,
+      362.1
+     ]
+    ],
+    "bounces": 7,
+    "assist": 1,
+    "par": 3,
+    "max_shots": 5,
+    "solution": [
+     [
+      -0.1195,
+      -0.9928
+     ],
+     [
+      -0.5904,
+      -0.8071
+     ],
+     [
+      -0.9391,
+      -0.3437
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 3,
+    "two_moves": 4
+   },
+   "rewards": {
+    "first_clear_coins": 79
+   },
+   "unlock": {
+    "requires_level": 31
+   }
+  },
+  {
+   "level": 33,
+   "tier": "Hard",
+   "objective": "Hard: collect all 7 gems in 3 shots",
+   "params": {
+    "start": [
+     144.0,
+     480.0
+    ],
+    "walls": [
+     [
+      132.0,
+      353.0,
+      81.0,
+      22.0
+     ],
+     [
+      89.0,
+      319.0,
+      21.0,
+      89.0
+     ],
+     [
+      57.0,
+      75.0,
+      123.0,
+      18.0
+     ],
+     [
+      162.0,
+      145.0,
+      50.0,
+      22.0
+     ],
+     [
+      31.0,
+      232.0,
+      23.0,
+      94.0
+     ]
+    ],
+    "gems": [
+     [
+      254.6,
+      54.8
+     ],
+     [
+      300.9,
+      249.7
+     ],
+     [
+      285.0,
+      354.5
+     ],
+     [
+      256.1,
+      410.6
+     ],
+     [
+      161.4,
+      416.1
+     ],
+     [
+      37.9,
+      461.8
+     ],
+     [
+      187.2,
+      472.0
+     ]
+    ],
+    "bounces": 7,
+    "assist": 1,
+    "par": 3,
+    "max_shots": 5,
+    "solution": [
+     [
+      -0.7591,
+      -0.6509
+     ],
+     [
+      0.0429,
+      -0.9991
+     ],
+     [
+      -0.3303,
+      -0.9439
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 3,
+    "two_moves": 4
+   },
+   "rewards": {
+    "first_clear_coins": 81
+   },
+   "unlock": {
+    "requires_level": 32
+   }
+  },
+  {
+   "level": 34,
+   "tier": "Hard",
+   "objective": "Hard: collect all 7 gems in 3 shots",
+   "params": {
+    "start": [
+     144.0,
+     480.0
+    ],
+    "walls": [
+     [
+      76.0,
+      215.0,
+      18.0,
+      61.0
+     ],
+     [
+      51.0,
+      340.0,
+      16.0,
+      89.0
+     ],
+     [
+      298.0,
+      210.0,
+      19.0,
+      60.0
+     ],
+     [
+      132.0,
+      182.0,
+      107.0,
+      17.0
+     ],
+     [
+      248.0,
+      290.0,
+      69.0,
+      16.0
+     ]
+    ],
+    "gems": [
+     [
+      115.9,
+      80.2
+     ],
+     [
+      202.2,
+      291.1
+     ],
+     [
+      105.2,
+      317.4
+     ],
+     [
+      295.6,
+      339.7
+     ],
+     [
+      168.5,
+      390.5
+     ],
+     [
+      160.4,
+      453.7
+     ],
+     [
+      101.2,
+      460.8
+     ]
+    ],
+    "bounces": 7,
+    "assist": 1,
+    "par": 3,
+    "max_shots": 5,
+    "solution": [
+     [
+      -0.0276,
+      -0.9996
+     ],
+     [
+      0.3212,
+      -0.947
+     ],
+     [
+      -0.8779,
+      -0.4789
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 3,
+    "two_moves": 4
+   },
+   "rewards": {
+    "first_clear_coins": 83
+   },
+   "unlock": {
+    "requires_level": 33
+   }
+  },
+  {
+   "level": 35,
+   "tier": "Hard",
+   "objective": "Hard: collect all 7 gems in 3 shots",
+   "params": {
+    "start": [
+     134.0,
+     480.0
+    ],
+    "walls": [
+     [
+      38.0,
+      310.0,
+      22.0,
+      112.0
+     ],
+     [
+      151.0,
+      280.0,
+      24.0,
+      129.0
+     ],
+     [
+      130.0,
+      124.0,
+      22.0,
+      119.0
+     ],
+     [
+      308.0,
+      234.0,
+      19.0,
+      106.0
+     ],
+     [
+      45.0,
+      68.0,
+      112.0,
+      23.0
+     ]
+    ],
+    "gems": [
+     [
+      284.3,
+      111.8
+     ],
+     [
+      198.8,
+      189.3
+     ],
+     [
+      100.9,
+      220.8
+     ],
+     [
+      232.4,
+      257.1
+     ],
+     [
+      37.6,
+      261.4
+     ],
+     [
+      227.8,
+      366.0
+     ],
+     [
+      264.5,
+      413.0
+     ]
+    ],
+    "bounces": 7,
+    "assist": 1,
+    "par": 3,
+    "max_shots": 5,
+    "solution": [
+     [
+      0.6556,
+      -0.7551
+     ],
+     [
+      0.9048,
+      -0.4259
+     ],
+     [
+      -0.4517,
+      -0.8922
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 3,
+    "two_moves": 4
+   },
+   "rewards": {
+    "first_clear_coins": 85
+   },
+   "unlock": {
+    "requires_level": 34
+   }
+  },
+  {
+   "level": 36,
+   "tier": "Hard",
+   "objective": "Hard: collect all 7 gems in 3 shots",
+   "params": {
+    "start": [
+     256.0,
+     480.0
+    ],
+    "walls": [
+     [
+      234.0,
+      226.0,
+      19.0,
+      118.0
+     ],
+     [
+      275.0,
+      163.0,
+      18.0,
+      110.0
+     ],
+     [
+      313.0,
+      311.0,
+      23.0,
+      66.0
+     ],
+     [
+      46.0,
+      293.0,
+      97.0,
+      17.0
+     ],
+     [
+      72.0,
+      65.0,
+      121.0,
+      17.0
+     ]
+    ],
+    "gems": [
+     [
+      311.4,
+      71.3
+     ],
+     [
+      255.1,
+      125.3
+     ],
+     [
+      157.1,
+      373.0
+     ],
+     [
+      262.8,
+      389.6
+     ],
+     [
+      91.6,
+      392.4
+     ],
+     [
+      207.1,
+      411.5
+     ],
+     [
+      288.8,
+      454.2
+     ]
+    ],
+    "bounces": 7,
+    "assist": 1,
+    "par": 3,
+    "max_shots": 5,
+    "solution": [
+     [
+      0.7922,
+      -0.6103
+     ],
+     [
+      -0.9365,
+      -0.3507
+     ],
+     [
+      -0.9058,
+      -0.4236
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 3,
+    "two_moves": 4
+   },
+   "rewards": {
+    "first_clear_coins": 87
+   },
+   "unlock": {
+    "requires_level": 35
+   }
+  },
+  {
+   "level": 37,
+   "tier": "Hard",
+   "objective": "Hard: collect all 7 gems in 3 shots",
+   "params": {
+    "start": [
+     171.0,
+     480.0
+    ],
+    "walls": [
+     [
+      183.0,
+      138.0,
+      126.0,
+      21.0
+     ],
+     [
+      160.0,
+      300.0,
+      89.0,
+      20.0
+     ],
+     [
+      284.0,
+      230.0,
+      23.0,
+      53.0
+     ],
+     [
+      49.0,
+      386.0,
+      56.0,
+      21.0
+     ],
+     [
+      85.0,
+      272.0,
+      19.0,
+      68.0
+     ]
+    ],
+    "gems": [
+     [
+      137.6,
+      249.5
+     ],
+     [
+      278.4,
+      335.9
+     ],
+     [
+      261.4,
+      402.7
+     ],
+     [
+      318.0,
+      410.7
+     ],
+     [
+      140.2,
+      448.4
+     ],
+     [
+      291.6,
+      465.5
+     ],
+     [
+      42.3,
+      465.9
+     ]
+    ],
+    "bounces": 7,
+    "assist": 1,
+    "par": 3,
+    "max_shots": 5,
+    "solution": [
+     [
+      -0.9355,
+      -0.3534
+     ],
+     [
+      -0.8638,
+      -0.5038
+     ],
+     [
+      0.5571,
+      -0.8304
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 3,
+    "two_moves": 4
+   },
+   "rewards": {
+    "first_clear_coins": 89
+   },
+   "unlock": {
+    "requires_level": 36
+   }
+  },
+  {
+   "level": 38,
+   "tier": "Hard",
+   "objective": "Hard: collect all 7 gems in 3 shots",
+   "params": {
+    "start": [
+     289.0,
+     480.0
+    ],
+    "walls": [
+     [
+      158.0,
+      95.0,
+      23.0,
+      73.0
+     ],
+     [
+      217.0,
+      224.0,
+      24.0,
+      74.0
+     ],
+     [
+      126.0,
+      266.0,
+      54.0,
+      17.0
+     ],
+     [
+      135.0,
+      401.0,
+      106.0,
+      16.0
+     ],
+     [
+      271.0,
+      264.0,
+      20.0,
+      118.0
+     ],
+     [
+      302.0,
+      107.0,
+      24.0,
+      88.0
+     ]
+    ],
+    "gems": [
+     [
+      126.3,
+      44.9
+     ],
+     [
+      313.5,
+      80.3
+     ],
+     [
+      261.6,
+      98.8
+     ],
+     [
+      229.7,
+      191.7
+     ],
+     [
+      98.7,
+      255.0
+     ],
+     [
+      161.5,
+      443.4
+     ],
+     [
+      110.8,
+      449.7
+     ]
+    ],
+    "bounces": 7,
+    "assist": 1,
+    "par": 3,
+    "max_shots": 5,
+    "solution": [
+     [
+      -0.7161,
+      -0.698
+     ],
+     [
+      0.2631,
+      -0.9648
+     ],
+     [
+      0.965,
+      -0.2621
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 3,
+    "two_moves": 4
+   },
+   "rewards": {
+    "first_clear_coins": 91
+   },
+   "unlock": {
+    "requires_level": 37
+   }
+  },
+  {
+   "level": 39,
+   "tier": "Hard",
+   "objective": "Hard: collect all 7 gems in 3 shots",
+   "params": {
+    "start": [
+     121.0,
+     480.0
+    ],
+    "walls": [
+     [
+      29.0,
+      90.0,
+      23.0,
+      125.0
+     ],
+     [
+      85.0,
+      318.0,
+      110.0,
+      23.0
+     ],
+     [
+      263.0,
+      241.0,
+      23.0,
+      117.0
+     ],
+     [
+      57.0,
+      376.0,
+      95.0,
+      20.0
+     ],
+     [
+      204.0,
+      187.0,
+      18.0,
+      53.0
+     ],
+     [
+      120.0,
+      269.0,
+      94.0,
+      19.0
+     ]
+    ],
+    "gems": [
+     [
+      90.7,
+      221.0
+     ],
+     [
+      47.2,
+      261.5
+     ],
+     [
+      91.2,
+      290.0
+     ],
+     [
+      45.3,
+      335.6
+     ],
+     [
+      291.8,
+      402.9
+     ],
+     [
+      59.2,
+      449.1
+     ],
+     [
+      274.6,
+      457.2
+     ]
+    ],
+    "bounces": 7,
+    "assist": 1,
+    "par": 3,
+    "max_shots": 5,
+    "solution": [
+     [
+      0.9358,
+      -0.3526
+     ],
+     [
+      -0.8641,
+      -0.5033
+     ],
+     [
+      -0.8399,
+      -0.5428
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 3,
+    "two_moves": 4
+   },
+   "rewards": {
+    "first_clear_coins": 93
+   },
+   "unlock": {
+    "requires_level": 38
+   }
+  },
+  {
+   "level": 40,
+   "tier": "Hard",
+   "objective": "Hard: collect all 8 gems in 3 shots",
+   "params": {
+    "start": [
+     103.0,
+     480.0
+    ],
+    "walls": [
+     [
+      137.0,
+      155.0,
+      110.0,
+      16.0
+     ],
+     [
+      120.0,
+      268.0,
+      22.0,
+      67.0
+     ],
+     [
+      181.0,
+      257.0,
+      24.0,
+      114.0
+     ],
+     [
+      75.0,
+      75.0,
+      19.0,
+      75.0
+     ],
+     [
+      260.0,
+      209.0,
+      22.0,
+      58.0
+     ],
+     [
+      241.0,
+      378.0,
+      53.0,
+      20.0
+     ]
+    ],
+    "gems": [
+     [
+      219.5,
+      50.1
+     ],
+     [
+      179.4,
+      209.2
+     ],
+     [
+      317.1,
+      255.4
+     ],
+     [
+      318.6,
+      313.1
+     ],
+     [
+      240.0,
+      318.8
+     ],
+     [
+      53.9,
+      369.2
+     ],
+     [
+      234.2,
+      428.7
+     ],
+     [
+      307.1,
+      464.8
+     ]
+    ],
+    "bounces": 7,
+    "assist": 1,
+    "par": 3,
+    "max_shots": 5,
+    "solution": [
+     [
+      0.4368,
+      -0.8996
+     ],
+     [
+      -0.9777,
+      -0.21
+     ],
+     [
+      0.9577,
+      -0.2878
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 3,
+    "two_moves": 4
+   },
+   "rewards": {
+    "first_clear_coins": 145
+   },
+   "unlock": {
+    "requires_level": 39
+   }
+  },
+  {
+   "level": 41,
+   "tier": "Expert",
+   "objective": "Expert: collect all 8 gems in 3 shots",
+   "params": {
+    "start": [
+     246.0,
+     480.0
+    ],
+    "walls": [
+     [
+      48.0,
+      275.0,
+      16.0,
+      102.0
+     ],
+     [
+      140.0,
+      413.0,
+      59.0,
+      16.0
+     ],
+     [
+      247.0,
+      261.0,
+      19.0,
+      98.0
+     ],
+     [
+      95.0,
+      85.0,
+      129.0,
+      21.0
+     ],
+     [
+      192.0,
+      211.0,
+      77.0,
+      22.0
+     ],
+     [
+      86.0,
+      290.0,
+      116.0,
+      18.0
+     ]
+    ],
+    "gems": [
+     [
+      317.3,
+      116.5
+     ],
+     [
+      305.4,
+      189.1
+     ],
+     [
+      323.9,
+      303.3
+     ],
+     [
+      179.5,
+      374.9
+     ],
+     [
+      60.0,
+      417.9
+     ],
+     [
+      312.9,
+      450.0
+     ],
+     [
+      79.5,
+      464.8
+     ],
+     [
+      170.6,
+      470.5
+     ]
+    ],
+    "bounces": 8,
+    "assist": 0,
+    "par": 3,
+    "max_shots": 5,
+    "solution": [
+     [
+      0.9034,
+      -0.4289
+     ],
+     [
+      0.1613,
+      -0.9869
+     ],
+     [
+      -0.8747,
+      -0.4847
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 3,
+    "two_moves": 4
+   },
+   "rewards": {
+    "first_clear_coins": 97
+   },
+   "unlock": {
+    "requires_level": 40
+   }
+  },
+  {
+   "level": 42,
+   "tier": "Expert",
+   "objective": "Expert: collect all 8 gems in 3 shots",
+   "params": {
+    "start": [
+     181.0,
+     480.0
+    ],
+    "walls": [
+     [
+      45.0,
+      74.0,
+      24.0,
+      126.0
+     ],
+     [
+      226.0,
+      315.0,
+      21.0,
+      81.0
+     ],
+     [
+      217.0,
+      149.0,
+      68.0,
+      23.0
+     ],
+     [
+      270.0,
+      264.0,
+      24.0,
+      110.0
+     ],
+     [
+      69.0,
+      309.0,
+      128.0,
+      20.0
+     ],
+     [
+      55.0,
+      400.0,
+      99.0,
+      17.0
+     ]
+    ],
+    "gems": [
+     [
+      321.4,
+      62.3
+     ],
+     [
+      203.7,
+      108.0
+     ],
+     [
+      169.9,
+      143.5
+     ],
+     [
+      264.4,
+      231.2
+     ],
+     [
+      57.5,
+      371.9
+     ],
+     [
+      318.9,
+      420.7
+     ],
+     [
+      100.3,
+      451.8
+     ],
+     [
+      229.0,
+      472.6
+     ]
+    ],
+    "bounces": 8,
+    "assist": 0,
+    "par": 3,
+    "max_shots": 5,
+    "solution": [
+     [
+      0.1714,
+      -0.9852
+     ],
+     [
+      0.6887,
+      -0.725
+     ],
+     [
+      0.5894,
+      -0.8079
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 3,
+    "two_moves": 4
+   },
+   "rewards": {
+    "first_clear_coins": 99
+   },
+   "unlock": {
+    "requires_level": 41
+   }
+  },
+  {
+   "level": 43,
+   "tier": "Expert",
+   "objective": "Expert: collect all 8 gems in 3 shots",
+   "params": {
+    "start": [
+     131.0,
+     480.0
+    ],
+    "walls": [
+     [
+      120.0,
+      165.0,
+      19.0,
+      85.0
+     ],
+     [
+      56.0,
+      113.0,
+      65.0,
+      16.0
+     ],
+     [
+      135.0,
+      352.0,
+      127.0,
+      20.0
+     ],
+     [
+      176.0,
+      406.0,
+      117.0,
+      19.0
+     ],
+     [
+      209.0,
+      155.0,
+      20.0,
+      58.0
+     ],
+     [
+      35.0,
+      297.0,
+      128.0,
+      19.0
+     ]
+    ],
+    "gems": [
+     [
+      211.4,
+      111.0
+     ],
+     [
+      43.5,
+      157.4
+     ],
+     [
+      83.3,
+      201.6
+     ],
+     [
+      50.5,
+      238.0
+     ],
+     [
+      208.1,
+      315.6
+     ],
+     [
+      49.8,
+      370.2
+     ],
+     [
+      98.6,
+      447.7
+     ],
+     [
+      173.7,
+      464.1
+     ]
+    ],
+    "bounces": 8,
+    "assist": 0,
+    "par": 3,
+    "max_shots": 5,
+    "solution": [
+     [
+      0.5445,
+      -0.8387
+     ],
+     [
+      -0.6689,
+      -0.7434
+     ],
+     [
+      -0.9476,
+      -0.3195
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 3,
+    "two_moves": 4
+   },
+   "rewards": {
+    "first_clear_coins": 101
+   },
+   "unlock": {
+    "requires_level": 42
+   }
+  },
+  {
+   "level": 44,
+   "tier": "Expert",
+   "objective": "Expert: collect all 8 gems in 3 shots",
+   "params": {
+    "start": [
+     191.0,
+     480.0
+    ],
+    "walls": [
+     [
+      249.0,
+      179.0,
+      18.0,
+      115.0
+     ],
+     [
+      146.0,
+      73.0,
+      23.0,
+      62.0
+     ],
+     [
+      41.0,
+      261.0,
+      51.0,
+      20.0
+     ],
+     [
+      153.0,
+      344.0,
+      57.0,
+      18.0
+     ],
+     [
+      165.0,
+      398.0,
+      54.0,
+      23.0
+     ],
+     [
+      244.0,
+      328.0,
+      19.0,
+      97.0
+     ]
+    ],
+    "gems": [
+     [
+      314.6,
+      57.2
+     ],
+     [
+      117.8,
+      151.4
+     ],
+     [
+      135.2,
+      291.9
+     ],
+     [
+      47.7,
+      334.4
+     ],
+     [
+      306.5,
+      388.8
+     ],
+     [
+      289.5,
+      453.1
+     ],
+     [
+      119.6,
+      469.8
+     ],
+     [
+      51.4,
+      472.8
+     ]
+    ],
+    "bounces": 8,
+    "assist": 0,
+    "par": 3,
+    "max_shots": 5,
+    "solution": [
+     [
+      -0.541,
+      -0.841
+     ],
+     [
+      0.2558,
+      -0.9667
+     ],
+     [
+      -0.7101,
+      -0.7041
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 3,
+    "two_moves": 4
+   },
+   "rewards": {
+    "first_clear_coins": 103
+   },
+   "unlock": {
+    "requires_level": 43
+   }
+  },
+  {
+   "level": 45,
+   "tier": "Expert",
+   "objective": "Expert: collect all 8 gems in 3 shots",
+   "params": {
+    "start": [
+     140.0,
+     480.0
+    ],
+    "walls": [
+     [
+      184.0,
+      327.0,
+      16.0,
+      62.0
+     ],
+     [
+      228.0,
+      89.0,
+      18.0,
+      130.0
+     ],
+     [
+      61.0,
+      279.0,
+      124.0,
+      23.0
+     ],
+     [
+      60.0,
+      225.0,
+      100.0,
+      18.0
+     ],
+     [
+      104.0,
+      159.0,
+      86.0,
+      20.0
+     ],
+     [
+      271.0,
+      345.0,
+      17.0,
+      81.0
+     ]
+    ],
+    "gems": [
+     [
+      308.5,
+      104.5
+     ],
+     [
+      279.3,
+      152.3
+     ],
+     [
+      128.5,
+      342.6
+     ],
+     [
+      79.5,
+      374.0
+     ],
+     [
+      131.7,
+      414.0
+     ],
+     [
+      225.3,
+      432.4
+     ],
+     [
+      163.7,
+      461.0
+     ],
+     [
+      113.6,
+      470.7
+     ]
+    ],
+    "bounces": 8,
+    "assist": 0,
+    "par": 3,
+    "max_shots": 5,
+    "solution": [
+     [
+      -0.3043,
+      -0.9526
+     ],
+     [
+      -0.9214,
+      -0.3886
+     ],
+     [
+      0.5203,
+      -0.854
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 3,
+    "two_moves": 4
+   },
+   "rewards": {
+    "first_clear_coins": 105
+   },
+   "unlock": {
+    "requires_level": 44
+   }
+  },
+  {
+   "level": 46,
+   "tier": "Expert",
+   "objective": "Expert: collect all 8 gems in 3 shots",
+   "params": {
+    "start": [
+     261.0,
+     480.0
+    ],
+    "walls": [
+     [
+      54.0,
+      134.0,
+      130.0,
+      22.0
+     ],
+     [
+      150.0,
+      245.0,
+      18.0,
+      56.0
+     ],
+     [
+      122.0,
+      404.0,
+      74.0,
+      21.0
+     ],
+     [
+      241.0,
+      241.0,
+      21.0,
+      88.0
+     ],
+     [
+      193.0,
+      227.0,
+      20.0,
+      104.0
+     ],
+     [
+      218.0,
+      81.0,
+      17.0,
+      88.0
+     ],
+     [
+      180.0,
+      358.0,
+      66.0,
+      24.0
+     ]
+    ],
+    "gems": [
+     [
+      139.4,
+      49.2
+     ],
+     [
+      215.6,
+      52.6
+     ],
+     [
+      66.8,
+      89.9
+     ],
+     [
+      172.9,
+      107.1
+     ],
+     [
+      307.0,
+      132.6
+     ],
+     [
+      262.6,
+      160.7
+     ],
+     [
+      58.7,
+      284.6
+     ],
+     [
+      172.4,
+      464.1
+     ]
+    ],
+    "bounces": 8,
+    "assist": 0,
+    "par": 3,
+    "max_shots": 5,
+    "solution": [
+     [
+      -0.3125,
+      -0.9499
+     ],
+     [
+      0.746,
+      -0.6659
+     ],
+     [
+      0.6717,
+      -0.7408
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 3,
+    "two_moves": 4
+   },
+   "rewards": {
+    "first_clear_coins": 107
+   },
+   "unlock": {
+    "requires_level": 45
+   }
+  },
+  {
+   "level": 47,
+   "tier": "Expert",
+   "objective": "Expert: collect all 9 gems in 3 shots",
+   "params": {
+    "start": [
+     197.0,
+     480.0
+    ],
+    "walls": [
+     [
+      206.0,
+      325.0,
+      16.0,
+      52.0
+     ],
+     [
+      310.0,
+      115.0,
+      20.0,
+      74.0
+     ],
+     [
+      53.0,
+      300.0,
+      102.0,
+      21.0
+     ],
+     [
+      62.0,
+      92.0,
+      21.0,
+      88.0
+     ],
+     [
+      206.0,
+      194.0,
+      19.0,
+      87.0
+     ],
+     [
+      278.0,
+      224.0,
+      19.0,
+      81.0
+     ],
+     [
+      263.0,
+      103.0,
+      16.0,
+      95.0
+     ]
+    ],
+    "gems": [
+     [
+      90.6,
+      220.8
+     ],
+     [
+      168.3,
+      258.6
+     ],
+     [
+      265.0,
+      332.0
+     ],
+     [
+      124.4,
+      356.7
+     ],
+     [
+      306.4,
+      390.8
+     ],
+     [
+      98.8,
+      405.7
+     ],
+     [
+      263.3,
+      431.8
+     ],
+     [
+      54.3,
+      433.6
+     ],
+     [
+      317.3,
+      442.1
+     ]
+    ],
+    "bounces": 8,
+    "assist": 0,
+    "par": 3,
+    "max_shots": 5,
+    "solution": [
+     [
+      0.2083,
+      -0.9781
+     ],
+     [
+      -0.9664,
+      -0.2572
+     ],
+     [
+      0.8477,
+      -0.5305
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 3,
+    "two_moves": 4
+   },
+   "rewards": {
+    "first_clear_coins": 109
+   },
+   "unlock": {
+    "requires_level": 46
+   }
+  },
+  {
+   "level": 48,
+   "tier": "Expert",
+   "objective": "Expert: collect all 9 gems in 3 shots",
+   "params": {
+    "start": [
+     252.0,
+     480.0
+    ],
+    "walls": [
+     [
+      146.0,
+      194.0,
+      126.0,
+      18.0
+     ],
+     [
+      28.0,
+      335.0,
+      18.0,
+      79.0
+     ],
+     [
+      100.0,
+      394.0,
+      62.0,
+      17.0
+     ],
+     [
+      232.0,
+      295.0,
+      20.0,
+      52.0
+     ],
+     [
+      155.0,
+      60.0,
+      87.0,
+      19.0
+     ],
+     [
+      169.0,
+      258.0,
+      20.0,
+      50.0
+     ],
+     [
+      133.0,
+      100.0,
+      17.0,
+      71.0
+     ]
+    ],
+    "gems": [
+     [
+      85.3,
+      59.6
+     ],
+     [
+      106.6,
+      103.7
+     ],
+     [
+      234.1,
+      106.3
+     ],
+     [
+      195.0,
+      164.7
+     ],
+     [
+      85.8,
+      281.5
+     ],
+     [
+      278.4,
+      283.8
+     ],
+     [
+      83.6,
+      455.3
+     ],
+     [
+      202.2,
+      456.2
+     ],
+     [
+      256.2,
+      471.1
+     ]
+    ],
+    "bounces": 8,
+    "assist": 0,
+    "par": 3,
+    "max_shots": 5,
+    "solution": [
+     [
+      -0.9639,
+      -0.2662
+     ],
+     [
+      -0.4356,
+      -0.9001
+     ],
+     [
+      0.7447,
+      -0.6674
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 3,
+    "two_moves": 4
+   },
+   "rewards": {
+    "first_clear_coins": 111
+   },
+   "unlock": {
+    "requires_level": 47
+   }
+  },
+  {
+   "level": 49,
+   "tier": "Expert",
+   "objective": "Expert: collect all 9 gems in 3 shots",
+   "params": {
+    "start": [
+     80.0,
+     480.0
+    ],
+    "walls": [
+     [
+      37.0,
+      362.0,
+      74.0,
+      23.0
+     ],
+     [
+      254.0,
+      143.0,
+      22.0,
+      52.0
+     ],
+     [
+      46.0,
+      180.0,
+      82.0,
+      18.0
+     ],
+     [
+      140.0,
+      299.0,
+      125.0,
+      23.0
+     ],
+     [
+      98.0,
+      78.0,
+      89.0,
+      19.0
+     ],
+     [
+      76.0,
+      264.0,
+      23.0,
+      63.0
+     ],
+     [
+      216.0,
+      229.0,
+      17.0,
+      50.0
+     ]
+    ],
+    "gems": [
+     [
+      49.5,
+      41.5
+     ],
+     [
+      294.1,
+      57.3
+     ],
+     [
+      37.6,
+      110.5
+     ],
+     [
+      90.5,
+      140.5
+     ],
+     [
+      219.7,
+      201.8
+     ],
+     [
+      84.0,
+      236.2
+     ],
+     [
+      46.7,
+      300.0
+     ],
+     [
+      175.0,
+      360.1
+     ],
+     [
+      187.0,
+      414.8
+     ]
+    ],
+    "bounces": 8,
+    "assist": 0,
+    "par": 3,
+    "max_shots": 5,
+    "solution": [
+     [
+      0.2138,
+      -0.9769
+     ],
+     [
+      -0.1701,
+      -0.9854
+     ],
+     [
+      0.9692,
+      -0.2461
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 3,
+    "two_moves": 4
+   },
+   "rewards": {
+    "first_clear_coins": 113
+   },
+   "unlock": {
+    "requires_level": 48
+   }
+  },
+  {
+   "level": 50,
+   "tier": "Master",
+   "objective": "Master: collect all 9 gems in 3 shots",
+   "params": {
+    "start": [
+     208.0,
+     480.0
+    ],
+    "walls": [
+     [
+      248.0,
+      75.0,
+      58.0,
+      19.0
+     ],
+     [
+      293.0,
+      299.0,
+      19.0,
+      121.0
+     ],
+     [
+      39.0,
+      354.0,
+      125.0,
+      17.0
+     ],
+     [
+      64.0,
+      80.0,
+      79.0,
+      16.0
+     ],
+     [
+      90.0,
+      147.0,
+      103.0,
+      23.0
+     ],
+     [
+      190.0,
+      70.0,
+      24.0,
+      57.0
+     ],
+     [
+      201.0,
+      244.0,
+      19.0,
+      129.0
+     ]
+    ],
+    "gems": [
+     [
+      55.6,
+      173.8
+     ],
+     [
+      206.5,
+      198.1
+     ],
+     [
+      72.8,
+      221.8
+     ],
+     [
+      132.7,
+      232.4
+     ],
+     [
+      293.3,
+      240.3
+     ],
+     [
+      38.3,
+      256.1
+     ],
+     [
+      254.9,
+      422.8
+     ],
+     [
+      133.8,
+      457.7
+     ],
+     [
+      228.0,
+      470.4
+     ]
+    ],
+    "bounces": 8,
+    "assist": 0,
+    "par": 3,
+    "max_shots": 5,
+    "solution": [
+     [
+      -0.9609,
+      -0.2768
+     ],
+     [
+      0.6583,
+      -0.7527
+     ],
+     [
+      -0.2053,
+      -0.9787
+     ]
+    ]
+   },
+   "stars": {
+    "three_moves": 3,
+    "two_moves": 4
+   },
+   "rewards": {
+    "first_clear_coins": 315
+   },
+   "unlock": {
+    "requires_level": 49
+   }
+  }
+ ]
+}

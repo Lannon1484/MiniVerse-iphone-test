@@ -1,0 +1,20 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+QA_SANDBOX_DIR=c:/users/mikec/appdata/local/temp/miniverse_qa/phase_22_levels_sandbox/appdata/godot/app_userdata/miniverse
+QA_PASS isolated save directory
+QA_PASS clean sandbox
+QA_PASS level 1 cleared with 3 stars from the move count
+QA_PASS per-level star rating is stored
+QA_PASS first clear is announced
+QA_PASS clearing level 1 unlocks level 2
+QA_PASS replay does not repeat the first-clear bonus
+QA_PASS a worse replay does not lower the saved stars
+QA_PASS replay pays less than the first clear
+QA_PASS replaying an old level does not advance progress
+QA_PASS failed level is not recorded as cleared
+QA_PASS failure unlocks nothing and gives no bonus
+QA_PASS legacy clears do not receive a retroactive first-clear bonus
+QA_PASS per-level stars survive save and reload
+QA_PASS Memory Match progression reaches level 50 and stops
+QA_PASS a game without level data keeps the original 20-level cap
+QA_RESULT=PASS per-level progression checks

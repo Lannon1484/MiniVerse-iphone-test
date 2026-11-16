@@ -1,0 +1,1407 @@
+{
+ "schema": 1,
+ "game": "runner",
+ "level_count": 50,
+ "levels": [
+  {
+   "level": 1,
+   "tier": "Tutorial",
+   "objective": "Tutorial: score 130 points",
+   "params": {
+    "round_length": 30,
+    "spawn_start": 1.05,
+    "spawn_min": 0.85,
+    "spawn_decay": 0.004,
+    "speed_start": 0.3,
+    "speed_gain": 0.003,
+    "hazard_chance": 0.38,
+    "wall_chance": 0.0,
+    "gold_chance": 0.0,
+    "gold_value": 30
+   },
+   "goal_score": 130,
+   "stars": {
+    "two_score": 130,
+    "three_score": 215
+   },
+   "rewards": {
+    "first_clear_coins": 17
+   },
+   "unlock": {
+    "requires_level": 0
+   }
+  },
+  {
+   "level": 2,
+   "tier": "Tutorial",
+   "objective": "Tutorial: score 140 points",
+   "params": {
+    "round_length": 30,
+    "spawn_start": 1.03,
+    "spawn_min": 0.831,
+    "spawn_decay": 0.0041,
+    "speed_start": 0.319,
+    "speed_gain": 0.0033,
+    "hazard_chance": 0.389,
+    "wall_chance": 0.0,
+    "gold_chance": 0.0,
+    "gold_value": 30
+   },
+   "goal_score": 140,
+   "stars": {
+    "two_score": 140,
+    "three_score": 220
+   },
+   "rewards": {
+    "first_clear_coins": 19
+   },
+   "unlock": {
+    "requires_level": 1
+   }
+  },
+  {
+   "level": 3,
+   "tier": "Tutorial",
+   "objective": "Tutorial: score 150 points",
+   "params": {
+    "round_length": 31,
+    "spawn_start": 1.014,
+    "spawn_min": 0.816,
+    "spawn_decay": 0.0041,
+    "speed_start": 0.334,
+    "speed_gain": 0.0035,
+    "hazard_chance": 0.396,
+    "wall_chance": 0.0,
+    "gold_chance": 0.0,
+    "gold_value": 30
+   },
+   "goal_score": 150,
+   "stars": {
+    "two_score": 150,
+    "three_score": 225
+   },
+   "rewards": {
+    "first_clear_coins": 21
+   },
+   "unlock": {
+    "requires_level": 2
+   }
+  },
+  {
+   "level": 4,
+   "tier": "Tutorial",
+   "objective": "Tutorial: score 160 points",
+   "params": {
+    "round_length": 31,
+    "spawn_start": 0.999,
+    "spawn_min": 0.803,
+    "spawn_decay": 0.0042,
+    "speed_start": 0.348,
+    "speed_gain": 0.0037,
+    "hazard_chance": 0.402,
+    "wall_chance": 0.0,
+    "gold_chance": 0.0,
+    "gold_value": 30
+   },
+   "goal_score": 160,
+   "stars": {
+    "two_score": 160,
+    "three_score": 235
+   },
+   "rewards": {
+    "first_clear_coins": 23
+   },
+   "unlock": {
+    "requires_level": 3
+   }
+  },
+  {
+   "level": 5,
+   "tier": "Tutorial",
+   "objective": "Tutorial: score 170 points",
+   "params": {
+    "round_length": 32,
+    "spawn_start": 0.985,
+    "spawn_min": 0.789,
+    "spawn_decay": 0.0042,
+    "speed_start": 0.362,
+    "speed_gain": 0.0038,
+    "hazard_chance": 0.409,
+    "wall_chance": 0.0,
+    "gold_chance": 0.0,
+    "gold_value": 30
+   },
+   "goal_score": 170,
+   "stars": {
+    "two_score": 170,
+    "three_score": 245
+   },
+   "rewards": {
+    "first_clear_coins": 25
+   },
+   "unlock": {
+    "requires_level": 4
+   }
+  },
+  {
+   "level": 6,
+   "tier": "Easy",
+   "objective": "Easy: score 180 points (golden runes)",
+   "params": {
+    "round_length": 32,
+    "spawn_start": 0.971,
+    "spawn_min": 0.777,
+    "spawn_decay": 0.0043,
+    "speed_start": 0.375,
+    "speed_gain": 0.004,
+    "hazard_chance": 0.414,
+    "wall_chance": 0.0,
+    "gold_chance": 0.05,
+    "gold_value": 30
+   },
+   "goal_score": 180,
+   "stars": {
+    "two_score": 180,
+    "three_score": 255
+   },
+   "rewards": {
+    "first_clear_coins": 27
+   },
+   "unlock": {
+    "requires_level": 5
+   }
+  },
+  {
+   "level": 7,
+   "tier": "Easy",
+   "objective": "Easy: score 190 points (golden runes)",
+   "params": {
+    "round_length": 32,
+    "spawn_start": 0.958,
+    "spawn_min": 0.764,
+    "spawn_decay": 0.0043,
+    "speed_start": 0.387,
+    "speed_gain": 0.0042,
+    "hazard_chance": 0.42,
+    "wall_chance": 0.0,
+    "gold_chance": 0.052,
+    "gold_value": 30
+   },
+   "goal_score": 190,
+   "stars": {
+    "two_score": 190,
+    "three_score": 265
+   },
+   "rewards": {
+    "first_clear_coins": 29
+   },
+   "unlock": {
+    "requires_level": 6
+   }
+  },
+  {
+   "level": 8,
+   "tier": "Easy",
+   "objective": "Easy: score 200 points (golden runes)",
+   "params": {
+    "round_length": 33,
+    "spawn_start": 0.945,
+    "spawn_min": 0.752,
+    "spawn_decay": 0.0044,
+    "speed_start": 0.399,
+    "speed_gain": 0.0043,
+    "hazard_chance": 0.426,
+    "wall_chance": 0.0,
+    "gold_chance": 0.055,
+    "gold_value": 30
+   },
+   "goal_score": 200,
+   "stars": {
+    "two_score": 200,
+    "three_score": 275
+   },
+   "rewards": {
+    "first_clear_coins": 31
+   },
+   "unlock": {
+    "requires_level": 7
+   }
+  },
+  {
+   "level": 9,
+   "tier": "Easy",
+   "objective": "Easy: score 210 points (golden runes)",
+   "params": {
+    "round_length": 33,
+    "spawn_start": 0.932,
+    "spawn_min": 0.741,
+    "spawn_decay": 0.0044,
+    "speed_start": 0.411,
+    "speed_gain": 0.0045,
+    "hazard_chance": 0.431,
+    "wall_chance": 0.0,
+    "gold_chance": 0.057,
+    "gold_value": 30
+   },
+   "goal_score": 210,
+   "stars": {
+    "two_score": 210,
+    "three_score": 285
+   },
+   "rewards": {
+    "first_clear_coins": 33
+   },
+   "unlock": {
+    "requires_level": 8
+   }
+  },
+  {
+   "level": 10,
+   "tier": "Easy",
+   "objective": "Easy: score 220 points (golden runes)",
+   "params": {
+    "round_length": 34,
+    "spawn_start": 0.92,
+    "spawn_min": 0.729,
+    "spawn_decay": 0.0045,
+    "speed_start": 0.423,
+    "speed_gain": 0.0047,
+    "hazard_chance": 0.437,
+    "wall_chance": 0.0,
+    "gold_chance": 0.059,
+    "gold_value": 30
+   },
+   "goal_score": 220,
+   "stars": {
+    "two_score": 220,
+    "three_score": 290
+   },
+   "rewards": {
+    "first_clear_coins": 85
+   },
+   "unlock": {
+    "requires_level": 9
+   }
+  },
+  {
+   "level": 11,
+   "tier": "Normal",
+   "objective": "Normal: score 230 points (golden runes, crystal walls)",
+   "params": {
+    "round_length": 34,
+    "spawn_start": 0.908,
+    "spawn_min": 0.718,
+    "spawn_decay": 0.0045,
+    "speed_start": 0.435,
+    "speed_gain": 0.0048,
+    "hazard_chance": 0.442,
+    "wall_chance": 0.05,
+    "gold_chance": 0.061,
+    "gold_value": 30
+   },
+   "goal_score": 230,
+   "stars": {
+    "two_score": 230,
+    "three_score": 295
+   },
+   "rewards": {
+    "first_clear_coins": 37
+   },
+   "unlock": {
+    "requires_level": 10
+   }
+  },
+  {
+   "level": 12,
+   "tier": "Normal",
+   "objective": "Normal: score 240 points (golden runes, crystal walls)",
+   "params": {
+    "round_length": 34,
+    "spawn_start": 0.896,
+    "spawn_min": 0.707,
+    "spawn_decay": 0.0046,
+    "speed_start": 0.446,
+    "speed_gain": 0.005,
+    "hazard_chance": 0.447,
+    "wall_chance": 0.059,
+    "gold_chance": 0.064,
+    "gold_value": 30
+   },
+   "goal_score": 240,
+   "stars": {
+    "two_score": 240,
+    "three_score": 305
+   },
+   "rewards": {
+    "first_clear_coins": 39
+   },
+   "unlock": {
+    "requires_level": 11
+   }
+  },
+  {
+   "level": 13,
+   "tier": "Normal",
+   "objective": "Normal: score 250 points (golden runes, crystal walls)",
+   "params": {
+    "round_length": 35,
+    "spawn_start": 0.884,
+    "spawn_min": 0.696,
+    "spawn_decay": 0.0046,
+    "speed_start": 0.457,
+    "speed_gain": 0.0051,
+    "hazard_chance": 0.453,
+    "wall_chance": 0.068,
+    "gold_chance": 0.066,
+    "gold_value": 30
+   },
+   "goal_score": 250,
+   "stars": {
+    "two_score": 250,
+    "three_score": 315
+   },
+   "rewards": {
+    "first_clear_coins": 41
+   },
+   "unlock": {
+    "requires_level": 12
+   }
+  },
+  {
+   "level": 14,
+   "tier": "Normal",
+   "objective": "Normal: score 260 points (golden runes, crystal walls)",
+   "params": {
+    "round_length": 35,
+    "spawn_start": 0.872,
+    "spawn_min": 0.685,
+    "spawn_decay": 0.0046,
+    "speed_start": 0.468,
+    "speed_gain": 0.0053,
+    "hazard_chance": 0.458,
+    "wall_chance": 0.077,
+    "gold_chance": 0.068,
+    "gold_value": 30
+   },
+   "goal_score": 260,
+   "stars": {
+    "two_score": 260,
+    "three_score": 325
+   },
+   "rewards": {
+    "first_clear_coins": 43
+   },
+   "unlock": {
+    "requires_level": 13
+   }
+  },
+  {
+   "level": 15,
+   "tier": "Normal",
+   "objective": "Normal: score 270 points (golden runes, crystal walls)",
+   "params": {
+    "round_length": 36,
+    "spawn_start": 0.86,
+    "spawn_min": 0.674,
+    "spawn_decay": 0.0047,
+    "speed_start": 0.479,
+    "speed_gain": 0.0054,
+    "hazard_chance": 0.463,
+    "wall_chance": 0.086,
+    "gold_chance": 0.07,
+    "gold_value": 30
+   },
+   "goal_score": 270,
+   "stars": {
+    "two_score": 270,
+    "three_score": 340
+   },
+   "rewards": {
+    "first_clear_coins": 45
+   },
+   "unlock": {
+    "requires_level": 14
+   }
+  },
+  {
+   "level": 16,
+   "tier": "Normal",
+   "objective": "Normal: score 280 points (golden runes, crystal walls)",
+   "params": {
+    "round_length": 36,
+    "spawn_start": 0.849,
+    "spawn_min": 0.664,
+    "spawn_decay": 0.0047,
+    "speed_start": 0.49,
+    "speed_gain": 0.0056,
+    "hazard_chance": 0.468,
+    "wall_chance": 0.095,
+    "gold_chance": 0.073,
+    "gold_value": 30
+   },
+   "goal_score": 280,
+   "stars": {
+    "two_score": 280,
+    "three_score": 350
+   },
+   "rewards": {
+    "first_clear_coins": 47
+   },
+   "unlock": {
+    "requires_level": 15
+   }
+  },
+  {
+   "level": 17,
+   "tier": "Normal",
+   "objective": "Normal: score 290 points (golden runes, crystal walls)",
+   "params": {
+    "round_length": 37,
+    "spawn_start": 0.838,
+    "spawn_min": 0.653,
+    "spawn_decay": 0.0048,
+    "speed_start": 0.501,
+    "speed_gain": 0.0057,
+    "hazard_chance": 0.473,
+    "wall_chance": 0.104,
+    "gold_chance": 0.075,
+    "gold_value": 30
+   },
+   "goal_score": 290,
+   "stars": {
+    "two_score": 290,
+    "three_score": 360
+   },
+   "rewards": {
+    "first_clear_coins": 49
+   },
+   "unlock": {
+    "requires_level": 16
+   }
+  },
+  {
+   "level": 18,
+   "tier": "Normal",
+   "objective": "Normal: score 300 points (golden runes, crystal walls)",
+   "params": {
+    "round_length": 37,
+    "spawn_start": 0.826,
+    "spawn_min": 0.643,
+    "spawn_decay": 0.0048,
+    "speed_start": 0.511,
+    "speed_gain": 0.0058,
+    "hazard_chance": 0.478,
+    "wall_chance": 0.113,
+    "gold_chance": 0.077,
+    "gold_value": 30
+   },
+   "goal_score": 300,
+   "stars": {
+    "two_score": 300,
+    "three_score": 370
+   },
+   "rewards": {
+    "first_clear_coins": 51
+   },
+   "unlock": {
+    "requires_level": 17
+   }
+  },
+  {
+   "level": 19,
+   "tier": "Normal",
+   "objective": "Normal: score 310 points (golden runes, crystal walls)",
+   "params": {
+    "round_length": 37,
+    "spawn_start": 0.815,
+    "spawn_min": 0.632,
+    "spawn_decay": 0.0049,
+    "speed_start": 0.522,
+    "speed_gain": 0.006,
+    "hazard_chance": 0.482,
+    "wall_chance": 0.122,
+    "gold_chance": 0.08,
+    "gold_value": 30
+   },
+   "goal_score": 310,
+   "stars": {
+    "two_score": 310,
+    "three_score": 380
+   },
+   "rewards": {
+    "first_clear_coins": 53
+   },
+   "unlock": {
+    "requires_level": 18
+   }
+  },
+  {
+   "level": 20,
+   "tier": "Normal",
+   "objective": "Normal: score 320 points (golden runes, crystal walls)",
+   "params": {
+    "round_length": 38,
+    "spawn_start": 0.804,
+    "spawn_min": 0.622,
+    "spawn_decay": 0.0049,
+    "speed_start": 0.532,
+    "speed_gain": 0.0061,
+    "hazard_chance": 0.487,
+    "wall_chance": 0.131,
+    "gold_chance": 0.082,
+    "gold_value": 30
+   },
+   "goal_score": 320,
+   "stars": {
+    "two_score": 320,
+    "three_score": 385
+   },
+   "rewards": {
+    "first_clear_coins": 105
+   },
+   "unlock": {
+    "requires_level": 19
+   }
+  },
+  {
+   "level": 21,
+   "tier": "Challenging",
+   "objective": "Challenging: score 330 points (golden runes, crystal walls)",
+   "params": {
+    "round_length": 38,
+    "spawn_start": 0.793,
+    "spawn_min": 0.612,
+    "spawn_decay": 0.0049,
+    "speed_start": 0.543,
+    "speed_gain": 0.0063,
+    "hazard_chance": 0.492,
+    "wall_chance": 0.14,
+    "gold_chance": 0.084,
+    "gold_value": 30
+   },
+   "goal_score": 330,
+   "stars": {
+    "two_score": 330,
+    "three_score": 395
+   },
+   "rewards": {
+    "first_clear_coins": 57
+   },
+   "unlock": {
+    "requires_level": 20
+   }
+  },
+  {
+   "level": 22,
+   "tier": "Challenging",
+   "objective": "Challenging: score 340 points (golden runes, crystal walls)",
+   "params": {
+    "round_length": 39,
+    "spawn_start": 0.782,
+    "spawn_min": 0.602,
+    "spawn_decay": 0.005,
+    "speed_start": 0.553,
+    "speed_gain": 0.0064,
+    "hazard_chance": 0.497,
+    "wall_chance": 0.149,
+    "gold_chance": 0.086,
+    "gold_value": 30
+   },
+   "goal_score": 340,
+   "stars": {
+    "two_score": 340,
+    "three_score": 410
+   },
+   "rewards": {
+    "first_clear_coins": 59
+   },
+   "unlock": {
+    "requires_level": 21
+   }
+  },
+  {
+   "level": 23,
+   "tier": "Challenging",
+   "objective": "Challenging: score 350 points (golden runes, crystal walls)",
+   "params": {
+    "round_length": 39,
+    "spawn_start": 0.772,
+    "spawn_min": 0.592,
+    "spawn_decay": 0.005,
+    "speed_start": 0.563,
+    "speed_gain": 0.0065,
+    "hazard_chance": 0.502,
+    "wall_chance": 0.158,
+    "gold_chance": 0.089,
+    "gold_value": 30
+   },
+   "goal_score": 350,
+   "stars": {
+    "two_score": 350,
+    "three_score": 415
+   },
+   "rewards": {
+    "first_clear_coins": 61
+   },
+   "unlock": {
+    "requires_level": 22
+   }
+  },
+  {
+   "level": 24,
+   "tier": "Challenging",
+   "objective": "Challenging: score 360 points (golden runes, crystal walls)",
+   "params": {
+    "round_length": 39,
+    "spawn_start": 0.761,
+    "spawn_min": 0.582,
+    "spawn_decay": 0.0051,
+    "speed_start": 0.573,
+    "speed_gain": 0.0067,
+    "hazard_chance": 0.506,
+    "wall_chance": 0.167,
+    "gold_chance": 0.091,
+    "gold_value": 30
+   },
+   "goal_score": 360,
+   "stars": {
+    "two_score": 360,
+    "three_score": 420
+   },
+   "rewards": {
+    "first_clear_coins": 63
+   },
+   "unlock": {
+    "requires_level": 23
+   }
+  },
+  {
+   "level": 25,
+   "tier": "Challenging",
+   "objective": "Challenging: score 370 points (golden runes, crystal walls)",
+   "params": {
+    "round_length": 40,
+    "spawn_start": 0.75,
+    "spawn_min": 0.572,
+    "spawn_decay": 0.0051,
+    "speed_start": 0.583,
+    "speed_gain": 0.0068,
+    "hazard_chance": 0.511,
+    "wall_chance": 0.176,
+    "gold_chance": 0.093,
+    "gold_value": 30
+   },
+   "goal_score": 370,
+   "stars": {
+    "two_score": 370,
+    "three_score": 440
+   },
+   "rewards": {
+    "first_clear_coins": 65
+   },
+   "unlock": {
+    "requires_level": 24
+   }
+  },
+  {
+   "level": 26,
+   "tier": "Challenging",
+   "objective": "Challenging: score 380 points (golden runes, crystal walls)",
+   "params": {
+    "round_length": 40,
+    "spawn_start": 0.74,
+    "spawn_min": 0.562,
+    "spawn_decay": 0.0051,
+    "speed_start": 0.593,
+    "speed_gain": 0.007,
+    "hazard_chance": 0.515,
+    "wall_chance": 0.185,
+    "gold_chance": 0.095,
+    "gold_value": 30
+   },
+   "goal_score": 380,
+   "stars": {
+    "two_score": 380,
+    "three_score": 440
+   },
+   "rewards": {
+    "first_clear_coins": 67
+   },
+   "unlock": {
+    "requires_level": 25
+   }
+  },
+  {
+   "level": 27,
+   "tier": "Challenging",
+   "objective": "Challenging: score 390 points (golden runes, crystal walls)",
+   "params": {
+    "round_length": 41,
+    "spawn_start": 0.729,
+    "spawn_min": 0.552,
+    "spawn_decay": 0.0052,
+    "speed_start": 0.603,
+    "speed_gain": 0.0071,
+    "hazard_chance": 0.52,
+    "wall_chance": 0.194,
+    "gold_chance": 0.098,
+    "gold_value": 30
+   },
+   "goal_score": 390,
+   "stars": {
+    "two_score": 390,
+    "three_score": 460
+   },
+   "rewards": {
+    "first_clear_coins": 69
+   },
+   "unlock": {
+    "requires_level": 26
+   }
+  },
+  {
+   "level": 28,
+   "tier": "Challenging",
+   "objective": "Challenging: score 400 points (golden runes, crystal walls)",
+   "params": {
+    "round_length": 41,
+    "spawn_start": 0.719,
+    "spawn_min": 0.543,
+    "spawn_decay": 0.0052,
+    "speed_start": 0.613,
+    "speed_gain": 0.0072,
+    "hazard_chance": 0.525,
+    "wall_chance": 0.203,
+    "gold_chance": 0.1,
+    "gold_value": 30
+   },
+   "goal_score": 400,
+   "stars": {
+    "two_score": 400,
+    "three_score": 475
+   },
+   "rewards": {
+    "first_clear_coins": 71
+   },
+   "unlock": {
+    "requires_level": 27
+   }
+  },
+  {
+   "level": 29,
+   "tier": "Challenging",
+   "objective": "Challenging: score 410 points (golden runes, crystal walls)",
+   "params": {
+    "round_length": 41,
+    "spawn_start": 0.708,
+    "spawn_min": 0.533,
+    "spawn_decay": 0.0052,
+    "speed_start": 0.623,
+    "speed_gain": 0.0074,
+    "hazard_chance": 0.529,
+    "wall_chance": 0.212,
+    "gold_chance": 0.102,
+    "gold_value": 30
+   },
+   "goal_score": 410,
+   "stars": {
+    "two_score": 410,
+    "three_score": 495
+   },
+   "rewards": {
+    "first_clear_coins": 73
+   },
+   "unlock": {
+    "requires_level": 28
+   }
+  },
+  {
+   "level": 30,
+   "tier": "Challenging",
+   "objective": "Challenging: score 420 points (golden runes, crystal walls)",
+   "params": {
+    "round_length": 42,
+    "spawn_start": 0.698,
+    "spawn_min": 0.523,
+    "spawn_decay": 0.0053,
+    "speed_start": 0.633,
+    "speed_gain": 0.0075,
+    "hazard_chance": 0.534,
+    "wall_chance": 0.221,
+    "gold_chance": 0.105,
+    "gold_value": 30
+   },
+   "goal_score": 420,
+   "stars": {
+    "two_score": 420,
+    "three_score": 500
+   },
+   "rewards": {
+    "first_clear_coins": 125
+   },
+   "unlock": {
+    "requires_level": 29
+   }
+  },
+  {
+   "level": 31,
+   "tier": "Hard",
+   "objective": "Hard: score 430 points (golden runes, crystal walls)",
+   "params": {
+    "round_length": 42,
+    "spawn_start": 0.688,
+    "spawn_min": 0.514,
+    "spawn_decay": 0.0053,
+    "speed_start": 0.643,
+    "speed_gain": 0.0076,
+    "hazard_chance": 0.538,
+    "wall_chance": 0.229,
+    "gold_chance": 0.107,
+    "gold_value": 30
+   },
+   "goal_score": 430,
+   "stars": {
+    "two_score": 430,
+    "three_score": 520
+   },
+   "rewards": {
+    "first_clear_coins": 77
+   },
+   "unlock": {
+    "requires_level": 30
+   }
+  },
+  {
+   "level": 32,
+   "tier": "Hard",
+   "objective": "Hard: score 440 points (golden runes, crystal walls)",
+   "params": {
+    "round_length": 43,
+    "spawn_start": 0.677,
+    "spawn_min": 0.504,
+    "spawn_decay": 0.0054,
+    "speed_start": 0.652,
+    "speed_gain": 0.0077,
+    "hazard_chance": 0.543,
+    "wall_chance": 0.238,
+    "gold_chance": 0.109,
+    "gold_value": 30
+   },
+   "goal_score": 440,
+   "stars": {
+    "two_score": 440,
+    "three_score": 535
+   },
+   "rewards": {
+    "first_clear_coins": 79
+   },
+   "unlock": {
+    "requires_level": 31
+   }
+  },
+  {
+   "level": 33,
+   "tier": "Hard",
+   "objective": "Hard: score 450 points (golden runes, crystal walls)",
+   "params": {
+    "round_length": 43,
+    "spawn_start": 0.667,
+    "spawn_min": 0.495,
+    "spawn_decay": 0.0054,
+    "speed_start": 0.662,
+    "speed_gain": 0.0079,
+    "hazard_chance": 0.547,
+    "wall_chance": 0.247,
+    "gold_chance": 0.111,
+    "gold_value": 30
+   },
+   "goal_score": 450,
+   "stars": {
+    "two_score": 450,
+    "three_score": 550
+   },
+   "rewards": {
+    "first_clear_coins": 81
+   },
+   "unlock": {
+    "requires_level": 32
+   }
+  },
+  {
+   "level": 34,
+   "tier": "Hard",
+   "objective": "Hard: score 460 points (golden runes, crystal walls)",
+   "params": {
+    "round_length": 43,
+    "spawn_start": 0.657,
+    "spawn_min": 0.486,
+    "spawn_decay": 0.0054,
+    "speed_start": 0.672,
+    "speed_gain": 0.008,
+    "hazard_chance": 0.552,
+    "wall_chance": 0.256,
+    "gold_chance": 0.114,
+    "gold_value": 30
+   },
+   "goal_score": 460,
+   "stars": {
+    "two_score": 460,
+    "three_score": 565
+   },
+   "rewards": {
+    "first_clear_coins": 83
+   },
+   "unlock": {
+    "requires_level": 33
+   }
+  },
+  {
+   "level": 35,
+   "tier": "Hard",
+   "objective": "Hard: score 470 points (golden runes, crystal walls)",
+   "params": {
+    "round_length": 44,
+    "spawn_start": 0.647,
+    "spawn_min": 0.476,
+    "spawn_decay": 0.0055,
+    "speed_start": 0.681,
+    "speed_gain": 0.0081,
+    "hazard_chance": 0.556,
+    "wall_chance": 0.265,
+    "gold_chance": 0.116,
+    "gold_value": 30
+   },
+   "goal_score": 470,
+   "stars": {
+    "two_score": 470,
+    "three_score": 580
+   },
+   "rewards": {
+    "first_clear_coins": 85
+   },
+   "unlock": {
+    "requires_level": 34
+   }
+  },
+  {
+   "level": 36,
+   "tier": "Hard",
+   "objective": "Hard: score 480 points (golden runes, crystal walls)",
+   "params": {
+    "round_length": 44,
+    "spawn_start": 0.637,
+    "spawn_min": 0.467,
+    "spawn_decay": 0.0055,
+    "speed_start": 0.691,
+    "speed_gain": 0.0083,
+    "hazard_chance": 0.56,
+    "wall_chance": 0.274,
+    "gold_chance": 0.118,
+    "gold_value": 30
+   },
+   "goal_score": 480,
+   "stars": {
+    "two_score": 480,
+    "three_score": 590
+   },
+   "rewards": {
+    "first_clear_coins": 87
+   },
+   "unlock": {
+    "requires_level": 35
+   }
+  },
+  {
+   "level": 37,
+   "tier": "Hard",
+   "objective": "Hard: score 490 points (golden runes, crystal walls)",
+   "params": {
+    "round_length": 45,
+    "spawn_start": 0.627,
+    "spawn_min": 0.458,
+    "spawn_decay": 0.0055,
+    "speed_start": 0.7,
+    "speed_gain": 0.0084,
+    "hazard_chance": 0.565,
+    "wall_chance": 0.283,
+    "gold_chance": 0.12,
+    "gold_value": 30
+   },
+   "goal_score": 490,
+   "stars": {
+    "two_score": 490,
+    "three_score": 605
+   },
+   "rewards": {
+    "first_clear_coins": 89
+   },
+   "unlock": {
+    "requires_level": 36
+   }
+  },
+  {
+   "level": 38,
+   "tier": "Hard",
+   "objective": "Hard: score 500 points (golden runes, crystal walls)",
+   "params": {
+    "round_length": 45,
+    "spawn_start": 0.617,
+    "spawn_min": 0.448,
+    "spawn_decay": 0.0056,
+    "speed_start": 0.71,
+    "speed_gain": 0.0085,
+    "hazard_chance": 0.569,
+    "wall_chance": 0.292,
+    "gold_chance": 0.123,
+    "gold_value": 30
+   },
+   "goal_score": 500,
+   "stars": {
+    "two_score": 500,
+    "three_score": 625
+   },
+   "rewards": {
+    "first_clear_coins": 91
+   },
+   "unlock": {
+    "requires_level": 37
+   }
+  },
+  {
+   "level": 39,
+   "tier": "Hard",
+   "objective": "Hard: score 510 points (golden runes, crystal walls)",
+   "params": {
+    "round_length": 46,
+    "spawn_start": 0.607,
+    "spawn_min": 0.439,
+    "spawn_decay": 0.0056,
+    "speed_start": 0.719,
+    "speed_gain": 0.0086,
+    "hazard_chance": 0.573,
+    "wall_chance": 0.301,
+    "gold_chance": 0.125,
+    "gold_value": 30
+   },
+   "goal_score": 510,
+   "stars": {
+    "two_score": 510,
+    "three_score": 650
+   },
+   "rewards": {
+    "first_clear_coins": 93
+   },
+   "unlock": {
+    "requires_level": 38
+   }
+  },
+  {
+   "level": 40,
+   "tier": "Hard",
+   "objective": "Hard: score 520 points (golden runes, crystal walls)",
+   "params": {
+    "round_length": 46,
+    "spawn_start": 0.597,
+    "spawn_min": 0.43,
+    "spawn_decay": 0.0056,
+    "speed_start": 0.728,
+    "speed_gain": 0.0088,
+    "hazard_chance": 0.578,
+    "wall_chance": 0.31,
+    "gold_chance": 0.127,
+    "gold_value": 30
+   },
+   "goal_score": 520,
+   "stars": {
+    "two_score": 520,
+    "three_score": 670
+   },
+   "rewards": {
+    "first_clear_coins": 145
+   },
+   "unlock": {
+    "requires_level": 39
+   }
+  },
+  {
+   "level": 41,
+   "tier": "Expert",
+   "objective": "Expert: score 530 points (golden runes, crystal walls)",
+   "params": {
+    "round_length": 46,
+    "spawn_start": 0.587,
+    "spawn_min": 0.421,
+    "spawn_decay": 0.0057,
+    "speed_start": 0.738,
+    "speed_gain": 0.0089,
+    "hazard_chance": 0.582,
+    "wall_chance": 0.319,
+    "gold_chance": 0.13,
+    "gold_value": 30
+   },
+   "goal_score": 530,
+   "stars": {
+    "two_score": 530,
+    "three_score": 695
+   },
+   "rewards": {
+    "first_clear_coins": 97
+   },
+   "unlock": {
+    "requires_level": 40
+   }
+  },
+  {
+   "level": 42,
+   "tier": "Expert",
+   "objective": "Expert: score 540 points (golden runes, crystal walls)",
+   "params": {
+    "round_length": 47,
+    "spawn_start": 0.577,
+    "spawn_min": 0.412,
+    "spawn_decay": 0.0057,
+    "speed_start": 0.747,
+    "speed_gain": 0.009,
+    "hazard_chance": 0.586,
+    "wall_chance": 0.328,
+    "gold_chance": 0.132,
+    "gold_value": 30
+   },
+   "goal_score": 540,
+   "stars": {
+    "two_score": 540,
+    "three_score": 720
+   },
+   "rewards": {
+    "first_clear_coins": 99
+   },
+   "unlock": {
+    "requires_level": 41
+   }
+  },
+  {
+   "level": 43,
+   "tier": "Expert",
+   "objective": "Expert: score 550 points (golden runes, crystal walls)",
+   "params": {
+    "round_length": 47,
+    "spawn_start": 0.568,
+    "spawn_min": 0.403,
+    "spawn_decay": 0.0058,
+    "speed_start": 0.756,
+    "speed_gain": 0.0091,
+    "hazard_chance": 0.591,
+    "wall_chance": 0.337,
+    "gold_chance": 0.134,
+    "gold_value": 30
+   },
+   "goal_score": 550,
+   "stars": {
+    "two_score": 550,
+    "three_score": 735
+   },
+   "rewards": {
+    "first_clear_coins": 101
+   },
+   "unlock": {
+    "requires_level": 42
+   }
+  },
+  {
+   "level": 44,
+   "tier": "Expert",
+   "objective": "Expert: score 560 points (golden runes, crystal walls)",
+   "params": {
+    "round_length": 48,
+    "spawn_start": 0.558,
+    "spawn_min": 0.394,
+    "spawn_decay": 0.0058,
+    "speed_start": 0.765,
+    "speed_gain": 0.0093,
+    "hazard_chance": 0.595,
+    "wall_chance": 0.346,
+    "gold_chance": 0.136,
+    "gold_value": 30
+   },
+   "goal_score": 560,
+   "stars": {
+    "two_score": 560,
+    "three_score": 755
+   },
+   "rewards": {
+    "first_clear_coins": 103
+   },
+   "unlock": {
+    "requires_level": 43
+   }
+  },
+  {
+   "level": 45,
+   "tier": "Expert",
+   "objective": "Expert: score 570 points (golden runes, crystal walls)",
+   "params": {
+    "round_length": 48,
+    "spawn_start": 0.548,
+    "spawn_min": 0.385,
+    "spawn_decay": 0.0058,
+    "speed_start": 0.775,
+    "speed_gain": 0.0094,
+    "hazard_chance": 0.599,
+    "wall_chance": 0.355,
+    "gold_chance": 0.139,
+    "gold_value": 30
+   },
+   "goal_score": 570,
+   "stars": {
+    "two_score": 570,
+    "three_score": 775
+   },
+   "rewards": {
+    "first_clear_coins": 105
+   },
+   "unlock": {
+    "requires_level": 44
+   }
+  },
+  {
+   "level": 46,
+   "tier": "Expert",
+   "objective": "Expert: score 580 points (golden runes, crystal walls)",
+   "params": {
+    "round_length": 48,
+    "spawn_start": 0.538,
+    "spawn_min": 0.376,
+    "spawn_decay": 0.0059,
+    "speed_start": 0.784,
+    "speed_gain": 0.0095,
+    "hazard_chance": 0.603,
+    "wall_chance": 0.364,
+    "gold_chance": 0.141,
+    "gold_value": 30
+   },
+   "goal_score": 580,
+   "stars": {
+    "two_score": 580,
+    "three_score": 800
+   },
+   "rewards": {
+    "first_clear_coins": 107
+   },
+   "unlock": {
+    "requires_level": 45
+   }
+  },
+  {
+   "level": 47,
+   "tier": "Expert",
+   "objective": "Expert: score 590 points (golden runes, crystal walls)",
+   "params": {
+    "round_length": 49,
+    "spawn_start": 0.529,
+    "spawn_min": 0.367,
+    "spawn_decay": 0.0059,
+    "speed_start": 0.793,
+    "speed_gain": 0.0096,
+    "hazard_chance": 0.607,
+    "wall_chance": 0.373,
+    "gold_chance": 0.143,
+    "gold_value": 30
+   },
+   "goal_score": 590,
+   "stars": {
+    "two_score": 590,
+    "three_score": 825
+   },
+   "rewards": {
+    "first_clear_coins": 109
+   },
+   "unlock": {
+    "requires_level": 46
+   }
+  },
+  {
+   "level": 48,
+   "tier": "Expert",
+   "objective": "Expert: score 600 points (golden runes, crystal walls)",
+   "params": {
+    "round_length": 49,
+    "spawn_start": 0.519,
+    "spawn_min": 0.358,
+    "spawn_decay": 0.0059,
+    "speed_start": 0.802,
+    "speed_gain": 0.0098,
+    "hazard_chance": 0.612,
+    "wall_chance": 0.382,
+    "gold_chance": 0.145,
+    "gold_value": 30
+   },
+   "goal_score": 600,
+   "stars": {
+    "two_score": 600,
+    "three_score": 850
+   },
+   "rewards": {
+    "first_clear_coins": 111
+   },
+   "unlock": {
+    "requires_level": 47
+   }
+  },
+  {
+   "level": 49,
+   "tier": "Expert",
+   "objective": "Expert: score 610 points (golden runes, crystal walls)",
+   "params": {
+    "round_length": 50,
+    "spawn_start": 0.51,
+    "spawn_min": 0.349,
+    "spawn_decay": 0.006,
+    "speed_start": 0.811,
+    "speed_gain": 0.0099,
+    "hazard_chance": 0.616,
+    "wall_chance": 0.391,
+    "gold_chance": 0.148,
+    "gold_value": 30
+   },
+   "goal_score": 610,
+   "stars": {
+    "two_score": 610,
+    "three_score": 865
+   },
+   "rewards": {
+    "first_clear_coins": 113
+   },
+   "unlock": {
+    "requires_level": 48
+   }
+  },
+  {
+   "level": 50,
+   "tier": "Master",
+   "objective": "Master: score 620 points (golden runes, crystal walls)",
+   "params": {
+    "round_length": 50,
+    "spawn_start": 0.5,
+    "spawn_min": 0.34,
+    "spawn_decay": 0.006,
+    "speed_start": 0.82,
+    "speed_gain": 0.01,
+    "hazard_chance": 0.62,
+    "wall_chance": 0.4,
+    "gold_chance": 0.15,
+    "gold_value": 30
+   },
+   "goal_score": 620,
+   "stars": {
+    "two_score": 620,
+    "three_score": 880
+   },
+   "rewards": {
+    "first_clear_coins": 315
+   },
+   "unlock": {
+    "requires_level": 49
+   }
+  }
+ ]
+}

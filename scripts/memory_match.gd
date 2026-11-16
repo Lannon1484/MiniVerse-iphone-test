@@ -1,11 +1,22 @@
 extends Control
 class_name MemoryMatch
 const GameplayPop = preload("res://scripts/gameplay_pop.gd")
+const FantasyObjects = preload("res://scripts/fantasy_arcade_objects.gd")
 
 signal finished(game_id: String, score: int, extra: Dictionary)
 
 const Difficulty = preload("res://scripts/difficulty.gd")
+const LevelData = preload("res://scripts/level_data.gd")
 var difficulty_level: int = 1
+# Per-level rules from data/levels/memory.json (all zero/legacy when the file is absent).
+var move_limit := 0
+var time_limit := 0.0
+var time_left := 0.0
+var timer_active := false
+var shuffle_every := 0
+var mistakes := 0
+var flip_back_seconds := 0.75
+var time_label: Label
 const CARD_BACK = preload("res://assets/lobby/fantasy_memory_back.png")
 const SYMBOLS := ["star", "heart", "moon", "diamond", "flower", "sun", "rocket", "cloud"]
 const PICTURES := {
@@ -19,8 +30,8 @@ const PICTURES := {
     "cloud": preload("res://assets/memory_symbols/cloud.png")
 }
 const FACE_COLORS := [Color("#f97373"), Color("#38bdf8"), Color("#fbbf24"), Color("#c084fc"), Color("#34d399"), Color("#fb923c"), Color("#f472b6"), Color("#a3e635")]
-const CARD := Color("#512aa3")
-const ACCENT := Color("#34d399")
+const CARD := Color("#40306e")
+const ACCENT := Color("#43e9ff")
 
 var cards: Array[String] = []
 var buttons: Array[Button] = []
@@ -50,7 +61,7 @@ func _build_ui() -> void:
     title.text = "MEMORY MATCH"
     title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     title.add_theme_font_size_override("font_size", 34)
-    title.add_theme_color_override("font_color", Color("#d1fae5"))
+    title.add_theme_color_override("font_color", Color("#ffd15a"))
     root.add_child(title)
     var subtitle := Label.new()
     subtitle.text = "Match the colorful pictures! Clear the pairs to unlock harder levels."
@@ -65,6 +76,9 @@ func _build_ui() -> void:
     score_label = _stat_label("Score: 0")
     stats.add_child(moves_label)
     stats.add_child(score_label)
+    time_label = _stat_label("")
+    time_label.visible = false
+    stats.add_child(time_label)
     grid = GridContainer.new()
     grid.columns = 4
     grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -81,6 +95,7 @@ func _build_ui() -> void:
     restart.text = "↻  SHUFFLE & RESTART"
     restart.custom_minimum_size.y = 68
     restart.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    _style_restart(restart)
     restart.pressed.connect(_new_round)
     root.add_child(restart)
 func _stat_label(value: String) -> Label:
@@ -98,7 +113,16 @@ func _new_round() -> void:
     var this_round: int = round_serial
     cards.clear(); buttons.clear(); matched.clear()
     first_pick = -1; lock_board = false; moves = 0; pairs_found = 0; score = 0; running = true
-    var pair_count: int = mini(8, 2 + difficulty_level)
+    # Levels 1-10 use the same formulas as before; the data file defines every level.
+    var params: Dictionary = LevelData.get_level("memory", difficulty_level).get("params", {})
+    mistakes = 0
+    timer_active = false
+    flip_back_seconds = float(params.get("flip_back_seconds", 0.75))
+    move_limit = int(params.get("move_limit", 0))
+    time_limit = float(params.get("time_limit_seconds", 0))
+    time_left = time_limit
+    shuffle_every = int(params.get("shuffle_every_mistakes", 0))
+    var pair_count: int = mini(8, int(params.get("pairs", 2 + difficulty_level)))
     for i in range(pair_count):
         var symbol: String = SYMBOLS[i]
         cards.append(symbol); cards.append(symbol)
@@ -124,8 +148,8 @@ func _new_round() -> void:
         button.add_theme_color_override("font_pressed_color", Color("#ffffff"))
         button.add_theme_color_override("font_disabled_color", Color("#ffffff"))
         button.add_theme_stylebox_override("normal", _card_style(CARD))
-        button.add_theme_stylebox_override("hover", _card_style(Color("#3b4b80")))
-        button.add_theme_stylebox_override("pressed", _card_style(Color("#4f46e5")))
+        button.add_theme_stylebox_override("hover", _card_style(Color("#62409d")))
+        button.add_theme_stylebox_override("pressed", _card_style(Color("#287bff")))
         button.pressed.connect(_pick.bind(i))
         grid.add_child(button); buttons.append(button)
     _refresh_stats()
@@ -133,7 +157,7 @@ func _new_round() -> void:
     # Every level includes a memorization preview. Later levels shorten
     # the preview gradually, but never remove it altogether.
     lock_board = true
-    var preview_seconds: float = maxf(2.5, 5.0 - 0.35 * float(difficulty_level - 1))
+    var preview_seconds: float = float(params.get("preview_seconds", maxf(2.5, 5.0 - 0.35 * float(difficulty_level - 1))))
     status_label.text = "Level %d • Memorize the pictures! (%.1f seconds)" % [difficulty_level, preview_seconds]
     for i in range(buttons.size()):
         buttons[i].icon = PICTURES[cards[i]]
@@ -143,20 +167,20 @@ func _new_round() -> void:
     for i in range(buttons.size()):
         buttons[i].icon = CARD_BACK
     lock_board = false
+    timer_active = time_limit > 0.0
     status_label.text = "Level %d • Find the matching pictures!" % difficulty_level
 
+func _style_restart(button: Button) -> void:
+    button.add_theme_stylebox_override("normal", FantasyObjects.action_button(true))
+    button.add_theme_stylebox_override("hover", FantasyObjects.surface(Color("#4897ff")))
+    button.add_theme_stylebox_override("pressed", FantasyObjects.surface(Color("#2259b5")))
+    button.add_theme_color_override("font_color", Color.WHITE)
+    button.add_theme_color_override("font_hover_color", Color.WHITE)
+    button.add_theme_font_size_override("font_size", 20)
+
 func _card_style(color: Color) -> StyleBoxFlat:
-    var style := StyleBoxFlat.new()
-    style.bg_color = color
-    style.border_width_left = 3
-    style.border_width_right = 3
-    style.border_width_top = 3
-    style.border_width_bottom = 3
-    style.border_color = Color("#ffdb83")
-    style.corner_radius_top_left = 18; style.corner_radius_top_right = 18
-    style.corner_radius_bottom_left = 18; style.corner_radius_bottom_right = 18
-    style.content_margin_top = 5; style.content_margin_bottom = 5
-    return style
+    # One shared surface language for both covered and revealed cards.
+    return FantasyObjects.surface(color)
 
 func _pick(index: int) -> void:
     if not running or lock_board or matched[index] or index == first_pick: return
@@ -196,15 +220,20 @@ func _pick(index: int) -> void:
             status_label.text = "✨ All pairs found in %d moves!" % moves
             status_label.text = "Level %d complete! Collecting rewards..." % difficulty_level
             # The shared results screen handles rewards, Retry and Next Level.
+            timer_active = false
             finished.emit("memory", score, {"moves": moves, "pairs": pairs_found})
+        elif move_limit > 0 and moves >= move_limit:
+            _fail_round("moves")
     else:
         lock_board = true
+        mistakes += 1
         status_label.text = "Not a match — try again!"
         var old_pick := first_pick
         first_pick = -1
+        var this_round: int = round_serial
         _refresh_stats()
-        await get_tree().create_timer(0.75).timeout
-        if not is_inside_tree(): return
+        await get_tree().create_timer(flip_back_seconds).timeout
+        if not is_inside_tree() or this_round != round_serial or not running: return
         if not matched[old_pick]:
             buttons[old_pick].text = ""
             buttons[old_pick].icon = CARD_BACK
@@ -213,8 +242,60 @@ func _pick(index: int) -> void:
             buttons[index].text = ""
             buttons[index].icon = CARD_BACK
             buttons[index].add_theme_stylebox_override("normal", _card_style(CARD))
+        if move_limit > 0 and moves >= move_limit:
+            _fail_round("moves")
+            return
+        if shuffle_every > 0 and mistakes % shuffle_every == 0:
+            _reshuffle_unmatched()
         lock_board = false
 
 func _refresh_stats() -> void:
-    moves_label.text = "Moves: %d" % moves
+    if move_limit > 0:
+        moves_label.text = "Moves: %d / %d" % [moves, move_limit]
+    else:
+        moves_label.text = "Moves: %d" % moves
     score_label.text = "Score: %d" % score
+    if time_label != null:
+        time_label.visible = time_limit > 0.0
+        time_label.text = "Time: %d" % int(ceil(time_left))
+
+func _process(delta: float) -> void:
+    if not timer_active or not running:
+        return
+    time_left -= delta
+    if time_left <= 0.0:
+        time_left = 0.0
+        _refresh_stats()
+        _fail_round("time")
+        return
+    _refresh_stats()
+
+# Ends the round as a loss (move or time limit). The shared results screen handles Retry.
+func _fail_round(reason: String) -> void:
+    if not running:
+        return
+    running = false
+    timer_active = false
+    lock_board = true
+    var why: String = "Out of moves!" if reason == "moves" else "Time's up!"
+    status_label.text = "Level %d • %s Let's try again." % [difficulty_level, why]
+    finished.emit("memory", score, {"moves": moves, "pairs": pairs_found, "completed": false, "reason": reason})
+
+# Reshuffles every unmatched card (all are face down). The player's memory of positions
+# is wiped, which is the mechanic introduced on the Hard levels.
+func _reshuffle_unmatched() -> void:
+    var free_indices: Array[int] = []
+    var symbols: Array[String] = []
+    for i in range(cards.size()):
+        if not matched[i]:
+            free_indices.append(i)
+            symbols.append(cards[i])
+    symbols.shuffle()
+    for n in range(free_indices.size()):
+        cards[free_indices[n]] = symbols[n]
+        var card: Button = buttons[free_indices[n]]
+        card.pivot_offset = card.size * 0.5
+        var pulse := create_tween()
+        pulse.tween_property(card, "scale", Vector2(0.9, 0.9), 0.1)
+        pulse.tween_property(card, "scale", Vector2.ONE, 0.18).set_trans(Tween.TRANS_BACK)
+    GameplayPop.celebrate(status_label, "THE CARDS SHUFFLED!", Color("#43e9ff"))

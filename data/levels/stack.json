@@ -1,0 +1,1457 @@
+{
+ "schema": 1,
+ "game": "stack",
+ "level_count": 50,
+ "levels": [
+  {
+   "level": 1,
+   "tier": "Tutorial",
+   "objective": "First Blocks: keep a 4-block tower standing",
+   "params": {
+    "table_width": 210,
+    "min_w": 76,
+    "max_w": 186,
+    "max_h": 42,
+    "heavy_chance": 0.0,
+    "grip": 9.8,
+    "speed_start": 185.0,
+    "speed_gain": 2.5,
+    "speed_cap": 226.0,
+    "max_height": 10,
+    "pattern_name": "FIRST BLOCKS"
+   },
+   "goal_score": 4,
+   "stars": {
+    "two_score": 4,
+    "three_score": 6
+   },
+   "rewards": {
+    "first_clear_coins": 17
+   },
+   "unlock": {
+    "requires_level": 0
+   }
+  },
+  {
+   "level": 2,
+   "tier": "Tutorial",
+   "objective": "First Blocks: keep a 4-block tower standing",
+   "params": {
+    "table_width": 209,
+    "min_w": 75,
+    "max_w": 187,
+    "max_h": 42,
+    "heavy_chance": 0.0,
+    "grip": 9.7,
+    "speed_start": 186.3,
+    "speed_gain": 2.5,
+    "speed_cap": 227.4,
+    "max_height": 10,
+    "pattern_name": "FIRST BLOCKS"
+   },
+   "goal_score": 4,
+   "stars": {
+    "two_score": 4,
+    "three_score": 6
+   },
+   "rewards": {
+    "first_clear_coins": 19
+   },
+   "unlock": {
+    "requires_level": 1
+   }
+  },
+  {
+   "level": 3,
+   "tier": "Tutorial",
+   "objective": "First Blocks: keep a 5-block tower standing",
+   "params": {
+    "table_width": 208,
+    "min_w": 74,
+    "max_w": 187,
+    "max_h": 42,
+    "heavy_chance": 0.0,
+    "grip": 9.6,
+    "speed_start": 187.6,
+    "speed_gain": 2.5,
+    "speed_cap": 228.8,
+    "max_height": 12,
+    "pattern_name": "FIRST BLOCKS"
+   },
+   "goal_score": 5,
+   "stars": {
+    "two_score": 5,
+    "three_score": 8
+   },
+   "rewards": {
+    "first_clear_coins": 21
+   },
+   "unlock": {
+    "requires_level": 2
+   }
+  },
+  {
+   "level": 4,
+   "tier": "Tutorial",
+   "objective": "First Blocks: keep a 5-block tower standing",
+   "params": {
+    "table_width": 207,
+    "min_w": 74,
+    "max_w": 188,
+    "max_h": 43,
+    "heavy_chance": 0.0,
+    "grip": 9.5,
+    "speed_start": 188.9,
+    "speed_gain": 2.6,
+    "speed_cap": 230.2,
+    "max_height": 12,
+    "pattern_name": "FIRST BLOCKS"
+   },
+   "goal_score": 5,
+   "stars": {
+    "two_score": 5,
+    "three_score": 8
+   },
+   "rewards": {
+    "first_clear_coins": 23
+   },
+   "unlock": {
+    "requires_level": 3
+   }
+  },
+  {
+   "level": 5,
+   "tier": "Tutorial",
+   "objective": "First Blocks: keep a 5-block tower standing",
+   "params": {
+    "table_width": 206,
+    "min_w": 73,
+    "max_w": 189,
+    "max_h": 43,
+    "heavy_chance": 0.0,
+    "grip": 9.3,
+    "speed_start": 190.1,
+    "speed_gain": 2.6,
+    "speed_cap": 231.6,
+    "max_height": 12,
+    "pattern_name": "FIRST BLOCKS"
+   },
+   "goal_score": 5,
+   "stars": {
+    "two_score": 5,
+    "three_score": 8
+   },
+   "rewards": {
+    "first_clear_coins": 25
+   },
+   "unlock": {
+    "requires_level": 4
+   }
+  },
+  {
+   "level": 6,
+   "tier": "Easy",
+   "objective": "Mixed Sizes: keep a 5-block tower standing",
+   "params": {
+    "table_width": 204,
+    "min_w": 72,
+    "max_w": 189,
+    "max_h": 43,
+    "heavy_chance": 0.0,
+    "grip": 9.2,
+    "speed_start": 191.4,
+    "speed_gain": 2.6,
+    "speed_cap": 233.0,
+    "max_height": 12,
+    "pattern_name": "MIXED SIZES"
+   },
+   "goal_score": 5,
+   "stars": {
+    "two_score": 5,
+    "three_score": 8
+   },
+   "rewards": {
+    "first_clear_coins": 27
+   },
+   "unlock": {
+    "requires_level": 5
+   }
+  },
+  {
+   "level": 7,
+   "tier": "Easy",
+   "objective": "Mixed Sizes: keep a 6-block tower standing",
+   "params": {
+    "table_width": 203,
+    "min_w": 72,
+    "max_w": 190,
+    "max_h": 43,
+    "heavy_chance": 0.0,
+    "grip": 9.1,
+    "speed_start": 192.7,
+    "speed_gain": 2.6,
+    "speed_cap": 234.4,
+    "max_height": 13,
+    "pattern_name": "MIXED SIZES"
+   },
+   "goal_score": 6,
+   "stars": {
+    "two_score": 6,
+    "three_score": 9
+   },
+   "rewards": {
+    "first_clear_coins": 29
+   },
+   "unlock": {
+    "requires_level": 6
+   }
+  },
+  {
+   "level": 8,
+   "tier": "Easy",
+   "objective": "Mixed Sizes: keep a 6-block tower standing",
+   "params": {
+    "table_width": 202,
+    "min_w": 71,
+    "max_w": 191,
+    "max_h": 44,
+    "heavy_chance": 0.0,
+    "grip": 9.0,
+    "speed_start": 194.0,
+    "speed_gain": 2.6,
+    "speed_cap": 235.8,
+    "max_height": 13,
+    "pattern_name": "MIXED SIZES"
+   },
+   "goal_score": 6,
+   "stars": {
+    "two_score": 6,
+    "three_score": 9
+   },
+   "rewards": {
+    "first_clear_coins": 31
+   },
+   "unlock": {
+    "requires_level": 7
+   }
+  },
+  {
+   "level": 9,
+   "tier": "Easy",
+   "objective": "Mixed Sizes: keep a 6-block tower standing",
+   "params": {
+    "table_width": 201,
+    "min_w": 71,
+    "max_w": 191,
+    "max_h": 44,
+    "heavy_chance": 0.0,
+    "grip": 8.9,
+    "speed_start": 195.3,
+    "speed_gain": 2.6,
+    "speed_cap": 237.2,
+    "max_height": 13,
+    "pattern_name": "MIXED SIZES"
+   },
+   "goal_score": 6,
+   "stars": {
+    "two_score": 6,
+    "three_score": 9
+   },
+   "rewards": {
+    "first_clear_coins": 33
+   },
+   "unlock": {
+    "requires_level": 8
+   }
+  },
+  {
+   "level": 10,
+   "tier": "Easy",
+   "objective": "Mixed Sizes: keep a 7-block tower standing",
+   "params": {
+    "table_width": 200,
+    "min_w": 70,
+    "max_w": 192,
+    "max_h": 44,
+    "heavy_chance": 0.0,
+    "grip": 8.8,
+    "speed_start": 196.6,
+    "speed_gain": 2.7,
+    "speed_cap": 238.6,
+    "max_height": 15,
+    "pattern_name": "MIXED SIZES"
+   },
+   "goal_score": 7,
+   "stars": {
+    "two_score": 7,
+    "three_score": 11
+   },
+   "rewards": {
+    "first_clear_coins": 85
+   },
+   "unlock": {
+    "requires_level": 9
+   }
+  },
+  {
+   "level": 11,
+   "tier": "Normal",
+   "objective": "Heavy Stones: keep a 7-block tower standing",
+   "params": {
+    "table_width": 199,
+    "min_w": 69,
+    "max_w": 193,
+    "max_h": 44,
+    "heavy_chance": 0.0,
+    "grip": 8.7,
+    "speed_start": 197.9,
+    "speed_gain": 2.7,
+    "speed_cap": 240.0,
+    "max_height": 15,
+    "pattern_name": "HEAVY STONES"
+   },
+   "goal_score": 7,
+   "stars": {
+    "two_score": 7,
+    "three_score": 11
+   },
+   "rewards": {
+    "first_clear_coins": 37
+   },
+   "unlock": {
+    "requires_level": 10
+   }
+  },
+  {
+   "level": 12,
+   "tier": "Normal",
+   "objective": "Heavy Stones: keep a 7-block tower standing",
+   "params": {
+    "table_width": 198,
+    "min_w": 69,
+    "max_w": 193,
+    "max_h": 44,
+    "heavy_chance": 0.0,
+    "grip": 8.5,
+    "speed_start": 199.1,
+    "speed_gain": 2.7,
+    "speed_cap": 241.4,
+    "max_height": 15,
+    "pattern_name": "HEAVY STONES"
+   },
+   "goal_score": 7,
+   "stars": {
+    "two_score": 7,
+    "three_score": 11
+   },
+   "rewards": {
+    "first_clear_coins": 39
+   },
+   "unlock": {
+    "requires_level": 11
+   }
+  },
+  {
+   "level": 13,
+   "tier": "Normal",
+   "objective": "Heavy Stones: keep a 7-block tower standing",
+   "params": {
+    "table_width": 197,
+    "min_w": 68,
+    "max_w": 194,
+    "max_h": 45,
+    "heavy_chance": 0.0,
+    "grip": 8.4,
+    "speed_start": 200.4,
+    "speed_gain": 2.7,
+    "speed_cap": 242.8,
+    "max_height": 15,
+    "pattern_name": "HEAVY STONES"
+   },
+   "goal_score": 7,
+   "stars": {
+    "two_score": 7,
+    "three_score": 11
+   },
+   "rewards": {
+    "first_clear_coins": 41
+   },
+   "unlock": {
+    "requires_level": 12
+   }
+  },
+  {
+   "level": 14,
+   "tier": "Normal",
+   "objective": "Heavy Stones: keep a 8-block tower standing",
+   "params": {
+    "table_width": 196,
+    "min_w": 67,
+    "max_w": 195,
+    "max_h": 45,
+    "heavy_chance": 0.0,
+    "grip": 8.3,
+    "speed_start": 201.7,
+    "speed_gain": 2.7,
+    "speed_cap": 244.1,
+    "max_height": 16,
+    "pattern_name": "HEAVY STONES"
+   },
+   "goal_score": 8,
+   "stars": {
+    "two_score": 8,
+    "three_score": 12
+   },
+   "rewards": {
+    "first_clear_coins": 43
+   },
+   "unlock": {
+    "requires_level": 13
+   }
+  },
+  {
+   "level": 15,
+   "tier": "Normal",
+   "objective": "Heavy Stones: keep a 8-block tower standing (heavy blocks)",
+   "params": {
+    "table_width": 195,
+    "min_w": 67,
+    "max_w": 195,
+    "max_h": 45,
+    "heavy_chance": 0.003,
+    "grip": 8.2,
+    "speed_start": 203.0,
+    "speed_gain": 2.8,
+    "speed_cap": 245.5,
+    "max_height": 16,
+    "pattern_name": "HEAVY STONES"
+   },
+   "goal_score": 8,
+   "stars": {
+    "two_score": 8,
+    "three_score": 12
+   },
+   "rewards": {
+    "first_clear_coins": 45
+   },
+   "unlock": {
+    "requires_level": 14
+   }
+  },
+  {
+   "level": 16,
+   "tier": "Normal",
+   "objective": "Heavy Stones: keep a 8-block tower standing (heavy blocks)",
+   "params": {
+    "table_width": 193,
+    "min_w": 66,
+    "max_w": 196,
+    "max_h": 45,
+    "heavy_chance": 0.009,
+    "grip": 8.1,
+    "speed_start": 204.3,
+    "speed_gain": 2.8,
+    "speed_cap": 246.9,
+    "max_height": 16,
+    "pattern_name": "HEAVY STONES"
+   },
+   "goal_score": 8,
+   "stars": {
+    "two_score": 8,
+    "three_score": 12
+   },
+   "rewards": {
+    "first_clear_coins": 47
+   },
+   "unlock": {
+    "requires_level": 15
+   }
+  },
+  {
+   "level": 17,
+   "tier": "Normal",
+   "objective": "Heavy Stones: keep a 9-block tower standing (heavy blocks)",
+   "params": {
+    "table_width": 192,
+    "min_w": 65,
+    "max_w": 197,
+    "max_h": 46,
+    "heavy_chance": 0.016,
+    "grip": 8.0,
+    "speed_start": 205.6,
+    "speed_gain": 2.8,
+    "speed_cap": 248.3,
+    "max_height": 18,
+    "pattern_name": "HEAVY STONES"
+   },
+   "goal_score": 9,
+   "stars": {
+    "two_score": 9,
+    "three_score": 14
+   },
+   "rewards": {
+    "first_clear_coins": 49
+   },
+   "unlock": {
+    "requires_level": 16
+   }
+  },
+  {
+   "level": 18,
+   "tier": "Normal",
+   "objective": "Heavy Stones: keep a 9-block tower standing (heavy blocks)",
+   "params": {
+    "table_width": 191,
+    "min_w": 65,
+    "max_w": 197,
+    "max_h": 46,
+    "heavy_chance": 0.022,
+    "grip": 7.9,
+    "speed_start": 206.9,
+    "speed_gain": 2.8,
+    "speed_cap": 249.7,
+    "max_height": 18,
+    "pattern_name": "HEAVY STONES"
+   },
+   "goal_score": 9,
+   "stars": {
+    "two_score": 9,
+    "three_score": 14
+   },
+   "rewards": {
+    "first_clear_coins": 51
+   },
+   "unlock": {
+    "requires_level": 17
+   }
+  },
+  {
+   "level": 19,
+   "tier": "Normal",
+   "objective": "Heavy Stones: keep a 9-block tower standing (heavy blocks)",
+   "params": {
+    "table_width": 190,
+    "min_w": 64,
+    "max_w": 198,
+    "max_h": 46,
+    "heavy_chance": 0.029,
+    "grip": 7.8,
+    "speed_start": 208.1,
+    "speed_gain": 2.8,
+    "speed_cap": 251.1,
+    "max_height": 18,
+    "pattern_name": "HEAVY STONES"
+   },
+   "goal_score": 9,
+   "stars": {
+    "two_score": 9,
+    "three_score": 14
+   },
+   "rewards": {
+    "first_clear_coins": 53
+   },
+   "unlock": {
+    "requires_level": 18
+   }
+  },
+  {
+   "level": 20,
+   "tier": "Normal",
+   "objective": "Heavy Stones: keep a 9-block tower standing (heavy blocks)",
+   "params": {
+    "table_width": 189,
+    "min_w": 64,
+    "max_w": 199,
+    "max_h": 46,
+    "heavy_chance": 0.036,
+    "grip": 7.6,
+    "speed_start": 209.4,
+    "speed_gain": 2.8,
+    "speed_cap": 252.5,
+    "max_height": 18,
+    "pattern_name": "HEAVY STONES"
+   },
+   "goal_score": 9,
+   "stars": {
+    "two_score": 9,
+    "three_score": 14
+   },
+   "rewards": {
+    "first_clear_coins": 105
+   },
+   "unlock": {
+    "requires_level": 19
+   }
+  },
+  {
+   "level": 21,
+   "tier": "Challenging",
+   "objective": "Narrow Towers: keep a 10-block tower standing (heavy blocks)",
+   "params": {
+    "table_width": 188,
+    "min_w": 63,
+    "max_w": 199,
+    "max_h": 46,
+    "heavy_chance": 0.042,
+    "grip": 7.5,
+    "speed_start": 210.7,
+    "speed_gain": 2.9,
+    "speed_cap": 253.9,
+    "max_height": 19,
+    "pattern_name": "NARROW TOWERS"
+   },
+   "goal_score": 10,
+   "stars": {
+    "two_score": 10,
+    "three_score": 15
+   },
+   "rewards": {
+    "first_clear_coins": 57
+   },
+   "unlock": {
+    "requires_level": 20
+   }
+  },
+  {
+   "level": 22,
+   "tier": "Challenging",
+   "objective": "Narrow Towers: keep a 10-block tower standing (heavy blocks)",
+   "params": {
+    "table_width": 187,
+    "min_w": 62,
+    "max_w": 200,
+    "max_h": 47,
+    "heavy_chance": 0.049,
+    "grip": 7.4,
+    "speed_start": 212.0,
+    "speed_gain": 2.9,
+    "speed_cap": 255.3,
+    "max_height": 19,
+    "pattern_name": "NARROW TOWERS"
+   },
+   "goal_score": 10,
+   "stars": {
+    "two_score": 10,
+    "three_score": 15
+   },
+   "rewards": {
+    "first_clear_coins": 59
+   },
+   "unlock": {
+    "requires_level": 21
+   }
+  },
+  {
+   "level": 23,
+   "tier": "Challenging",
+   "objective": "Narrow Towers: keep a 10-block tower standing (heavy blocks)",
+   "params": {
+    "table_width": 186,
+    "min_w": 62,
+    "max_w": 201,
+    "max_h": 47,
+    "heavy_chance": 0.055,
+    "grip": 7.3,
+    "speed_start": 213.3,
+    "speed_gain": 2.9,
+    "speed_cap": 256.7,
+    "max_height": 19,
+    "pattern_name": "NARROW TOWERS"
+   },
+   "goal_score": 10,
+   "stars": {
+    "two_score": 10,
+    "three_score": 15
+   },
+   "rewards": {
+    "first_clear_coins": 61
+   },
+   "unlock": {
+    "requires_level": 22
+   }
+  },
+  {
+   "level": 24,
+   "tier": "Challenging",
+   "objective": "Narrow Towers: keep a 11-block tower standing (heavy blocks)",
+   "params": {
+    "table_width": 185,
+    "min_w": 61,
+    "max_w": 201,
+    "max_h": 47,
+    "heavy_chance": 0.062,
+    "grip": 7.2,
+    "speed_start": 214.6,
+    "speed_gain": 2.9,
+    "speed_cap": 258.1,
+    "max_height": 21,
+    "pattern_name": "NARROW TOWERS"
+   },
+   "goal_score": 11,
+   "stars": {
+    "two_score": 11,
+    "three_score": 17
+   },
+   "rewards": {
+    "first_clear_coins": 63
+   },
+   "unlock": {
+    "requires_level": 23
+   }
+  },
+  {
+   "level": 25,
+   "tier": "Challenging",
+   "objective": "Narrow Towers: keep a 11-block tower standing (heavy blocks)",
+   "params": {
+    "table_width": 184,
+    "min_w": 60,
+    "max_w": 202,
+    "max_h": 47,
+    "heavy_chance": 0.069,
+    "grip": 7.1,
+    "speed_start": 215.9,
+    "speed_gain": 2.9,
+    "speed_cap": 259.5,
+    "max_height": 21,
+    "pattern_name": "NARROW TOWERS"
+   },
+   "goal_score": 11,
+   "stars": {
+    "two_score": 11,
+    "three_score": 17
+   },
+   "rewards": {
+    "first_clear_coins": 65
+   },
+   "unlock": {
+    "requires_level": 24
+   }
+  },
+  {
+   "level": 26,
+   "tier": "Challenging",
+   "objective": "Narrow Towers: keep a 11-block tower standing (heavy blocks)",
+   "params": {
+    "table_width": 182,
+    "min_w": 60,
+    "max_w": 203,
+    "max_h": 48,
+    "heavy_chance": 0.075,
+    "grip": 7.0,
+    "speed_start": 217.1,
+    "speed_gain": 3.0,
+    "speed_cap": 260.9,
+    "max_height": 21,
+    "pattern_name": "NARROW TOWERS"
+   },
+   "goal_score": 11,
+   "stars": {
+    "two_score": 11,
+    "three_score": 17
+   },
+   "rewards": {
+    "first_clear_coins": 67
+   },
+   "unlock": {
+    "requires_level": 25
+   }
+  },
+  {
+   "level": 27,
+   "tier": "Challenging",
+   "objective": "Narrow Towers: keep a 11-block tower standing (heavy blocks)",
+   "params": {
+    "table_width": 181,
+    "min_w": 59,
+    "max_w": 203,
+    "max_h": 48,
+    "heavy_chance": 0.082,
+    "grip": 6.8,
+    "speed_start": 218.4,
+    "speed_gain": 3.0,
+    "speed_cap": 262.3,
+    "max_height": 21,
+    "pattern_name": "NARROW TOWERS"
+   },
+   "goal_score": 11,
+   "stars": {
+    "two_score": 11,
+    "three_score": 17
+   },
+   "rewards": {
+    "first_clear_coins": 69
+   },
+   "unlock": {
+    "requires_level": 26
+   }
+  },
+  {
+   "level": 28,
+   "tier": "Challenging",
+   "objective": "Narrow Towers: keep a 12-block tower standing (heavy blocks)",
+   "params": {
+    "table_width": 180,
+    "min_w": 59,
+    "max_w": 204,
+    "max_h": 48,
+    "heavy_chance": 0.089,
+    "grip": 6.7,
+    "speed_start": 219.7,
+    "speed_gain": 3.0,
+    "speed_cap": 263.7,
+    "max_height": 22,
+    "pattern_name": "NARROW TOWERS"
+   },
+   "goal_score": 12,
+   "stars": {
+    "two_score": 12,
+    "three_score": 18
+   },
+   "rewards": {
+    "first_clear_coins": 71
+   },
+   "unlock": {
+    "requires_level": 27
+   }
+  },
+  {
+   "level": 29,
+   "tier": "Challenging",
+   "objective": "Narrow Towers: keep a 12-block tower standing (heavy blocks)",
+   "params": {
+    "table_width": 179,
+    "min_w": 58,
+    "max_w": 205,
+    "max_h": 48,
+    "heavy_chance": 0.095,
+    "grip": 6.6,
+    "speed_start": 221.0,
+    "speed_gain": 3.0,
+    "speed_cap": 265.1,
+    "max_height": 22,
+    "pattern_name": "NARROW TOWERS"
+   },
+   "goal_score": 12,
+   "stars": {
+    "two_score": 12,
+    "three_score": 18
+   },
+   "rewards": {
+    "first_clear_coins": 73
+   },
+   "unlock": {
+    "requires_level": 28
+   }
+  },
+  {
+   "level": 30,
+   "tier": "Challenging",
+   "objective": "Narrow Towers: keep a 12-block tower standing (heavy blocks)",
+   "params": {
+    "table_width": 178,
+    "min_w": 57,
+    "max_w": 205,
+    "max_h": 48,
+    "heavy_chance": 0.102,
+    "grip": 6.5,
+    "speed_start": 222.3,
+    "speed_gain": 3.0,
+    "speed_cap": 266.5,
+    "max_height": 22,
+    "pattern_name": "NARROW TOWERS"
+   },
+   "goal_score": 12,
+   "stars": {
+    "two_score": 12,
+    "three_score": 18
+   },
+   "rewards": {
+    "first_clear_coins": 125
+   },
+   "unlock": {
+    "requires_level": 29
+   }
+  },
+  {
+   "level": 31,
+   "tier": "Hard",
+   "objective": "Sky Spire: keep a 13-block tower standing (heavy blocks)",
+   "params": {
+    "table_width": 177,
+    "min_w": 57,
+    "max_w": 206,
+    "max_h": 49,
+    "heavy_chance": 0.108,
+    "grip": 6.4,
+    "speed_start": 223.6,
+    "speed_gain": 3.1,
+    "speed_cap": 267.9,
+    "max_height": 24,
+    "pattern_name": "SKY SPIRE"
+   },
+   "goal_score": 13,
+   "stars": {
+    "two_score": 13,
+    "three_score": 20
+   },
+   "rewards": {
+    "first_clear_coins": 77
+   },
+   "unlock": {
+    "requires_level": 30
+   }
+  },
+  {
+   "level": 32,
+   "tier": "Hard",
+   "objective": "Sky Spire: keep a 13-block tower standing (heavy blocks)",
+   "params": {
+    "table_width": 176,
+    "min_w": 56,
+    "max_w": 206,
+    "max_h": 49,
+    "heavy_chance": 0.115,
+    "grip": 6.3,
+    "speed_start": 224.9,
+    "speed_gain": 3.1,
+    "speed_cap": 269.3,
+    "max_height": 24,
+    "pattern_name": "SKY SPIRE"
+   },
+   "goal_score": 13,
+   "stars": {
+    "two_score": 13,
+    "three_score": 20
+   },
+   "rewards": {
+    "first_clear_coins": 79
+   },
+   "unlock": {
+    "requires_level": 31
+   }
+  },
+  {
+   "level": 33,
+   "tier": "Hard",
+   "objective": "Sky Spire: keep a 13-block tower standing (heavy blocks)",
+   "params": {
+    "table_width": 175,
+    "min_w": 55,
+    "max_w": 207,
+    "max_h": 49,
+    "heavy_chance": 0.122,
+    "grip": 6.2,
+    "speed_start": 226.1,
+    "speed_gain": 3.1,
+    "speed_cap": 270.7,
+    "max_height": 24,
+    "pattern_name": "SKY SPIRE"
+   },
+   "goal_score": 13,
+   "stars": {
+    "two_score": 13,
+    "three_score": 20
+   },
+   "rewards": {
+    "first_clear_coins": 81
+   },
+   "unlock": {
+    "requires_level": 32
+   }
+  },
+  {
+   "level": 34,
+   "tier": "Hard",
+   "objective": "Sky Spire: keep a 13-block tower standing (heavy blocks)",
+   "params": {
+    "table_width": 174,
+    "min_w": 55,
+    "max_w": 208,
+    "max_h": 49,
+    "heavy_chance": 0.128,
+    "grip": 6.0,
+    "speed_start": 227.4,
+    "speed_gain": 3.1,
+    "speed_cap": 272.1,
+    "max_height": 24,
+    "pattern_name": "SKY SPIRE"
+   },
+   "goal_score": 13,
+   "stars": {
+    "two_score": 13,
+    "three_score": 20
+   },
+   "rewards": {
+    "first_clear_coins": 83
+   },
+   "unlock": {
+    "requires_level": 33
+   }
+  },
+  {
+   "level": 35,
+   "tier": "Hard",
+   "objective": "Sky Spire: keep a 14-block tower standing (heavy blocks)",
+   "params": {
+    "table_width": 173,
+    "min_w": 54,
+    "max_w": 208,
+    "max_h": 49,
+    "heavy_chance": 0.135,
+    "grip": 5.9,
+    "speed_start": 228.7,
+    "speed_gain": 3.1,
+    "speed_cap": 273.5,
+    "max_height": 25,
+    "pattern_name": "SKY SPIRE"
+   },
+   "goal_score": 14,
+   "stars": {
+    "two_score": 14,
+    "three_score": 21
+   },
+   "rewards": {
+    "first_clear_coins": 85
+   },
+   "unlock": {
+    "requires_level": 34
+   }
+  },
+  {
+   "level": 36,
+   "tier": "Hard",
+   "objective": "Sky Spire: keep a 14-block tower standing (heavy blocks)",
+   "params": {
+    "table_width": 171,
+    "min_w": 53,
+    "max_w": 209,
+    "max_h": 50,
+    "heavy_chance": 0.141,
+    "grip": 5.8,
+    "speed_start": 230.0,
+    "speed_gain": 3.1,
+    "speed_cap": 274.9,
+    "max_height": 25,
+    "pattern_name": "SKY SPIRE"
+   },
+   "goal_score": 14,
+   "stars": {
+    "two_score": 14,
+    "three_score": 21
+   },
+   "rewards": {
+    "first_clear_coins": 87
+   },
+   "unlock": {
+    "requires_level": 35
+   }
+  },
+  {
+   "level": 37,
+   "tier": "Hard",
+   "objective": "Sky Spire: keep a 14-block tower standing (heavy blocks)",
+   "params": {
+    "table_width": 170,
+    "min_w": 53,
+    "max_w": 210,
+    "max_h": 50,
+    "heavy_chance": 0.148,
+    "grip": 5.7,
+    "speed_start": 231.3,
+    "speed_gain": 3.2,
+    "speed_cap": 276.3,
+    "max_height": 25,
+    "pattern_name": "SKY SPIRE"
+   },
+   "goal_score": 14,
+   "stars": {
+    "two_score": 14,
+    "three_score": 21
+   },
+   "rewards": {
+    "first_clear_coins": 89
+   },
+   "unlock": {
+    "requires_level": 36
+   }
+  },
+  {
+   "level": 38,
+   "tier": "Hard",
+   "objective": "Sky Spire: keep a 15-block tower standing (heavy blocks)",
+   "params": {
+    "table_width": 169,
+    "min_w": 52,
+    "max_w": 210,
+    "max_h": 50,
+    "heavy_chance": 0.155,
+    "grip": 5.6,
+    "speed_start": 232.6,
+    "speed_gain": 3.2,
+    "speed_cap": 277.6,
+    "max_height": 27,
+    "pattern_name": "SKY SPIRE"
+   },
+   "goal_score": 15,
+   "stars": {
+    "two_score": 15,
+    "three_score": 23
+   },
+   "rewards": {
+    "first_clear_coins": 91
+   },
+   "unlock": {
+    "requires_level": 37
+   }
+  },
+  {
+   "level": 39,
+   "tier": "Hard",
+   "objective": "Sky Spire: keep a 15-block tower standing (heavy blocks)",
+   "params": {
+    "table_width": 168,
+    "min_w": 52,
+    "max_w": 211,
+    "max_h": 50,
+    "heavy_chance": 0.161,
+    "grip": 5.5,
+    "speed_start": 233.9,
+    "speed_gain": 3.2,
+    "speed_cap": 279.0,
+    "max_height": 27,
+    "pattern_name": "SKY SPIRE"
+   },
+   "goal_score": 15,
+   "stars": {
+    "two_score": 15,
+    "three_score": 23
+   },
+   "rewards": {
+    "first_clear_coins": 93
+   },
+   "unlock": {
+    "requires_level": 38
+   }
+  },
+  {
+   "level": 40,
+   "tier": "Hard",
+   "objective": "Sky Spire: keep a 15-block tower standing (heavy blocks)",
+   "params": {
+    "table_width": 167,
+    "min_w": 51,
+    "max_w": 212,
+    "max_h": 51,
+    "heavy_chance": 0.168,
+    "grip": 5.4,
+    "speed_start": 235.1,
+    "speed_gain": 3.2,
+    "speed_cap": 280.4,
+    "max_height": 27,
+    "pattern_name": "SKY SPIRE"
+   },
+   "goal_score": 15,
+   "stars": {
+    "two_score": 15,
+    "three_score": 23
+   },
+   "rewards": {
+    "first_clear_coins": 145
+   },
+   "unlock": {
+    "requires_level": 39
+   }
+  },
+  {
+   "level": 41,
+   "tier": "Expert",
+   "objective": "Storm Tower: keep a 15-block tower standing (heavy blocks)",
+   "params": {
+    "table_width": 166,
+    "min_w": 50,
+    "max_w": 212,
+    "max_h": 51,
+    "heavy_chance": 0.174,
+    "grip": 5.2,
+    "speed_start": 236.4,
+    "speed_gain": 3.2,
+    "speed_cap": 281.8,
+    "max_height": 27,
+    "pattern_name": "STORM TOWER"
+   },
+   "goal_score": 15,
+   "stars": {
+    "two_score": 15,
+    "three_score": 23
+   },
+   "rewards": {
+    "first_clear_coins": 97
+   },
+   "unlock": {
+    "requires_level": 40
+   }
+  },
+  {
+   "level": 42,
+   "tier": "Expert",
+   "objective": "Storm Tower: keep a 16-block tower standing (heavy blocks)",
+   "params": {
+    "table_width": 165,
+    "min_w": 50,
+    "max_w": 213,
+    "max_h": 51,
+    "heavy_chance": 0.181,
+    "grip": 5.1,
+    "speed_start": 237.7,
+    "speed_gain": 3.3,
+    "speed_cap": 283.2,
+    "max_height": 28,
+    "pattern_name": "STORM TOWER"
+   },
+   "goal_score": 16,
+   "stars": {
+    "two_score": 16,
+    "three_score": 24
+   },
+   "rewards": {
+    "first_clear_coins": 99
+   },
+   "unlock": {
+    "requires_level": 41
+   }
+  },
+  {
+   "level": 43,
+   "tier": "Expert",
+   "objective": "Storm Tower: keep a 16-block tower standing (heavy blocks)",
+   "params": {
+    "table_width": 164,
+    "min_w": 49,
+    "max_w": 214,
+    "max_h": 51,
+    "heavy_chance": 0.188,
+    "grip": 5.0,
+    "speed_start": 239.0,
+    "speed_gain": 3.3,
+    "speed_cap": 284.6,
+    "max_height": 28,
+    "pattern_name": "STORM TOWER"
+   },
+   "goal_score": 16,
+   "stars": {
+    "two_score": 16,
+    "three_score": 24
+   },
+   "rewards": {
+    "first_clear_coins": 101
+   },
+   "unlock": {
+    "requires_level": 42
+   }
+  },
+  {
+   "level": 44,
+   "tier": "Expert",
+   "objective": "Storm Tower: keep a 16-block tower standing (heavy blocks)",
+   "params": {
+    "table_width": 163,
+    "min_w": 48,
+    "max_w": 214,
+    "max_h": 51,
+    "heavy_chance": 0.194,
+    "grip": 4.9,
+    "speed_start": 240.3,
+    "speed_gain": 3.3,
+    "speed_cap": 286.0,
+    "max_height": 28,
+    "pattern_name": "STORM TOWER"
+   },
+   "goal_score": 16,
+   "stars": {
+    "two_score": 16,
+    "three_score": 24
+   },
+   "rewards": {
+    "first_clear_coins": 103
+   },
+   "unlock": {
+    "requires_level": 43
+   }
+  },
+  {
+   "level": 45,
+   "tier": "Expert",
+   "objective": "Storm Tower: keep a 17-block tower standing (heavy blocks)",
+   "params": {
+    "table_width": 162,
+    "min_w": 48,
+    "max_w": 215,
+    "max_h": 52,
+    "heavy_chance": 0.201,
+    "grip": 4.8,
+    "speed_start": 241.6,
+    "speed_gain": 3.3,
+    "speed_cap": 287.4,
+    "max_height": 30,
+    "pattern_name": "STORM TOWER"
+   },
+   "goal_score": 17,
+   "stars": {
+    "two_score": 17,
+    "three_score": 26
+   },
+   "rewards": {
+    "first_clear_coins": 105
+   },
+   "unlock": {
+    "requires_level": 44
+   }
+  },
+  {
+   "level": 46,
+   "tier": "Expert",
+   "objective": "Storm Tower: keep a 17-block tower standing (heavy blocks)",
+   "params": {
+    "table_width": 160,
+    "min_w": 47,
+    "max_w": 216,
+    "max_h": 52,
+    "heavy_chance": 0.208,
+    "grip": 4.7,
+    "speed_start": 242.9,
+    "speed_gain": 3.3,
+    "speed_cap": 288.8,
+    "max_height": 30,
+    "pattern_name": "STORM TOWER"
+   },
+   "goal_score": 17,
+   "stars": {
+    "two_score": 17,
+    "three_score": 26
+   },
+   "rewards": {
+    "first_clear_coins": 107
+   },
+   "unlock": {
+    "requires_level": 45
+   }
+  },
+  {
+   "level": 47,
+   "tier": "Expert",
+   "objective": "Storm Tower: keep a 17-block tower standing (heavy blocks)",
+   "params": {
+    "table_width": 159,
+    "min_w": 47,
+    "max_w": 216,
+    "max_h": 52,
+    "heavy_chance": 0.214,
+    "grip": 4.6,
+    "speed_start": 244.1,
+    "speed_gain": 3.3,
+    "speed_cap": 290.2,
+    "max_height": 30,
+    "pattern_name": "STORM TOWER"
+   },
+   "goal_score": 17,
+   "stars": {
+    "two_score": 17,
+    "three_score": 26
+   },
+   "rewards": {
+    "first_clear_coins": 109
+   },
+   "unlock": {
+    "requires_level": 46
+   }
+  },
+  {
+   "level": 48,
+   "tier": "Expert",
+   "objective": "Storm Tower: keep a 17-block tower standing (heavy blocks)",
+   "params": {
+    "table_width": 158,
+    "min_w": 46,
+    "max_w": 217,
+    "max_h": 52,
+    "heavy_chance": 0.221,
+    "grip": 4.4,
+    "speed_start": 245.4,
+    "speed_gain": 3.4,
+    "speed_cap": 291.6,
+    "max_height": 30,
+    "pattern_name": "STORM TOWER"
+   },
+   "goal_score": 17,
+   "stars": {
+    "two_score": 17,
+    "three_score": 26
+   },
+   "rewards": {
+    "first_clear_coins": 111
+   },
+   "unlock": {
+    "requires_level": 47
+   }
+  },
+  {
+   "level": 49,
+   "tier": "Expert",
+   "objective": "Storm Tower: keep a 18-block tower standing (heavy blocks)",
+   "params": {
+    "table_width": 157,
+    "min_w": 45,
+    "max_w": 218,
+    "max_h": 53,
+    "heavy_chance": 0.227,
+    "grip": 4.3,
+    "speed_start": 246.7,
+    "speed_gain": 3.4,
+    "speed_cap": 293.0,
+    "max_height": 30,
+    "pattern_name": "STORM TOWER"
+   },
+   "goal_score": 18,
+   "stars": {
+    "two_score": 18,
+    "three_score": 26
+   },
+   "rewards": {
+    "first_clear_coins": 113
+   },
+   "unlock": {
+    "requires_level": 48
+   }
+  },
+  {
+   "level": 50,
+   "tier": "Master",
+   "objective": "Master'S Spire: keep a 18-block tower standing (heavy blocks)",
+   "params": {
+    "table_width": 156,
+    "min_w": 45,
+    "max_w": 218,
+    "max_h": 53,
+    "heavy_chance": 0.234,
+    "grip": 4.2,
+    "speed_start": 248.0,
+    "speed_gain": 3.4,
+    "speed_cap": 294.4,
+    "max_height": 30,
+    "pattern_name": "MASTER'S SPIRE"
+   },
+   "goal_score": 18,
+   "stars": {
+    "two_score": 18,
+    "three_score": 26
+   },
+   "rewards": {
+    "first_clear_coins": 315
+   },
+   "unlock": {
+    "requires_level": 49
+   }
+  }
+ ]
+}

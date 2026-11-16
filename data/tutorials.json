@@ -1,0 +1,605 @@
+{
+ "version": 1,
+ "tutorials": {
+  "fast": {
+   "pages": [
+    {
+     "title": "THE BASICS",
+     "text": "Tap the glowing targets as quickly as you can."
+    },
+    {
+     "title": "HOW TO WIN",
+     "text": "Build your score before the timer runs out. Smaller targets appear later."
+    }
+   ]
+  },
+  "merge": {
+   "pages": [
+    {
+     "title": "THE BASICS",
+     "text": "Swipe to slide tiles across the board."
+    },
+    {
+     "title": "HOW TO WIN",
+     "text": "Matching numbers combine. Make bigger merges to reach the level goal."
+    }
+   ]
+  },
+  "stack": {
+   "pages": [
+    {
+     "title": "THE BASICS",
+     "text": "Tap to drop each sliding block onto the tower. Blocks come in every size, and some are heavy."
+    },
+    {
+     "title": "HOW TO WIN",
+     "text": "The tower falls when the weight above a block hangs too far past its edge. Keep the weight over the middle."
+    }
+   ]
+  },
+  "memory": {
+   "pages": [
+    {
+     "title": "THE BASICS",
+     "text": "Tap two cards to reveal their pictures."
+    },
+    {
+     "title": "HOW TO WIN",
+     "text": "Remember where each picture is and find every matching pair."
+    }
+   ]
+  },
+  "whack": {
+   "pages": [
+    {
+     "title": "THE BASICS",
+     "text": "Tap the moles when they pop out of their holes."
+    },
+    {
+     "title": "HOW TO WIN",
+     "text": "Avoid the snakes! Earn enough points before the 20-second round ends."
+    }
+   ]
+  },
+  "sort": {
+   "pages": [
+    {
+     "title": "THE BASICS",
+     "text": "Tap a tube, then another tube, to pour its top color."
+    },
+    {
+     "title": "HOW TO WIN",
+     "text": "Group matching colors together until each tube contains only one color."
+    }
+   ]
+  },
+  "snake": {
+   "pages": [
+    {
+     "title": "THE BASICS",
+     "text": "Swipe to steer your glowing snake around the grid."
+    },
+    {
+     "title": "HOW TO WIN",
+     "text": "Collect stars to grow and score. Avoid walls and your own tail."
+    }
+   ]
+  },
+  "dots": {
+   "pages": [
+    {
+     "title": "THE BASICS",
+     "text": "Drag a path between two dots of the same color."
+    },
+    {
+     "title": "HOW TO WIN",
+     "text": "Connect every pair without crossing another path."
+    }
+   ]
+  },
+  "hopper": {
+   "pages": [
+    {
+     "title": "THE BASICS",
+     "text": "Steer your character onto the floating platforms."
+    },
+    {
+     "title": "HOW TO WIN",
+     "text": "Keep climbing and collecting stars. Watch where the next platform appears."
+    }
+   ]
+  },
+  "rhythm": {
+   "pages": [
+    {
+     "title": "THE BASICS",
+     "text": "Tap the lane when a note enters the glowing catch zone."
+    },
+    {
+     "title": "HOW TO WIN",
+     "text": "Each successful hit plays part of the melody. Keep the rhythm to finish the song!"
+    }
+   ]
+  },
+  "dodge": {
+   "pages": [
+    {
+     "title": "THE BASICS",
+     "text": "Drag your glowing orb left and right to avoid falling neon hazards."
+    },
+    {
+     "title": "HOW TO WIN",
+     "text": "Earn one point for every second you survive. Reach the goal time to clear the level; surviving the whole round earns 3 stars."
+    }
+   ]
+  },
+  "slide": {
+   "pages": [
+    {
+     "title": "THE BASICS",
+     "text": "Tap a numbered tile next to the empty space to slide it."
+    },
+    {
+     "title": "HOW TO WIN",
+     "text": "Put all numbers in order, with the empty space at the end. Fewer moves earn a higher score."
+    }
+   ]
+  },
+  "fruit": {
+   "pages": [
+    {
+     "title": "THE BASICS",
+     "text": "Drag your basket left and right to catch falling fruit."
+    },
+    {
+     "title": "HOW TO WIN",
+     "text": "Avoid bombs! Collect fruit (golden fruit is worth more) and reach the goal score before the round ends."
+    }
+   ]
+  },
+  "bubble": {
+   "pages": [
+    {
+     "title": "THE BASICS",
+     "text": "Tap a column to launch the glowing bubble shown below the board."
+    },
+    {
+     "title": "HOW TO WIN",
+     "text": "Match three or more touching bubbles of the same color. Clear bubbles before they reach the bottom!"
+    }
+   ]
+  },
+  "runner": {
+   "pages": [
+    {
+     "title": "THE BASICS",
+     "text": "Swipe left or right, or tap the large arrow buttons to switch between three lanes."
+    },
+    {
+     "title": "HOW TO WIN",
+     "text": "Collect glowing pink runes for points. Avoid cyan crystal obstacles and survive the whole run!"
+    }
+   ]
+  },
+  "gems": {
+   "pages": [
+    {
+     "title": "THE BASICS",
+     "text": "Select one of the three gem shapes, then tap a square to place its top-left corner."
+    },
+    {
+     "title": "HOW TO WIN",
+     "text": "Fill an entire row or column to clear it for bonus points. Use all three shapes to draw a fresh set."
+    }
+   ]
+  },
+  "pulse": {
+   "pages": [
+    {
+     "title": "THE BASICS",
+     "text": "Every bubble has a ring that shrinks toward its edge."
+    },
+    {
+     "title": "HOW TO WIN",
+     "text": "Tap a bubble the moment its ring meets the edge. Gold means perfect! Never tap grey X bubbles."
+    }
+   ]
+  },
+  "clock": {
+   "pages": [
+    {
+     "title": "THE BASICS",
+     "text": "The clock hand sweeps around the dial."
+    },
+    {
+     "title": "HOW TO WIN",
+     "text": "Tap to stop it inside the glowing arc. The gold centre is a perfect stop. A stop outside the arc is a strike."
+    }
+   ]
+  },
+  "lights": {
+   "pages": [
+    {
+     "title": "THE BASICS",
+     "text": "Tap a lantern to flip it and its neighbours: lit lanterns go out, dark ones light up."
+    },
+    {
+     "title": "HOW TO WIN",
+     "text": "Put every lantern out in as few taps as you can. The HINT button points to a useful lantern but costs the third star."
+    }
+   ]
+  },
+  "pipes": {
+   "pages": [
+    {
+     "title": "THE BASICS",
+     "text": "Tap a tile to turn its pipe a quarter turn."
+    },
+    {
+     "title": "HOW TO WIN",
+     "text": "Connect the pipes so water from the golden well reaches every tile. Pinned tiles cannot be turned."
+    }
+   ]
+  },
+  "slicer": {
+   "pages": [
+    {
+     "title": "THE BASICS",
+     "text": "Crystals fly up in arcs. Swipe your finger through them to slice them."
+    },
+    {
+     "title": "HOW TO WIN",
+     "text": "Gold crystals are worth triple and slicing several in one swipe earns a bonus. Never slice a bomb!"
+    }
+   ]
+  },
+  "echo": {
+   "pages": [
+    {
+     "title": "THE BASICS",
+     "text": "The tiles light up in a pattern. Watch carefully."
+    },
+    {
+     "title": "HOW TO WIN",
+     "text": "Then tap the tiles in the same order. Each round adds one more. Later levels ask for the pattern in reverse."
+    }
+   ]
+  },
+  "flood": {
+   "pages": [
+    {
+     "title": "THE BASICS",
+     "text": "Tap a colour (or any cell) to repaint the glowing top-left region."
+    },
+    {
+     "title": "HOW TO WIN",
+     "text": "Each repaint swallows touching cells of that colour. Make the whole board one colour before you run out of moves."
+    }
+   ]
+  },
+  "glide": {
+   "pages": [
+    {
+     "title": "THE BASICS",
+     "text": "The penguin slides until a rock or the edge stops it."
+    },
+    {
+     "title": "HOW TO WIN",
+     "text": "Tap beside the penguin or use the arrows to pick a direction. Land on the fish in as few slides as you can."
+    }
+   ]
+  },
+  "mender": {
+   "pages": [
+    {
+     "title": "THE BASICS",
+     "text": "Meteors fall toward the ground."
+    },
+    {
+     "title": "HOW TO WIN",
+     "text": "Tap each meteor to mend it before it lands. Big ones take two taps. Every meteor that lands costs a shield."
+    }
+   ]
+  },
+  "lift": {
+   "pages": [
+    {
+     "title": "THE BASICS",
+     "text": "Tap to lift the lantern; it sinks on its own."
+    },
+    {
+     "title": "HOW TO WIN",
+     "text": "Float through the gap in every cloud gate. Touching a cloud, the sky top or the ground ends the flight."
+    }
+   ]
+  },
+  "sorter": {
+   "pages": [
+    {
+     "title": "THE BASICS",
+     "text": "Items ride down the belt, one colour each."
+    },
+    {
+     "title": "HOW TO WIN",
+     "text": "Tap the bin that matches the item at the front. A wrong bin or an item that reaches the end is a strike."
+    }
+   ]
+  },
+  "flash": {
+   "pages": [
+    {
+     "title": "THE BASICS",
+     "text": "Dots flash on screen for a moment."
+    },
+    {
+     "title": "HOW TO WIN",
+     "text": "Count them, then tap the matching number. Each wrong answer costs a life."
+    }
+   ]
+  },
+  "swap": {
+   "pages": [
+    {
+     "title": "THE BASICS",
+     "text": "Tap a crystal, then a neighbour, to swap them."
+    },
+    {
+     "title": "HOW TO WIN",
+     "text": "Put the colours in the order shown above the board, row by row, in as few swaps as you can."
+    }
+   ]
+  },
+  "mirror": {
+   "pages": [
+    {
+     "title": "THE BASICS",
+     "text": "A beam of light enters from the orange source. Tap a mirror to turn it."
+    },
+    {
+     "title": "HOW TO WIN",
+     "text": "Steer the beam through every gem with as few turns as you can."
+    }
+   ]
+  },
+  "runes": {
+   "pages": [
+    {
+     "title": "THE BASICS",
+     "text": "Tap a blank, then tap a rune button to fill it."
+    },
+    {
+     "title": "HOW TO WIN",
+     "text": "Every rune appears once in each row and column. Red outlines show repeats. HINT fills one cell but costs the third star."
+    }
+   ]
+  },
+  "trail": {
+   "pages": [
+    {
+     "title": "THE BASICS",
+     "text": "Drag (or tap) from cell 1 through neighbouring cells."
+    },
+    {
+     "title": "HOW TO WIN",
+     "text": "Cover every cell, reach the numbers in order and finish on the last one. Tap the previous cell to step back."
+    }
+   ]
+  },
+  "forge": {
+   "pages": [
+    {
+     "title": "THE BASICS",
+     "text": "Watch the marker sweep across the timing bar. Tap STRIKE when it reaches the golden center."
+    },
+    {
+     "title": "HOW TO WIN",
+     "text": "Earn up to 100 points per strike. Forge enough quality points to clear the level and unlock the next challenge."
+    }
+   ]
+  },
+  "blocks": {
+   "pages": [
+    {
+     "title": "THE BASICS",
+     "text": "Tap a piece in the tray, then tap the board to drop it. Tap a piece on the board to pick it back up."
+    },
+    {
+     "title": "HOW TO WIN",
+     "text": "Fill every square so no gap is left. Pieces cannot be turned, and dark squares are blocked. Fewer moves earn more stars."
+    }
+   ]
+  },
+  "orbit": {
+   "pages": [
+    {
+     "title": "THE BASICS",
+     "text": "Your ship circles the planet. Tap to fire a bolt straight out from where the ship is."
+    },
+    {
+     "title": "HOW TO WIN",
+     "text": "Targets circle on their own rings, so aim ahead of them. Gold targets are worth more. Score enough points before your shots or the time run out."
+    }
+   ]
+  },
+  "cove": {
+   "pages": [
+    {
+     "title": "THE BASICS",
+     "text": "Drag from the cannon to aim. The dotted arc shows where the ball will fly. Let go to fire."
+    },
+    {
+     "title": "HOW TO WIN",
+     "text": "Ships sail across the bay, so shoot where they will be, not where they are. Sink enough ships before your shots run out."
+    }
+   ]
+  },
+  "golf": {
+   "pages": [
+    {
+     "title": "THE BASICS",
+     "text": "Drag back from anywhere and let go to putt. The ball rolls the opposite way, and a longer drag is a harder hit."
+    },
+    {
+     "title": "HOW TO WIN",
+     "text": "Bounce off the walls, avoid sand (it slows the ball) and sink the ball in as few strokes as you can. Match par for three stars."
+    }
+   ]
+  },
+  "bricks": {
+   "pages": [
+    {
+     "title": "THE BASICS",
+     "text": "Slide your finger left and right to move the paddle under the ball. Where the ball lands on the paddle sets its angle."
+    },
+    {
+     "title": "HOW TO WIN",
+     "text": "Break bricks to score. Grey and gold bricks take more hits. Reach the goal before the time or your balls run out."
+    }
+   ]
+  },
+  "sprites": {
+   "pages": [
+    {
+     "title": "THE BASICS",
+     "text": "Drag back from anywhere and let go to fling the sprite. It flies in an arc and pops every gem it touches on the way."
+    },
+    {
+     "title": "HOW TO WIN",
+     "text": "Pop all the gems in as few shots as you can. Stone walls stop the sprite. Match par for three stars."
+    }
+   ]
+  },
+  "rally": {
+   "pages": [
+    {
+     "title": "THE BASICS",
+     "text": "Drag back from anywhere and let go to fire the bolt. The dots show where it will go. It bounces off walls and the edges."
+    },
+    {
+     "title": "HOW TO WIN",
+     "text": "Collect every gem before the bolt runs out of bounces. Fewer shots earn more stars. Match par for three."
+    }
+   ]
+  },
+  "guard": {
+   "pages": [
+    {
+     "title": "THE BASICS",
+     "text": "Tap a raider to zap it. Tough raiders show dots and need that many taps. You must wait a moment between taps."
+    },
+    {
+     "title": "HOW TO WIN",
+     "text": "Zap raiders before they reach the base line. Green pods are friends: tapping one costs points. Reach the goal to win."
+    }
+   ]
+  },
+  "maze": {
+   "pages": [
+    {
+     "title": "THE BASICS",
+     "text": "Tap beside the explorer to take one step that way. Walls block you. Every step is counted, and UNDO takes the last one back."
+    },
+    {
+     "title": "HOW TO WIN",
+     "text": "Pick up every gem treasure, then reach the flag. The flag only works after the last treasure. Fewer steps earns more stars."
+    }
+   ]
+  },
+  "herd": {
+   "pages": [
+    {
+     "title": "THE BASICS",
+     "text": "Tap beside the shepherd to step. Walk into a sheep to push it one square. Sheep can only be pushed, never pulled, and not into walls or other sheep."
+    },
+    {
+     "title": "HOW TO WIN",
+     "text": "Push every sheep onto a pen square. A sheep stuck in a corner is lost, so use UNDO or RESTART FIELD. Fewer steps earns more stars."
+    }
+   ]
+  },
+  "lane": {
+   "pages": [
+    {
+     "title": "THE BASICS",
+     "text": "Raiders march left along the lanes. Tap a round slot to build a turret there. It costs energy, which refills over time. Turrets shoot along their lane."
+    },
+    {
+     "title": "HOW TO WIN",
+     "text": "Raiders crush a turret they touch, and lose you a life if they reach the base. Destroy enough raiders to reach the goal."
+    }
+   ]
+  },
+  "bumper": {
+   "pages": [
+    {
+     "title": "THE BASICS",
+     "text": "Drag back from anywhere and let go to launch a ball. The dotted line shows the start of its path. A longer drag means a faster launch."
+    },
+    {
+     "title": "HOW TO WIN",
+     "text": "Bumpers score when the ball hits them. Reach the goal before your balls run out. Bumps kick the ball, so watch where it goes."
+    }
+   ]
+  },
+  "claw": {
+   "pages": [
+    {
+     "title": "THE BASICS",
+     "text": "The claw slides along the rail. Tap anywhere, or press DROP, to drop it where it is. It grabs the nearest prize under it. Some prizes slide too."
+    },
+    {
+     "title": "HOW TO WIN",
+     "text": "You only get a few drops, so time each one. Bigger numbers are worth more. Win prizes worth the goal before your drops run out."
+    }
+   ]
+  },
+  "pyramid": {
+   "pages": [
+    {
+     "title": "THE BASICS",
+     "text": "Cards sit in a pyramid. A card is free when no card sits below it. Tap two free cards that add up to 13 to remove them. A 13 goes alone."
+    },
+    {
+     "title": "HOW TO WIN",
+     "text": "Clear every card. Choose pairs with care: a card you need can get stranded. UNDO takes back a removal but costs a move."
+    }
+   ]
+  },
+  "blend": {
+   "pages": [
+    {
+     "title": "THE BASICS",
+     "text": "Tap a swatch, then a neighbour, to blend them into one. Red + yellow = orange, yellow + blue = green, red + blue = purple. Blends keep every paint."
+    },
+    {
+     "title": "HOW TO WIN",
+     "text": "End with exactly the target row, in order. Every blend shortens the row by one. UNDO takes a blend back but costs a move."
+    }
+   ]
+  },
+  "bridges": {
+   "pages": [
+    {
+     "title": "THE BASICS",
+     "text": "Tap an island, then another in a straight line, to build a bridge. Tap the same pair again for a double bridge, and once more to remove it."
+    },
+    {
+     "title": "HOW TO WIN",
+     "text": "Each island needs exactly the bridges on its number (green means done). Bridges cannot cross, and every island must be connected."
+    }
+   ]
+  },
+  "dice": {
+   "pages": [
+    {
+     "title": "THE BASICS",
+     "text": "Tap beside the die to roll it one square. The big number is its top face; the small ones are its north and east faces."
+    },
+    {
+     "title": "HOW TO WIN",
+     "text": "Roll onto the flag. A numbered square only lets the die in when that number is on top after the roll. Walls block. UNDO is free."
+    }
+   ]
+  }
+ }
+}

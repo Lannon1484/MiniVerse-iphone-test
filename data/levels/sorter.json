@@ -1,0 +1,2807 @@
+{
+ "schema": 1,
+ "game": "sorter",
+ "level_count": 50,
+ "levels": [
+  {
+   "level": 1,
+   "tier": "Tutorial",
+   "objective": "Tutorial: sort 12 items into 2 bins, 5 strikes, score 90+",
+   "params": {
+    "items": 12,
+    "colors": 2,
+    "sequence": [
+     1,
+     1,
+     1,
+     0,
+     0,
+     1,
+     1,
+     1,
+     0,
+     0,
+     1,
+     1
+    ],
+    "item_time": 3.2,
+    "spawn_gap": 2.0,
+    "strikes": 5
+   },
+   "goal_score": 90,
+   "stars": {
+    "two_score": 90,
+    "three_score": 140
+   },
+   "rewards": {
+    "first_clear_coins": 17
+   },
+   "unlock": {
+    "requires_level": 0
+   }
+  },
+  {
+   "level": 2,
+   "tier": "Tutorial",
+   "objective": "Tutorial: sort 13 items into 2 bins, 5 strikes, score 100+",
+   "params": {
+    "items": 13,
+    "colors": 2,
+    "sequence": [
+     1,
+     0,
+     1,
+     0,
+     0,
+     1,
+     1,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "item_time": 3.16,
+    "spawn_gap": 1.97,
+    "strikes": 5
+   },
+   "goal_score": 100,
+   "stars": {
+    "two_score": 100,
+    "three_score": 155
+   },
+   "rewards": {
+    "first_clear_coins": 19
+   },
+   "unlock": {
+    "requires_level": 1
+   }
+  },
+  {
+   "level": 3,
+   "tier": "Tutorial",
+   "objective": "Tutorial: sort 14 items into 2 bins, 5 strikes, score 115+",
+   "params": {
+    "items": 14,
+    "colors": 2,
+    "sequence": [
+     1,
+     0,
+     1,
+     1,
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     1,
+     1,
+     1
+    ],
+    "item_time": 3.11,
+    "spawn_gap": 1.94,
+    "strikes": 5
+   },
+   "goal_score": 115,
+   "stars": {
+    "two_score": 115,
+    "three_score": 175
+   },
+   "rewards": {
+    "first_clear_coins": 21
+   },
+   "unlock": {
+    "requires_level": 2
+   }
+  },
+  {
+   "level": 4,
+   "tier": "Tutorial",
+   "objective": "Tutorial: sort 14 items into 2 bins, 5 strikes, score 115+",
+   "params": {
+    "items": 14,
+    "colors": 2,
+    "sequence": [
+     0,
+     1,
+     0,
+     0,
+     0,
+     1,
+     1,
+     0,
+     0,
+     0,
+     1,
+     0,
+     1,
+     0
+    ],
+    "item_time": 3.07,
+    "spawn_gap": 1.91,
+    "strikes": 5
+   },
+   "goal_score": 115,
+   "stars": {
+    "two_score": 115,
+    "three_score": 175
+   },
+   "rewards": {
+    "first_clear_coins": 23
+   },
+   "unlock": {
+    "requires_level": 3
+   }
+  },
+  {
+   "level": 5,
+   "tier": "Tutorial",
+   "objective": "Tutorial: sort 15 items into 2 bins, 5 strikes, score 130+",
+   "params": {
+    "items": 15,
+    "colors": 2,
+    "sequence": [
+     0,
+     0,
+     1,
+     1,
+     0,
+     1,
+     1,
+     0,
+     1,
+     1,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "item_time": 3.03,
+    "spawn_gap": 1.88,
+    "strikes": 5
+   },
+   "goal_score": 130,
+   "stars": {
+    "two_score": 130,
+    "three_score": 195
+   },
+   "rewards": {
+    "first_clear_coins": 25
+   },
+   "unlock": {
+    "requires_level": 4
+   }
+  },
+  {
+   "level": 6,
+   "tier": "Easy",
+   "objective": "Easy: sort 16 items into 2 bins, 5 strikes, score 145+",
+   "params": {
+    "items": 16,
+    "colors": 2,
+    "sequence": [
+     0,
+     0,
+     0,
+     1,
+     0,
+     1,
+     1,
+     1,
+     0,
+     1,
+     0,
+     1,
+     1,
+     1,
+     0,
+     1
+    ],
+    "item_time": 2.99,
+    "spawn_gap": 1.85,
+    "strikes": 5
+   },
+   "goal_score": 145,
+   "stars": {
+    "two_score": 145,
+    "three_score": 215
+   },
+   "rewards": {
+    "first_clear_coins": 27
+   },
+   "unlock": {
+    "requires_level": 5
+   }
+  },
+  {
+   "level": 7,
+   "tier": "Easy",
+   "objective": "Easy: sort 17 items into 2 bins, 5 strikes, score 155+",
+   "params": {
+    "items": 17,
+    "colors": 2,
+    "sequence": [
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     1,
+     0,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "item_time": 2.94,
+    "spawn_gap": 1.82,
+    "strikes": 5
+   },
+   "goal_score": 155,
+   "stars": {
+    "two_score": 155,
+    "three_score": 235
+   },
+   "rewards": {
+    "first_clear_coins": 29
+   },
+   "unlock": {
+    "requires_level": 6
+   }
+  },
+  {
+   "level": 8,
+   "tier": "Easy",
+   "objective": "Easy: sort 17 items into 2 bins, 5 strikes, score 160+",
+   "params": {
+    "items": 17,
+    "colors": 2,
+    "sequence": [
+     1,
+     1,
+     1,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     0
+    ],
+    "item_time": 2.9,
+    "spawn_gap": 1.79,
+    "strikes": 5
+   },
+   "goal_score": 160,
+   "stars": {
+    "two_score": 160,
+    "three_score": 240
+   },
+   "rewards": {
+    "first_clear_coins": 31
+   },
+   "unlock": {
+    "requires_level": 7
+   }
+  },
+  {
+   "level": 9,
+   "tier": "Easy",
+   "objective": "Easy: sort 18 items into 2 bins, 5 strikes, score 175+",
+   "params": {
+    "items": 18,
+    "colors": 2,
+    "sequence": [
+     0,
+     1,
+     0,
+     0,
+     1,
+     0,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1
+    ],
+    "item_time": 2.86,
+    "spawn_gap": 1.76,
+    "strikes": 5
+   },
+   "goal_score": 175,
+   "stars": {
+    "two_score": 175,
+    "three_score": 260
+   },
+   "rewards": {
+    "first_clear_coins": 33
+   },
+   "unlock": {
+    "requires_level": 8
+   }
+  },
+  {
+   "level": 10,
+   "tier": "Easy",
+   "objective": "Easy: sort 19 items into 2 bins, 5 strikes, score 190+",
+   "params": {
+    "items": 19,
+    "colors": 2,
+    "sequence": [
+     0,
+     1,
+     0,
+     0,
+     1,
+     1,
+     1,
+     0,
+     0,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     0,
+     1,
+     1,
+     0
+    ],
+    "item_time": 2.81,
+    "spawn_gap": 1.73,
+    "strikes": 5
+   },
+   "goal_score": 190,
+   "stars": {
+    "two_score": 190,
+    "three_score": 285
+   },
+   "rewards": {
+    "first_clear_coins": 85
+   },
+   "unlock": {
+    "requires_level": 9
+   }
+  },
+  {
+   "level": 11,
+   "tier": "Normal",
+   "objective": "Normal: sort 20 items into 3 bins, 4 strikes, score 205+",
+   "params": {
+    "items": 20,
+    "colors": 3,
+    "sequence": [
+     2,
+     1,
+     1,
+     1,
+     0,
+     0,
+     1,
+     1,
+     2,
+     1,
+     0,
+     1,
+     1,
+     1,
+     0,
+     0,
+     1,
+     2,
+     1,
+     0
+    ],
+    "item_time": 2.77,
+    "spawn_gap": 1.7,
+    "strikes": 4
+   },
+   "goal_score": 205,
+   "stars": {
+    "two_score": 205,
+    "three_score": 305
+   },
+   "rewards": {
+    "first_clear_coins": 37
+   },
+   "unlock": {
+    "requires_level": 10
+   }
+  },
+  {
+   "level": 12,
+   "tier": "Normal",
+   "objective": "Normal: sort 21 items into 3 bins, 4 strikes, score 225+",
+   "params": {
+    "items": 21,
+    "colors": 3,
+    "sequence": [
+     0,
+     1,
+     1,
+     1,
+     0,
+     2,
+     2,
+     0,
+     0,
+     2,
+     0,
+     2,
+     0,
+     1,
+     1,
+     2,
+     1,
+     2,
+     1,
+     2,
+     2
+    ],
+    "item_time": 2.73,
+    "spawn_gap": 1.67,
+    "strikes": 4
+   },
+   "goal_score": 225,
+   "stars": {
+    "two_score": 225,
+    "three_score": 325
+   },
+   "rewards": {
+    "first_clear_coins": 39
+   },
+   "unlock": {
+    "requires_level": 11
+   }
+  },
+  {
+   "level": 13,
+   "tier": "Normal",
+   "objective": "Normal: sort 21 items into 3 bins, 4 strikes, score 225+",
+   "params": {
+    "items": 21,
+    "colors": 3,
+    "sequence": [
+     0,
+     0,
+     1,
+     1,
+     2,
+     2,
+     1,
+     1,
+     0,
+     0,
+     2,
+     1,
+     2,
+     0,
+     1,
+     2,
+     1,
+     2,
+     2,
+     1,
+     2
+    ],
+    "item_time": 2.69,
+    "spawn_gap": 1.64,
+    "strikes": 4
+   },
+   "goal_score": 225,
+   "stars": {
+    "two_score": 225,
+    "three_score": 330
+   },
+   "rewards": {
+    "first_clear_coins": 41
+   },
+   "unlock": {
+    "requires_level": 12
+   }
+  },
+  {
+   "level": 14,
+   "tier": "Normal",
+   "objective": "Normal: sort 22 items into 3 bins, 4 strikes, score 245+",
+   "params": {
+    "items": 22,
+    "colors": 3,
+    "sequence": [
+     1,
+     1,
+     1,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     2,
+     0,
+     0,
+     0,
+     2,
+     2,
+     1,
+     1,
+     0,
+     2,
+     1,
+     1,
+     1
+    ],
+    "item_time": 2.64,
+    "spawn_gap": 1.62,
+    "strikes": 4
+   },
+   "goal_score": 245,
+   "stars": {
+    "two_score": 245,
+    "three_score": 355
+   },
+   "rewards": {
+    "first_clear_coins": 43
+   },
+   "unlock": {
+    "requires_level": 13
+   }
+  },
+  {
+   "level": 15,
+   "tier": "Normal",
+   "objective": "Normal: sort 23 items into 3 bins, 4 strikes, score 260+",
+   "params": {
+    "items": 23,
+    "colors": 3,
+    "sequence": [
+     2,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     2,
+     0,
+     2,
+     0,
+     2,
+     0,
+     2,
+     2,
+     1,
+     1,
+     2,
+     0
+    ],
+    "item_time": 2.6,
+    "spawn_gap": 1.59,
+    "strikes": 4
+   },
+   "goal_score": 260,
+   "stars": {
+    "two_score": 260,
+    "three_score": 375
+   },
+   "rewards": {
+    "first_clear_coins": 45
+   },
+   "unlock": {
+    "requires_level": 14
+   }
+  },
+  {
+   "level": 16,
+   "tier": "Normal",
+   "objective": "Normal: sort 24 items into 3 bins, 4 strikes, score 280+",
+   "params": {
+    "items": 24,
+    "colors": 3,
+    "sequence": [
+     2,
+     1,
+     0,
+     0,
+     2,
+     1,
+     2,
+     1,
+     2,
+     1,
+     0,
+     1,
+     1,
+     1,
+     2,
+     2,
+     1,
+     1,
+     2,
+     2,
+     2,
+     0,
+     2,
+     1
+    ],
+    "item_time": 2.56,
+    "spawn_gap": 1.56,
+    "strikes": 4
+   },
+   "goal_score": 280,
+   "stars": {
+    "two_score": 280,
+    "three_score": 400
+   },
+   "rewards": {
+    "first_clear_coins": 47
+   },
+   "unlock": {
+    "requires_level": 15
+   }
+  },
+  {
+   "level": 17,
+   "tier": "Normal",
+   "objective": "Normal: sort 24 items into 3 bins, 4 strikes, score 285+",
+   "params": {
+    "items": 24,
+    "colors": 3,
+    "sequence": [
+     2,
+     1,
+     2,
+     2,
+     1,
+     1,
+     2,
+     0,
+     0,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     1,
+     2,
+     0,
+     1,
+     1,
+     0
+    ],
+    "item_time": 2.51,
+    "spawn_gap": 1.53,
+    "strikes": 4
+   },
+   "goal_score": 285,
+   "stars": {
+    "two_score": 285,
+    "three_score": 405
+   },
+   "rewards": {
+    "first_clear_coins": 49
+   },
+   "unlock": {
+    "requires_level": 16
+   }
+  },
+  {
+   "level": 18,
+   "tier": "Normal",
+   "objective": "Normal: sort 25 items into 3 bins, 4 strikes, score 300+",
+   "params": {
+    "items": 25,
+    "colors": 3,
+    "sequence": [
+     2,
+     2,
+     0,
+     1,
+     2,
+     0,
+     0,
+     2,
+     1,
+     1,
+     0,
+     0,
+     0,
+     2,
+     0,
+     2,
+     2,
+     1,
+     0,
+     1,
+     2,
+     1,
+     2,
+     0,
+     2
+    ],
+    "item_time": 2.47,
+    "spawn_gap": 1.5,
+    "strikes": 4
+   },
+   "goal_score": 300,
+   "stars": {
+    "two_score": 300,
+    "three_score": 430
+   },
+   "rewards": {
+    "first_clear_coins": 51
+   },
+   "unlock": {
+    "requires_level": 17
+   }
+  },
+  {
+   "level": 19,
+   "tier": "Normal",
+   "objective": "Normal: sort 26 items into 3 bins, 4 strikes, score 320+",
+   "params": {
+    "items": 26,
+    "colors": 3,
+    "sequence": [
+     2,
+     1,
+     0,
+     2,
+     2,
+     1,
+     2,
+     2,
+     0,
+     2,
+     1,
+     1,
+     2,
+     1,
+     2,
+     1,
+     2,
+     2,
+     0,
+     0,
+     0,
+     2,
+     1,
+     2,
+     1,
+     0
+    ],
+    "item_time": 2.43,
+    "spawn_gap": 1.47,
+    "strikes": 4
+   },
+   "goal_score": 320,
+   "stars": {
+    "two_score": 320,
+    "three_score": 455
+   },
+   "rewards": {
+    "first_clear_coins": 53
+   },
+   "unlock": {
+    "requires_level": 18
+   }
+  },
+  {
+   "level": 20,
+   "tier": "Normal",
+   "objective": "Normal: sort 27 items into 3 bins, 4 strikes, score 340+",
+   "params": {
+    "items": 27,
+    "colors": 3,
+    "sequence": [
+     2,
+     0,
+     0,
+     1,
+     0,
+     2,
+     0,
+     1,
+     2,
+     0,
+     0,
+     0,
+     2,
+     0,
+     1,
+     0,
+     2,
+     1,
+     1,
+     1,
+     2,
+     0,
+     0,
+     0,
+     1,
+     0,
+     1
+    ],
+    "item_time": 2.39,
+    "spawn_gap": 1.44,
+    "strikes": 4
+   },
+   "goal_score": 340,
+   "stars": {
+    "two_score": 340,
+    "three_score": 480
+   },
+   "rewards": {
+    "first_clear_coins": 105
+   },
+   "unlock": {
+    "requires_level": 19
+   }
+  },
+  {
+   "level": 21,
+   "tier": "Challenging",
+   "objective": "Challenging: sort 28 items into 3 bins, 4 strikes, score 360+",
+   "params": {
+    "items": 28,
+    "colors": 3,
+    "sequence": [
+     1,
+     0,
+     2,
+     2,
+     2,
+     1,
+     1,
+     2,
+     1,
+     1,
+     0,
+     1,
+     0,
+     2,
+     1,
+     0,
+     2,
+     1,
+     0,
+     1,
+     0,
+     2,
+     2,
+     1,
+     1,
+     2,
+     2,
+     0
+    ],
+    "item_time": 2.34,
+    "spawn_gap": 1.41,
+    "strikes": 4
+   },
+   "goal_score": 360,
+   "stars": {
+    "two_score": 360,
+    "three_score": 505
+   },
+   "rewards": {
+    "first_clear_coins": 57
+   },
+   "unlock": {
+    "requires_level": 20
+   }
+  },
+  {
+   "level": 22,
+   "tier": "Challenging",
+   "objective": "Challenging: sort 28 items into 3 bins, 4 strikes, score 365+",
+   "params": {
+    "items": 28,
+    "colors": 3,
+    "sequence": [
+     1,
+     1,
+     2,
+     1,
+     1,
+     1,
+     0,
+     2,
+     0,
+     2,
+     2,
+     1,
+     1,
+     2,
+     2,
+     2,
+     1,
+     0,
+     2,
+     0,
+     2,
+     2,
+     1,
+     2,
+     2,
+     1,
+     1,
+     1
+    ],
+    "item_time": 2.3,
+    "spawn_gap": 1.38,
+    "strikes": 4
+   },
+   "goal_score": 365,
+   "stars": {
+    "two_score": 365,
+    "three_score": 510
+   },
+   "rewards": {
+    "first_clear_coins": 59
+   },
+   "unlock": {
+    "requires_level": 21
+   }
+  },
+  {
+   "level": 23,
+   "tier": "Challenging",
+   "objective": "Challenging: sort 29 items into 3 bins, 4 strikes, score 385+",
+   "params": {
+    "items": 29,
+    "colors": 3,
+    "sequence": [
+     1,
+     0,
+     0,
+     1,
+     1,
+     1,
+     2,
+     0,
+     2,
+     1,
+     1,
+     2,
+     2,
+     1,
+     2,
+     0,
+     2,
+     0,
+     1,
+     1,
+     0,
+     1,
+     1,
+     0,
+     0,
+     2,
+     1,
+     0,
+     1
+    ],
+    "item_time": 2.26,
+    "spawn_gap": 1.35,
+    "strikes": 4
+   },
+   "goal_score": 385,
+   "stars": {
+    "two_score": 385,
+    "three_score": 535
+   },
+   "rewards": {
+    "first_clear_coins": 61
+   },
+   "unlock": {
+    "requires_level": 22
+   }
+  },
+  {
+   "level": 24,
+   "tier": "Challenging",
+   "objective": "Challenging: sort 30 items into 3 bins, 4 strikes, score 405+",
+   "params": {
+    "items": 30,
+    "colors": 3,
+    "sequence": [
+     0,
+     1,
+     0,
+     0,
+     1,
+     0,
+     2,
+     1,
+     2,
+     0,
+     1,
+     2,
+     0,
+     2,
+     2,
+     2,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     2,
+     2,
+     0,
+     1,
+     0,
+     2,
+     2
+    ],
+    "item_time": 2.21,
+    "spawn_gap": 1.32,
+    "strikes": 4
+   },
+   "goal_score": 405,
+   "stars": {
+    "two_score": 405,
+    "three_score": 565
+   },
+   "rewards": {
+    "first_clear_coins": 63
+   },
+   "unlock": {
+    "requires_level": 23
+   }
+  },
+  {
+   "level": 25,
+   "tier": "Challenging",
+   "objective": "Challenging: sort 31 items into 3 bins, 4 strikes, score 430+",
+   "params": {
+    "items": 31,
+    "colors": 3,
+    "sequence": [
+     0,
+     2,
+     0,
+     1,
+     1,
+     0,
+     1,
+     2,
+     1,
+     0,
+     1,
+     1,
+     0,
+     2,
+     0,
+     2,
+     2,
+     0,
+     1,
+     1,
+     2,
+     0,
+     0,
+     2,
+     1,
+     1,
+     1,
+     0,
+     1,
+     0,
+     1
+    ],
+    "item_time": 2.17,
+    "spawn_gap": 1.29,
+    "strikes": 4
+   },
+   "goal_score": 430,
+   "stars": {
+    "two_score": 430,
+    "three_score": 590
+   },
+   "rewards": {
+    "first_clear_coins": 65
+   },
+   "unlock": {
+    "requires_level": 24
+   }
+  },
+  {
+   "level": 26,
+   "tier": "Challenging",
+   "objective": "Challenging: sort 31 items into 3 bins, 3 strikes, score 435+",
+   "params": {
+    "items": 31,
+    "colors": 3,
+    "sequence": [
+     1,
+     0,
+     0,
+     2,
+     1,
+     1,
+     0,
+     1,
+     0,
+     2,
+     2,
+     2,
+     0,
+     2,
+     0,
+     2,
+     2,
+     1,
+     2,
+     0,
+     2,
+     2,
+     2,
+     1,
+     2,
+     2,
+     0,
+     2,
+     2,
+     0,
+     0
+    ],
+    "item_time": 2.13,
+    "spawn_gap": 1.26,
+    "strikes": 3
+   },
+   "goal_score": 435,
+   "stars": {
+    "two_score": 435,
+    "three_score": 595
+   },
+   "rewards": {
+    "first_clear_coins": 67
+   },
+   "unlock": {
+    "requires_level": 25
+   }
+  },
+  {
+   "level": 27,
+   "tier": "Challenging",
+   "objective": "Challenging: sort 32 items into 3 bins, 3 strikes, score 455+",
+   "params": {
+    "items": 32,
+    "colors": 3,
+    "sequence": [
+     1,
+     2,
+     0,
+     0,
+     0,
+     1,
+     2,
+     1,
+     1,
+     0,
+     0,
+     0,
+     1,
+     2,
+     1,
+     2,
+     1,
+     2,
+     2,
+     2,
+     1,
+     0,
+     0,
+     1,
+     0,
+     1,
+     2,
+     1,
+     2,
+     2,
+     1,
+     0
+    ],
+    "item_time": 2.09,
+    "spawn_gap": 1.23,
+    "strikes": 3
+   },
+   "goal_score": 455,
+   "stars": {
+    "two_score": 455,
+    "three_score": 625
+   },
+   "rewards": {
+    "first_clear_coins": 69
+   },
+   "unlock": {
+    "requires_level": 26
+   }
+  },
+  {
+   "level": 28,
+   "tier": "Challenging",
+   "objective": "Challenging: sort 33 items into 3 bins, 3 strikes, score 480+",
+   "params": {
+    "items": 33,
+    "colors": 3,
+    "sequence": [
+     0,
+     0,
+     2,
+     1,
+     2,
+     0,
+     2,
+     2,
+     1,
+     1,
+     1,
+     2,
+     1,
+     1,
+     1,
+     2,
+     1,
+     0,
+     1,
+     1,
+     0,
+     1,
+     2,
+     0,
+     2,
+     2,
+     0,
+     2,
+     1,
+     2,
+     0,
+     2,
+     0
+    ],
+    "item_time": 2.04,
+    "spawn_gap": 1.2,
+    "strikes": 3
+   },
+   "goal_score": 480,
+   "stars": {
+    "two_score": 480,
+    "three_score": 655
+   },
+   "rewards": {
+    "first_clear_coins": 71
+   },
+   "unlock": {
+    "requires_level": 27
+   }
+  },
+  {
+   "level": 29,
+   "tier": "Challenging",
+   "objective": "Challenging: sort 34 items into 3 bins, 3 strikes, score 500+",
+   "params": {
+    "items": 34,
+    "colors": 3,
+    "sequence": [
+     1,
+     1,
+     1,
+     0,
+     2,
+     1,
+     2,
+     2,
+     0,
+     0,
+     2,
+     2,
+     0,
+     0,
+     2,
+     0,
+     1,
+     1,
+     1,
+     2,
+     0,
+     2,
+     2,
+     0,
+     0,
+     0,
+     1,
+     0,
+     2,
+     2,
+     1,
+     0,
+     0,
+     2
+    ],
+    "item_time": 2.0,
+    "spawn_gap": 1.17,
+    "strikes": 3
+   },
+   "goal_score": 500,
+   "stars": {
+    "two_score": 500,
+    "three_score": 680
+   },
+   "rewards": {
+    "first_clear_coins": 73
+   },
+   "unlock": {
+    "requires_level": 28
+   }
+  },
+  {
+   "level": 30,
+   "tier": "Challenging",
+   "objective": "Challenging: sort 34 items into 3 bins, 3 strikes, score 505+",
+   "params": {
+    "items": 34,
+    "colors": 3,
+    "sequence": [
+     0,
+     2,
+     0,
+     1,
+     2,
+     0,
+     1,
+     2,
+     0,
+     1,
+     0,
+     2,
+     0,
+     1,
+     1,
+     0,
+     2,
+     0,
+     0,
+     2,
+     1,
+     0,
+     2,
+     1,
+     0,
+     2,
+     0,
+     1,
+     2,
+     1,
+     0,
+     1,
+     1,
+     1
+    ],
+    "item_time": 1.96,
+    "spawn_gap": 1.14,
+    "strikes": 3
+   },
+   "goal_score": 505,
+   "stars": {
+    "two_score": 505,
+    "three_score": 690
+   },
+   "rewards": {
+    "first_clear_coins": 125
+   },
+   "unlock": {
+    "requires_level": 29
+   }
+  },
+  {
+   "level": 31,
+   "tier": "Hard",
+   "objective": "Hard: sort 35 items into 4 bins, 3 strikes, score 530+",
+   "params": {
+    "items": 35,
+    "colors": 4,
+    "sequence": [
+     2,
+     3,
+     3,
+     3,
+     2,
+     0,
+     0,
+     0,
+     3,
+     3,
+     3,
+     0,
+     2,
+     1,
+     1,
+     0,
+     1,
+     2,
+     0,
+     3,
+     0,
+     2,
+     0,
+     2,
+     1,
+     0,
+     2,
+     3,
+     3,
+     3,
+     1,
+     2,
+     2,
+     3,
+     2
+    ],
+    "item_time": 1.91,
+    "spawn_gap": 1.11,
+    "strikes": 3
+   },
+   "goal_score": 530,
+   "stars": {
+    "two_score": 530,
+    "three_score": 720
+   },
+   "rewards": {
+    "first_clear_coins": 77
+   },
+   "unlock": {
+    "requires_level": 30
+   }
+  },
+  {
+   "level": 32,
+   "tier": "Hard",
+   "objective": "Hard: sort 36 items into 4 bins, 3 strikes, score 555+",
+   "params": {
+    "items": 36,
+    "colors": 4,
+    "sequence": [
+     3,
+     1,
+     0,
+     1,
+     1,
+     3,
+     2,
+     2,
+     2,
+     1,
+     3,
+     1,
+     3,
+     3,
+     2,
+     0,
+     1,
+     3,
+     3,
+     3,
+     1,
+     1,
+     1,
+     0,
+     3,
+     0,
+     1,
+     1,
+     3,
+     1,
+     2,
+     1,
+     0,
+     3,
+     2,
+     2
+    ],
+    "item_time": 1.87,
+    "spawn_gap": 1.08,
+    "strikes": 3
+   },
+   "goal_score": 555,
+   "stars": {
+    "two_score": 555,
+    "three_score": 750
+   },
+   "rewards": {
+    "first_clear_coins": 79
+   },
+   "unlock": {
+    "requires_level": 31
+   }
+  },
+  {
+   "level": 33,
+   "tier": "Hard",
+   "objective": "Hard: sort 37 items into 4 bins, 3 strikes, score 580+",
+   "params": {
+    "items": 37,
+    "colors": 4,
+    "sequence": [
+     1,
+     0,
+     0,
+     2,
+     2,
+     3,
+     3,
+     1,
+     2,
+     1,
+     0,
+     1,
+     1,
+     0,
+     1,
+     3,
+     2,
+     2,
+     0,
+     1,
+     0,
+     3,
+     2,
+     1,
+     1,
+     3,
+     0,
+     1,
+     3,
+     1,
+     2,
+     3,
+     1,
+     0,
+     2,
+     0,
+     0
+    ],
+    "item_time": 1.83,
+    "spawn_gap": 1.05,
+    "strikes": 3
+   },
+   "goal_score": 580,
+   "stars": {
+    "two_score": 580,
+    "three_score": 780
+   },
+   "rewards": {
+    "first_clear_coins": 81
+   },
+   "unlock": {
+    "requires_level": 32
+   }
+  },
+  {
+   "level": 34,
+   "tier": "Hard",
+   "objective": "Hard: sort 38 items into 4 bins, 3 strikes, score 605+",
+   "params": {
+    "items": 38,
+    "colors": 4,
+    "sequence": [
+     0,
+     0,
+     3,
+     0,
+     0,
+     0,
+     3,
+     2,
+     3,
+     1,
+     2,
+     1,
+     1,
+     2,
+     2,
+     0,
+     3,
+     1,
+     0,
+     0,
+     1,
+     1,
+     0,
+     1,
+     1,
+     3,
+     0,
+     0,
+     2,
+     3,
+     0,
+     0,
+     0,
+     2,
+     3,
+     1,
+     1,
+     1
+    ],
+    "item_time": 1.79,
+    "spawn_gap": 1.02,
+    "strikes": 3
+   },
+   "goal_score": 605,
+   "stars": {
+    "two_score": 605,
+    "three_score": 810
+   },
+   "rewards": {
+    "first_clear_coins": 83
+   },
+   "unlock": {
+    "requires_level": 33
+   }
+  },
+  {
+   "level": 35,
+   "tier": "Hard",
+   "objective": "Hard: sort 38 items into 4 bins, 3 strikes, score 610+",
+   "params": {
+    "items": 38,
+    "colors": 4,
+    "sequence": [
+     0,
+     0,
+     2,
+     3,
+     0,
+     1,
+     0,
+     2,
+     2,
+     1,
+     1,
+     0,
+     2,
+     3,
+     3,
+     1,
+     2,
+     2,
+     1,
+     3,
+     3,
+     2,
+     0,
+     2,
+     3,
+     3,
+     2,
+     2,
+     2,
+     1,
+     3,
+     3,
+     0,
+     1,
+     2,
+     2,
+     1,
+     2
+    ],
+    "item_time": 1.74,
+    "spawn_gap": 0.99,
+    "strikes": 3
+   },
+   "goal_score": 610,
+   "stars": {
+    "two_score": 610,
+    "three_score": 815
+   },
+   "rewards": {
+    "first_clear_coins": 85
+   },
+   "unlock": {
+    "requires_level": 34
+   }
+  },
+  {
+   "level": 36,
+   "tier": "Hard",
+   "objective": "Hard: sort 39 items into 4 bins, 3 strikes, score 635+",
+   "params": {
+    "items": 39,
+    "colors": 4,
+    "sequence": [
+     3,
+     0,
+     2,
+     2,
+     2,
+     3,
+     3,
+     1,
+     0,
+     2,
+     3,
+     1,
+     3,
+     3,
+     3,
+     2,
+     2,
+     0,
+     0,
+     3,
+     0,
+     2,
+     0,
+     0,
+     2,
+     2,
+     2,
+     3,
+     2,
+     1,
+     0,
+     3,
+     3,
+     3,
+     2,
+     3,
+     2,
+     2,
+     0
+    ],
+    "item_time": 1.7,
+    "spawn_gap": 0.96,
+    "strikes": 3
+   },
+   "goal_score": 635,
+   "stars": {
+    "two_score": 635,
+    "three_score": 850
+   },
+   "rewards": {
+    "first_clear_coins": 87
+   },
+   "unlock": {
+    "requires_level": 35
+   }
+  },
+  {
+   "level": 37,
+   "tier": "Hard",
+   "objective": "Hard: sort 40 items into 4 bins, 3 strikes, score 660+",
+   "params": {
+    "items": 40,
+    "colors": 4,
+    "sequence": [
+     1,
+     1,
+     2,
+     0,
+     3,
+     2,
+     1,
+     0,
+     2,
+     2,
+     1,
+     2,
+     1,
+     2,
+     3,
+     2,
+     1,
+     3,
+     1,
+     1,
+     1,
+     3,
+     2,
+     0,
+     2,
+     0,
+     1,
+     1,
+     3,
+     3,
+     3,
+     0,
+     0,
+     1,
+     2,
+     2,
+     2,
+     1,
+     3,
+     1
+    ],
+    "item_time": 1.66,
+    "spawn_gap": 0.93,
+    "strikes": 3
+   },
+   "goal_score": 660,
+   "stars": {
+    "two_score": 660,
+    "three_score": 880
+   },
+   "rewards": {
+    "first_clear_coins": 89
+   },
+   "unlock": {
+    "requires_level": 36
+   }
+  },
+  {
+   "level": 38,
+   "tier": "Hard",
+   "objective": "Hard: sort 41 items into 4 bins, 3 strikes, score 690+",
+   "params": {
+    "items": 41,
+    "colors": 4,
+    "sequence": [
+     3,
+     0,
+     0,
+     1,
+     0,
+     2,
+     3,
+     2,
+     1,
+     2,
+     0,
+     3,
+     3,
+     2,
+     1,
+     3,
+     3,
+     3,
+     1,
+     2,
+     2,
+     2,
+     3,
+     3,
+     0,
+     3,
+     1,
+     0,
+     2,
+     3,
+     0,
+     2,
+     1,
+     0,
+     0,
+     3,
+     2,
+     1,
+     1,
+     3,
+     1
+    ],
+    "item_time": 1.61,
+    "spawn_gap": 0.91,
+    "strikes": 3
+   },
+   "goal_score": 690,
+   "stars": {
+    "two_score": 690,
+    "three_score": 910
+   },
+   "rewards": {
+    "first_clear_coins": 91
+   },
+   "unlock": {
+    "requires_level": 37
+   }
+  },
+  {
+   "level": 39,
+   "tier": "Hard",
+   "objective": "Hard: sort 41 items into 4 bins, 3 strikes, score 695+",
+   "params": {
+    "items": 41,
+    "colors": 4,
+    "sequence": [
+     1,
+     3,
+     1,
+     0,
+     1,
+     1,
+     2,
+     0,
+     2,
+     2,
+     2,
+     3,
+     0,
+     3,
+     0,
+     3,
+     3,
+     0,
+     2,
+     1,
+     2,
+     2,
+     2,
+     3,
+     1,
+     1,
+     2,
+     0,
+     2,
+     3,
+     3,
+     1,
+     2,
+     3,
+     2,
+     2,
+     3,
+     0,
+     0,
+     1,
+     3
+    ],
+    "item_time": 1.57,
+    "spawn_gap": 0.88,
+    "strikes": 3
+   },
+   "goal_score": 695,
+   "stars": {
+    "two_score": 695,
+    "three_score": 920
+   },
+   "rewards": {
+    "first_clear_coins": 93
+   },
+   "unlock": {
+    "requires_level": 38
+   }
+  },
+  {
+   "level": 40,
+   "tier": "Hard",
+   "objective": "Hard: sort 42 items into 4 bins, 3 strikes, score 725+",
+   "params": {
+    "items": 42,
+    "colors": 4,
+    "sequence": [
+     3,
+     2,
+     0,
+     2,
+     0,
+     3,
+     2,
+     0,
+     2,
+     0,
+     0,
+     2,
+     0,
+     3,
+     3,
+     0,
+     0,
+     2,
+     2,
+     2,
+     3,
+     2,
+     3,
+     3,
+     3,
+     0,
+     1,
+     0,
+     1,
+     2,
+     1,
+     1,
+     1,
+     2,
+     1,
+     1,
+     2,
+     3,
+     0,
+     3,
+     3,
+     2
+    ],
+    "item_time": 1.53,
+    "spawn_gap": 0.85,
+    "strikes": 3
+   },
+   "goal_score": 725,
+   "stars": {
+    "two_score": 725,
+    "three_score": 955
+   },
+   "rewards": {
+    "first_clear_coins": 145
+   },
+   "unlock": {
+    "requires_level": 39
+   }
+  },
+  {
+   "level": 41,
+   "tier": "Expert",
+   "objective": "Expert: sort 43 items into 4 bins, 2 strikes, score 750+",
+   "params": {
+    "items": 43,
+    "colors": 4,
+    "sequence": [
+     0,
+     3,
+     0,
+     2,
+     1,
+     3,
+     0,
+     0,
+     2,
+     2,
+     3,
+     0,
+     1,
+     2,
+     1,
+     1,
+     1,
+     3,
+     2,
+     1,
+     3,
+     0,
+     1,
+     2,
+     0,
+     1,
+     3,
+     1,
+     3,
+     0,
+     0,
+     0,
+     2,
+     0,
+     3,
+     0,
+     1,
+     2,
+     2,
+     1,
+     2,
+     3,
+     1
+    ],
+    "item_time": 1.49,
+    "spawn_gap": 0.82,
+    "strikes": 2
+   },
+   "goal_score": 750,
+   "stars": {
+    "two_score": 750,
+    "three_score": 985
+   },
+   "rewards": {
+    "first_clear_coins": 97
+   },
+   "unlock": {
+    "requires_level": 40
+   }
+  },
+  {
+   "level": 42,
+   "tier": "Expert",
+   "objective": "Expert: sort 44 items into 4 bins, 2 strikes, score 780+",
+   "params": {
+    "items": 44,
+    "colors": 4,
+    "sequence": [
+     0,
+     0,
+     3,
+     2,
+     3,
+     0,
+     3,
+     0,
+     0,
+     0,
+     1,
+     3,
+     1,
+     3,
+     1,
+     0,
+     1,
+     0,
+     1,
+     3,
+     0,
+     3,
+     2,
+     3,
+     0,
+     1,
+     3,
+     1,
+     1,
+     2,
+     3,
+     0,
+     2,
+     3,
+     2,
+     2,
+     3,
+     3,
+     0,
+     1,
+     1,
+     3,
+     2,
+     3
+    ],
+    "item_time": 1.44,
+    "spawn_gap": 0.79,
+    "strikes": 2
+   },
+   "goal_score": 780,
+   "stars": {
+    "two_score": 780,
+    "three_score": 1020
+   },
+   "rewards": {
+    "first_clear_coins": 99
+   },
+   "unlock": {
+    "requires_level": 41
+   }
+  },
+  {
+   "level": 43,
+   "tier": "Expert",
+   "objective": "Expert: sort 45 items into 4 bins, 2 strikes, score 805+",
+   "params": {
+    "items": 45,
+    "colors": 4,
+    "sequence": [
+     3,
+     0,
+     3,
+     3,
+     0,
+     0,
+     3,
+     3,
+     0,
+     1,
+     0,
+     2,
+     2,
+     2,
+     3,
+     0,
+     2,
+     2,
+     2,
+     0,
+     2,
+     2,
+     3,
+     3,
+     0,
+     1,
+     0,
+     1,
+     2,
+     1,
+     2,
+     2,
+     2,
+     0,
+     2,
+     0,
+     2,
+     1,
+     1,
+     2,
+     1,
+     3,
+     0,
+     2,
+     0
+    ],
+    "item_time": 1.4,
+    "spawn_gap": 0.76,
+    "strikes": 2
+   },
+   "goal_score": 805,
+   "stars": {
+    "two_score": 805,
+    "three_score": 1055
+   },
+   "rewards": {
+    "first_clear_coins": 101
+   },
+   "unlock": {
+    "requires_level": 42
+   }
+  },
+  {
+   "level": 44,
+   "tier": "Expert",
+   "objective": "Expert: sort 45 items into 4 bins, 2 strikes, score 815+",
+   "params": {
+    "items": 45,
+    "colors": 4,
+    "sequence": [
+     0,
+     3,
+     2,
+     1,
+     2,
+     3,
+     2,
+     3,
+     2,
+     2,
+     2,
+     1,
+     1,
+     1,
+     2,
+     0,
+     0,
+     0,
+     2,
+     1,
+     1,
+     2,
+     1,
+     2,
+     3,
+     3,
+     2,
+     1,
+     1,
+     0,
+     1,
+     0,
+     0,
+     3,
+     0,
+     1,
+     1,
+     3,
+     0,
+     0,
+     2,
+     0,
+     3,
+     2,
+     0
+    ],
+    "item_time": 1.36,
+    "spawn_gap": 0.73,
+    "strikes": 2
+   },
+   "goal_score": 815,
+   "stars": {
+    "two_score": 815,
+    "three_score": 1065
+   },
+   "rewards": {
+    "first_clear_coins": 103
+   },
+   "unlock": {
+    "requires_level": 43
+   }
+  },
+  {
+   "level": 45,
+   "tier": "Expert",
+   "objective": "Expert: sort 46 items into 4 bins, 2 strikes, score 845+",
+   "params": {
+    "items": 46,
+    "colors": 4,
+    "sequence": [
+     1,
+     3,
+     0,
+     3,
+     1,
+     3,
+     3,
+     0,
+     0,
+     0,
+     3,
+     0,
+     0,
+     3,
+     3,
+     0,
+     1,
+     1,
+     1,
+     0,
+     0,
+     0,
+     1,
+     1,
+     3,
+     1,
+     1,
+     0,
+     3,
+     0,
+     1,
+     3,
+     0,
+     1,
+     2,
+     2,
+     3,
+     3,
+     0,
+     1,
+     1,
+     1,
+     0,
+     2,
+     3,
+     3
+    ],
+    "item_time": 1.31,
+    "spawn_gap": 0.7,
+    "strikes": 2
+   },
+   "goal_score": 845,
+   "stars": {
+    "two_score": 845,
+    "three_score": 1100
+   },
+   "rewards": {
+    "first_clear_coins": 105
+   },
+   "unlock": {
+    "requires_level": 44
+   }
+  },
+  {
+   "level": 46,
+   "tier": "Expert",
+   "objective": "Expert: sort 47 items into 4 bins, 2 strikes, score 875+",
+   "params": {
+    "items": 47,
+    "colors": 4,
+    "sequence": [
+     3,
+     2,
+     0,
+     3,
+     1,
+     0,
+     1,
+     3,
+     2,
+     2,
+     3,
+     2,
+     1,
+     0,
+     3,
+     3,
+     3,
+     2,
+     2,
+     2,
+     3,
+     2,
+     0,
+     2,
+     2,
+     0,
+     1,
+     3,
+     2,
+     2,
+     1,
+     2,
+     3,
+     1,
+     0,
+     0,
+     3,
+     3,
+     0,
+     3,
+     0,
+     1,
+     0,
+     1,
+     0,
+     1,
+     1
+    ],
+    "item_time": 1.27,
+    "spawn_gap": 0.67,
+    "strikes": 2
+   },
+   "goal_score": 875,
+   "stars": {
+    "two_score": 875,
+    "three_score": 1135
+   },
+   "rewards": {
+    "first_clear_coins": 107
+   },
+   "unlock": {
+    "requires_level": 45
+   }
+  },
+  {
+   "level": 47,
+   "tier": "Expert",
+   "objective": "Expert: sort 48 items into 4 bins, 2 strikes, score 900+",
+   "params": {
+    "items": 48,
+    "colors": 4,
+    "sequence": [
+     2,
+     2,
+     2,
+     3,
+     1,
+     1,
+     2,
+     1,
+     3,
+     0,
+     2,
+     0,
+     2,
+     1,
+     2,
+     0,
+     1,
+     1,
+     0,
+     2,
+     0,
+     3,
+     1,
+     3,
+     2,
+     2,
+     3,
+     2,
+     1,
+     3,
+     3,
+     0,
+     3,
+     1,
+     0,
+     0,
+     2,
+     1,
+     0,
+     3,
+     0,
+     3,
+     1,
+     3,
+     0,
+     0,
+     1,
+     3
+    ],
+    "item_time": 1.23,
+    "spawn_gap": 0.64,
+    "strikes": 2
+   },
+   "goal_score": 900,
+   "stars": {
+    "two_score": 900,
+    "three_score": 1170
+   },
+   "rewards": {
+    "first_clear_coins": 109
+   },
+   "unlock": {
+    "requires_level": 46
+   }
+  },
+  {
+   "level": 48,
+   "tier": "Expert",
+   "objective": "Expert: sort 48 items into 4 bins, 2 strikes, score 910+",
+   "params": {
+    "items": 48,
+    "colors": 4,
+    "sequence": [
+     0,
+     2,
+     0,
+     1,
+     1,
+     3,
+     1,
+     3,
+     0,
+     0,
+     1,
+     0,
+     3,
+     1,
+     1,
+     1,
+     0,
+     2,
+     1,
+     2,
+     3,
+     3,
+     2,
+     0,
+     3,
+     2,
+     3,
+     3,
+     2,
+     2,
+     0,
+     2,
+     3,
+     2,
+     2,
+     2,
+     1,
+     1,
+     1,
+     2,
+     0,
+     1,
+     2,
+     0,
+     2,
+     3,
+     3,
+     0
+    ],
+    "item_time": 1.19,
+    "spawn_gap": 0.61,
+    "strikes": 2
+   },
+   "goal_score": 910,
+   "stars": {
+    "two_score": 910,
+    "three_score": 1180
+   },
+   "rewards": {
+    "first_clear_coins": 111
+   },
+   "unlock": {
+    "requires_level": 47
+   }
+  },
+  {
+   "level": 49,
+   "tier": "Expert",
+   "objective": "Expert: sort 49 items into 4 bins, 2 strikes, score 940+",
+   "params": {
+    "items": 49,
+    "colors": 4,
+    "sequence": [
+     2,
+     3,
+     3,
+     2,
+     1,
+     3,
+     0,
+     2,
+     1,
+     3,
+     3,
+     3,
+     2,
+     3,
+     2,
+     2,
+     0,
+     3,
+     0,
+     0,
+     3,
+     2,
+     1,
+     3,
+     3,
+     0,
+     0,
+     2,
+     2,
+     3,
+     3,
+     3,
+     0,
+     2,
+     3,
+     2,
+     0,
+     2,
+     2,
+     3,
+     3,
+     2,
+     3,
+     3,
+     2,
+     3,
+     2,
+     2,
+     2
+    ],
+    "item_time": 1.14,
+    "spawn_gap": 0.58,
+    "strikes": 2
+   },
+   "goal_score": 940,
+   "stars": {
+    "two_score": 940,
+    "three_score": 1215
+   },
+   "rewards": {
+    "first_clear_coins": 113
+   },
+   "unlock": {
+    "requires_level": 48
+   }
+  },
+  {
+   "level": 50,
+   "tier": "Master",
+   "objective": "Master: sort 50 items into 4 bins, 2 strikes, score 975+",
+   "params": {
+    "items": 50,
+    "colors": 4,
+    "sequence": [
+     0,
+     0,
+     0,
+     3,
+     2,
+     2,
+     1,
+     0,
+     0,
+     2,
+     2,
+     3,
+     0,
+     0,
+     1,
+     3,
+     3,
+     0,
+     0,
+     1,
+     1,
+     3,
+     1,
+     2,
+     3,
+     2,
+     0,
+     3,
+     2,
+     3,
+     0,
+     1,
+     3,
+     1,
+     2,
+     1,
+     1,
+     3,
+     0,
+     3,
+     2,
+     2,
+     3,
+     0,
+     2,
+     2,
+     1,
+     2,
+     1,
+     1
+    ],
+    "item_time": 1.1,
+    "spawn_gap": 0.55,
+    "strikes": 2
+   },
+   "goal_score": 975,
+   "stars": {
+    "two_score": 975,
+    "three_score": 1250
+   },
+   "rewards": {
+    "first_clear_coins": 315
+   },
+   "unlock": {
+    "requires_level": 49
+   }
+  }
+ ]
+}

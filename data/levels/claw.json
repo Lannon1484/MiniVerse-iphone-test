@@ -1,0 +1,4307 @@
+{
+ "schema": 1,
+ "game": "claw",
+ "level_count": 50,
+ "levels": [
+  {
+   "level": 1,
+   "tier": "Tutorial",
+   "objective": "Tutorial: win prizes worth 60 with 6 drops",
+   "params": {
+    "prizes": [
+     {
+      "x": 218.0,
+      "speed": 0.0,
+      "v": 10
+     },
+     {
+      "x": 112.0,
+      "speed": 0.0,
+      "v": 50
+     },
+     {
+      "x": 310.0,
+      "speed": 0.0,
+      "v": 20
+     },
+     {
+      "x": 172.0,
+      "speed": 0.0,
+      "v": 20
+     },
+     {
+      "x": 40.0,
+      "speed": 0.0,
+      "v": 10
+     },
+     {
+      "x": 259.0,
+      "speed": 0.0,
+      "v": 30
+     },
+     {
+      "x": 188.0,
+      "speed": 0.0,
+      "v": 10
+     },
+     {
+      "x": 276.0,
+      "speed": 0.0,
+      "v": 20
+     }
+    ],
+    "claw_speed": 70.0,
+    "gw": 26.0,
+    "drops": 6,
+    "plan": [
+     114,
+     69,
+     0,
+     64,
+     477,
+     127
+    ],
+    "best": 150
+   },
+   "goal_score": 60,
+   "stars": {
+    "two_score": 60,
+    "three_score": 110
+   },
+   "rewards": {
+    "first_clear_coins": 17
+   },
+   "unlock": {
+    "requires_level": 0
+   }
+  },
+  {
+   "level": 2,
+   "tier": "Tutorial",
+   "objective": "Tutorial: win prizes worth 75 with 6 drops",
+   "params": {
+    "prizes": [
+     {
+      "x": 189.0,
+      "speed": 0.0,
+      "v": 10
+     },
+     {
+      "x": 122.0,
+      "speed": 0.0,
+      "v": 10
+     },
+     {
+      "x": 319.0,
+      "speed": 0.0,
+      "v": 30
+     },
+     {
+      "x": 264.0,
+      "speed": 0.0,
+      "v": 20
+     },
+     {
+      "x": 35.0,
+      "speed": 0.0,
+      "v": 10
+     },
+     {
+      "x": 80.0,
+      "speed": 0.0,
+      "v": 30
+     },
+     {
+      "x": 71.0,
+      "speed": 0.0,
+      "v": 50
+     },
+     {
+      "x": 276.0,
+      "speed": 0.0,
+      "v": 50
+     }
+    ],
+    "claw_speed": 72.0,
+    "gw": 26.0,
+    "drops": 6,
+    "plan": [
+     55,
+     170,
+     0,
+     131,
+     307,
+     186
+    ],
+    "best": 190
+   },
+   "goal_score": 75,
+   "stars": {
+    "two_score": 75,
+    "three_score": 140
+   },
+   "rewards": {
+    "first_clear_coins": 19
+   },
+   "unlock": {
+    "requires_level": 1
+   }
+  },
+  {
+   "level": 3,
+   "tier": "Tutorial",
+   "objective": "Tutorial: win prizes worth 60 with 6 drops",
+   "params": {
+    "prizes": [
+     {
+      "x": 252.0,
+      "speed": 0.0,
+      "v": 20
+     },
+     {
+      "x": 119.0,
+      "speed": 0.0,
+      "v": 20
+     },
+     {
+      "x": 183.0,
+      "speed": 0.0,
+      "v": 20
+     },
+     {
+      "x": 251.0,
+      "speed": 23.0,
+      "v": 10
+     },
+     {
+      "x": 326.0,
+      "speed": 0.0,
+      "v": 10
+     },
+     {
+      "x": 67.0,
+      "speed": 0.0,
+      "v": 20
+     },
+     {
+      "x": 105.0,
+      "speed": 0.0,
+      "v": 50
+     },
+     {
+      "x": 148.0,
+      "speed": 0.0,
+      "v": 20
+     }
+    ],
+    "claw_speed": 73.0,
+    "gw": 26.0,
+    "drops": 6,
+    "plan": [
+     109,
+     0,
+     144,
+     0,
+     66,
+     620
+    ],
+    "best": 150
+   },
+   "goal_score": 60,
+   "stars": {
+    "two_score": 60,
+    "three_score": 110
+   },
+   "rewards": {
+    "first_clear_coins": 21
+   },
+   "unlock": {
+    "requires_level": 2
+   }
+  },
+  {
+   "level": 4,
+   "tier": "Tutorial",
+   "objective": "Tutorial: win prizes worth 50 with 6 drops",
+   "params": {
+    "prizes": [
+     {
+      "x": 45.0,
+      "speed": 0.0,
+      "v": 20
+     },
+     {
+      "x": 277.0,
+      "speed": 0.0,
+      "v": 20
+     },
+     {
+      "x": 208.0,
+      "speed": 0.0,
+      "v": 30
+     },
+     {
+      "x": 109.0,
+      "speed": 0.0,
+      "v": 10
+     },
+     {
+      "x": 168.0,
+      "speed": 0.0,
+      "v": 30
+     },
+     {
+      "x": 326.0,
+      "speed": 0.0,
+      "v": 10
+     },
+     {
+      "x": 235.0,
+      "speed": 0.0,
+      "v": 20
+     },
+     {
+      "x": 304.0,
+      "speed": 0.0,
+      "v": 10
+     }
+    ],
+    "claw_speed": 75.0,
+    "gw": 25.0,
+    "drops": 6,
+    "plan": [
+     197,
+     313,
+     50,
+     192,
+     96,
+     58
+    ],
+    "best": 130
+   },
+   "goal_score": 50,
+   "stars": {
+    "two_score": 50,
+    "three_score": 95
+   },
+   "rewards": {
+    "first_clear_coins": 23
+   },
+   "unlock": {
+    "requires_level": 3
+   }
+  },
+  {
+   "level": 5,
+   "tier": "Tutorial",
+   "objective": "Tutorial: win prizes worth 45 with 6 drops",
+   "params": {
+    "prizes": [
+     {
+      "x": 107.0,
+      "speed": 0.0,
+      "v": 20
+     },
+     {
+      "x": 51.0,
+      "speed": 0.0,
+      "v": 20
+     },
+     {
+      "x": 239.0,
+      "speed": 0.0,
+      "v": 10
+     },
+     {
+      "x": 122.0,
+      "speed": 32.0,
+      "v": 20
+     },
+     {
+      "x": 286.0,
+      "speed": 0.0,
+      "v": 20
+     },
+     {
+      "x": 188.0,
+      "speed": 0.0,
+      "v": 20
+     },
+     {
+      "x": 323.0,
+      "speed": 0.0,
+      "v": 10
+     },
+     {
+      "x": 151.0,
+      "speed": 0.0,
+      "v": 10
+     }
+    ],
+    "claw_speed": 77.0,
+    "gw": 25.0,
+    "drops": 6,
+    "plan": [
+     10,
+     31,
+     0,
+     211,
+     229,
+     0
+    ],
+    "best": 110
+   },
+   "goal_score": 45,
+   "stars": {
+    "two_score": 45,
+    "three_score": 80
+   },
+   "rewards": {
+    "first_clear_coins": 25
+   },
+   "unlock": {
+    "requires_level": 4
+   }
+  },
+  {
+   "level": 6,
+   "tier": "Easy",
+   "objective": "Easy: win prizes worth 85 with 6 drops",
+   "params": {
+    "prizes": [
+     {
+      "x": 65.0,
+      "speed": 0.0,
+      "v": 10
+     },
+     {
+      "x": 302.0,
+      "speed": 0.0,
+      "v": 10
+     },
+     {
+      "x": 226.0,
+      "speed": 0.0,
+      "v": 30
+     },
+     {
+      "x": 51.0,
+      "speed": 33.0,
+      "v": 50
+     },
+     {
+      "x": 110.0,
+      "speed": 0.0,
+      "v": 30
+     },
+     {
+      "x": 159.0,
+      "speed": 0.0,
+      "v": 20
+     },
+     {
+      "x": 194.0,
+      "speed": 0.0,
+      "v": 20
+     },
+     {
+      "x": 132.0,
+      "speed": 0.0,
+      "v": 50
+     },
+     {
+      "x": 219.0,
+      "speed": 0.0,
+      "v": 20
+     }
+    ],
+    "claw_speed": 78.0,
+    "gw": 25.0,
+    "drops": 6,
+    "plan": [
+     94,
+     506,
+     105,
+     16,
+     136,
+     328
+    ],
+    "best": 200
+   },
+   "goal_score": 85,
+   "stars": {
+    "two_score": 85,
+    "three_score": 150
+   },
+   "rewards": {
+    "first_clear_coins": 27
+   },
+   "unlock": {
+    "requires_level": 5
+   }
+  },
+  {
+   "level": 7,
+   "tier": "Easy",
+   "objective": "Easy: win prizes worth 85 with 6 drops",
+   "params": {
+    "prizes": [
+     {
+      "x": 289.0,
+      "speed": 0.0,
+      "v": 50
+     },
+     {
+      "x": 130.0,
+      "speed": 0.0,
+      "v": 10
+     },
+     {
+      "x": 178.0,
+      "speed": 0.0,
+      "v": 30
+     },
+     {
+      "x": 239.0,
+      "speed": 0.0,
+      "v": 20
+     },
+     {
+      "x": 81.0,
+      "speed": 0.0,
+      "v": 20
+     },
+     {
+      "x": 33.0,
+      "speed": 0.0,
+      "v": 30
+     },
+     {
+      "x": 152.0,
+      "speed": 0.0,
+      "v": 10
+     },
+     {
+      "x": 125.0,
+      "speed": 0.0,
+      "v": 10
+     },
+     {
+      "x": 330.0,
+      "speed": 0.0,
+      "v": 50
+     }
+    ],
+    "claw_speed": 80.0,
+    "gw": 25.0,
+    "drops": 6,
+    "plan": [
+     367,
+     829,
+     66,
+     27,
+     155,
+     352
+    ],
+    "best": 200
+   },
+   "goal_score": 85,
+   "stars": {
+    "two_score": 85,
+    "three_score": 150
+   },
+   "rewards": {
+    "first_clear_coins": 29
+   },
+   "unlock": {
+    "requires_level": 6
+   }
+  },
+  {
+   "level": 8,
+   "tier": "Easy",
+   "objective": "Easy: win prizes worth 80 with 6 drops",
+   "params": {
+    "prizes": [
+     {
+      "x": 316.0,
+      "speed": 0.0,
+      "v": 20
+     },
+     {
+      "x": 51.0,
+      "speed": 0.0,
+      "v": 10
+     },
+     {
+      "x": 233.0,
+      "speed": 0.0,
+      "v": 30
+     },
+     {
+      "x": 296.0,
+      "speed": 38.0,
+      "v": 10
+     },
+     {
+      "x": 154.0,
+      "speed": 0.0,
+      "v": 20
+     },
+     {
+      "x": 99.0,
+      "speed": 0.0,
+      "v": 20
+     },
+     {
+      "x": 275.0,
+      "speed": 0.0,
+      "v": 50
+     },
+     {
+      "x": 280.0,
+      "speed": 28.0,
+      "v": 10
+     },
+     {
+      "x": 58.0,
+      "speed": 0.0,
+      "v": 50
+     }
+    ],
+    "claw_speed": 81.0,
+    "gw": 25.0,
+    "drops": 6,
+    "plan": [
+     52,
+     114,
+     81,
+     5,
+     103,
+     35
+    ],
+    "best": 190
+   },
+   "goal_score": 80,
+   "stars": {
+    "two_score": 80,
+    "three_score": 145
+   },
+   "rewards": {
+    "first_clear_coins": 31
+   },
+   "unlock": {
+    "requires_level": 7
+   }
+  },
+  {
+   "level": 9,
+   "tier": "Easy",
+   "objective": "Easy: win prizes worth 85 with 6 drops",
+   "params": {
+    "prizes": [
+     {
+      "x": 314.0,
+      "speed": 27.0,
+      "v": 50
+     },
+     {
+      "x": 180.0,
+      "speed": 0.0,
+      "v": 10
+     },
+     {
+      "x": 47.0,
+      "speed": 0.0,
+      "v": 10
+     },
+     {
+      "x": 321.0,
+      "speed": 0.0,
+      "v": 30
+     },
+     {
+      "x": 240.0,
+      "speed": 0.0,
+      "v": 10
+     },
+     {
+      "x": 124.0,
+      "speed": 0.0,
+      "v": 30
+     },
+     {
+      "x": 280.0,
+      "speed": 0.0,
+      "v": 10
+     },
+     {
+      "x": 128.0,
+      "speed": 33.0,
+      "v": 50
+     },
+     {
+      "x": 241.0,
+      "speed": 0.0,
+      "v": 20
+     }
+    ],
+    "claw_speed": 83.0,
+    "gw": 24.0,
+    "drops": 6,
+    "plan": [
+     260,
+     179,
+     218,
+     98,
+     0,
+     62
+    ],
+    "best": 190
+   },
+   "goal_score": 85,
+   "stars": {
+    "two_score": 85,
+    "three_score": 145
+   },
+   "rewards": {
+    "first_clear_coins": 33
+   },
+   "unlock": {
+    "requires_level": 8
+   }
+  },
+  {
+   "level": 10,
+   "tier": "Easy",
+   "objective": "Easy: win prizes worth 55 with 7 drops",
+   "params": {
+    "prizes": [
+     {
+      "x": 199.0,
+      "speed": 0.0,
+      "v": 10
+     },
+     {
+      "x": 136.0,
+      "speed": 0.0,
+      "v": 10
+     },
+     {
+      "x": 330.0,
+      "speed": 0.0,
+      "v": 20
+     },
+     {
+      "x": 33.0,
+      "speed": 0.0,
+      "v": 20
+     },
+     {
+      "x": 90.0,
+      "speed": 0.0,
+      "v": 20
+     },
+     {
+      "x": 270.0,
+      "speed": 0.0,
+      "v": 10
+     },
+     {
+      "x": 100.0,
+      "speed": 0.0,
+      "v": 30
+     },
+     {
+      "x": 292.0,
+      "speed": 0.0,
+      "v": 20
+     },
+     {
+      "x": 152.0,
+      "speed": 0.0,
+      "v": 10
+     }
+    ],
+    "claw_speed": 85.0,
+    "gw": 24.0,
+    "drops": 7,
+    "plan": [
+     106,
+     71,
+     212,
+     343,
+     255,
+     0,
+     0
+    ],
+    "best": 130
+   },
+   "goal_score": 55,
+   "stars": {
+    "two_score": 55,
+    "three_score": 100
+   },
+   "rewards": {
+    "first_clear_coins": 85
+   },
+   "unlock": {
+    "requires_level": 9
+   }
+  },
+  {
+   "level": 11,
+   "tier": "Normal",
+   "objective": "Normal: win prizes worth 95 with 7 drops",
+   "params": {
+    "prizes": [
+     {
+      "x": 79.0,
+      "speed": 25.0,
+      "v": 10
+     },
+     {
+      "x": 247.0,
+      "speed": 0.0,
+      "v": 10
+     },
+     {
+      "x": 43.0,
+      "speed": 0.0,
+      "v": 30
+     },
+     {
+      "x": 96.0,
+      "speed": 0.0,
+      "v": 50
+     },
+     {
+      "x": 317.0,
+      "speed": 0.0,
+      "v": 10
+     },
+     {
+      "x": 199.0,
+      "speed": 0.0,
+      "v": 10
+     },
+     {
+      "x": 324.0,
+      "speed": 38.0,
+      "v": 30
+     },
+     {
+      "x": 184.0,
+      "speed": 33.0,
+      "v": 50
+     },
+     {
+      "x": 83.0,
+      "speed": 38.0,
+      "v": 30
+     }
+    ],
+    "claw_speed": 86.0,
+    "gw": 24.0,
+    "drops": 7,
+    "plan": [
+     73,
+     97,
+     203,
+     0,
+     10,
+     0,
+     0
+    ],
+    "best": 210
+   },
+   "goal_score": 95,
+   "stars": {
+    "two_score": 95,
+    "three_score": 160
+   },
+   "rewards": {
+    "first_clear_coins": 37
+   },
+   "unlock": {
+    "requires_level": 10
+   }
+  },
+  {
+   "level": 12,
+   "tier": "Normal",
+   "objective": "Normal: win prizes worth 125 with 7 drops",
+   "params": {
+    "prizes": [
+     {
+      "x": 307.0,
+      "speed": 43.0,
+      "v": 30
+     },
+     {
+      "x": 305.0,
+      "speed": 0.0,
+      "v": 30
+     },
+     {
+      "x": 131.0,
+      "speed": 0.0,
+      "v": 20
+     },
+     {
+      "x": 44.0,
+      "speed": 0.0,
+      "v": 30
+     },
+     {
+      "x": 88.0,
+      "speed": 0.0,
+      "v": 30
+     },
+     {
+      "x": 183.0,
+      "speed": 0.0,
+      "v": 50
+     },
+     {
+      "x": 259.0,
+      "speed": 0.0,
+      "v": 50
+     },
+     {
+      "x": 282.0,
+      "speed": 0.0,
+      "v": 50
+     },
+     {
+      "x": 100.0,
+      "speed": 0.0,
+      "v": 20
+     }
+    ],
+    "claw_speed": 88.0,
+    "gw": 24.0,
+    "drops": 7,
+    "plan": [
+     190,
+     118,
+     474,
+     0,
+     95,
+     200,
+     324
+    ],
+    "best": 270
+   },
+   "goal_score": 125,
+   "stars": {
+    "two_score": 125,
+    "three_score": 210
+   },
+   "rewards": {
+    "first_clear_coins": 39
+   },
+   "unlock": {
+    "requires_level": 11
+   }
+  },
+  {
+   "level": 13,
+   "tier": "Normal",
+   "objective": "Normal: win prizes worth 70 with 7 drops",
+   "params": {
+    "prizes": [
+     {
+      "x": 112.0,
+      "speed": 0.0,
+      "v": 10
+     },
+     {
+      "x": 304.0,
+      "speed": 0.0,
+      "v": 20
+     },
+     {
+      "x": 251.0,
+      "speed": 0.0,
+      "v": 10
+     },
+     {
+      "x": 63.0,
+      "speed": 0.0,
+      "v": 50
+     },
+     {
+      "x": 181.0,
+      "speed": 0.0,
+      "v": 10
+     },
+     {
+      "x": 183.0,
+      "speed": 0.0,
+      "v": 20
+     },
+     {
+      "x": 181.0,
+      "speed": 36.0,
+      "v": 10
+     },
+     {
+      "x": 244.0,
+      "speed": 0.0,
+      "v": 10
+     },
+     {
+      "x": 120.0,
+      "speed": 0.0,
+      "v": 30
+     }
+    ],
+    "claw_speed": 90.0,
+    "gw": 24.0,
+    "drops": 7,
+    "plan": [
+     26,
+     470,
+     190,
+     0,
+     7,
+     0,
+     0
+    ],
+    "best": 150
+   },
+   "goal_score": 70,
+   "stars": {
+    "two_score": 70,
+    "three_score": 115
+   },
+   "rewards": {
+    "first_clear_coins": 41
+   },
+   "unlock": {
+    "requires_level": 12
+   }
+  },
+  {
+   "level": 14,
+   "tier": "Normal",
+   "objective": "Normal: win prizes worth 105 with 7 drops",
+   "params": {
+    "prizes": [
+     {
+      "x": 250.0,
+      "speed": 0.0,
+      "v": 20
+     },
+     {
+      "x": 183.0,
+      "speed": 0.0,
+      "v": 30
+     },
+     {
+      "x": 199.0,
+      "speed": 42.0,
+      "v": 30
+     },
+     {
+      "x": 47.0,
+      "speed": 0.0,
+      "v": 20
+     },
+     {
+      "x": 116.0,
+      "speed": 0.0,
+      "v": 50
+     },
+     {
+      "x": 32.0,
+      "speed": 27.0,
+      "v": 20
+     },
+     {
+      "x": 297.0,
+      "speed": 0.0,
+      "v": 20
+     },
+     {
+      "x": 200.0,
+      "speed": 0.0,
+      "v": 50
+     },
+     {
+      "x": 52.0,
+      "speed": 0.0,
+      "v": 20
+     }
+    ],
+    "claw_speed": 91.0,
+    "gw": 23.0,
+    "drops": 7,
+    "plan": [
+     97,
+     288,
+     181,
+     301,
+     0,
+     74,
+     44
+    ],
+    "best": 220
+   },
+   "goal_score": 105,
+   "stars": {
+    "two_score": 105,
+    "three_score": 170
+   },
+   "rewards": {
+    "first_clear_coins": 43
+   },
+   "unlock": {
+    "requires_level": 13
+   }
+  },
+  {
+   "level": 15,
+   "tier": "Normal",
+   "objective": "Normal: win prizes worth 90 with 7 drops",
+   "params": {
+    "prizes": [
+     {
+      "x": 196.0,
+      "speed": 0.0,
+      "v": 20
+     },
+     {
+      "x": 253.0,
+      "speed": 0.0,
+      "v": 50
+     },
+     {
+      "x": 76.0,
+      "speed": 0.0,
+      "v": 10
+     },
+     {
+      "x": 150.0,
+      "speed": 0.0,
+      "v": 50
+     },
+     {
+      "x": 308.0,
+      "speed": 22.0,
+      "v": 20
+     },
+     {
+      "x": 272.0,
+      "speed": 34.0,
+      "v": 10
+     },
+     {
+      "x": 297.0,
+      "speed": 0.0,
+      "v": 10
+     },
+     {
+      "x": 224.0,
+      "speed": 34.0,
+      "v": 20
+     },
+     {
+      "x": 32.0,
+      "speed": 0.0,
+      "v": 20
+     }
+    ],
+    "claw_speed": 93.0,
+    "gw": 23.0,
+    "drops": 7,
+    "plan": [
+     139,
+     188,
+     71,
+     2,
+     227,
+     0,
+     30
+    ],
+    "best": 190
+   },
+   "goal_score": 90,
+   "stars": {
+    "two_score": 90,
+    "three_score": 150
+   },
+   "rewards": {
+    "first_clear_coins": 45
+   },
+   "unlock": {
+    "requires_level": 14
+   }
+  },
+  {
+   "level": 16,
+   "tier": "Normal",
+   "objective": "Normal: win prizes worth 100 with 7 drops",
+   "params": {
+    "prizes": [
+     {
+      "x": 205.0,
+      "speed": 0.0,
+      "v": 30
+     },
+     {
+      "x": 36.0,
+      "speed": 0.0,
+      "v": 50
+     },
+     {
+      "x": 300.0,
+      "speed": 0.0,
+      "v": 10
+     },
+     {
+      "x": 222.0,
+      "speed": 36.0,
+      "v": 20
+     },
+     {
+      "x": 136.0,
+      "speed": 0.0,
+      "v": 10
+     },
+     {
+      "x": 161.0,
+      "speed": 43.0,
+      "v": 20
+     },
+     {
+      "x": 78.0,
+      "speed": 0.0,
+      "v": 10
+     },
+     {
+      "x": 256.0,
+      "speed": 0.0,
+      "v": 50
+     },
+     {
+      "x": 78.0,
+      "speed": 0.0,
+      "v": 20
+     },
+     {
+      "x": 219.0,
+      "speed": 0.0,
+      "v": 30
+     }
+    ],
+    "claw_speed": 94.0,
+    "gw": 23.0,
+    "drops": 7,
+    "plan": [
+     0,
+     86,
+     64,
+     298,
+     300,
+     32,
+     31
+    ],
+    "best": 210
+   },
+   "goal_score": 100,
+   "stars": {
+    "two_score": 100,
+    "three_score": 165
+   },
+   "rewards": {
+    "first_clear_coins": 47
+   },
+   "unlock": {
+    "requires_level": 15
+   }
+  },
+  {
+   "level": 17,
+   "tier": "Normal",
+   "objective": "Normal: win prizes worth 80 with 7 drops",
+   "params": {
+    "prizes": [
+     {
+      "x": 208.0,
+      "speed": 0.0,
+      "v": 30
+     },
+     {
+      "x": 288.0,
+      "speed": 0.0,
+      "v": 10
+     },
+     {
+      "x": 257.0,
+      "speed": 22.0,
+      "v": 30
+     },
+     {
+      "x": 103.0,
+      "speed": 0.0,
+      "v": 10
+     },
+     {
+      "x": 168.0,
+      "speed": 0.0,
+      "v": 10
+     },
+     {
+      "x": 39.0,
+      "speed": 45.0,
+      "v": 10
+     },
+     {
+      "x": 61.0,
+      "speed": 0.0,
+      "v": 50
+     },
+     {
+      "x": 119.0,
+      "speed": 0.0,
+      "v": 20
+     },
+     {
+      "x": 255.0,
+      "speed": 42.0,
+      "v": 20
+     },
+     {
+      "x": 330.0,
+      "speed": 0.0,
+      "v": 10
+     }
+    ],
+    "claw_speed": 96.0,
+    "gw": 23.0,
+    "drops": 7,
+    "plan": [
+     23,
+     0,
+     0,
+     0,
+     123,
+     1,
+     88
+    ],
+    "best": 170
+   },
+   "goal_score": 80,
+   "stars": {
+    "two_score": 80,
+    "three_score": 135
+   },
+   "rewards": {
+    "first_clear_coins": 49
+   },
+   "unlock": {
+    "requires_level": 16
+   }
+  },
+  {
+   "level": 18,
+   "tier": "Normal",
+   "objective": "Normal: win prizes worth 70 with 7 drops",
+   "params": {
+    "prizes": [
+     {
+      "x": 267.0,
+      "speed": 0.0,
+      "v": 20
+     },
+     {
+      "x": 166.0,
+      "speed": 0.0,
+      "v": 20
+     },
+     {
+      "x": 323.0,
+      "speed": 0.0,
+      "v": 10
+     },
+     {
+      "x": 51.0,
+      "speed": 0.0,
+      "v": 10
+     },
+     {
+      "x": 112.0,
+      "speed": 0.0,
+      "v": 20
+     },
+     {
+      "x": 218.0,
+      "speed": 0.0,
+      "v": 30
+     },
+     {
+      "x": 216.0,
+      "speed": 0.0,
+      "v": 30
+     },
+     {
+      "x": 149.0,
+      "speed": 0.0,
+      "v": 10
+     },
+     {
+      "x": 118.0,
+      "speed": 36.0,
+      "v": 10
+     },
+     {
+      "x": 150.0,
+      "speed": 0.0,
+      "v": 10
+     }
+    ],
+    "claw_speed": 98.0,
+    "gw": 23.0,
+    "drops": 7,
+    "plan": [
+     237,
+     85,
+     163,
+     0,
+     108,
+     0,
+     0
+    ],
+    "best": 140
+   },
+   "goal_score": 70,
+   "stars": {
+    "two_score": 70,
+    "three_score": 110
+   },
+   "rewards": {
+    "first_clear_coins": 51
+   },
+   "unlock": {
+    "requires_level": 17
+   }
+  },
+  {
+   "level": 19,
+   "tier": "Normal",
+   "objective": "Normal: win prizes worth 125 with 7 drops",
+   "params": {
+    "prizes": [
+     {
+      "x": 165.0,
+      "speed": 0.0,
+      "v": 50
+     },
+     {
+      "x": 194.0,
+      "speed": 43.0,
+      "v": 30
+     },
+     {
+      "x": 47.0,
+      "speed": 0.0,
+      "v": 50
+     },
+     {
+      "x": 272.0,
+      "speed": 0.0,
+      "v": 20
+     },
+     {
+      "x": 142.0,
+      "speed": 31.0,
+      "v": 30
+     },
+     {
+      "x": 325.0,
+      "speed": 0.0,
+      "v": 20
+     },
+     {
+      "x": 213.0,
+      "speed": 0.0,
+      "v": 10
+     },
+     {
+      "x": 118.0,
+      "speed": 39.0,
+      "v": 50
+     },
+     {
+      "x": 109.0,
+      "speed": 0.0,
+      "v": 20
+     },
+     {
+      "x": 79.0,
+      "speed": 0.0,
+      "v": 20
+     }
+    ],
+    "claw_speed": 99.0,
+    "gw": 22.0,
+    "drops": 7,
+    "plan": [
+     7,
+     0,
+     54,
+     264,
+     249,
+     63,
+     42
+    ],
+    "best": 250
+   },
+   "goal_score": 125,
+   "stars": {
+    "two_score": 125,
+    "three_score": 200
+   },
+   "rewards": {
+    "first_clear_coins": 53
+   },
+   "unlock": {
+    "requires_level": 18
+   }
+  },
+  {
+   "level": 20,
+   "tier": "Normal",
+   "objective": "Normal: win prizes worth 85 with 7 drops",
+   "params": {
+    "prizes": [
+     {
+      "x": 300.0,
+      "speed": 39.0,
+      "v": 20
+     },
+     {
+      "x": 117.0,
+      "speed": 0.0,
+      "v": 10
+     },
+     {
+      "x": 208.0,
+      "speed": 0.0,
+      "v": 20
+     },
+     {
+      "x": 269.0,
+      "speed": 0.0,
+      "v": 20
+     },
+     {
+      "x": 51.0,
+      "speed": 22.0,
+      "v": 20
+     },
+     {
+      "x": 53.0,
+      "speed": 0.0,
+      "v": 30
+     },
+     {
+      "x": 326.0,
+      "speed": 0.0,
+      "v": 10
+     },
+     {
+      "x": 159.0,
+      "speed": 0.0,
+      "v": 50
+     },
+     {
+      "x": 214.0,
+      "speed": 0.0,
+      "v": 10
+     },
+     {
+      "x": 92.0,
+      "speed": 0.0,
+      "v": 10
+     }
+    ],
+    "claw_speed": 101.0,
+    "gw": 22.0,
+    "drops": 7,
+    "plan": [
+     141,
+     366,
+     67,
+     35,
+     0,
+     222,
+     42
+    ],
+    "best": 170
+   },
+   "goal_score": 85,
+   "stars": {
+    "two_score": 85,
+    "three_score": 135
+   },
+   "rewards": {
+    "first_clear_coins": 105
+   },
+   "unlock": {
+    "requires_level": 19
+   }
+  },
+  {
+   "level": 21,
+   "tier": "Challenging",
+   "objective": "Challenging: win prizes worth 90 with 7 drops",
+   "params": {
+    "prizes": [
+     {
+      "x": 244.0,
+      "speed": 43.0,
+      "v": 50
+     },
+     {
+      "x": 133.0,
+      "speed": 46.0,
+      "v": 10
+     },
+     {
+      "x": 81.0,
+      "speed": 47.0,
+      "v": 20
+     },
+     {
+      "x": 298.0,
+      "speed": 0.0,
+      "v": 10
+     },
+     {
+      "x": 107.0,
+      "speed": 53.0,
+      "v": 30
+     },
+     {
+      "x": 249.0,
+      "speed": 0.0,
+      "v": 30
+     },
+     {
+      "x": 107.0,
+      "speed": 0.0,
+      "v": 30
+     },
+     {
+      "x": 55.0,
+      "speed": 0.0,
+      "v": 10
+     },
+     {
+      "x": 147.0,
+      "speed": 0.0,
+      "v": 10
+     },
+     {
+      "x": 191.0,
+      "speed": 0.0,
+      "v": 10
+     }
+    ],
+    "claw_speed": 103.0,
+    "gw": 22.0,
+    "drops": 7,
+    "plan": [
+     314,
+     115,
+     80,
+     114,
+     68,
+     0,
+     45
+    ],
+    "best": 180
+   },
+   "goal_score": 90,
+   "stars": {
+    "two_score": 90,
+    "three_score": 145
+   },
+   "rewards": {
+    "first_clear_coins": 57
+   },
+   "unlock": {
+    "requires_level": 20
+   }
+  },
+  {
+   "level": 22,
+   "tier": "Challenging",
+   "objective": "Challenging: win prizes worth 120 with 7 drops",
+   "params": {
+    "prizes": [
+     {
+      "x": 291.0,
+      "speed": 0.0,
+      "v": 20
+     },
+     {
+      "x": 83.0,
+      "speed": 26.0,
+      "v": 50
+     },
+     {
+      "x": 214.0,
+      "speed": 0.0,
+      "v": 30
+     },
+     {
+      "x": 117.0,
+      "speed": 0.0,
+      "v": 10
+     },
+     {
+      "x": 67.0,
+      "speed": 0.0,
+      "v": 20
+     },
+     {
+      "x": 193.0,
+      "speed": 47.0,
+      "v": 20
+     },
+     {
+      "x": 54.0,
+      "speed": 31.0,
+      "v": 10
+     },
+     {
+      "x": 159.0,
+      "speed": 0.0,
+      "v": 30
+     },
+     {
+      "x": 247.0,
+      "speed": 0.0,
+      "v": 30
+     },
+     {
+      "x": 299.0,
+      "speed": 0.0,
+      "v": 50
+     }
+    ],
+    "claw_speed": 104.0,
+    "gw": 22.0,
+    "drops": 7,
+    "plan": [
+     116,
+     10,
+     0,
+     173,
+     123,
+     16,
+     135
+    ],
+    "best": 230
+   },
+   "goal_score": 120,
+   "stars": {
+    "two_score": 120,
+    "three_score": 185
+   },
+   "rewards": {
+    "first_clear_coins": 59
+   },
+   "unlock": {
+    "requires_level": 21
+   }
+  },
+  {
+   "level": 23,
+   "tier": "Challenging",
+   "objective": "Challenging: win prizes worth 115 with 7 drops",
+   "params": {
+    "prizes": [
+     {
+      "x": 109.0,
+      "speed": 0.0,
+      "v": 10
+     },
+     {
+      "x": 96.0,
+      "speed": 36.0,
+      "v": 30
+     },
+     {
+      "x": 43.0,
+      "speed": 28.0,
+      "v": 10
+     },
+     {
+      "x": 273.0,
+      "speed": 0.0,
+      "v": 50
+     },
+     {
+      "x": 175.0,
+      "speed": 55.0,
+      "v": 10
+     },
+     {
+      "x": 40.0,
+      "speed": 0.0,
+      "v": 50
+     },
+     {
+      "x": 246.0,
+      "speed": 20.0,
+      "v": 10
+     },
+     {
+      "x": 149.0,
+      "speed": 0.0,
+      "v": 50
+     },
+     {
+      "x": 214.0,
+      "speed": 51.0,
+      "v": 20
+     },
+     {
+      "x": 225.0,
+      "speed": 0.0,
+      "v": 10
+     }
+    ],
+    "claw_speed": 106.0,
+    "gw": 22.0,
+    "drops": 7,
+    "plan": [
+     0,
+     70,
+     102,
+     248,
+     106,
+     39,
+     35
+    ],
+    "best": 220
+   },
+   "goal_score": 115,
+   "stars": {
+    "two_score": 115,
+    "three_score": 180
+   },
+   "rewards": {
+    "first_clear_coins": 61
+   },
+   "unlock": {
+    "requires_level": 22
+   }
+  },
+  {
+   "level": 24,
+   "tier": "Challenging",
+   "objective": "Challenging: win prizes worth 135 with 7 drops",
+   "params": {
+    "prizes": [
+     {
+      "x": 95.0,
+      "speed": 49.0,
+      "v": 20
+     },
+     {
+      "x": 125.0,
+      "speed": 47.0,
+      "v": 30
+     },
+     {
+      "x": 226.0,
+      "speed": 0.0,
+      "v": 10
+     },
+     {
+      "x": 170.0,
+      "speed": 0.0,
+      "v": 50
+     },
+     {
+      "x": 55.0,
+      "speed": 0.0,
+      "v": 20
+     },
+     {
+      "x": 104.0,
+      "speed": 0.0,
+      "v": 20
+     },
+     {
+      "x": 308.0,
+      "speed": 33.0,
+      "v": 50
+     },
+     {
+      "x": 135.0,
+      "speed": 56.0,
+      "v": 50
+     },
+     {
+      "x": 315.0,
+      "speed": 0.0,
+      "v": 20
+     },
+     {
+      "x": 266.0,
+      "speed": 0.0,
+      "v": 30
+     }
+    ],
+    "claw_speed": 108.0,
+    "gw": 21.0,
+    "drops": 7,
+    "plan": [
+     144,
+     0,
+     290,
+     116,
+     200,
+     17,
+     98
+    ],
+    "best": 250
+   },
+   "goal_score": 135,
+   "stars": {
+    "two_score": 135,
+    "three_score": 205
+   },
+   "rewards": {
+    "first_clear_coins": 63
+   },
+   "unlock": {
+    "requires_level": 23
+   }
+  },
+  {
+   "level": 25,
+   "tier": "Challenging",
+   "objective": "Challenging: win prizes worth 80 with 7 drops",
+   "params": {
+    "prizes": [
+     {
+      "x": 230.0,
+      "speed": 42.0,
+      "v": 20
+     },
+     {
+      "x": 34.0,
+      "speed": 0.0,
+      "v": 20
+     },
+     {
+      "x": 191.0,
+      "speed": 0.0,
+      "v": 20
+     },
+     {
+      "x": 117.0,
+      "speed": 29.0,
+      "v": 10
+     },
+     {
+      "x": 191.0,
+      "speed": 42.0,
+      "v": 20
+     },
+     {
+      "x": 313.0,
+      "speed": 0.0,
+      "v": 30
+     },
+     {
+      "x": 80.0,
+      "speed": 58.0,
+      "v": 10
+     },
+     {
+      "x": 318.0,
+      "speed": 26.0,
+      "v": 10
+     },
+     {
+      "x": 176.0,
+      "speed": 45.0,
+      "v": 20
+     },
+     {
+      "x": 126.0,
+      "speed": 0.0,
+      "v": 20
+     }
+    ],
+    "claw_speed": 109.0,
+    "gw": 21.0,
+    "drops": 7,
+    "plan": [
+     305,
+     0,
+     0,
+     389,
+     0,
+     177,
+     312
+    ],
+    "best": 150
+   },
+   "goal_score": 80,
+   "stars": {
+    "two_score": 80,
+    "three_score": 120
+   },
+   "rewards": {
+    "first_clear_coins": 65
+   },
+   "unlock": {
+    "requires_level": 24
+   }
+  },
+  {
+   "level": 26,
+   "tier": "Challenging",
+   "objective": "Challenging: win prizes worth 130 with 8 drops",
+   "params": {
+    "prizes": [
+     {
+      "x": 288.0,
+      "speed": 45.0,
+      "v": 30
+     },
+     {
+      "x": 314.0,
+      "speed": 29.0,
+      "v": 20
+     },
+     {
+      "x": 243.0,
+      "speed": 40.0,
+      "v": 50
+     },
+     {
+      "x": 145.0,
+      "speed": 20.0,
+      "v": 20
+     },
+     {
+      "x": 233.0,
+      "speed": 0.0,
+      "v": 10
+     },
+     {
+      "x": 88.0,
+      "speed": 0.0,
+      "v": 50
+     },
+     {
+      "x": 85.0,
+      "speed": 32.0,
+      "v": 20
+     },
+     {
+      "x": 272.0,
+      "speed": 54.0,
+      "v": 20
+     },
+     {
+      "x": 91.0,
+      "speed": 33.0,
+      "v": 20
+     },
+     {
+      "x": 193.0,
+      "speed": 25.0,
+      "v": 30
+     },
+     {
+      "x": 208.0,
+      "speed": 29.0,
+      "v": 20
+     }
+    ],
+    "claw_speed": 111.0,
+    "gw": 21.0,
+    "drops": 8,
+    "plan": [
+     51,
+     66,
+     0,
+     252,
+     0,
+     32,
+     0,
+     111
+    ],
+    "best": 240
+   },
+   "goal_score": 130,
+   "stars": {
+    "two_score": 130,
+    "three_score": 200
+   },
+   "rewards": {
+    "first_clear_coins": 67
+   },
+   "unlock": {
+    "requires_level": 25
+   }
+  },
+  {
+   "level": 27,
+   "tier": "Challenging",
+   "objective": "Challenging: win prizes worth 85 with 8 drops",
+   "params": {
+    "prizes": [
+     {
+      "x": 196.0,
+      "speed": 42.0,
+      "v": 10
+     },
+     {
+      "x": 91.0,
+      "speed": 0.0,
+      "v": 10
+     },
+     {
+      "x": 157.0,
+      "speed": 0.0,
+      "v": 20
+     },
+     {
+      "x": 327.0,
+      "speed": 0.0,
+      "v": 50
+     },
+     {
+      "x": 246.0,
+      "speed": 0.0,
+      "v": 10
+     },
+     {
+      "x": 30.0,
+      "speed": 0.0,
+      "v": 10
+     },
+     {
+      "x": 206.0,
+      "speed": 0.0,
+      "v": 10
+     },
+     {
+      "x": 264.0,
+      "speed": 0.0,
+      "v": 10
+     },
+     {
+      "x": 220.0,
+      "speed": 51.0,
+      "v": 20
+     },
+     {
+      "x": 226.0,
+      "speed": 59.0,
+      "v": 20
+     },
+     {
+      "x": 227.0,
+      "speed": 0.0,
+      "v": 20
+     }
+    ],
+    "claw_speed": 112.0,
+    "gw": 21.0,
+    "drops": 8,
+    "plan": [
+     313,
+     1,
+     71,
+     179,
+     164,
+     86,
+     0,
+     76
+    ],
+    "best": 160
+   },
+   "goal_score": 85,
+   "stars": {
+    "two_score": 85,
+    "three_score": 130
+   },
+   "rewards": {
+    "first_clear_coins": 69
+   },
+   "unlock": {
+    "requires_level": 26
+   }
+  },
+  {
+   "level": 28,
+   "tier": "Challenging",
+   "objective": "Challenging: win prizes worth 150 with 8 drops",
+   "params": {
+    "prizes": [
+     {
+      "x": 231.0,
+      "speed": 0.0,
+      "v": 50
+     },
+     {
+      "x": 188.0,
+      "speed": 0.0,
+      "v": 10
+     },
+     {
+      "x": 116.0,
+      "speed": 44.0,
+      "v": 30
+     },
+     {
+      "x": 64.0,
+      "speed": 24.0,
+      "v": 10
+     },
+     {
+      "x": 94.0,
+      "speed": 0.0,
+      "v": 20
+     },
+     {
+      "x": 324.0,
+      "speed": 0.0,
+      "v": 20
+     },
+     {
+      "x": 34.0,
+      "speed": 0.0,
+      "v": 50
+     },
+     {
+      "x": 283.0,
+      "speed": 0.0,
+      "v": 20
+     },
+     {
+      "x": 142.0,
+      "speed": 0.0,
+      "v": 30
+     },
+     {
+      "x": 242.0,
+      "speed": 46.0,
+      "v": 20
+     },
+     {
+      "x": 246.0,
+      "speed": 0.0,
+      "v": 50
+     }
+    ],
+    "claw_speed": 114.0,
+    "gw": 20.0,
+    "drops": 8,
+    "plan": [
+     0,
+     26,
+     19,
+     164,
+     307,
+     66,
+     0,
+     0
+    ],
+    "best": 270
+   },
+   "goal_score": 150,
+   "stars": {
+    "two_score": 150,
+    "three_score": 225
+   },
+   "rewards": {
+    "first_clear_coins": 71
+   },
+   "unlock": {
+    "requires_level": 27
+   }
+  },
+  {
+   "level": 29,
+   "tier": "Challenging",
+   "objective": "Challenging: win prizes worth 130 with 8 drops",
+   "params": {
+    "prizes": [
+     {
+      "x": 142.0,
+      "speed": 35.0,
+      "v": 50
+     },
+     {
+      "x": 321.0,
+      "speed": 0.0,
+      "v": 20
+     },
+     {
+      "x": 104.0,
+      "speed": 0.0,
+      "v": 20
+     },
+     {
+      "x": 198.0,
+      "speed": 24.0,
+      "v": 20
+     },
+     {
+      "x": 210.0,
+      "speed": 0.0,
+      "v": 30
+     },
+     {
+      "x": 281.0,
+      "speed": 47.0,
+      "v": 10
+     },
+     {
+      "x": 60.0,
+      "speed": 0.0,
+      "v": 10
+     },
+     {
+      "x": 165.0,
+      "speed": 31.0,
+      "v": 20
+     },
+     {
+      "x": 87.0,
+      "speed": 54.0,
+      "v": 50
+     },
+     {
+      "x": 37.0,
+      "speed": 54.0,
+      "v": 20
+     },
+     {
+      "x": 31.0,
+      "speed": 58.0,
+      "v": 20
+     }
+    ],
+    "claw_speed": 116.0,
+    "gw": 20.0,
+    "drops": 8,
+    "plan": [
+     154,
+     46,
+     271,
+     13,
+     0,
+     0,
+     0,
+     124
+    ],
+    "best": 230
+   },
+   "goal_score": 130,
+   "stars": {
+    "two_score": 130,
+    "three_score": 190
+   },
+   "rewards": {
+    "first_clear_coins": 73
+   },
+   "unlock": {
+    "requires_level": 28
+   }
+  },
+  {
+   "level": 30,
+   "tier": "Challenging",
+   "objective": "Challenging: win prizes worth 155 with 8 drops",
+   "params": {
+    "prizes": [
+     {
+      "x": 152.0,
+      "speed": 52.0,
+      "v": 50
+     },
+     {
+      "x": 253.0,
+      "speed": 44.0,
+      "v": 20
+     },
+     {
+      "x": 46.0,
+      "speed": 0.0,
+      "v": 20
+     },
+     {
+      "x": 247.0,
+      "speed": 0.0,
+      "v": 30
+     },
+     {
+      "x": 137.0,
+      "speed": 0.0,
+      "v": 20
+     },
+     {
+      "x": 313.0,
+      "speed": 60.0,
+      "v": 50
+     },
+     {
+      "x": 318.0,
+      "speed": 0.0,
+      "v": 10
+     },
+     {
+      "x": 178.0,
+      "speed": 0.0,
+      "v": 20
+     },
+     {
+      "x": 97.0,
+      "speed": 52.0,
+      "v": 50
+     },
+     {
+      "x": 241.0,
+      "speed": 30.0,
+      "v": 30
+     },
+     {
+      "x": 231.0,
+      "speed": 58.0,
+      "v": 20
+     }
+    ],
+    "claw_speed": 117.0,
+    "gw": 20.0,
+    "drops": 8,
+    "plan": [
+     176,
+     271,
+     412,
+     91,
+     161,
+     0,
+     181,
+     0
+    ],
+    "best": 270
+   },
+   "goal_score": 155,
+   "stars": {
+    "two_score": 155,
+    "three_score": 225
+   },
+   "rewards": {
+    "first_clear_coins": 125
+   },
+   "unlock": {
+    "requires_level": 29
+   }
+  },
+  {
+   "level": 31,
+   "tier": "Hard",
+   "objective": "Hard: win prizes worth 165 with 8 drops",
+   "params": {
+    "prizes": [
+     {
+      "x": 118.0,
+      "speed": 58.0,
+      "v": 30
+     },
+     {
+      "x": 305.0,
+      "speed": 0.0,
+      "v": 10
+     },
+     {
+      "x": 273.0,
+      "speed": 35.0,
+      "v": 50
+     },
+     {
+      "x": 119.0,
+      "speed": 55.0,
+      "v": 50
+     },
+     {
+      "x": 142.0,
+      "speed": 26.0,
+      "v": 10
+     },
+     {
+      "x": 137.0,
+      "speed": 0.0,
+      "v": 10
+     },
+     {
+      "x": 195.0,
+      "speed": 42.0,
+      "v": 20
+     },
+     {
+      "x": 183.0,
+      "speed": 0.0,
+      "v": 10
+     },
+     {
+      "x": 91.0,
+      "speed": 0.0,
+      "v": 50
+     },
+     {
+      "x": 230.0,
+      "speed": 0.0,
+      "v": 30
+     },
+     {
+      "x": 232.0,
+      "speed": 25.0,
+      "v": 50
+     }
+    ],
+    "claw_speed": 119.0,
+    "gw": 20.0,
+    "drops": 8,
+    "plan": [
+     52,
+     0,
+     345,
+     119,
+     204,
+     390,
+     38,
+     26
+    ],
+    "best": 290
+   },
+   "goal_score": 165,
+   "stars": {
+    "two_score": 165,
+    "three_score": 245
+   },
+   "rewards": {
+    "first_clear_coins": 77
+   },
+   "unlock": {
+    "requires_level": 30
+   }
+  },
+  {
+   "level": 32,
+   "tier": "Hard",
+   "objective": "Hard: win prizes worth 100 with 8 drops",
+   "params": {
+    "prizes": [
+     {
+      "x": 142.0,
+      "speed": 44.0,
+      "v": 50
+     },
+     {
+      "x": 72.0,
+      "speed": 64.0,
+      "v": 10
+     },
+     {
+      "x": 211.0,
+      "speed": 29.0,
+      "v": 10
+     },
+     {
+      "x": 265.0,
+      "speed": 35.0,
+      "v": 10
+     },
+     {
+      "x": 296.0,
+      "speed": 43.0,
+      "v": 10
+     },
+     {
+      "x": 298.0,
+      "speed": 36.0,
+      "v": 20
+     },
+     {
+      "x": 163.0,
+      "speed": 43.0,
+      "v": 20
+     },
+     {
+      "x": 242.0,
+      "speed": 0.0,
+      "v": 10
+     },
+     {
+      "x": 61.0,
+      "speed": 50.0,
+      "v": 20
+     },
+     {
+      "x": 184.0,
+      "speed": 0.0,
+      "v": 10
+     },
+     {
+      "x": 54.0,
+      "speed": 0.0,
+      "v": 30
+     }
+    ],
+    "claw_speed": 121.0,
+    "gw": 20.0,
+    "drops": 8,
+    "plan": [
+     225,
+     165,
+     33,
+     169,
+     353,
+     11,
+     0,
+     57
+    ],
+    "best": 170
+   },
+   "goal_score": 100,
+   "stars": {
+    "two_score": 100,
+    "three_score": 145
+   },
+   "rewards": {
+    "first_clear_coins": 79
+   },
+   "unlock": {
+    "requires_level": 31
+   }
+  },
+  {
+   "level": 33,
+   "tier": "Hard",
+   "objective": "Hard: win prizes worth 150 with 8 drops",
+   "params": {
+    "prizes": [
+     {
+      "x": 109.0,
+      "speed": 0.0,
+      "v": 20
+     },
+     {
+      "x": 174.0,
+      "speed": 0.0,
+      "v": 50
+     },
+     {
+      "x": 196.0,
+      "speed": 37.0,
+      "v": 10
+     },
+     {
+      "x": 188.0,
+      "speed": 42.0,
+      "v": 20
+     },
+     {
+      "x": 260.0,
+      "speed": 67.0,
+      "v": 20
+     },
+     {
+      "x": 163.0,
+      "speed": 43.0,
+      "v": 30
+     },
+     {
+      "x": 55.0,
+      "speed": 54.0,
+      "v": 50
+     },
+     {
+      "x": 316.0,
+      "speed": 0.0,
+      "v": 10
+     },
+     {
+      "x": 241.0,
+      "speed": 0.0,
+      "v": 50
+     },
+     {
+      "x": 56.0,
+      "speed": 0.0,
+      "v": 20
+     },
+     {
+      "x": 286.0,
+      "speed": 65.0,
+      "v": 10
+     }
+    ],
+    "claw_speed": 122.0,
+    "gw": 19.0,
+    "drops": 8,
+    "plan": [
+     99,
+     103,
+     177,
+     251,
+     50,
+     78,
+     0,
+     310
+    ],
+    "best": 260
+   },
+   "goal_score": 150,
+   "stars": {
+    "two_score": 150,
+    "three_score": 220
+   },
+   "rewards": {
+    "first_clear_coins": 81
+   },
+   "unlock": {
+    "requires_level": 32
+   }
+  },
+  {
+   "level": 34,
+   "tier": "Hard",
+   "objective": "Hard: win prizes worth 150 with 8 drops",
+   "params": {
+    "prizes": [
+     {
+      "x": 115.0,
+      "speed": 33.0,
+      "v": 30
+     },
+     {
+      "x": 296.0,
+      "speed": 67.0,
+      "v": 10
+     },
+     {
+      "x": 257.0,
+      "speed": 61.0,
+      "v": 50
+     },
+     {
+      "x": 324.0,
+      "speed": 60.0,
+      "v": 20
+     },
+     {
+      "x": 314.0,
+      "speed": 0.0,
+      "v": 10
+     },
+     {
+      "x": 69.0,
+      "speed": 64.0,
+      "v": 20
+     },
+     {
+      "x": 124.0,
+      "speed": 0.0,
+      "v": 30
+     },
+     {
+      "x": 190.0,
+      "speed": 0.0,
+      "v": 50
+     },
+     {
+      "x": 39.0,
+      "speed": 0.0,
+      "v": 20
+     },
+     {
+      "x": 117.0,
+      "speed": 20.0,
+      "v": 30
+     },
+     {
+      "x": 82.0,
+      "speed": 0.0,
+      "v": 10
+     }
+    ],
+    "claw_speed": 124.0,
+    "gw": 19.0,
+    "drops": 8,
+    "plan": [
+     159,
+     134,
+     26,
+     0,
+     407,
+     133,
+     373,
+     485
+    ],
+    "best": 250
+   },
+   "goal_score": 150,
+   "stars": {
+    "two_score": 150,
+    "three_score": 215
+   },
+   "rewards": {
+    "first_clear_coins": 83
+   },
+   "unlock": {
+    "requires_level": 33
+   }
+  },
+  {
+   "level": 35,
+   "tier": "Hard",
+   "objective": "Hard: win prizes worth 115 with 8 drops",
+   "params": {
+    "prizes": [
+     {
+      "x": 271.0,
+      "speed": 30.0,
+      "v": 10
+     },
+     {
+      "x": 247.0,
+      "speed": 58.0,
+      "v": 10
+     },
+     {
+      "x": 188.0,
+      "speed": 65.0,
+      "v": 20
+     },
+     {
+      "x": 58.0,
+      "speed": 65.0,
+      "v": 10
+     },
+     {
+      "x": 148.0,
+      "speed": 0.0,
+      "v": 10
+     },
+     {
+      "x": 301.0,
+      "speed": 0.0,
+      "v": 30
+     },
+     {
+      "x": 318.0,
+      "speed": 48.0,
+      "v": 20
+     },
+     {
+      "x": 207.0,
+      "speed": 0.0,
+      "v": 30
+     },
+     {
+      "x": 128.0,
+      "speed": 59.0,
+      "v": 20
+     },
+     {
+      "x": 247.0,
+      "speed": 44.0,
+      "v": 50
+     },
+     {
+      "x": 165.0,
+      "speed": 40.0,
+      "v": 10
+     }
+    ],
+    "claw_speed": 126.0,
+    "gw": 19.0,
+    "drops": 8,
+    "plan": [
+     273,
+     318,
+     511,
+     0,
+     102,
+     222,
+     0,
+     0
+    ],
+    "best": 190
+   },
+   "goal_score": 115,
+   "stars": {
+    "two_score": 115,
+    "three_score": 160
+   },
+   "rewards": {
+    "first_clear_coins": 85
+   },
+   "unlock": {
+    "requires_level": 34
+   }
+  },
+  {
+   "level": 36,
+   "tier": "Hard",
+   "objective": "Hard: win prizes worth 170 with 8 drops",
+   "params": {
+    "prizes": [
+     {
+      "x": 116.0,
+      "speed": 69.0,
+      "v": 50
+     },
+     {
+      "x": 281.0,
+      "speed": 48.0,
+      "v": 20
+     },
+     {
+      "x": 64.0,
+      "speed": 63.0,
+      "v": 20
+     },
+     {
+      "x": 107.0,
+      "speed": 0.0,
+      "v": 50
+     },
+     {
+      "x": 198.0,
+      "speed": 0.0,
+      "v": 20
+     },
+     {
+      "x": 218.0,
+      "speed": 26.0,
+      "v": 20
+     },
+     {
+      "x": 326.0,
+      "speed": 0.0,
+      "v": 50
+     },
+     {
+      "x": 261.0,
+      "speed": 0.0,
+      "v": 10
+     },
+     {
+      "x": 278.0,
+      "speed": 44.0,
+      "v": 50
+     },
+     {
+      "x": 158.0,
+      "speed": 0.0,
+      "v": 10
+     },
+     {
+      "x": 49.0,
+      "speed": 0.0,
+      "v": 20
+     },
+     {
+      "x": 255.0,
+      "speed": 0.0,
+      "v": 20
+     }
+    ],
+    "claw_speed": 127.0,
+    "gw": 19.0,
+    "drops": 8,
+    "plan": [
+     65,
+     8,
+     232,
+     0,
+     32,
+     21,
+     80,
+     0
+    ],
+    "best": 280
+   },
+   "goal_score": 170,
+   "stars": {
+    "two_score": 170,
+    "three_score": 240
+   },
+   "rewards": {
+    "first_clear_coins": 87
+   },
+   "unlock": {
+    "requires_level": 35
+   }
+  },
+  {
+   "level": 37,
+   "tier": "Hard",
+   "objective": "Hard: win prizes worth 140 with 8 drops",
+   "params": {
+    "prizes": [
+     {
+      "x": 305.0,
+      "speed": 29.0,
+      "v": 50
+     },
+     {
+      "x": 177.0,
+      "speed": 68.0,
+      "v": 10
+     },
+     {
+      "x": 249.0,
+      "speed": 65.0,
+      "v": 50
+     },
+     {
+      "x": 230.0,
+      "speed": 0.0,
+      "v": 10
+     },
+     {
+      "x": 284.0,
+      "speed": 0.0,
+      "v": 10
+     },
+     {
+      "x": 179.0,
+      "speed": 0.0,
+      "v": 30
+     },
+     {
+      "x": 156.0,
+      "speed": 55.0,
+      "v": 20
+     },
+     {
+      "x": 292.0,
+      "speed": 54.0,
+      "v": 50
+     },
+     {
+      "x": 105.0,
+      "speed": 0.0,
+      "v": 10
+     },
+     {
+      "x": 265.0,
+      "speed": 55.0,
+      "v": 10
+     },
+     {
+      "x": 64.0,
+      "speed": 0.0,
+      "v": 10
+     },
+     {
+      "x": 194.0,
+      "speed": 72.0,
+      "v": 10
+     }
+    ],
+    "claw_speed": 129.0,
+    "gw": 19.0,
+    "drops": 8,
+    "plan": [
+     210,
+     80,
+     66,
+     95,
+     67,
+     0,
+     0,
+     0
+    ],
+    "best": 230
+   },
+   "goal_score": 140,
+   "stars": {
+    "two_score": 140,
+    "three_score": 200
+   },
+   "rewards": {
+    "first_clear_coins": 89
+   },
+   "unlock": {
+    "requires_level": 36
+   }
+  },
+  {
+   "level": 38,
+   "tier": "Hard",
+   "objective": "Hard: win prizes worth 160 with 8 drops",
+   "params": {
+    "prizes": [
+     {
+      "x": 35.0,
+      "speed": 63.0,
+      "v": 10
+     },
+     {
+      "x": 205.0,
+      "speed": 0.0,
+      "v": 50
+     },
+     {
+      "x": 35.0,
+      "speed": 63.0,
+      "v": 30
+     },
+     {
+      "x": 307.0,
+      "speed": 25.0,
+      "v": 10
+     },
+     {
+      "x": 85.0,
+      "speed": 63.0,
+      "v": 20
+     },
+     {
+      "x": 242.0,
+      "speed": 45.0,
+      "v": 20
+     },
+     {
+      "x": 117.0,
+      "speed": 55.0,
+      "v": 20
+     },
+     {
+      "x": 106.0,
+      "speed": 57.0,
+      "v": 20
+     },
+     {
+      "x": 274.0,
+      "speed": 0.0,
+      "v": 30
+     },
+     {
+      "x": 325.0,
+      "speed": 27.0,
+      "v": 50
+     },
+     {
+      "x": 44.0,
+      "speed": 0.0,
+      "v": 50
+     },
+     {
+      "x": 295.0,
+      "speed": 33.0,
+      "v": 20
+     }
+    ],
+    "claw_speed": 130.0,
+    "gw": 18.0,
+    "drops": 8,
+    "plan": [
+     6,
+     42,
+     0,
+     185,
+     118,
+     252,
+     171,
+     16
+    ],
+    "best": 260
+   },
+   "goal_score": 160,
+   "stars": {
+    "two_score": 160,
+    "three_score": 225
+   },
+   "rewards": {
+    "first_clear_coins": 91
+   },
+   "unlock": {
+    "requires_level": 37
+   }
+  },
+  {
+   "level": 39,
+   "tier": "Hard",
+   "objective": "Hard: win prizes worth 145 with 8 drops",
+   "params": {
+    "prizes": [
+     {
+      "x": 299.0,
+      "speed": 62.0,
+      "v": 20
+     },
+     {
+      "x": 164.0,
+      "speed": 25.0,
+      "v": 20
+     },
+     {
+      "x": 302.0,
+      "speed": 72.0,
+      "v": 50
+     },
+     {
+      "x": 244.0,
+      "speed": 45.0,
+      "v": 10
+     },
+     {
+      "x": 49.0,
+      "speed": 0.0,
+      "v": 10
+     },
+     {
+      "x": 149.0,
+      "speed": 0.0,
+      "v": 30
+     },
+     {
+      "x": 283.0,
+      "speed": 67.0,
+      "v": 50
+     },
+     {
+      "x": 168.0,
+      "speed": 33.0,
+      "v": 30
+     },
+     {
+      "x": 259.0,
+      "speed": 35.0,
+      "v": 10
+     },
+     {
+      "x": 188.0,
+      "speed": 76.0,
+      "v": 10
+     },
+     {
+      "x": 227.0,
+      "speed": 0.0,
+      "v": 10
+     },
+     {
+      "x": 178.0,
+      "speed": 75.0,
+      "v": 20
+     }
+    ],
+    "claw_speed": 132.0,
+    "gw": 18.0,
+    "drops": 8,
+    "plan": [
+     183,
+     176,
+     53,
+     42,
+     111,
+     84,
+     0,
+     0
+    ],
+    "best": 230
+   },
+   "goal_score": 145,
+   "stars": {
+    "two_score": 145,
+    "three_score": 200
+   },
+   "rewards": {
+    "first_clear_coins": 93
+   },
+   "unlock": {
+    "requires_level": 38
+   }
+  },
+  {
+   "level": 40,
+   "tier": "Hard",
+   "objective": "Hard: win prizes worth 140 with 8 drops",
+   "params": {
+    "prizes": [
+     {
+      "x": 243.0,
+      "speed": 20.0,
+      "v": 20
+     },
+     {
+      "x": 120.0,
+      "speed": 71.0,
+      "v": 10
+     },
+     {
+      "x": 59.0,
+      "speed": 46.0,
+      "v": 20
+     },
+     {
+      "x": 270.0,
+      "speed": 64.0,
+      "v": 10
+     },
+     {
+      "x": 107.0,
+      "speed": 46.0,
+      "v": 10
+     },
+     {
+      "x": 278.0,
+      "speed": 49.0,
+      "v": 50
+     },
+     {
+      "x": 67.0,
+      "speed": 28.0,
+      "v": 20
+     },
+     {
+      "x": 179.0,
+      "speed": 37.0,
+      "v": 20
+     },
+     {
+      "x": 299.0,
+      "speed": 0.0,
+      "v": 10
+     },
+     {
+      "x": 80.0,
+      "speed": 56.0,
+      "v": 20
+     },
+     {
+      "x": 298.0,
+      "speed": 40.0,
+      "v": 50
+     },
+     {
+      "x": 132.0,
+      "speed": 35.0,
+      "v": 20
+     }
+    ],
+    "claw_speed": 134.0,
+    "gw": 18.0,
+    "drops": 8,
+    "plan": [
+     229,
+     249,
+     37,
+     10,
+     6,
+     160,
+     263,
+     169
+    ],
+    "best": 220
+   },
+   "goal_score": 140,
+   "stars": {
+    "two_score": 140,
+    "three_score": 190
+   },
+   "rewards": {
+    "first_clear_coins": 145
+   },
+   "unlock": {
+    "requires_level": 39
+   }
+  },
+  {
+   "level": 41,
+   "tier": "Expert",
+   "objective": "Expert: win prizes worth 185 with 8 drops",
+   "params": {
+    "prizes": [
+     {
+      "x": 93.0,
+      "speed": 61.0,
+      "v": 20
+     },
+     {
+      "x": 163.0,
+      "speed": 20.0,
+      "v": 20
+     },
+     {
+      "x": 293.0,
+      "speed": 67.0,
+      "v": 20
+     },
+     {
+      "x": 77.0,
+      "speed": 31.0,
+      "v": 20
+     },
+     {
+      "x": 272.0,
+      "speed": 57.0,
+      "v": 20
+     },
+     {
+      "x": 53.0,
+      "speed": 64.0,
+      "v": 30
+     },
+     {
+      "x": 158.0,
+      "speed": 73.0,
+      "v": 10
+     },
+     {
+      "x": 200.0,
+      "speed": 25.0,
+      "v": 50
+     },
+     {
+      "x": 263.0,
+      "speed": 0.0,
+      "v": 50
+     },
+     {
+      "x": 295.0,
+      "speed": 52.0,
+      "v": 50
+     },
+     {
+      "x": 64.0,
+      "speed": 0.0,
+      "v": 10
+     },
+     {
+      "x": 178.0,
+      "speed": 46.0,
+      "v": 50
+     }
+    ],
+    "claw_speed": 135.0,
+    "gw": 18.0,
+    "drops": 8,
+    "plan": [
+     201,
+     49,
+     87,
+     0,
+     7,
+     17,
+     0,
+     0
+    ],
+    "best": 290
+   },
+   "goal_score": 185,
+   "stars": {
+    "two_score": 185,
+    "three_score": 255
+   },
+   "rewards": {
+    "first_clear_coins": 97
+   },
+   "unlock": {
+    "requires_level": 40
+   }
+  },
+  {
+   "level": 42,
+   "tier": "Expert",
+   "objective": "Expert: win prizes worth 135 with 9 drops",
+   "params": {
+    "prizes": [
+     {
+      "x": 318.0,
+      "speed": 0.0,
+      "v": 10
+     },
+     {
+      "x": 169.0,
+      "speed": 56.0,
+      "v": 10
+     },
+     {
+      "x": 42.0,
+      "speed": 43.0,
+      "v": 30
+     },
+     {
+      "x": 111.0,
+      "speed": 78.0,
+      "v": 20
+     },
+     {
+      "x": 247.0,
+      "speed": 0.0,
+      "v": 50
+     },
+     {
+      "x": 150.0,
+      "speed": 60.0,
+      "v": 10
+     },
+     {
+      "x": 80.0,
+      "speed": 40.0,
+      "v": 20
+     },
+     {
+      "x": 246.0,
+      "speed": 36.0,
+      "v": 20
+     },
+     {
+      "x": 161.0,
+      "speed": 75.0,
+      "v": 20
+     },
+     {
+      "x": 32.0,
+      "speed": 39.0,
+      "v": 20
+     },
+     {
+      "x": 248.0,
+      "speed": 30.0,
+      "v": 10
+     },
+     {
+      "x": 307.0,
+      "speed": 54.0,
+      "v": 20
+     }
+    ],
+    "claw_speed": 137.0,
+    "gw": 18.0,
+    "drops": 9,
+    "plan": [
+     184,
+     10,
+     15,
+     14,
+     4,
+     90,
+     95,
+     38,
+     0
+    ],
+    "best": 210
+   },
+   "goal_score": 135,
+   "stars": {
+    "two_score": 135,
+    "three_score": 185
+   },
+   "rewards": {
+    "first_clear_coins": 99
+   },
+   "unlock": {
+    "requires_level": 41
+   }
+  },
+  {
+   "level": 43,
+   "tier": "Expert",
+   "objective": "Expert: win prizes worth 110 with 9 drops",
+   "params": {
+    "prizes": [
+     {
+      "x": 143.0,
+      "speed": 25.0,
+      "v": 20
+     },
+     {
+      "x": 67.0,
+      "speed": 32.0,
+      "v": 10
+     },
+     {
+      "x": 168.0,
+      "speed": 24.0,
+      "v": 20
+     },
+     {
+      "x": 96.0,
+      "speed": 74.0,
+      "v": 30
+     },
+     {
+      "x": 264.0,
+      "speed": 30.0,
+      "v": 10
+     },
+     {
+      "x": 214.0,
+      "speed": 50.0,
+      "v": 20
+     },
+     {
+      "x": 253.0,
+      "speed": 70.0,
+      "v": 10
+     },
+     {
+      "x": 163.0,
+      "speed": 27.0,
+      "v": 10
+     },
+     {
+      "x": 83.0,
+      "speed": 40.0,
+      "v": 20
+     },
+     {
+      "x": 43.0,
+      "speed": 0.0,
+      "v": 10
+     },
+     {
+      "x": 100.0,
+      "speed": 31.0,
+      "v": 10
+     },
+     {
+      "x": 46.0,
+      "speed": 74.0,
+      "v": 30
+     }
+    ],
+    "claw_speed": 139.0,
+    "gw": 17.0,
+    "drops": 9,
+    "plan": [
+     118,
+     334,
+     0,
+     39,
+     31,
+     164,
+     200,
+     0,
+     107
+    ],
+    "best": 170
+   },
+   "goal_score": 110,
+   "stars": {
+    "two_score": 110,
+    "three_score": 150
+   },
+   "rewards": {
+    "first_clear_coins": 101
+   },
+   "unlock": {
+    "requires_level": 42
+   }
+  },
+  {
+   "level": 44,
+   "tier": "Expert",
+   "objective": "Expert: win prizes worth 175 with 9 drops",
+   "params": {
+    "prizes": [
+     {
+      "x": 258.0,
+      "speed": 57.0,
+      "v": 20
+     },
+     {
+      "x": 168.0,
+      "speed": 72.0,
+      "v": 30
+     },
+     {
+      "x": 146.0,
+      "speed": 75.0,
+      "v": 20
+     },
+     {
+      "x": 241.0,
+      "speed": 0.0,
+      "v": 10
+     },
+     {
+      "x": 208.0,
+      "speed": 35.0,
+      "v": 50
+     },
+     {
+      "x": 319.0,
+      "speed": 22.0,
+      "v": 10
+     },
+     {
+      "x": 96.0,
+      "speed": 0.0,
+      "v": 10
+     },
+     {
+      "x": 152.0,
+      "speed": 43.0,
+      "v": 30
+     },
+     {
+      "x": 70.0,
+      "speed": 79.0,
+      "v": 50
+     },
+     {
+      "x": 45.0,
+      "speed": 68.0,
+      "v": 10
+     },
+     {
+      "x": 143.0,
+      "speed": 65.0,
+      "v": 50
+     },
+     {
+      "x": 74.0,
+      "speed": 78.0,
+      "v": 10
+     }
+    ],
+    "claw_speed": 140.0,
+    "gw": 17.0,
+    "drops": 9,
+    "plan": [
+     159,
+     301,
+     107,
+     2,
+     1,
+     152,
+     289,
+     15,
+     39
+    ],
+    "best": 270
+   },
+   "goal_score": 175,
+   "stars": {
+    "two_score": 175,
+    "three_score": 240
+   },
+   "rewards": {
+    "first_clear_coins": 103
+   },
+   "unlock": {
+    "requires_level": 43
+   }
+  },
+  {
+   "level": 45,
+   "tier": "Expert",
+   "objective": "Expert: win prizes worth 105 with 9 drops",
+   "params": {
+    "prizes": [
+     {
+      "x": 91.0,
+      "speed": 28.0,
+      "v": 10
+     },
+     {
+      "x": 246.0,
+      "speed": 76.0,
+      "v": 20
+     },
+     {
+      "x": 321.0,
+      "speed": 57.0,
+      "v": 10
+     },
+     {
+      "x": 293.0,
+      "speed": 51.0,
+      "v": 20
+     },
+     {
+      "x": 67.0,
+      "speed": 81.0,
+      "v": 10
+     },
+     {
+      "x": 206.0,
+      "speed": 35.0,
+      "v": 10
+     },
+     {
+      "x": 283.0,
+      "speed": 72.0,
+      "v": 20
+     },
+     {
+      "x": 193.0,
+      "speed": 73.0,
+      "v": 10
+     },
+     {
+      "x": 249.0,
+      "speed": 27.0,
+      "v": 30
+     },
+     {
+      "x": 117.0,
+      "speed": 66.0,
+      "v": 20
+     },
+     {
+      "x": 134.0,
+      "speed": 74.0,
+      "v": 10
+     },
+     {
+      "x": 230.0,
+      "speed": 0.0,
+      "v": 20
+     }
+    ],
+    "claw_speed": 142.0,
+    "gw": 17.0,
+    "drops": 9,
+    "plan": [
+     245,
+     46,
+     29,
+     0,
+     112,
+     8,
+     0,
+     222,
+     0
+    ],
+    "best": 160
+   },
+   "goal_score": 105,
+   "stars": {
+    "two_score": 105,
+    "three_score": 140
+   },
+   "rewards": {
+    "first_clear_coins": 105
+   },
+   "unlock": {
+    "requires_level": 44
+   }
+  },
+  {
+   "level": 46,
+   "tier": "Expert",
+   "objective": "Expert: win prizes worth 215 with 9 drops",
+   "params": {
+    "prizes": [
+     {
+      "x": 298.0,
+      "speed": 27.0,
+      "v": 30
+     },
+     {
+      "x": 42.0,
+      "speed": 33.0,
+      "v": 50
+     },
+     {
+      "x": 30.0,
+      "speed": 43.0,
+      "v": 50
+     },
+     {
+      "x": 285.0,
+      "speed": 27.0,
+      "v": 10
+     },
+     {
+      "x": 263.0,
+      "speed": 45.0,
+      "v": 20
+     },
+     {
+      "x": 307.0,
+      "speed": 80.0,
+      "v": 10
+     },
+     {
+      "x": 52.0,
+      "speed": 45.0,
+      "v": 30
+     },
+     {
+      "x": 156.0,
+      "speed": 0.0,
+      "v": 50
+     },
+     {
+      "x": 308.0,
+      "speed": 21.0,
+      "v": 50
+     },
+     {
+      "x": 47.0,
+      "speed": 81.0,
+      "v": 20
+     },
+     {
+      "x": 228.0,
+      "speed": 83.0,
+      "v": 10
+     },
+     {
+      "x": 195.0,
+      "speed": 48.0,
+      "v": 20
+     },
+     {
+      "x": 217.0,
+      "speed": 74.0,
+      "v": 10
+     }
+    ],
+    "claw_speed": 143.0,
+    "gw": 17.0,
+    "drops": 9,
+    "plan": [
+     23,
+     32,
+     209,
+     0,
+     104,
+     258,
+     89,
+     223,
+     117
+    ],
+    "best": 320
+   },
+   "goal_score": 215,
+   "stars": {
+    "two_score": 215,
+    "three_score": 285
+   },
+   "rewards": {
+    "first_clear_coins": 107
+   },
+   "unlock": {
+    "requires_level": 45
+   }
+  },
+  {
+   "level": 47,
+   "tier": "Expert",
+   "objective": "Expert: win prizes worth 180 with 9 drops",
+   "params": {
+    "prizes": [
+     {
+      "x": 44.0,
+      "speed": 30.0,
+      "v": 10
+     },
+     {
+      "x": 124.0,
+      "speed": 0.0,
+      "v": 20
+     },
+     {
+      "x": 178.0,
+      "speed": 56.0,
+      "v": 50
+     },
+     {
+      "x": 71.0,
+      "speed": 80.0,
+      "v": 10
+     },
+     {
+      "x": 223.0,
+      "speed": 0.0,
+      "v": 10
+     },
+     {
+      "x": 329.0,
+      "speed": 0.0,
+      "v": 10
+     },
+     {
+      "x": 55.0,
+      "speed": 0.0,
+      "v": 10
+     },
+     {
+      "x": 324.0,
+      "speed": 22.0,
+      "v": 50
+     },
+     {
+      "x": 130.0,
+      "speed": 76.0,
+      "v": 20
+     },
+     {
+      "x": 272.0,
+      "speed": 44.0,
+      "v": 10
+     },
+     {
+      "x": 274.0,
+      "speed": 0.0,
+      "v": 50
+     },
+     {
+      "x": 209.0,
+      "speed": 38.0,
+      "v": 50
+     },
+     {
+      "x": 176.0,
+      "speed": 0.0,
+      "v": 10
+     }
+    ],
+    "claw_speed": 145.0,
+    "gw": 17.0,
+    "drops": 9,
+    "plan": [
+     202,
+     250,
+     96,
+     0,
+     66,
+     89,
+     0,
+     0,
+     0
+    ],
+    "best": 270
+   },
+   "goal_score": 180,
+   "stars": {
+    "two_score": 180,
+    "three_score": 245
+   },
+   "rewards": {
+    "first_clear_coins": 109
+   },
+   "unlock": {
+    "requires_level": 46
+   }
+  },
+  {
+   "level": 48,
+   "tier": "Expert",
+   "objective": "Expert: win prizes worth 120 with 9 drops",
+   "params": {
+    "prizes": [
+     {
+      "x": 48.0,
+      "speed": 44.0,
+      "v": 10
+     },
+     {
+      "x": 237.0,
+      "speed": 34.0,
+      "v": 30
+     },
+     {
+      "x": 242.0,
+      "speed": 62.0,
+      "v": 50
+     },
+     {
+      "x": 177.0,
+      "speed": 43.0,
+      "v": 20
+     },
+     {
+      "x": 53.0,
+      "speed": 84.0,
+      "v": 20
+     },
+     {
+      "x": 279.0,
+      "speed": 0.0,
+      "v": 10
+     },
+     {
+      "x": 69.0,
+      "speed": 82.0,
+      "v": 10
+     },
+     {
+      "x": 83.0,
+      "speed": 74.0,
+      "v": 20
+     },
+     {
+      "x": 330.0,
+      "speed": 72.0,
+      "v": 10
+     },
+     {
+      "x": 173.0,
+      "speed": 81.0,
+      "v": 10
+     },
+     {
+      "x": 215.0,
+      "speed": 65.0,
+      "v": 10
+     },
+     {
+      "x": 300.0,
+      "speed": 65.0,
+      "v": 10
+     },
+     {
+      "x": 184.0,
+      "speed": 0.0,
+      "v": 10
+     }
+    ],
+    "claw_speed": 147.0,
+    "gw": 16.0,
+    "drops": 9,
+    "plan": [
+     217,
+     272,
+     58,
+     92,
+     205,
+     62,
+     135,
+     0,
+     4
+    ],
+    "best": 180
+   },
+   "goal_score": 120,
+   "stars": {
+    "two_score": 120,
+    "three_score": 160
+   },
+   "rewards": {
+    "first_clear_coins": 111
+   },
+   "unlock": {
+    "requires_level": 47
+   }
+  },
+  {
+   "level": 49,
+   "tier": "Expert",
+   "objective": "Expert: win prizes worth 165 with 9 drops",
+   "params": {
+    "prizes": [
+     {
+      "x": 98.0,
+      "speed": 29.0,
+      "v": 20
+     },
+     {
+      "x": 236.0,
+      "speed": 56.0,
+      "v": 20
+     },
+     {
+      "x": 218.0,
+      "speed": 0.0,
+      "v": 20
+     },
+     {
+      "x": 181.0,
+      "speed": 57.0,
+      "v": 20
+     },
+     {
+      "x": 259.0,
+      "speed": 22.0,
+      "v": 10
+     },
+     {
+      "x": 176.0,
+      "speed": 59.0,
+      "v": 20
+     },
+     {
+      "x": 30.0,
+      "speed": 0.0,
+      "v": 20
+     },
+     {
+      "x": 225.0,
+      "speed": 65.0,
+      "v": 10
+     },
+     {
+      "x": 282.0,
+      "speed": 0.0,
+      "v": 10
+     },
+     {
+      "x": 44.0,
+      "speed": 29.0,
+      "v": 50
+     },
+     {
+      "x": 249.0,
+      "speed": 49.0,
+      "v": 50
+     },
+     {
+      "x": 147.0,
+      "speed": 31.0,
+      "v": 10
+     },
+     {
+      "x": 100.0,
+      "speed": 0.0,
+      "v": 20
+     }
+    ],
+    "claw_speed": 148.0,
+    "gw": 16.0,
+    "drops": 9,
+    "plan": [
+     26,
+     14,
+     18,
+     0,
+     39,
+     0,
+     104,
+     123,
+     103
+    ],
+    "best": 240
+   },
+   "goal_score": 165,
+   "stars": {
+    "two_score": 165,
+    "three_score": 215
+   },
+   "rewards": {
+    "first_clear_coins": 113
+   },
+   "unlock": {
+    "requires_level": 48
+   }
+  },
+  {
+   "level": 50,
+   "tier": "Master",
+   "objective": "Master: win prizes worth 105 with 9 drops",
+   "params": {
+    "prizes": [
+     {
+      "x": 314.0,
+      "speed": 22.0,
+      "v": 20
+     },
+     {
+      "x": 258.0,
+      "speed": 26.0,
+      "v": 10
+     },
+     {
+      "x": 192.0,
+      "speed": 68.0,
+      "v": 10
+     },
+     {
+      "x": 306.0,
+      "speed": 61.0,
+      "v": 10
+     },
+     {
+      "x": 285.0,
+      "speed": 75.0,
+      "v": 20
+     },
+     {
+      "x": 151.0,
+      "speed": 0.0,
+      "v": 20
+     },
+     {
+      "x": 69.0,
+      "speed": 86.0,
+      "v": 20
+     },
+     {
+      "x": 310.0,
+      "speed": 21.0,
+      "v": 10
+     },
+     {
+      "x": 239.0,
+      "speed": 26.0,
+      "v": 20
+     },
+     {
+      "x": 138.0,
+      "speed": 48.0,
+      "v": 20
+     },
+     {
+      "x": 43.0,
+      "speed": 0.0,
+      "v": 10
+     },
+     {
+      "x": 57.0,
+      "speed": 38.0,
+      "v": 10
+     },
+     {
+      "x": 129.0,
+      "speed": 23.0,
+      "v": 10
+     }
+    ],
+    "claw_speed": 150.0,
+    "gw": 16.0,
+    "drops": 9,
+    "plan": [
+     93,
+     0,
+     0,
+     18,
+     39,
+     33,
+     0,
+     0,
+     269
+    ],
+    "best": 150
+   },
+   "goal_score": 105,
+   "stars": {
+    "two_score": 105,
+    "three_score": 135
+   },
+   "rewards": {
+    "first_clear_coins": 315
+   },
+   "unlock": {
+    "requires_level": 49
+   }
+  }
+ ]
+}

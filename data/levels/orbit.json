@@ -1,0 +1,4357 @@
+{
+ "schema": 1,
+ "game": "orbit",
+ "level_count": 50,
+ "levels": [
+  {
+   "level": 1,
+   "tier": "Tutorial",
+   "objective": "Tutorial: hit 15 points' worth of 4 targets with 9 shots",
+   "params": {
+    "ship_spin": 1.0,
+    "bolt_speed": 420,
+    "shots": 9,
+    "round_s": 35,
+    "targets": [
+     {
+      "r": 105.0,
+      "a": 0.77,
+      "w": -0.28,
+      "h": 20.0,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": -2.82,
+      "w": 1.97,
+      "h": 20.0,
+      "v": 10
+     },
+     {
+      "r": 105.0,
+      "a": -3.04,
+      "w": -0.6,
+      "h": 20.0,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": 2.4,
+      "w": -1.06,
+      "h": 20.0,
+      "v": 10
+     }
+    ]
+   },
+   "goal_score": 15,
+   "stars": {
+    "two_score": 15,
+    "three_score": 30
+   },
+   "rewards": {
+    "first_clear_coins": 17
+   },
+   "unlock": {
+    "requires_level": 0
+   }
+  },
+  {
+   "level": 2,
+   "tier": "Tutorial",
+   "objective": "Tutorial: hit 15 points' worth of 4 targets with 9 shots",
+   "params": {
+    "ship_spin": 1.02,
+    "bolt_speed": 421,
+    "shots": 9,
+    "round_s": 35,
+    "targets": [
+     {
+      "r": 105.0,
+      "a": 0.68,
+      "w": -1.29,
+      "h": 19.8,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": 1.41,
+      "w": -1.9,
+      "h": 19.8,
+      "v": 10
+     },
+     {
+      "r": 105.0,
+      "a": 1.07,
+      "w": 0.27,
+      "h": 19.8,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": 0.67,
+      "w": -1.69,
+      "h": 19.8,
+      "v": 10
+     }
+    ]
+   },
+   "goal_score": 15,
+   "stars": {
+    "two_score": 15,
+    "three_score": 30
+   },
+   "rewards": {
+    "first_clear_coins": 19
+   },
+   "unlock": {
+    "requires_level": 1
+   }
+  },
+  {
+   "level": 3,
+   "tier": "Tutorial",
+   "objective": "Tutorial: hit 15 points' worth of 4 targets with 9 shots",
+   "params": {
+    "ship_spin": 1.04,
+    "bolt_speed": 422,
+    "shots": 9,
+    "round_s": 36,
+    "targets": [
+     {
+      "r": 105.0,
+      "a": 0.27,
+      "w": -0.81,
+      "h": 19.6,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": -3.05,
+      "w": -1.4,
+      "h": 19.6,
+      "v": 10
+     },
+     {
+      "r": 105.0,
+      "a": 0.53,
+      "w": -0.29,
+      "h": 19.6,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": 1.11,
+      "w": 1.92,
+      "h": 19.6,
+      "v": 10
+     }
+    ]
+   },
+   "goal_score": 15,
+   "stars": {
+    "two_score": 15,
+    "three_score": 30
+   },
+   "rewards": {
+    "first_clear_coins": 21
+   },
+   "unlock": {
+    "requires_level": 2
+   }
+  },
+  {
+   "level": 4,
+   "tier": "Tutorial",
+   "objective": "Tutorial: hit 20 points' worth of 5 targets with 11 shots",
+   "params": {
+    "ship_spin": -1.06,
+    "bolt_speed": 424,
+    "shots": 11,
+    "round_s": 36,
+    "targets": [
+     {
+      "r": 105.0,
+      "a": 0.79,
+      "w": 1.56,
+      "h": 19.4,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": -1.87,
+      "w": 0.76,
+      "h": 19.4,
+      "v": 10
+     },
+     {
+      "r": 105.0,
+      "a": -2.41,
+      "w": 1.94,
+      "h": 19.4,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": 1.81,
+      "w": -0.26,
+      "h": 19.4,
+      "v": 10
+     },
+     {
+      "r": 105.0,
+      "a": -2.59,
+      "w": -0.35,
+      "h": 19.4,
+      "v": 10
+     }
+    ]
+   },
+   "goal_score": 20,
+   "stars": {
+    "two_score": 20,
+    "three_score": 35
+   },
+   "rewards": {
+    "first_clear_coins": 23
+   },
+   "unlock": {
+    "requires_level": 3
+   }
+  },
+  {
+   "level": 5,
+   "tier": "Tutorial",
+   "objective": "Tutorial: hit 20 points' worth of 5 targets with 11 shots",
+   "params": {
+    "ship_spin": -1.07,
+    "bolt_speed": 425,
+    "shots": 11,
+    "round_s": 37,
+    "targets": [
+     {
+      "r": 105.0,
+      "a": -1.75,
+      "w": 1.07,
+      "h": 19.3,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": 1.22,
+      "w": 1.43,
+      "h": 19.3,
+      "v": 10
+     },
+     {
+      "r": 105.0,
+      "a": -2.0,
+      "w": 1.9,
+      "h": 19.3,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": 0.6,
+      "w": 0.9,
+      "h": 19.3,
+      "v": 10
+     },
+     {
+      "r": 105.0,
+      "a": -2.53,
+      "w": 1.15,
+      "h": 19.3,
+      "v": 10
+     }
+    ]
+   },
+   "goal_score": 20,
+   "stars": {
+    "two_score": 20,
+    "three_score": 35
+   },
+   "rewards": {
+    "first_clear_coins": 25
+   },
+   "unlock": {
+    "requires_level": 4
+   }
+  },
+  {
+   "level": 6,
+   "tier": "Easy",
+   "objective": "Easy: hit 20 points' worth of 5 targets with 11 shots",
+   "params": {
+    "ship_spin": -1.09,
+    "bolt_speed": 426,
+    "shots": 11,
+    "round_s": 37,
+    "targets": [
+     {
+      "r": 105.0,
+      "a": 2.78,
+      "w": 1.4,
+      "h": 19.1,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": 0.68,
+      "w": 1.8,
+      "h": 19.1,
+      "v": 10
+     },
+     {
+      "r": 105.0,
+      "a": -3.04,
+      "w": 0.32,
+      "h": 19.1,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": -0.08,
+      "w": 0.52,
+      "h": 19.1,
+      "v": 10
+     },
+     {
+      "r": 105.0,
+      "a": -3.03,
+      "w": 1.13,
+      "h": 19.1,
+      "v": 10
+     }
+    ]
+   },
+   "goal_score": 20,
+   "stars": {
+    "two_score": 20,
+    "three_score": 35
+   },
+   "rewards": {
+    "first_clear_coins": 27
+   },
+   "unlock": {
+    "requires_level": 5
+   }
+  },
+  {
+   "level": 7,
+   "tier": "Easy",
+   "objective": "Easy: hit 20 points' worth of 5 targets with 11 shots",
+   "params": {
+    "ship_spin": -1.11,
+    "bolt_speed": 427,
+    "shots": 11,
+    "round_s": 37,
+    "targets": [
+     {
+      "r": 105.0,
+      "a": 1.01,
+      "w": 1.07,
+      "h": 18.9,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": 1.02,
+      "w": 0.62,
+      "h": 18.9,
+      "v": 10
+     },
+     {
+      "r": 105.0,
+      "a": -0.58,
+      "w": -0.31,
+      "h": 18.9,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": 1.56,
+      "w": -1.81,
+      "h": 18.9,
+      "v": 10
+     },
+     {
+      "r": 105.0,
+      "a": -0.56,
+      "w": 0.63,
+      "h": 18.9,
+      "v": 10
+     }
+    ]
+   },
+   "goal_score": 20,
+   "stars": {
+    "two_score": 20,
+    "three_score": 35
+   },
+   "rewards": {
+    "first_clear_coins": 29
+   },
+   "unlock": {
+    "requires_level": 6
+   }
+  },
+  {
+   "level": 8,
+   "tier": "Easy",
+   "objective": "Easy: hit 20 points' worth of 5 targets with 11 shots",
+   "params": {
+    "ship_spin": -1.13,
+    "bolt_speed": 429,
+    "shots": 11,
+    "round_s": 38,
+    "targets": [
+     {
+      "r": 105.0,
+      "a": 0.73,
+      "w": 0.63,
+      "h": 18.7,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": 1.18,
+      "w": 1.05,
+      "h": 18.7,
+      "v": 10
+     },
+     {
+      "r": 105.0,
+      "a": -1.66,
+      "w": 0.73,
+      "h": 18.7,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": -0.5,
+      "w": 1.9,
+      "h": 18.7,
+      "v": 10
+     },
+     {
+      "r": 105.0,
+      "a": -0.38,
+      "w": 1.61,
+      "h": 18.7,
+      "v": 10
+     }
+    ]
+   },
+   "goal_score": 20,
+   "stars": {
+    "two_score": 20,
+    "three_score": 35
+   },
+   "rewards": {
+    "first_clear_coins": 31
+   },
+   "unlock": {
+    "requires_level": 7
+   }
+  },
+  {
+   "level": 9,
+   "tier": "Easy",
+   "objective": "Easy: hit 25 points' worth of 6 targets with 13 shots",
+   "params": {
+    "ship_spin": 1.15,
+    "bolt_speed": 430,
+    "shots": 13,
+    "round_s": 38,
+    "targets": [
+     {
+      "r": 105.0,
+      "a": -2.24,
+      "w": -0.73,
+      "h": 18.5,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": 0.34,
+      "w": 1.85,
+      "h": 18.5,
+      "v": 10
+     },
+     {
+      "r": 145.0,
+      "a": -3.05,
+      "w": 0.45,
+      "h": 18.5,
+      "v": 10
+     },
+     {
+      "r": 105.0,
+      "a": 2.01,
+      "w": -0.33,
+      "h": 18.5,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": 2.6,
+      "w": -1.05,
+      "h": 18.5,
+      "v": 10
+     },
+     {
+      "r": 145.0,
+      "a": -2.98,
+      "w": 0.4,
+      "h": 18.5,
+      "v": 10
+     }
+    ]
+   },
+   "goal_score": 25,
+   "stars": {
+    "two_score": 25,
+    "three_score": 45
+   },
+   "rewards": {
+    "first_clear_coins": 33
+   },
+   "unlock": {
+    "requires_level": 8
+   }
+  },
+  {
+   "level": 10,
+   "tier": "Easy",
+   "objective": "Easy: hit 30 points' worth of 6 targets with 13 shots",
+   "params": {
+    "ship_spin": 1.17,
+    "bolt_speed": 431,
+    "shots": 13,
+    "round_s": 39,
+    "targets": [
+     {
+      "r": 105.0,
+      "a": -2.41,
+      "w": -0.8,
+      "h": 18.3,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": 0.33,
+      "w": 0.41,
+      "h": 18.3,
+      "v": 10
+     },
+     {
+      "r": 145.0,
+      "a": -0.55,
+      "w": -1.33,
+      "h": 18.3,
+      "v": 25
+     },
+     {
+      "r": 105.0,
+      "a": 1.19,
+      "w": -0.4,
+      "h": 18.3,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": 0.8,
+      "w": 0.27,
+      "h": 18.3,
+      "v": 10
+     },
+     {
+      "r": 145.0,
+      "a": -0.15,
+      "w": -1.35,
+      "h": 18.3,
+      "v": 10
+     }
+    ]
+   },
+   "goal_score": 30,
+   "stars": {
+    "two_score": 30,
+    "three_score": 55
+   },
+   "rewards": {
+    "first_clear_coins": 85
+   },
+   "unlock": {
+    "requires_level": 9
+   }
+  },
+  {
+   "level": 11,
+   "tier": "Normal",
+   "objective": "Normal: hit 30 points' worth of 6 targets with 13 shots",
+   "params": {
+    "ship_spin": -1.18,
+    "bolt_speed": 432,
+    "shots": 13,
+    "round_s": 39,
+    "targets": [
+     {
+      "r": 105.0,
+      "a": -1.07,
+      "w": 1.13,
+      "h": 18.2,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": 2.53,
+      "w": 1.44,
+      "h": 18.2,
+      "v": 10
+     },
+     {
+      "r": 145.0,
+      "a": 0.3,
+      "w": 0.74,
+      "h": 18.2,
+      "v": 10
+     },
+     {
+      "r": 105.0,
+      "a": 2.19,
+      "w": -1.88,
+      "h": 18.2,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": -0.5,
+      "w": 1.38,
+      "h": 18.2,
+      "v": 25
+     },
+     {
+      "r": 145.0,
+      "a": 0.65,
+      "w": -1.89,
+      "h": 18.2,
+      "v": 10
+     }
+    ]
+   },
+   "goal_score": 30,
+   "stars": {
+    "two_score": 30,
+    "three_score": 55
+   },
+   "rewards": {
+    "first_clear_coins": 37
+   },
+   "unlock": {
+    "requires_level": 10
+   }
+  },
+  {
+   "level": 12,
+   "tier": "Normal",
+   "objective": "Normal: hit 35 points' worth of 6 targets with 13 shots",
+   "params": {
+    "ship_spin": 1.2,
+    "bolt_speed": 433,
+    "shots": 13,
+    "round_s": 39,
+    "targets": [
+     {
+      "r": 105.0,
+      "a": 2.39,
+      "w": -1.08,
+      "h": 18.0,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": 0.53,
+      "w": -1.35,
+      "h": 18.0,
+      "v": 10
+     },
+     {
+      "r": 145.0,
+      "a": -1.91,
+      "w": -0.55,
+      "h": 18.0,
+      "v": 10
+     },
+     {
+      "r": 105.0,
+      "a": 1.29,
+      "w": -1.48,
+      "h": 18.0,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": -1.6,
+      "w": -0.97,
+      "h": 18.0,
+      "v": 10
+     },
+     {
+      "r": 145.0,
+      "a": 2.04,
+      "w": -0.43,
+      "h": 18.0,
+      "v": 25
+     }
+    ]
+   },
+   "goal_score": 35,
+   "stars": {
+    "two_score": 35,
+    "three_score": 55
+   },
+   "rewards": {
+    "first_clear_coins": 39
+   },
+   "unlock": {
+    "requires_level": 11
+   }
+  },
+  {
+   "level": 13,
+   "tier": "Normal",
+   "objective": "Normal: hit 35 points' worth of 6 targets with 13 shots",
+   "params": {
+    "ship_spin": -1.22,
+    "bolt_speed": 435,
+    "shots": 13,
+    "round_s": 40,
+    "targets": [
+     {
+      "r": 105.0,
+      "a": -2.35,
+      "w": -0.27,
+      "h": 17.8,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": -1.4,
+      "w": -0.29,
+      "h": 17.8,
+      "v": 10
+     },
+     {
+      "r": 145.0,
+      "a": 1.86,
+      "w": 0.49,
+      "h": 17.8,
+      "v": 25
+     },
+     {
+      "r": 105.0,
+      "a": 2.9,
+      "w": -0.31,
+      "h": 17.8,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": 2.26,
+      "w": -0.38,
+      "h": 17.8,
+      "v": 10
+     },
+     {
+      "r": 145.0,
+      "a": -2.03,
+      "w": 0.92,
+      "h": 17.8,
+      "v": 10
+     }
+    ]
+   },
+   "goal_score": 35,
+   "stars": {
+    "two_score": 35,
+    "three_score": 55
+   },
+   "rewards": {
+    "first_clear_coins": 41
+   },
+   "unlock": {
+    "requires_level": 12
+   }
+  },
+  {
+   "level": 14,
+   "tier": "Normal",
+   "objective": "Normal: hit 40 points' worth of 7 targets with 14 shots",
+   "params": {
+    "ship_spin": 1.24,
+    "bolt_speed": 436,
+    "shots": 14,
+    "round_s": 40,
+    "targets": [
+     {
+      "r": 105.0,
+      "a": -3.07,
+      "w": -1.78,
+      "h": 17.6,
+      "v": 25
+     },
+     {
+      "r": 125.0,
+      "a": 1.34,
+      "w": -0.81,
+      "h": 17.6,
+      "v": 10
+     },
+     {
+      "r": 145.0,
+      "a": 1.84,
+      "w": 0.25,
+      "h": 17.6,
+      "v": 10
+     },
+     {
+      "r": 105.0,
+      "a": 1.54,
+      "w": -1.98,
+      "h": 17.6,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": -2.91,
+      "w": -1.33,
+      "h": 17.6,
+      "v": 10
+     },
+     {
+      "r": 145.0,
+      "a": 0.59,
+      "w": -0.69,
+      "h": 17.6,
+      "v": 10
+     },
+     {
+      "r": 105.0,
+      "a": -2.34,
+      "w": -0.91,
+      "h": 17.6,
+      "v": 10
+     }
+    ]
+   },
+   "goal_score": 40,
+   "stars": {
+    "two_score": 40,
+    "three_score": 65
+   },
+   "rewards": {
+    "first_clear_coins": 43
+   },
+   "unlock": {
+    "requires_level": 13
+   }
+  },
+  {
+   "level": 15,
+   "tier": "Normal",
+   "objective": "Normal: hit 40 points' worth of 7 targets with 14 shots",
+   "params": {
+    "ship_spin": 1.26,
+    "bolt_speed": 437,
+    "shots": 14,
+    "round_s": 41,
+    "targets": [
+     {
+      "r": 105.0,
+      "a": -1.79,
+      "w": 0.31,
+      "h": 17.4,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": -0.69,
+      "w": -0.69,
+      "h": 17.4,
+      "v": 10
+     },
+     {
+      "r": 145.0,
+      "a": -0.21,
+      "w": 0.52,
+      "h": 17.4,
+      "v": 10
+     },
+     {
+      "r": 105.0,
+      "a": -2.44,
+      "w": -1.35,
+      "h": 17.4,
+      "v": 25
+     },
+     {
+      "r": 125.0,
+      "a": -1.91,
+      "w": -0.4,
+      "h": 17.4,
+      "v": 10
+     },
+     {
+      "r": 145.0,
+      "a": -0.26,
+      "w": -1.74,
+      "h": 17.4,
+      "v": 10
+     },
+     {
+      "r": 105.0,
+      "a": -2.8,
+      "w": 0.51,
+      "h": 17.4,
+      "v": 10
+     }
+    ]
+   },
+   "goal_score": 40,
+   "stars": {
+    "two_score": 40,
+    "three_score": 65
+   },
+   "rewards": {
+    "first_clear_coins": 45
+   },
+   "unlock": {
+    "requires_level": 14
+   }
+  },
+  {
+   "level": 16,
+   "tier": "Normal",
+   "objective": "Normal: hit 40 points' worth of 7 targets with 14 shots",
+   "params": {
+    "ship_spin": -1.28,
+    "bolt_speed": 438,
+    "shots": 14,
+    "round_s": 41,
+    "targets": [
+     {
+      "r": 105.0,
+      "a": 1.41,
+      "w": 0.75,
+      "h": 17.2,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": 2.83,
+      "w": 1.69,
+      "h": 17.2,
+      "v": 25
+     },
+     {
+      "r": 145.0,
+      "a": 1.88,
+      "w": 0.49,
+      "h": 17.2,
+      "v": 10
+     },
+     {
+      "r": 105.0,
+      "a": 0.3,
+      "w": 1.32,
+      "h": 17.2,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": -0.44,
+      "w": 1.5,
+      "h": 17.2,
+      "v": 10
+     },
+     {
+      "r": 145.0,
+      "a": -0.59,
+      "w": 1.01,
+      "h": 17.2,
+      "v": 10
+     },
+     {
+      "r": 105.0,
+      "a": -2.99,
+      "w": 0.67,
+      "h": 17.2,
+      "v": 10
+     }
+    ]
+   },
+   "goal_score": 40,
+   "stars": {
+    "two_score": 40,
+    "three_score": 65
+   },
+   "rewards": {
+    "first_clear_coins": 47
+   },
+   "unlock": {
+    "requires_level": 15
+   }
+  },
+  {
+   "level": 17,
+   "tier": "Normal",
+   "objective": "Normal: hit 45 points' worth of 7 targets with 14 shots",
+   "params": {
+    "ship_spin": -1.29,
+    "bolt_speed": 440,
+    "shots": 14,
+    "round_s": 42,
+    "targets": [
+     {
+      "r": 105.0,
+      "a": -1.57,
+      "w": 0.89,
+      "h": 17.1,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": 0.56,
+      "w": 0.91,
+      "h": 17.1,
+      "v": 25
+     },
+     {
+      "r": 145.0,
+      "a": -0.61,
+      "w": 1.1,
+      "h": 17.1,
+      "v": 10
+     },
+     {
+      "r": 105.0,
+      "a": -2.77,
+      "w": 1.23,
+      "h": 17.1,
+      "v": 25
+     },
+     {
+      "r": 125.0,
+      "a": -2.7,
+      "w": 1.14,
+      "h": 17.1,
+      "v": 10
+     },
+     {
+      "r": 145.0,
+      "a": -2.94,
+      "w": 0.89,
+      "h": 17.1,
+      "v": 10
+     },
+     {
+      "r": 105.0,
+      "a": 1.5,
+      "w": 1.54,
+      "h": 17.1,
+      "v": 10
+     }
+    ]
+   },
+   "goal_score": 45,
+   "stars": {
+    "two_score": 45,
+    "three_score": 80
+   },
+   "rewards": {
+    "first_clear_coins": 49
+   },
+   "unlock": {
+    "requires_level": 16
+   }
+  },
+  {
+   "level": 18,
+   "tier": "Normal",
+   "objective": "Normal: hit 50 points' worth of 7 targets with 14 shots",
+   "params": {
+    "ship_spin": -1.31,
+    "bolt_speed": 441,
+    "shots": 14,
+    "round_s": 42,
+    "targets": [
+     {
+      "r": 105.0,
+      "a": 0.91,
+      "w": -0.5,
+      "h": 16.9,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": 0.17,
+      "w": 0.35,
+      "h": 16.9,
+      "v": 10
+     },
+     {
+      "r": 145.0,
+      "a": -1.16,
+      "w": 1.52,
+      "h": 16.9,
+      "v": 10
+     },
+     {
+      "r": 105.0,
+      "a": 1.14,
+      "w": -0.55,
+      "h": 16.9,
+      "v": 25
+     },
+     {
+      "r": 125.0,
+      "a": 0.92,
+      "w": -0.54,
+      "h": 16.9,
+      "v": 10
+     },
+     {
+      "r": 145.0,
+      "a": -0.97,
+      "w": 0.37,
+      "h": 16.9,
+      "v": 10
+     },
+     {
+      "r": 105.0,
+      "a": -0.33,
+      "w": 1.11,
+      "h": 16.9,
+      "v": 25
+     }
+    ]
+   },
+   "goal_score": 50,
+   "stars": {
+    "two_score": 50,
+    "three_score": 80
+   },
+   "rewards": {
+    "first_clear_coins": 51
+   },
+   "unlock": {
+    "requires_level": 17
+   }
+  },
+  {
+   "level": 19,
+   "tier": "Normal",
+   "objective": "Normal: hit 55 points' worth of 8 targets with 16 shots",
+   "params": {
+    "ship_spin": 1.33,
+    "bolt_speed": 442,
+    "shots": 16,
+    "round_s": 42,
+    "targets": [
+     {
+      "r": 105.0,
+      "a": 1.6,
+      "w": -0.43,
+      "h": 16.7,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": -3.0,
+      "w": -1.69,
+      "h": 16.7,
+      "v": 25
+     },
+     {
+      "r": 145.0,
+      "a": -0.35,
+      "w": -0.9,
+      "h": 16.7,
+      "v": 10
+     },
+     {
+      "r": 105.0,
+      "a": -1.0,
+      "w": -1.71,
+      "h": 16.7,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": 1.1,
+      "w": -0.6,
+      "h": 16.7,
+      "v": 10
+     },
+     {
+      "r": 145.0,
+      "a": 0.89,
+      "w": -1.17,
+      "h": 16.7,
+      "v": 10
+     },
+     {
+      "r": 105.0,
+      "a": -0.79,
+      "w": -1.6,
+      "h": 16.7,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": -0.25,
+      "w": -0.32,
+      "h": 16.7,
+      "v": 25
+     }
+    ]
+   },
+   "goal_score": 55,
+   "stars": {
+    "two_score": 55,
+    "three_score": 85
+   },
+   "rewards": {
+    "first_clear_coins": 53
+   },
+   "unlock": {
+    "requires_level": 18
+   }
+  },
+  {
+   "level": 20,
+   "tier": "Normal",
+   "objective": "Normal: hit 40 points' worth of 8 targets with 16 shots",
+   "params": {
+    "ship_spin": -1.35,
+    "bolt_speed": 443,
+    "shots": 16,
+    "round_s": 43,
+    "targets": [
+     {
+      "r": 105.0,
+      "a": 0.9,
+      "w": 1.49,
+      "h": 16.5,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": 2.47,
+      "w": -0.39,
+      "h": 16.5,
+      "v": 10
+     },
+     {
+      "r": 145.0,
+      "a": 0.86,
+      "w": 0.81,
+      "h": 16.5,
+      "v": 10
+     },
+     {
+      "r": 105.0,
+      "a": 0.87,
+      "w": 1.16,
+      "h": 16.5,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": -1.2,
+      "w": 0.69,
+      "h": 16.5,
+      "v": 10
+     },
+     {
+      "r": 145.0,
+      "a": -1.6,
+      "w": -0.52,
+      "h": 16.5,
+      "v": 10
+     },
+     {
+      "r": 105.0,
+      "a": -1.97,
+      "w": 1.0,
+      "h": 16.5,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": -2.1,
+      "w": 1.14,
+      "h": 16.5,
+      "v": 10
+     }
+    ]
+   },
+   "goal_score": 40,
+   "stars": {
+    "two_score": 40,
+    "three_score": 65
+   },
+   "rewards": {
+    "first_clear_coins": 105
+   },
+   "unlock": {
+    "requires_level": 19
+   }
+  },
+  {
+   "level": 21,
+   "tier": "Challenging",
+   "objective": "Challenging: hit 45 points' worth of 8 targets with 15 shots",
+   "params": {
+    "ship_spin": -1.37,
+    "bolt_speed": 444,
+    "shots": 15,
+    "round_s": 43,
+    "targets": [
+     {
+      "r": 105.0,
+      "a": -1.16,
+      "w": -0.46,
+      "h": 16.3,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": -2.82,
+      "w": 0.57,
+      "h": 16.3,
+      "v": 25
+     },
+     {
+      "r": 145.0,
+      "a": -2.52,
+      "w": 1.86,
+      "h": 16.3,
+      "v": 10
+     },
+     {
+      "r": 105.0,
+      "a": 2.06,
+      "w": 1.05,
+      "h": 16.3,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": -0.04,
+      "w": 0.95,
+      "h": 16.3,
+      "v": 10
+     },
+     {
+      "r": 145.0,
+      "a": -0.73,
+      "w": 0.8,
+      "h": 16.3,
+      "v": 10
+     },
+     {
+      "r": 105.0,
+      "a": 1.45,
+      "w": 1.43,
+      "h": 16.3,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": 3.09,
+      "w": -0.59,
+      "h": 16.3,
+      "v": 10
+     }
+    ]
+   },
+   "goal_score": 45,
+   "stars": {
+    "two_score": 45,
+    "three_score": 75
+   },
+   "rewards": {
+    "first_clear_coins": 57
+   },
+   "unlock": {
+    "requires_level": 20
+   }
+  },
+  {
+   "level": 22,
+   "tier": "Challenging",
+   "objective": "Challenging: hit 70 points' worth of 8 targets with 15 shots",
+   "params": {
+    "ship_spin": -1.39,
+    "bolt_speed": 446,
+    "shots": 15,
+    "round_s": 44,
+    "targets": [
+     {
+      "r": 105.0,
+      "a": 2.29,
+      "w": 0.4,
+      "h": 16.1,
+      "v": 25
+     },
+     {
+      "r": 125.0,
+      "a": 0.73,
+      "w": 1.23,
+      "h": 16.1,
+      "v": 25
+     },
+     {
+      "r": 145.0,
+      "a": -0.46,
+      "w": 1.94,
+      "h": 16.1,
+      "v": 25
+     },
+     {
+      "r": 105.0,
+      "a": -0.93,
+      "w": -0.58,
+      "h": 16.1,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": 0.42,
+      "w": 1.23,
+      "h": 16.1,
+      "v": 10
+     },
+     {
+      "r": 145.0,
+      "a": -2.24,
+      "w": 0.89,
+      "h": 16.1,
+      "v": 10
+     },
+     {
+      "r": 105.0,
+      "a": 1.9,
+      "w": -0.35,
+      "h": 16.1,
+      "v": 25
+     },
+     {
+      "r": 125.0,
+      "a": 0.97,
+      "w": 0.94,
+      "h": 16.1,
+      "v": 10
+     }
+    ]
+   },
+   "goal_score": 70,
+   "stars": {
+    "two_score": 70,
+    "three_score": 115
+   },
+   "rewards": {
+    "first_clear_coins": 59
+   },
+   "unlock": {
+    "requires_level": 21
+   }
+  },
+  {
+   "level": 23,
+   "tier": "Challenging",
+   "objective": "Challenging: hit 55 points' worth of 8 targets with 15 shots",
+   "params": {
+    "ship_spin": -1.4,
+    "bolt_speed": 447,
+    "shots": 15,
+    "round_s": 44,
+    "targets": [
+     {
+      "r": 105.0,
+      "a": -2.0,
+      "w": 1.25,
+      "h": 16.0,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": 0.45,
+      "w": -0.39,
+      "h": 16.0,
+      "v": 10
+     },
+     {
+      "r": 145.0,
+      "a": -2.99,
+      "w": 1.68,
+      "h": 16.0,
+      "v": 10
+     },
+     {
+      "r": 105.0,
+      "a": -2.16,
+      "w": 1.26,
+      "h": 16.0,
+      "v": 25
+     },
+     {
+      "r": 125.0,
+      "a": -0.64,
+      "w": 1.69,
+      "h": 16.0,
+      "v": 10
+     },
+     {
+      "r": 145.0,
+      "a": -1.73,
+      "w": -0.37,
+      "h": 16.0,
+      "v": 10
+     },
+     {
+      "r": 105.0,
+      "a": -1.24,
+      "w": -0.59,
+      "h": 16.0,
+      "v": 25
+     },
+     {
+      "r": 125.0,
+      "a": -2.02,
+      "w": 1.65,
+      "h": 16.0,
+      "v": 10
+     }
+    ]
+   },
+   "goal_score": 55,
+   "stars": {
+    "two_score": 55,
+    "three_score": 90
+   },
+   "rewards": {
+    "first_clear_coins": 61
+   },
+   "unlock": {
+    "requires_level": 22
+   }
+  },
+  {
+   "level": 24,
+   "tier": "Challenging",
+   "objective": "Challenging: hit 60 points' worth of 9 targets with 17 shots",
+   "params": {
+    "ship_spin": 1.42,
+    "bolt_speed": 448,
+    "shots": 17,
+    "round_s": 44,
+    "targets": [
+     {
+      "r": 105.0,
+      "a": -1.73,
+      "w": -1.19,
+      "h": 15.8,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": 1.9,
+      "w": -0.51,
+      "h": 15.8,
+      "v": 10
+     },
+     {
+      "r": 145.0,
+      "a": 1.93,
+      "w": -1.02,
+      "h": 15.8,
+      "v": 10
+     },
+     {
+      "r": 105.0,
+      "a": 0.32,
+      "w": -1.57,
+      "h": 15.8,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": 2.75,
+      "w": -1.27,
+      "h": 15.8,
+      "v": 25
+     },
+     {
+      "r": 145.0,
+      "a": 2.35,
+      "w": 0.6,
+      "h": 15.8,
+      "v": 10
+     },
+     {
+      "r": 105.0,
+      "a": -0.03,
+      "w": 0.3,
+      "h": 15.8,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": 1.7,
+      "w": -0.95,
+      "h": 15.8,
+      "v": 25
+     },
+     {
+      "r": 145.0,
+      "a": -1.58,
+      "w": -1.17,
+      "h": 15.8,
+      "v": 10
+     }
+    ]
+   },
+   "goal_score": 60,
+   "stars": {
+    "two_score": 60,
+    "three_score": 95
+   },
+   "rewards": {
+    "first_clear_coins": 63
+   },
+   "unlock": {
+    "requires_level": 23
+   }
+  },
+  {
+   "level": 25,
+   "tier": "Challenging",
+   "objective": "Challenging: hit 45 points' worth of 9 targets with 17 shots",
+   "params": {
+    "ship_spin": -1.44,
+    "bolt_speed": 449,
+    "shots": 17,
+    "round_s": 45,
+    "targets": [
+     {
+      "r": 105.0,
+      "a": -2.58,
+      "w": 1.94,
+      "h": 15.6,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": 1.55,
+      "w": 0.84,
+      "h": 15.6,
+      "v": 10
+     },
+     {
+      "r": 145.0,
+      "a": 2.74,
+      "w": 0.37,
+      "h": 15.6,
+      "v": 10
+     },
+     {
+      "r": 105.0,
+      "a": -0.19,
+      "w": 0.66,
+      "h": 15.6,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": -1.59,
+      "w": 1.93,
+      "h": 15.6,
+      "v": 10
+     },
+     {
+      "r": 145.0,
+      "a": 1.02,
+      "w": 1.44,
+      "h": 15.6,
+      "v": 10
+     },
+     {
+      "r": 105.0,
+      "a": 2.72,
+      "w": 1.87,
+      "h": 15.6,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": 0.54,
+      "w": 0.74,
+      "h": 15.6,
+      "v": 10
+     },
+     {
+      "r": 145.0,
+      "a": -0.84,
+      "w": 0.29,
+      "h": 15.6,
+      "v": 10
+     }
+    ]
+   },
+   "goal_score": 45,
+   "stars": {
+    "two_score": 45,
+    "three_score": 70
+   },
+   "rewards": {
+    "first_clear_coins": 65
+   },
+   "unlock": {
+    "requires_level": 24
+   }
+  },
+  {
+   "level": 26,
+   "tier": "Challenging",
+   "objective": "Challenging: hit 55 points' worth of 9 targets with 17 shots",
+   "params": {
+    "ship_spin": -1.46,
+    "bolt_speed": 451,
+    "shots": 17,
+    "round_s": 45,
+    "targets": [
+     {
+      "r": 105.0,
+      "a": 1.32,
+      "w": 1.32,
+      "h": 15.4,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": 1.13,
+      "w": -0.3,
+      "h": 15.4,
+      "v": 10
+     },
+     {
+      "r": 145.0,
+      "a": 0.43,
+      "w": 0.92,
+      "h": 15.4,
+      "v": 10
+     },
+     {
+      "r": 162.0,
+      "a": -0.44,
+      "w": -0.55,
+      "h": 15.4,
+      "v": 10
+     },
+     {
+      "r": 105.0,
+      "a": 2.69,
+      "w": 0.6,
+      "h": 15.4,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": -2.77,
+      "w": 0.3,
+      "h": 15.4,
+      "v": 10
+     },
+     {
+      "r": 145.0,
+      "a": 0.06,
+      "w": -0.55,
+      "h": 15.4,
+      "v": 10
+     },
+     {
+      "r": 162.0,
+      "a": -1.0,
+      "w": 1.35,
+      "h": 15.4,
+      "v": 25
+     },
+     {
+      "r": 105.0,
+      "a": 0.93,
+      "w": -0.4,
+      "h": 15.4,
+      "v": 10
+     }
+    ]
+   },
+   "goal_score": 55,
+   "stars": {
+    "two_score": 55,
+    "three_score": 85
+   },
+   "rewards": {
+    "first_clear_coins": 67
+   },
+   "unlock": {
+    "requires_level": 25
+   }
+  },
+  {
+   "level": 27,
+   "tier": "Challenging",
+   "objective": "Challenging: hit 55 points' worth of 9 targets with 16 shots",
+   "params": {
+    "ship_spin": 1.48,
+    "bolt_speed": 452,
+    "shots": 16,
+    "round_s": 46,
+    "targets": [
+     {
+      "r": 105.0,
+      "a": 2.56,
+      "w": 0.71,
+      "h": 15.2,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": 0.9,
+      "w": 0.7,
+      "h": 15.2,
+      "v": 10
+     },
+     {
+      "r": 145.0,
+      "a": -3.05,
+      "w": -1.01,
+      "h": 15.2,
+      "v": 10
+     },
+     {
+      "r": 162.0,
+      "a": -0.56,
+      "w": 0.4,
+      "h": 15.2,
+      "v": 10
+     },
+     {
+      "r": 105.0,
+      "a": -0.07,
+      "w": -0.37,
+      "h": 15.2,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": -1.43,
+      "w": -1.51,
+      "h": 15.2,
+      "v": 25
+     },
+     {
+      "r": 145.0,
+      "a": -0.9,
+      "w": -0.98,
+      "h": 15.2,
+      "v": 10
+     },
+     {
+      "r": 162.0,
+      "a": -2.05,
+      "w": -1.3,
+      "h": 15.2,
+      "v": 10
+     },
+     {
+      "r": 105.0,
+      "a": 2.99,
+      "w": -0.32,
+      "h": 15.2,
+      "v": 10
+     }
+    ]
+   },
+   "goal_score": 55,
+   "stars": {
+    "two_score": 55,
+    "three_score": 85
+   },
+   "rewards": {
+    "first_clear_coins": 69
+   },
+   "unlock": {
+    "requires_level": 26
+   }
+  },
+  {
+   "level": 28,
+   "tier": "Challenging",
+   "objective": "Challenging: hit 70 points' worth of 10 targets with 18 shots",
+   "params": {
+    "ship_spin": 1.5,
+    "bolt_speed": 453,
+    "shots": 18,
+    "round_s": 46,
+    "targets": [
+     {
+      "r": 105.0,
+      "a": -2.11,
+      "w": -1.89,
+      "h": 15.0,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": -2.17,
+      "w": 0.3,
+      "h": 15.0,
+      "v": 10
+     },
+     {
+      "r": 145.0,
+      "a": 1.91,
+      "w": 0.39,
+      "h": 15.0,
+      "v": 10
+     },
+     {
+      "r": 162.0,
+      "a": -0.6,
+      "w": -1.59,
+      "h": 15.0,
+      "v": 10
+     },
+     {
+      "r": 105.0,
+      "a": 0.9,
+      "w": -1.91,
+      "h": 15.0,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": 1.54,
+      "w": -1.57,
+      "h": 15.0,
+      "v": 25
+     },
+     {
+      "r": 145.0,
+      "a": 1.8,
+      "w": -1.35,
+      "h": 15.0,
+      "v": 25
+     },
+     {
+      "r": 162.0,
+      "a": -1.62,
+      "w": -0.36,
+      "h": 15.0,
+      "v": 10
+     },
+     {
+      "r": 105.0,
+      "a": 0.13,
+      "w": 0.62,
+      "h": 15.0,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": 2.88,
+      "w": 0.59,
+      "h": 15.0,
+      "v": 10
+     }
+    ]
+   },
+   "goal_score": 70,
+   "stars": {
+    "two_score": 70,
+    "three_score": 105
+   },
+   "rewards": {
+    "first_clear_coins": 71
+   },
+   "unlock": {
+    "requires_level": 27
+   }
+  },
+  {
+   "level": 29,
+   "tier": "Challenging",
+   "objective": "Challenging: hit 65 points' worth of 10 targets with 18 shots",
+   "params": {
+    "ship_spin": 1.51,
+    "bolt_speed": 454,
+    "shots": 18,
+    "round_s": 46,
+    "targets": [
+     {
+      "r": 105.0,
+      "a": -2.97,
+      "w": 0.54,
+      "h": 14.9,
+      "v": 25
+     },
+     {
+      "r": 125.0,
+      "a": -2.19,
+      "w": -1.3,
+      "h": 14.9,
+      "v": 10
+     },
+     {
+      "r": 145.0,
+      "a": -0.71,
+      "w": 0.62,
+      "h": 14.9,
+      "v": 10
+     },
+     {
+      "r": 162.0,
+      "a": -1.72,
+      "w": -0.31,
+      "h": 14.9,
+      "v": 10
+     },
+     {
+      "r": 105.0,
+      "a": -1.94,
+      "w": 0.57,
+      "h": 14.9,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": 0.76,
+      "w": 0.38,
+      "h": 14.9,
+      "v": 10
+     },
+     {
+      "r": 145.0,
+      "a": -1.74,
+      "w": -0.84,
+      "h": 14.9,
+      "v": 10
+     },
+     {
+      "r": 162.0,
+      "a": 0.64,
+      "w": -1.59,
+      "h": 14.9,
+      "v": 10
+     },
+     {
+      "r": 105.0,
+      "a": 2.21,
+      "w": -1.55,
+      "h": 14.9,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": 1.48,
+      "w": 0.53,
+      "h": 14.9,
+      "v": 10
+     }
+    ]
+   },
+   "goal_score": 65,
+   "stars": {
+    "two_score": 65,
+    "three_score": 95
+   },
+   "rewards": {
+    "first_clear_coins": 73
+   },
+   "unlock": {
+    "requires_level": 28
+   }
+  },
+  {
+   "level": 30,
+   "tier": "Challenging",
+   "objective": "Challenging: hit 90 points' worth of 10 targets with 18 shots",
+   "params": {
+    "ship_spin": 1.53,
+    "bolt_speed": 456,
+    "shots": 18,
+    "round_s": 47,
+    "targets": [
+     {
+      "r": 105.0,
+      "a": 0.87,
+      "w": -1.83,
+      "h": 14.7,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": 0.78,
+      "w": -0.69,
+      "h": 14.7,
+      "v": 10
+     },
+     {
+      "r": 145.0,
+      "a": 0.68,
+      "w": 0.65,
+      "h": 14.7,
+      "v": 10
+     },
+     {
+      "r": 162.0,
+      "a": -0.08,
+      "w": 0.27,
+      "h": 14.7,
+      "v": 10
+     },
+     {
+      "r": 105.0,
+      "a": -2.43,
+      "w": 0.51,
+      "h": 14.7,
+      "v": 25
+     },
+     {
+      "r": 125.0,
+      "a": -2.24,
+      "w": 0.45,
+      "h": 14.7,
+      "v": 25
+     },
+     {
+      "r": 145.0,
+      "a": -1.45,
+      "w": -1.01,
+      "h": 14.7,
+      "v": 10
+     },
+     {
+      "r": 162.0,
+      "a": 1.86,
+      "w": -1.45,
+      "h": 14.7,
+      "v": 25
+     },
+     {
+      "r": 105.0,
+      "a": 1.27,
+      "w": -1.03,
+      "h": 14.7,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": -1.32,
+      "w": -1.31,
+      "h": 14.7,
+      "v": 25
+     }
+    ]
+   },
+   "goal_score": 90,
+   "stars": {
+    "two_score": 90,
+    "three_score": 135
+   },
+   "rewards": {
+    "first_clear_coins": 125
+   },
+   "unlock": {
+    "requires_level": 29
+   }
+  },
+  {
+   "level": 31,
+   "tier": "Hard",
+   "objective": "Hard: hit 75 points' worth of 10 targets with 18 shots",
+   "params": {
+    "ship_spin": -1.55,
+    "bolt_speed": 457,
+    "shots": 18,
+    "round_s": 47,
+    "targets": [
+     {
+      "r": 105.0,
+      "a": 0.94,
+      "w": 1.23,
+      "h": 14.5,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": -2.02,
+      "w": 0.59,
+      "h": 14.5,
+      "v": 10
+     },
+     {
+      "r": 145.0,
+      "a": -1.3,
+      "w": -0.79,
+      "h": 14.5,
+      "v": 10
+     },
+     {
+      "r": 162.0,
+      "a": -1.12,
+      "w": 0.87,
+      "h": 14.5,
+      "v": 10
+     },
+     {
+      "r": 105.0,
+      "a": 0.38,
+      "w": 1.55,
+      "h": 14.5,
+      "v": 25
+     },
+     {
+      "r": 125.0,
+      "a": -1.74,
+      "w": 0.25,
+      "h": 14.5,
+      "v": 25
+     },
+     {
+      "r": 145.0,
+      "a": 1.45,
+      "w": -0.38,
+      "h": 14.5,
+      "v": 10
+     },
+     {
+      "r": 162.0,
+      "a": 2.68,
+      "w": -0.48,
+      "h": 14.5,
+      "v": 10
+     },
+     {
+      "r": 105.0,
+      "a": -0.66,
+      "w": 1.72,
+      "h": 14.5,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": 1.61,
+      "w": 0.55,
+      "h": 14.5,
+      "v": 10
+     }
+    ]
+   },
+   "goal_score": 75,
+   "stars": {
+    "two_score": 75,
+    "three_score": 110
+   },
+   "rewards": {
+    "first_clear_coins": 77
+   },
+   "unlock": {
+    "requires_level": 30
+   }
+  },
+  {
+   "level": 32,
+   "tier": "Hard",
+   "objective": "Hard: hit 65 points' worth of 10 targets with 17 shots",
+   "params": {
+    "ship_spin": -1.57,
+    "bolt_speed": 458,
+    "shots": 17,
+    "round_s": 48,
+    "targets": [
+     {
+      "r": 105.0,
+      "a": -2.62,
+      "w": 1.85,
+      "h": 14.3,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": 1.13,
+      "w": 1.7,
+      "h": 14.3,
+      "v": 10
+     },
+     {
+      "r": 145.0,
+      "a": -2.03,
+      "w": 0.27,
+      "h": 14.3,
+      "v": 10
+     },
+     {
+      "r": 162.0,
+      "a": -0.29,
+      "w": 0.64,
+      "h": 14.3,
+      "v": 10
+     },
+     {
+      "r": 105.0,
+      "a": -2.61,
+      "w": 1.53,
+      "h": 14.3,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": 0.42,
+      "w": 1.61,
+      "h": 14.3,
+      "v": 10
+     },
+     {
+      "r": 145.0,
+      "a": -2.58,
+      "w": 0.51,
+      "h": 14.3,
+      "v": 10
+     },
+     {
+      "r": 162.0,
+      "a": -0.92,
+      "w": 0.56,
+      "h": 14.3,
+      "v": 25
+     },
+     {
+      "r": 105.0,
+      "a": -1.41,
+      "w": 0.36,
+      "h": 14.3,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": -1.58,
+      "w": 1.6,
+      "h": 14.3,
+      "v": 10
+     }
+    ]
+   },
+   "goal_score": 65,
+   "stars": {
+    "two_score": 65,
+    "three_score": 95
+   },
+   "rewards": {
+    "first_clear_coins": 79
+   },
+   "unlock": {
+    "requires_level": 31
+   }
+  },
+  {
+   "level": 33,
+   "tier": "Hard",
+   "objective": "Hard: hit 80 points' worth of 11 targets with 19 shots",
+   "params": {
+    "ship_spin": -1.59,
+    "bolt_speed": 459,
+    "shots": 19,
+    "round_s": 48,
+    "targets": [
+     {
+      "r": 105.0,
+      "a": 2.07,
+      "w": 1.38,
+      "h": 14.1,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": -1.49,
+      "w": 0.56,
+      "h": 14.1,
+      "v": 10
+     },
+     {
+      "r": 145.0,
+      "a": 2.34,
+      "w": 1.24,
+      "h": 14.1,
+      "v": 10
+     },
+     {
+      "r": 162.0,
+      "a": 2.34,
+      "w": -0.87,
+      "h": 14.1,
+      "v": 10
+     },
+     {
+      "r": 105.0,
+      "a": -0.15,
+      "w": 0.98,
+      "h": 14.1,
+      "v": 25
+     },
+     {
+      "r": 125.0,
+      "a": 1.47,
+      "w": -0.55,
+      "h": 14.1,
+      "v": 10
+     },
+     {
+      "r": 145.0,
+      "a": -1.01,
+      "w": 1.62,
+      "h": 14.1,
+      "v": 10
+     },
+     {
+      "r": 162.0,
+      "a": -0.38,
+      "w": 1.54,
+      "h": 14.1,
+      "v": 25
+     },
+     {
+      "r": 105.0,
+      "a": 2.41,
+      "w": 1.77,
+      "h": 14.1,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": 1.94,
+      "w": 1.09,
+      "h": 14.1,
+      "v": 10
+     },
+     {
+      "r": 145.0,
+      "a": 2.43,
+      "w": -0.25,
+      "h": 14.1,
+      "v": 10
+     }
+    ]
+   },
+   "goal_score": 80,
+   "stars": {
+    "two_score": 80,
+    "three_score": 120
+   },
+   "rewards": {
+    "first_clear_coins": 81
+   },
+   "unlock": {
+    "requires_level": 32
+   }
+  },
+  {
+   "level": 34,
+   "tier": "Hard",
+   "objective": "Hard: hit 110 points' worth of 11 targets with 19 shots",
+   "params": {
+    "ship_spin": 1.61,
+    "bolt_speed": 460,
+    "shots": 19,
+    "round_s": 48,
+    "targets": [
+     {
+      "r": 105.0,
+      "a": -1.36,
+      "w": -1.15,
+      "h": 13.9,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": 0.97,
+      "w": -0.75,
+      "h": 13.9,
+      "v": 25
+     },
+     {
+      "r": 145.0,
+      "a": -0.6,
+      "w": -1.16,
+      "h": 13.9,
+      "v": 25
+     },
+     {
+      "r": 162.0,
+      "a": 2.18,
+      "w": 0.42,
+      "h": 13.9,
+      "v": 10
+     },
+     {
+      "r": 105.0,
+      "a": 2.11,
+      "w": -0.44,
+      "h": 13.9,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": 3.02,
+      "w": -1.51,
+      "h": 13.9,
+      "v": 25
+     },
+     {
+      "r": 145.0,
+      "a": 1.18,
+      "w": -1.42,
+      "h": 13.9,
+      "v": 25
+     },
+     {
+      "r": 162.0,
+      "a": -2.08,
+      "w": 0.84,
+      "h": 13.9,
+      "v": 10
+     },
+     {
+      "r": 105.0,
+      "a": -0.84,
+      "w": -0.26,
+      "h": 13.9,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": -2.43,
+      "w": 0.61,
+      "h": 13.9,
+      "v": 10
+     },
+     {
+      "r": 145.0,
+      "a": -1.76,
+      "w": -1.62,
+      "h": 13.9,
+      "v": 25
+     }
+    ]
+   },
+   "goal_score": 110,
+   "stars": {
+    "two_score": 110,
+    "three_score": 155
+   },
+   "rewards": {
+    "first_clear_coins": 83
+   },
+   "unlock": {
+    "requires_level": 33
+   }
+  },
+  {
+   "level": 35,
+   "tier": "Hard",
+   "objective": "Hard: hit 100 points' worth of 11 targets with 19 shots",
+   "params": {
+    "ship_spin": 1.62,
+    "bolt_speed": 462,
+    "shots": 19,
+    "round_s": 49,
+    "targets": [
+     {
+      "r": 105.0,
+      "a": -1.13,
+      "w": -0.79,
+      "h": 13.8,
+      "v": 25
+     },
+     {
+      "r": 125.0,
+      "a": -2.13,
+      "w": -1.27,
+      "h": 13.8,
+      "v": 10
+     },
+     {
+      "r": 145.0,
+      "a": -2.03,
+      "w": -0.79,
+      "h": 13.8,
+      "v": 10
+     },
+     {
+      "r": 162.0,
+      "a": -1.02,
+      "w": -0.61,
+      "h": 13.8,
+      "v": 10
+     },
+     {
+      "r": 105.0,
+      "a": 1.45,
+      "w": -1.06,
+      "h": 13.8,
+      "v": 25
+     },
+     {
+      "r": 125.0,
+      "a": -1.73,
+      "w": -0.87,
+      "h": 13.8,
+      "v": 25
+     },
+     {
+      "r": 145.0,
+      "a": 2.51,
+      "w": -1.81,
+      "h": 13.8,
+      "v": 10
+     },
+     {
+      "r": 162.0,
+      "a": -3.09,
+      "w": 0.78,
+      "h": 13.8,
+      "v": 10
+     },
+     {
+      "r": 105.0,
+      "a": -0.72,
+      "w": 0.76,
+      "h": 13.8,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": -0.11,
+      "w": -1.65,
+      "h": 13.8,
+      "v": 10
+     },
+     {
+      "r": 145.0,
+      "a": 0.5,
+      "w": 0.48,
+      "h": 13.8,
+      "v": 25
+     }
+    ]
+   },
+   "goal_score": 100,
+   "stars": {
+    "two_score": 100,
+    "three_score": 145
+   },
+   "rewards": {
+    "first_clear_coins": 85
+   },
+   "unlock": {
+    "requires_level": 34
+   }
+  },
+  {
+   "level": 36,
+   "tier": "Hard",
+   "objective": "Hard: hit 95 points' worth of 11 targets with 18 shots",
+   "params": {
+    "ship_spin": -1.64,
+    "bolt_speed": 463,
+    "shots": 18,
+    "round_s": 49,
+    "targets": [
+     {
+      "r": 105.0,
+      "a": 2.14,
+      "w": 1.62,
+      "h": 13.6,
+      "v": 25
+     },
+     {
+      "r": 125.0,
+      "a": -1.36,
+      "w": 0.82,
+      "h": 13.6,
+      "v": 10
+     },
+     {
+      "r": 145.0,
+      "a": -1.0,
+      "w": 0.63,
+      "h": 13.6,
+      "v": 25
+     },
+     {
+      "r": 162.0,
+      "a": -0.64,
+      "w": 0.77,
+      "h": 13.6,
+      "v": 10
+     },
+     {
+      "r": 105.0,
+      "a": 2.52,
+      "w": -0.45,
+      "h": 13.6,
+      "v": 25
+     },
+     {
+      "r": 125.0,
+      "a": 1.47,
+      "w": 1.34,
+      "h": 13.6,
+      "v": 10
+     },
+     {
+      "r": 145.0,
+      "a": 3.08,
+      "w": -0.92,
+      "h": 13.6,
+      "v": 10
+     },
+     {
+      "r": 162.0,
+      "a": 2.27,
+      "w": 0.27,
+      "h": 13.6,
+      "v": 10
+     },
+     {
+      "r": 105.0,
+      "a": 2.8,
+      "w": 0.95,
+      "h": 13.6,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": -3.06,
+      "w": 1.04,
+      "h": 13.6,
+      "v": 10
+     },
+     {
+      "r": 145.0,
+      "a": 1.43,
+      "w": -0.58,
+      "h": 13.6,
+      "v": 10
+     }
+    ]
+   },
+   "goal_score": 95,
+   "stars": {
+    "two_score": 95,
+    "three_score": 135
+   },
+   "rewards": {
+    "first_clear_coins": 87
+   },
+   "unlock": {
+    "requires_level": 35
+   }
+  },
+  {
+   "level": 37,
+   "tier": "Hard",
+   "objective": "Hard: hit 65 points' worth of 11 targets with 18 shots",
+   "params": {
+    "ship_spin": -1.66,
+    "bolt_speed": 464,
+    "shots": 18,
+    "round_s": 50,
+    "targets": [
+     {
+      "r": 105.0,
+      "a": -2.42,
+      "w": 1.07,
+      "h": 13.4,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": 1.56,
+      "w": -0.67,
+      "h": 13.4,
+      "v": 10
+     },
+     {
+      "r": 145.0,
+      "a": -2.6,
+      "w": 1.4,
+      "h": 13.4,
+      "v": 10
+     },
+     {
+      "r": 162.0,
+      "a": -1.79,
+      "w": 1.47,
+      "h": 13.4,
+      "v": 10
+     },
+     {
+      "r": 105.0,
+      "a": 1.67,
+      "w": 1.23,
+      "h": 13.4,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": 0.64,
+      "w": -0.88,
+      "h": 13.4,
+      "v": 10
+     },
+     {
+      "r": 145.0,
+      "a": 1.54,
+      "w": 1.7,
+      "h": 13.4,
+      "v": 10
+     },
+     {
+      "r": 162.0,
+      "a": -2.86,
+      "w": 0.31,
+      "h": 13.4,
+      "v": 10
+     },
+     {
+      "r": 105.0,
+      "a": -2.52,
+      "w": -0.31,
+      "h": 13.4,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": -0.8,
+      "w": 1.53,
+      "h": 13.4,
+      "v": 10
+     },
+     {
+      "r": 145.0,
+      "a": -2.57,
+      "w": -0.3,
+      "h": 13.4,
+      "v": 10
+     }
+    ]
+   },
+   "goal_score": 65,
+   "stars": {
+    "two_score": 65,
+    "three_score": 95
+   },
+   "rewards": {
+    "first_clear_coins": 89
+   },
+   "unlock": {
+    "requires_level": 36
+   }
+  },
+  {
+   "level": 38,
+   "tier": "Hard",
+   "objective": "Hard: hit 110 points' worth of 12 targets with 20 shots",
+   "params": {
+    "ship_spin": 1.68,
+    "bolt_speed": 465,
+    "shots": 20,
+    "round_s": 50,
+    "targets": [
+     {
+      "r": 105.0,
+      "a": 2.21,
+      "w": 0.61,
+      "h": 13.2,
+      "v": 25
+     },
+     {
+      "r": 125.0,
+      "a": 2.48,
+      "w": -1.71,
+      "h": 13.2,
+      "v": 10
+     },
+     {
+      "r": 145.0,
+      "a": 1.32,
+      "w": -1.41,
+      "h": 13.2,
+      "v": 10
+     },
+     {
+      "r": 162.0,
+      "a": -0.39,
+      "w": -1.87,
+      "h": 13.2,
+      "v": 10
+     },
+     {
+      "r": 105.0,
+      "a": -1.69,
+      "w": -0.75,
+      "h": 13.2,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": -0.24,
+      "w": 0.54,
+      "h": 13.2,
+      "v": 10
+     },
+     {
+      "r": 145.0,
+      "a": -1.02,
+      "w": -1.75,
+      "h": 13.2,
+      "v": 10
+     },
+     {
+      "r": 162.0,
+      "a": -2.61,
+      "w": 0.32,
+      "h": 13.2,
+      "v": 10
+     },
+     {
+      "r": 105.0,
+      "a": 0.5,
+      "w": -1.96,
+      "h": 13.2,
+      "v": 25
+     },
+     {
+      "r": 125.0,
+      "a": -3.0,
+      "w": 0.76,
+      "h": 13.2,
+      "v": 25
+     },
+     {
+      "r": 145.0,
+      "a": -1.9,
+      "w": 0.49,
+      "h": 13.2,
+      "v": 25
+     },
+     {
+      "r": 162.0,
+      "a": 2.31,
+      "w": -1.14,
+      "h": 13.2,
+      "v": 10
+     }
+    ]
+   },
+   "goal_score": 110,
+   "stars": {
+    "two_score": 110,
+    "three_score": 155
+   },
+   "rewards": {
+    "first_clear_coins": 91
+   },
+   "unlock": {
+    "requires_level": 37
+   }
+  },
+  {
+   "level": 39,
+   "tier": "Hard",
+   "objective": "Hard: hit 90 points' worth of 12 targets with 19 shots",
+   "params": {
+    "ship_spin": -1.7,
+    "bolt_speed": 467,
+    "shots": 19,
+    "round_s": 51,
+    "targets": [
+     {
+      "r": 105.0,
+      "a": -1.65,
+      "w": -0.95,
+      "h": 13.0,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": 2.5,
+      "w": 0.77,
+      "h": 13.0,
+      "v": 10
+     },
+     {
+      "r": 145.0,
+      "a": -1.17,
+      "w": 0.32,
+      "h": 13.0,
+      "v": 25
+     },
+     {
+      "r": 162.0,
+      "a": 0.43,
+      "w": 1.24,
+      "h": 13.0,
+      "v": 25
+     },
+     {
+      "r": 105.0,
+      "a": -0.41,
+      "w": -0.83,
+      "h": 13.0,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": 0.38,
+      "w": 0.88,
+      "h": 13.0,
+      "v": 10
+     },
+     {
+      "r": 145.0,
+      "a": -1.11,
+      "w": 1.2,
+      "h": 13.0,
+      "v": 10
+     },
+     {
+      "r": 162.0,
+      "a": -0.32,
+      "w": -0.51,
+      "h": 13.0,
+      "v": 10
+     },
+     {
+      "r": 105.0,
+      "a": 0.21,
+      "w": 1.25,
+      "h": 13.0,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": 2.87,
+      "w": -0.73,
+      "h": 13.0,
+      "v": 10
+     },
+     {
+      "r": 145.0,
+      "a": 1.35,
+      "w": 1.1,
+      "h": 13.0,
+      "v": 10
+     },
+     {
+      "r": 162.0,
+      "a": 2.59,
+      "w": -0.28,
+      "h": 13.0,
+      "v": 10
+     }
+    ]
+   },
+   "goal_score": 90,
+   "stars": {
+    "two_score": 90,
+    "three_score": 130
+   },
+   "rewards": {
+    "first_clear_coins": 93
+   },
+   "unlock": {
+    "requires_level": 38
+   }
+  },
+  {
+   "level": 40,
+   "tier": "Hard",
+   "objective": "Hard: hit 95 points' worth of 12 targets with 19 shots",
+   "params": {
+    "ship_spin": 1.72,
+    "bolt_speed": 468,
+    "shots": 19,
+    "round_s": 51,
+    "targets": [
+     {
+      "r": 105.0,
+      "a": -1.97,
+      "w": -0.36,
+      "h": 12.8,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": 2.32,
+      "w": 0.67,
+      "h": 12.8,
+      "v": 10
+     },
+     {
+      "r": 145.0,
+      "a": 1.65,
+      "w": -1.63,
+      "h": 12.8,
+      "v": 10
+     },
+     {
+      "r": 162.0,
+      "a": -1.34,
+      "w": -0.96,
+      "h": 12.8,
+      "v": 10
+     },
+     {
+      "r": 105.0,
+      "a": 1.52,
+      "w": -0.46,
+      "h": 12.8,
+      "v": 25
+     },
+     {
+      "r": 125.0,
+      "a": -2.46,
+      "w": -1.59,
+      "h": 12.8,
+      "v": 25
+     },
+     {
+      "r": 145.0,
+      "a": 1.01,
+      "w": 0.82,
+      "h": 12.8,
+      "v": 10
+     },
+     {
+      "r": 162.0,
+      "a": -2.4,
+      "w": 0.37,
+      "h": 12.8,
+      "v": 10
+     },
+     {
+      "r": 105.0,
+      "a": 0.49,
+      "w": 0.75,
+      "h": 12.8,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": -1.19,
+      "w": 0.5,
+      "h": 12.8,
+      "v": 10
+     },
+     {
+      "r": 145.0,
+      "a": -0.97,
+      "w": -0.73,
+      "h": 12.8,
+      "v": 10
+     },
+     {
+      "r": 162.0,
+      "a": 0.09,
+      "w": -1.64,
+      "h": 12.8,
+      "v": 10
+     }
+    ]
+   },
+   "goal_score": 95,
+   "stars": {
+    "two_score": 95,
+    "three_score": 130
+   },
+   "rewards": {
+    "first_clear_coins": 145
+   },
+   "unlock": {
+    "requires_level": 39
+   }
+  },
+  {
+   "level": 41,
+   "tier": "Expert",
+   "objective": "Expert: hit 85 points' worth of 12 targets with 19 shots",
+   "params": {
+    "ship_spin": -1.73,
+    "bolt_speed": 469,
+    "shots": 19,
+    "round_s": 51,
+    "targets": [
+     {
+      "r": 105.0,
+      "a": -1.49,
+      "w": 0.36,
+      "h": 12.7,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": -1.57,
+      "w": 1.61,
+      "h": 12.7,
+      "v": 10
+     },
+     {
+      "r": 145.0,
+      "a": 0.2,
+      "w": 1.05,
+      "h": 12.7,
+      "v": 10
+     },
+     {
+      "r": 162.0,
+      "a": 2.8,
+      "w": -0.26,
+      "h": 12.7,
+      "v": 10
+     },
+     {
+      "r": 105.0,
+      "a": -1.44,
+      "w": 1.28,
+      "h": 12.7,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": -0.94,
+      "w": 1.22,
+      "h": 12.7,
+      "v": 10
+     },
+     {
+      "r": 145.0,
+      "a": -0.51,
+      "w": -0.45,
+      "h": 12.7,
+      "v": 10
+     },
+     {
+      "r": 162.0,
+      "a": -1.11,
+      "w": -0.55,
+      "h": 12.7,
+      "v": 10
+     },
+     {
+      "r": 105.0,
+      "a": -1.79,
+      "w": 1.56,
+      "h": 12.7,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": -1.68,
+      "w": 1.9,
+      "h": 12.7,
+      "v": 10
+     },
+     {
+      "r": 145.0,
+      "a": 2.87,
+      "w": 1.2,
+      "h": 12.7,
+      "v": 25
+     },
+     {
+      "r": 162.0,
+      "a": -1.44,
+      "w": 1.96,
+      "h": 12.7,
+      "v": 10
+     }
+    ]
+   },
+   "goal_score": 85,
+   "stars": {
+    "two_score": 85,
+    "three_score": 115
+   },
+   "rewards": {
+    "first_clear_coins": 97
+   },
+   "unlock": {
+    "requires_level": 40
+   }
+  },
+  {
+   "level": 42,
+   "tier": "Expert",
+   "objective": "Expert: hit 85 points' worth of 12 targets with 19 shots",
+   "params": {
+    "ship_spin": -1.75,
+    "bolt_speed": 470,
+    "shots": 19,
+    "round_s": 52,
+    "targets": [
+     {
+      "r": 105.0,
+      "a": -2.11,
+      "w": -0.42,
+      "h": 12.5,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": -0.14,
+      "w": 1.26,
+      "h": 12.5,
+      "v": 10
+     },
+     {
+      "r": 145.0,
+      "a": 0.93,
+      "w": 1.05,
+      "h": 12.5,
+      "v": 25
+     },
+     {
+      "r": 162.0,
+      "a": 0.62,
+      "w": -0.54,
+      "h": 12.5,
+      "v": 10
+     },
+     {
+      "r": 105.0,
+      "a": -2.44,
+      "w": 1.31,
+      "h": 12.5,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": 0.61,
+      "w": -0.25,
+      "h": 12.5,
+      "v": 10
+     },
+     {
+      "r": 145.0,
+      "a": -0.23,
+      "w": -0.36,
+      "h": 12.5,
+      "v": 10
+     },
+     {
+      "r": 162.0,
+      "a": -2.84,
+      "w": -0.4,
+      "h": 12.5,
+      "v": 10
+     },
+     {
+      "r": 105.0,
+      "a": 1.49,
+      "w": 1.37,
+      "h": 12.5,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": -0.19,
+      "w": -0.3,
+      "h": 12.5,
+      "v": 10
+     },
+     {
+      "r": 145.0,
+      "a": -1.85,
+      "w": 0.25,
+      "h": 12.5,
+      "v": 10
+     },
+     {
+      "r": 162.0,
+      "a": -2.85,
+      "w": 0.43,
+      "h": 12.5,
+      "v": 10
+     }
+    ]
+   },
+   "goal_score": 85,
+   "stars": {
+    "two_score": 85,
+    "three_score": 120
+   },
+   "rewards": {
+    "first_clear_coins": 99
+   },
+   "unlock": {
+    "requires_level": 41
+   }
+  },
+  {
+   "level": 43,
+   "tier": "Expert",
+   "objective": "Expert: hit 110 points' worth of 13 targets with 20 shots",
+   "params": {
+    "ship_spin": 1.77,
+    "bolt_speed": 471,
+    "shots": 20,
+    "round_s": 52,
+    "targets": [
+     {
+      "r": 105.0,
+      "a": 1.94,
+      "w": -1.72,
+      "h": 12.3,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": 2.59,
+      "w": 0.67,
+      "h": 12.3,
+      "v": 10
+     },
+     {
+      "r": 145.0,
+      "a": 0.68,
+      "w": 0.7,
+      "h": 12.3,
+      "v": 10
+     },
+     {
+      "r": 162.0,
+      "a": -0.72,
+      "w": -1.26,
+      "h": 12.3,
+      "v": 25
+     },
+     {
+      "r": 105.0,
+      "a": -0.28,
+      "w": -0.63,
+      "h": 12.3,
+      "v": 25
+     },
+     {
+      "r": 125.0,
+      "a": -2.21,
+      "w": -0.88,
+      "h": 12.3,
+      "v": 10
+     },
+     {
+      "r": 145.0,
+      "a": -1.42,
+      "w": 0.33,
+      "h": 12.3,
+      "v": 10
+     },
+     {
+      "r": 162.0,
+      "a": 1.9,
+      "w": -1.6,
+      "h": 12.3,
+      "v": 10
+     },
+     {
+      "r": 105.0,
+      "a": 0.38,
+      "w": -1.16,
+      "h": 12.3,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": -1.74,
+      "w": -0.6,
+      "h": 12.3,
+      "v": 10
+     },
+     {
+      "r": 145.0,
+      "a": -2.6,
+      "w": -0.51,
+      "h": 12.3,
+      "v": 10
+     },
+     {
+      "r": 162.0,
+      "a": 1.13,
+      "w": 0.95,
+      "h": 12.3,
+      "v": 10
+     },
+     {
+      "r": 105.0,
+      "a": -2.3,
+      "w": -1.15,
+      "h": 12.3,
+      "v": 25
+     }
+    ]
+   },
+   "goal_score": 110,
+   "stars": {
+    "two_score": 110,
+    "three_score": 155
+   },
+   "rewards": {
+    "first_clear_coins": 101
+   },
+   "unlock": {
+    "requires_level": 42
+   }
+  },
+  {
+   "level": 44,
+   "tier": "Expert",
+   "objective": "Expert: hit 105 points' worth of 13 targets with 20 shots",
+   "params": {
+    "ship_spin": -1.79,
+    "bolt_speed": 473,
+    "shots": 20,
+    "round_s": 53,
+    "targets": [
+     {
+      "r": 105.0,
+      "a": 0.32,
+      "w": 1.0,
+      "h": 12.1,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": 1.95,
+      "w": -0.88,
+      "h": 12.1,
+      "v": 25
+     },
+     {
+      "r": 145.0,
+      "a": 3.03,
+      "w": 1.75,
+      "h": 12.1,
+      "v": 10
+     },
+     {
+      "r": 162.0,
+      "a": 0.14,
+      "w": 1.15,
+      "h": 12.1,
+      "v": 10
+     },
+     {
+      "r": 105.0,
+      "a": 2.43,
+      "w": 0.74,
+      "h": 12.1,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": -1.58,
+      "w": 0.44,
+      "h": 12.1,
+      "v": 10
+     },
+     {
+      "r": 145.0,
+      "a": -0.52,
+      "w": 0.61,
+      "h": 12.1,
+      "v": 25
+     },
+     {
+      "r": 162.0,
+      "a": -0.88,
+      "w": -0.33,
+      "h": 12.1,
+      "v": 10
+     },
+     {
+      "r": 105.0,
+      "a": -2.87,
+      "w": 0.7,
+      "h": 12.1,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": -2.03,
+      "w": 0.56,
+      "h": 12.1,
+      "v": 10
+     },
+     {
+      "r": 145.0,
+      "a": -0.11,
+      "w": -0.76,
+      "h": 12.1,
+      "v": 10
+     },
+     {
+      "r": 162.0,
+      "a": -3.1,
+      "w": 0.99,
+      "h": 12.1,
+      "v": 10
+     },
+     {
+      "r": 105.0,
+      "a": -2.78,
+      "w": 0.32,
+      "h": 12.1,
+      "v": 10
+     }
+    ]
+   },
+   "goal_score": 105,
+   "stars": {
+    "two_score": 105,
+    "three_score": 140
+   },
+   "rewards": {
+    "first_clear_coins": 103
+   },
+   "unlock": {
+    "requires_level": 43
+   }
+  },
+  {
+   "level": 45,
+   "tier": "Expert",
+   "objective": "Expert: hit 85 points' worth of 13 targets with 20 shots",
+   "params": {
+    "ship_spin": -1.81,
+    "bolt_speed": 474,
+    "shots": 20,
+    "round_s": 53,
+    "targets": [
+     {
+      "r": 105.0,
+      "a": 1.28,
+      "w": 0.82,
+      "h": 11.9,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": 1.4,
+      "w": 0.33,
+      "h": 11.9,
+      "v": 10
+     },
+     {
+      "r": 145.0,
+      "a": 2.05,
+      "w": 1.72,
+      "h": 11.9,
+      "v": 10
+     },
+     {
+      "r": 162.0,
+      "a": -1.38,
+      "w": 0.62,
+      "h": 11.9,
+      "v": 10
+     },
+     {
+      "r": 105.0,
+      "a": 0.89,
+      "w": -0.62,
+      "h": 11.9,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": 2.86,
+      "w": 1.96,
+      "h": 11.9,
+      "v": 10
+     },
+     {
+      "r": 145.0,
+      "a": -0.5,
+      "w": -0.45,
+      "h": 11.9,
+      "v": 10
+     },
+     {
+      "r": 162.0,
+      "a": 2.1,
+      "w": -0.39,
+      "h": 11.9,
+      "v": 10
+     },
+     {
+      "r": 105.0,
+      "a": -1.64,
+      "w": 1.72,
+      "h": 11.9,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": -1.37,
+      "w": 0.48,
+      "h": 11.9,
+      "v": 10
+     },
+     {
+      "r": 145.0,
+      "a": 1.58,
+      "w": 1.31,
+      "h": 11.9,
+      "v": 10
+     },
+     {
+      "r": 162.0,
+      "a": -1.88,
+      "w": 1.63,
+      "h": 11.9,
+      "v": 10
+     },
+     {
+      "r": 105.0,
+      "a": 2.76,
+      "w": 1.62,
+      "h": 11.9,
+      "v": 10
+     }
+    ]
+   },
+   "goal_score": 85,
+   "stars": {
+    "two_score": 85,
+    "three_score": 115
+   },
+   "rewards": {
+    "first_clear_coins": 105
+   },
+   "unlock": {
+    "requires_level": 44
+   }
+  },
+  {
+   "level": 46,
+   "tier": "Expert",
+   "objective": "Expert: hit 105 points' worth of 13 targets with 20 shots",
+   "params": {
+    "ship_spin": -1.83,
+    "bolt_speed": 475,
+    "shots": 20,
+    "round_s": 53,
+    "targets": [
+     {
+      "r": 105.0,
+      "a": 1.42,
+      "w": -0.44,
+      "h": 11.7,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": -0.86,
+      "w": 1.88,
+      "h": 11.7,
+      "v": 10
+     },
+     {
+      "r": 145.0,
+      "a": 2.0,
+      "w": 1.55,
+      "h": 11.7,
+      "v": 10
+     },
+     {
+      "r": 162.0,
+      "a": 0.81,
+      "w": 1.0,
+      "h": 11.7,
+      "v": 10
+     },
+     {
+      "r": 105.0,
+      "a": 0.36,
+      "w": 0.36,
+      "h": 11.7,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": 2.86,
+      "w": 1.34,
+      "h": 11.7,
+      "v": 10
+     },
+     {
+      "r": 145.0,
+      "a": -2.06,
+      "w": -0.27,
+      "h": 11.7,
+      "v": 25
+     },
+     {
+      "r": 162.0,
+      "a": 0.9,
+      "w": 1.42,
+      "h": 11.7,
+      "v": 10
+     },
+     {
+      "r": 105.0,
+      "a": -2.16,
+      "w": 0.42,
+      "h": 11.7,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": -1.76,
+      "w": 1.45,
+      "h": 11.7,
+      "v": 10
+     },
+     {
+      "r": 145.0,
+      "a": 1.91,
+      "w": -0.39,
+      "h": 11.7,
+      "v": 10
+     },
+     {
+      "r": 162.0,
+      "a": -0.67,
+      "w": 1.61,
+      "h": 11.7,
+      "v": 10
+     },
+     {
+      "r": 105.0,
+      "a": -1.95,
+      "w": -0.7,
+      "h": 11.7,
+      "v": 25
+     }
+    ]
+   },
+   "goal_score": 105,
+   "stars": {
+    "two_score": 105,
+    "three_score": 140
+   },
+   "rewards": {
+    "first_clear_coins": 107
+   },
+   "unlock": {
+    "requires_level": 45
+   }
+  },
+  {
+   "level": 47,
+   "tier": "Expert",
+   "objective": "Expert: hit 105 points' worth of 13 targets with 19 shots",
+   "params": {
+    "ship_spin": -1.84,
+    "bolt_speed": 476,
+    "shots": 19,
+    "round_s": 54,
+    "targets": [
+     {
+      "r": 105.0,
+      "a": 0.5,
+      "w": -0.96,
+      "h": 11.6,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": -2.05,
+      "w": 0.39,
+      "h": 11.6,
+      "v": 25
+     },
+     {
+      "r": 145.0,
+      "a": -1.81,
+      "w": 1.32,
+      "h": 11.6,
+      "v": 10
+     },
+     {
+      "r": 162.0,
+      "a": 2.81,
+      "w": -0.95,
+      "h": 11.6,
+      "v": 10
+     },
+     {
+      "r": 105.0,
+      "a": -1.8,
+      "w": 1.5,
+      "h": 11.6,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": 1.31,
+      "w": -1.05,
+      "h": 11.6,
+      "v": 10
+     },
+     {
+      "r": 145.0,
+      "a": -0.05,
+      "w": 1.68,
+      "h": 11.6,
+      "v": 10
+     },
+     {
+      "r": 162.0,
+      "a": 3.04,
+      "w": -0.98,
+      "h": 11.6,
+      "v": 10
+     },
+     {
+      "r": 105.0,
+      "a": 2.15,
+      "w": 1.58,
+      "h": 11.6,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": -1.35,
+      "w": -1.05,
+      "h": 11.6,
+      "v": 10
+     },
+     {
+      "r": 145.0,
+      "a": 1.78,
+      "w": 1.85,
+      "h": 11.6,
+      "v": 10
+     },
+     {
+      "r": 162.0,
+      "a": -2.2,
+      "w": 0.85,
+      "h": 11.6,
+      "v": 10
+     },
+     {
+      "r": 105.0,
+      "a": -2.85,
+      "w": -0.77,
+      "h": 11.6,
+      "v": 25
+     }
+    ]
+   },
+   "goal_score": 105,
+   "stars": {
+    "two_score": 105,
+    "three_score": 145
+   },
+   "rewards": {
+    "first_clear_coins": 109
+   },
+   "unlock": {
+    "requires_level": 46
+   }
+  },
+  {
+   "level": 48,
+   "tier": "Expert",
+   "objective": "Expert: hit 115 points' worth of 14 targets with 21 shots",
+   "params": {
+    "ship_spin": 1.86,
+    "bolt_speed": 478,
+    "shots": 21,
+    "round_s": 54,
+    "targets": [
+     {
+      "r": 105.0,
+      "a": 0.82,
+      "w": 0.77,
+      "h": 11.4,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": -0.03,
+      "w": -1.83,
+      "h": 11.4,
+      "v": 10
+     },
+     {
+      "r": 145.0,
+      "a": 2.3,
+      "w": -0.82,
+      "h": 11.4,
+      "v": 10
+     },
+     {
+      "r": 162.0,
+      "a": 2.35,
+      "w": 0.71,
+      "h": 11.4,
+      "v": 25
+     },
+     {
+      "r": 105.0,
+      "a": -0.46,
+      "w": -1.58,
+      "h": 11.4,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": -0.44,
+      "w": -1.37,
+      "h": 11.4,
+      "v": 25
+     },
+     {
+      "r": 145.0,
+      "a": -2.84,
+      "w": -1.0,
+      "h": 11.4,
+      "v": 10
+     },
+     {
+      "r": 162.0,
+      "a": -0.89,
+      "w": -1.4,
+      "h": 11.4,
+      "v": 10
+     },
+     {
+      "r": 105.0,
+      "a": 2.67,
+      "w": -1.0,
+      "h": 11.4,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": -1.79,
+      "w": -0.26,
+      "h": 11.4,
+      "v": 10
+     },
+     {
+      "r": 145.0,
+      "a": 1.13,
+      "w": -0.44,
+      "h": 11.4,
+      "v": 10
+     },
+     {
+      "r": 162.0,
+      "a": -1.76,
+      "w": -0.63,
+      "h": 11.4,
+      "v": 10
+     },
+     {
+      "r": 105.0,
+      "a": -2.01,
+      "w": -1.24,
+      "h": 11.4,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": -2.01,
+      "w": 1.12,
+      "h": 11.4,
+      "v": 10
+     }
+    ]
+   },
+   "goal_score": 115,
+   "stars": {
+    "two_score": 115,
+    "three_score": 155
+   },
+   "rewards": {
+    "first_clear_coins": 111
+   },
+   "unlock": {
+    "requires_level": 47
+   }
+  },
+  {
+   "level": 49,
+   "tier": "Expert",
+   "objective": "Expert: hit 125 points' worth of 14 targets with 20 shots",
+   "params": {
+    "ship_spin": 1.88,
+    "bolt_speed": 479,
+    "shots": 20,
+    "round_s": 55,
+    "targets": [
+     {
+      "r": 105.0,
+      "a": 2.32,
+      "w": -0.76,
+      "h": 11.2,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": -2.74,
+      "w": -1.33,
+      "h": 11.2,
+      "v": 10
+     },
+     {
+      "r": 145.0,
+      "a": -2.39,
+      "w": 0.66,
+      "h": 11.2,
+      "v": 10
+     },
+     {
+      "r": 162.0,
+      "a": 2.1,
+      "w": 0.6,
+      "h": 11.2,
+      "v": 10
+     },
+     {
+      "r": 105.0,
+      "a": -2.92,
+      "w": 1.11,
+      "h": 11.2,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": 1.66,
+      "w": -1.97,
+      "h": 11.2,
+      "v": 10
+     },
+     {
+      "r": 145.0,
+      "a": 0.6,
+      "w": -1.16,
+      "h": 11.2,
+      "v": 10
+     },
+     {
+      "r": 162.0,
+      "a": -0.58,
+      "w": 0.64,
+      "h": 11.2,
+      "v": 25
+     },
+     {
+      "r": 105.0,
+      "a": -0.44,
+      "w": -0.27,
+      "h": 11.2,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": -2.69,
+      "w": -1.69,
+      "h": 11.2,
+      "v": 10
+     },
+     {
+      "r": 145.0,
+      "a": 2.19,
+      "w": 0.55,
+      "h": 11.2,
+      "v": 10
+     },
+     {
+      "r": 162.0,
+      "a": -2.02,
+      "w": 0.37,
+      "h": 11.2,
+      "v": 25
+     },
+     {
+      "r": 105.0,
+      "a": -2.83,
+      "w": -0.78,
+      "h": 11.2,
+      "v": 25
+     },
+     {
+      "r": 125.0,
+      "a": -2.45,
+      "w": 0.69,
+      "h": 11.2,
+      "v": 10
+     }
+    ]
+   },
+   "goal_score": 125,
+   "stars": {
+    "two_score": 125,
+    "three_score": 165
+   },
+   "rewards": {
+    "first_clear_coins": 113
+   },
+   "unlock": {
+    "requires_level": 48
+   }
+  },
+  {
+   "level": 50,
+   "tier": "Master",
+   "objective": "Master: hit 125 points' worth of 14 targets with 20 shots",
+   "params": {
+    "ship_spin": -1.9,
+    "bolt_speed": 480,
+    "shots": 20,
+    "round_s": 55,
+    "targets": [
+     {
+      "r": 105.0,
+      "a": -1.98,
+      "w": 1.7,
+      "h": 11.0,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": 2.27,
+      "w": 0.54,
+      "h": 11.0,
+      "v": 10
+     },
+     {
+      "r": 145.0,
+      "a": -1.05,
+      "w": 1.7,
+      "h": 11.0,
+      "v": 10
+     },
+     {
+      "r": 162.0,
+      "a": -0.0,
+      "w": 1.77,
+      "h": 11.0,
+      "v": 10
+     },
+     {
+      "r": 105.0,
+      "a": 0.39,
+      "w": 0.29,
+      "h": 11.0,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": 2.26,
+      "w": 1.3,
+      "h": 11.0,
+      "v": 25
+     },
+     {
+      "r": 145.0,
+      "a": -2.88,
+      "w": 1.64,
+      "h": 11.0,
+      "v": 10
+     },
+     {
+      "r": 162.0,
+      "a": -1.32,
+      "w": 0.26,
+      "h": 11.0,
+      "v": 10
+     },
+     {
+      "r": 105.0,
+      "a": -1.64,
+      "w": 0.82,
+      "h": 11.0,
+      "v": 25
+     },
+     {
+      "r": 125.0,
+      "a": -0.26,
+      "w": 0.96,
+      "h": 11.0,
+      "v": 10
+     },
+     {
+      "r": 145.0,
+      "a": 0.76,
+      "w": 1.82,
+      "h": 11.0,
+      "v": 25
+     },
+     {
+      "r": 162.0,
+      "a": 0.54,
+      "w": -0.54,
+      "h": 11.0,
+      "v": 10
+     },
+     {
+      "r": 105.0,
+      "a": 2.05,
+      "w": 1.08,
+      "h": 11.0,
+      "v": 10
+     },
+     {
+      "r": 125.0,
+      "a": -3.03,
+      "w": 0.41,
+      "h": 11.0,
+      "v": 10
+     }
+    ]
+   },
+   "goal_score": 125,
+   "stars": {
+    "two_score": 125,
+    "three_score": 170
+   },
+   "rewards": {
+    "first_clear_coins": 315
+   },
+   "unlock": {
+    "requires_level": 49
+   }
+  }
+ ]
+}

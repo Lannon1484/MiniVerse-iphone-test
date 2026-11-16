@@ -1,0 +1,2722 @@
+{
+ "schema": 1,
+ "game": "snake",
+ "level_count": 50,
+ "levels": [
+  {
+   "level": 1,
+   "tier": "Tutorial",
+   "objective": "Tutorial: eat 3 stars",
+   "params": {
+    "goal": 3,
+    "three_eaten": 5,
+    "step_start": 0.32,
+    "speed_gain": 0.002,
+    "step_min": 0.3,
+    "stones": []
+   },
+   "goal_score": 36,
+   "stars": {
+    "two_score": 36,
+    "three_score": 65
+   },
+   "rewards": {
+    "first_clear_coins": 17
+   },
+   "unlock": {
+    "requires_level": 0
+   }
+  },
+  {
+   "level": 2,
+   "tier": "Tutorial",
+   "objective": "Tutorial: eat 4 stars",
+   "params": {
+    "goal": 4,
+    "three_eaten": 6,
+    "step_start": 0.314,
+    "speed_gain": 0.002,
+    "step_min": 0.294,
+    "stones": []
+   },
+   "goal_score": 50,
+   "stars": {
+    "two_score": 50,
+    "three_score": 81
+   },
+   "rewards": {
+    "first_clear_coins": 19
+   },
+   "unlock": {
+    "requires_level": 1
+   }
+  },
+  {
+   "level": 3,
+   "tier": "Tutorial",
+   "objective": "Tutorial: eat 4 stars",
+   "params": {
+    "goal": 4,
+    "three_eaten": 6,
+    "step_start": 0.31,
+    "speed_gain": 0.0021,
+    "step_min": 0.288,
+    "stones": []
+   },
+   "goal_score": 50,
+   "stars": {
+    "two_score": 50,
+    "three_score": 81
+   },
+   "rewards": {
+    "first_clear_coins": 21
+   },
+   "unlock": {
+    "requires_level": 2
+   }
+  },
+  {
+   "level": 4,
+   "tier": "Tutorial",
+   "objective": "Tutorial: eat 5 stars",
+   "params": {
+    "goal": 5,
+    "three_eaten": 7,
+    "step_start": 0.306,
+    "speed_gain": 0.0021,
+    "step_min": 0.282,
+    "stones": []
+   },
+   "goal_score": 65,
+   "stars": {
+    "two_score": 65,
+    "three_score": 98
+   },
+   "rewards": {
+    "first_clear_coins": 23
+   },
+   "unlock": {
+    "requires_level": 3
+   }
+  },
+  {
+   "level": 5,
+   "tier": "Tutorial",
+   "objective": "Tutorial: eat 6 stars",
+   "params": {
+    "goal": 6,
+    "three_eaten": 8,
+    "step_start": 0.302,
+    "speed_gain": 0.0021,
+    "step_min": 0.276,
+    "stones": []
+   },
+   "goal_score": 81,
+   "stars": {
+    "two_score": 81,
+    "three_score": 116
+   },
+   "rewards": {
+    "first_clear_coins": 25
+   },
+   "unlock": {
+    "requires_level": 4
+   }
+  },
+  {
+   "level": 6,
+   "tier": "Easy",
+   "objective": "Easy: eat 6 stars",
+   "params": {
+    "goal": 6,
+    "three_eaten": 8,
+    "step_start": 0.299,
+    "speed_gain": 0.0022,
+    "step_min": 0.269,
+    "stones": []
+   },
+   "goal_score": 81,
+   "stars": {
+    "two_score": 81,
+    "three_score": 116
+   },
+   "rewards": {
+    "first_clear_coins": 27
+   },
+   "unlock": {
+    "requires_level": 5
+   }
+  },
+  {
+   "level": 7,
+   "tier": "Easy",
+   "objective": "Easy: eat 7 stars",
+   "params": {
+    "goal": 7,
+    "three_eaten": 9,
+    "step_start": 0.296,
+    "speed_gain": 0.0022,
+    "step_min": 0.263,
+    "stones": []
+   },
+   "goal_score": 98,
+   "stars": {
+    "two_score": 98,
+    "three_score": 135
+   },
+   "rewards": {
+    "first_clear_coins": 29
+   },
+   "unlock": {
+    "requires_level": 6
+   }
+  },
+  {
+   "level": 8,
+   "tier": "Easy",
+   "objective": "Easy: eat 7 stars",
+   "params": {
+    "goal": 7,
+    "three_eaten": 9,
+    "step_start": 0.293,
+    "speed_gain": 0.0023,
+    "step_min": 0.257,
+    "stones": []
+   },
+   "goal_score": 98,
+   "stars": {
+    "two_score": 98,
+    "three_score": 135
+   },
+   "rewards": {
+    "first_clear_coins": 31
+   },
+   "unlock": {
+    "requires_level": 7
+   }
+  },
+  {
+   "level": 9,
+   "tier": "Easy",
+   "objective": "Easy: eat 8 stars",
+   "params": {
+    "goal": 8,
+    "three_eaten": 10,
+    "step_start": 0.29,
+    "speed_gain": 0.0023,
+    "step_min": 0.251,
+    "stones": []
+   },
+   "goal_score": 116,
+   "stars": {
+    "two_score": 116,
+    "three_score": 155
+   },
+   "rewards": {
+    "first_clear_coins": 33
+   },
+   "unlock": {
+    "requires_level": 8
+   }
+  },
+  {
+   "level": 10,
+   "tier": "Easy",
+   "objective": "Easy: eat 9 stars",
+   "params": {
+    "goal": 9,
+    "three_eaten": 11,
+    "step_start": 0.286,
+    "speed_gain": 0.0023,
+    "step_min": 0.245,
+    "stones": []
+   },
+   "goal_score": 135,
+   "stars": {
+    "two_score": 135,
+    "three_score": 176
+   },
+   "rewards": {
+    "first_clear_coins": 85
+   },
+   "unlock": {
+    "requires_level": 9
+   }
+  },
+  {
+   "level": 11,
+   "tier": "Normal",
+   "objective": "Normal: eat 9 stars",
+   "params": {
+    "goal": 9,
+    "three_eaten": 11,
+    "step_start": 0.284,
+    "speed_gain": 0.0024,
+    "step_min": 0.239,
+    "stones": []
+   },
+   "goal_score": 135,
+   "stars": {
+    "two_score": 135,
+    "three_score": 176
+   },
+   "rewards": {
+    "first_clear_coins": 37
+   },
+   "unlock": {
+    "requires_level": 10
+   }
+  },
+  {
+   "level": 12,
+   "tier": "Normal",
+   "objective": "Normal: eat 10 stars (1 stone)",
+   "params": {
+    "goal": 10,
+    "three_eaten": 12,
+    "step_start": 0.281,
+    "speed_gain": 0.0024,
+    "step_min": 0.234,
+    "stones": [
+     [
+      7,
+      4
+     ]
+    ]
+   },
+   "goal_score": 155,
+   "stars": {
+    "two_score": 155,
+    "three_score": 198
+   },
+   "rewards": {
+    "first_clear_coins": 39
+   },
+   "unlock": {
+    "requires_level": 11
+   }
+  },
+  {
+   "level": 13,
+   "tier": "Normal",
+   "objective": "Normal: eat 11 stars (1 stone)",
+   "params": {
+    "goal": 11,
+    "three_eaten": 14,
+    "step_start": 0.278,
+    "speed_gain": 0.0024,
+    "step_min": 0.229,
+    "stones": [
+     [
+      12,
+      12
+     ]
+    ]
+   },
+   "goal_score": 176,
+   "stars": {
+    "two_score": 176,
+    "three_score": 245
+   },
+   "rewards": {
+    "first_clear_coins": 41
+   },
+   "unlock": {
+    "requires_level": 12
+   }
+  },
+  {
+   "level": 14,
+   "tier": "Normal",
+   "objective": "Normal: eat 11 stars (2 stones)",
+   "params": {
+    "goal": 11,
+    "three_eaten": 14,
+    "step_start": 0.275,
+    "speed_gain": 0.0025,
+    "step_min": 0.223,
+    "stones": [
+     [
+      5,
+      1
+     ],
+     [
+      5,
+      2
+     ]
+    ]
+   },
+   "goal_score": 176,
+   "stars": {
+    "two_score": 176,
+    "three_score": 245
+   },
+   "rewards": {
+    "first_clear_coins": 43
+   },
+   "unlock": {
+    "requires_level": 13
+   }
+  },
+  {
+   "level": 15,
+   "tier": "Normal",
+   "objective": "Normal: eat 12 stars (2 stones)",
+   "params": {
+    "goal": 12,
+    "three_eaten": 15,
+    "step_start": 0.272,
+    "speed_gain": 0.0025,
+    "step_min": 0.217,
+    "stones": [
+     [
+      8,
+      12
+     ],
+     [
+      8,
+      13
+     ]
+    ]
+   },
+   "goal_score": 198,
+   "stars": {
+    "two_score": 198,
+    "three_score": 270
+   },
+   "rewards": {
+    "first_clear_coins": 45
+   },
+   "unlock": {
+    "requires_level": 14
+   }
+  },
+  {
+   "level": 16,
+   "tier": "Normal",
+   "objective": "Normal: eat 12 stars (3 stones)",
+   "params": {
+    "goal": 12,
+    "three_eaten": 15,
+    "step_start": 0.27,
+    "speed_gain": 0.0026,
+    "step_min": 0.212,
+    "stones": [
+     [
+      8,
+      1
+     ],
+     [
+      11,
+      11
+     ],
+     [
+      11,
+      12
+     ]
+    ]
+   },
+   "goal_score": 198,
+   "stars": {
+    "two_score": 198,
+    "three_score": 270
+   },
+   "rewards": {
+    "first_clear_coins": 47
+   },
+   "unlock": {
+    "requires_level": 15
+   }
+  },
+  {
+   "level": 17,
+   "tier": "Normal",
+   "objective": "Normal: eat 13 stars (3 stones)",
+   "params": {
+    "goal": 13,
+    "three_eaten": 16,
+    "step_start": 0.267,
+    "speed_gain": 0.0026,
+    "step_min": 0.207,
+    "stones": [
+     [
+      4,
+      13
+     ],
+     [
+      5,
+      13
+     ],
+     [
+      6,
+      13
+     ]
+    ]
+   },
+   "goal_score": 221,
+   "stars": {
+    "two_score": 221,
+    "three_score": 296
+   },
+   "rewards": {
+    "first_clear_coins": 49
+   },
+   "unlock": {
+    "requires_level": 16
+   }
+  },
+  {
+   "level": 18,
+   "tier": "Normal",
+   "objective": "Normal: eat 14 stars (4 stones)",
+   "params": {
+    "goal": 14,
+    "three_eaten": 18,
+    "step_start": 0.264,
+    "speed_gain": 0.0026,
+    "step_min": 0.201,
+    "stones": [
+     [
+      3,
+      10
+     ],
+     [
+      4,
+      12
+     ],
+     [
+      4,
+      13
+     ],
+     [
+      12,
+      12
+     ]
+    ]
+   },
+   "goal_score": 245,
+   "stars": {
+    "two_score": 245,
+    "three_score": 351
+   },
+   "rewards": {
+    "first_clear_coins": 51
+   },
+   "unlock": {
+    "requires_level": 17
+   }
+  },
+  {
+   "level": 19,
+   "tier": "Normal",
+   "objective": "Normal: eat 14 stars (4 stones)",
+   "params": {
+    "goal": 14,
+    "three_eaten": 18,
+    "step_start": 0.262,
+    "speed_gain": 0.0027,
+    "step_min": 0.196,
+    "stones": [
+     [
+      2,
+      13
+     ],
+     [
+      3,
+      13
+     ],
+     [
+      8,
+      3
+     ],
+     [
+      13,
+      11
+     ]
+    ]
+   },
+   "goal_score": 245,
+   "stars": {
+    "two_score": 245,
+    "three_score": 351
+   },
+   "rewards": {
+    "first_clear_coins": 53
+   },
+   "unlock": {
+    "requires_level": 18
+   }
+  },
+  {
+   "level": 20,
+   "tier": "Normal",
+   "objective": "Normal: eat 15 stars (4 stones)",
+   "params": {
+    "goal": 15,
+    "three_eaten": 19,
+    "step_start": 0.259,
+    "speed_gain": 0.0027,
+    "step_min": 0.19,
+    "stones": [
+     [
+      7,
+      1
+     ],
+     [
+      7,
+      2
+     ],
+     [
+      13,
+      3
+     ],
+     [
+      13,
+      4
+     ]
+    ]
+   },
+   "goal_score": 270,
+   "stars": {
+    "two_score": 270,
+    "three_score": 380
+   },
+   "rewards": {
+    "first_clear_coins": 105
+   },
+   "unlock": {
+    "requires_level": 19
+   }
+  },
+  {
+   "level": 21,
+   "tier": "Challenging",
+   "objective": "Challenging: eat 16 stars (5 stones)",
+   "params": {
+    "goal": 16,
+    "three_eaten": 20,
+    "step_start": 0.257,
+    "speed_gain": 0.0027,
+    "step_min": 0.186,
+    "stones": [
+     [
+      2,
+      2
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      6,
+      11
+     ],
+     [
+      7,
+      1
+     ],
+     [
+      8,
+      1
+     ]
+    ]
+   },
+   "goal_score": 296,
+   "stars": {
+    "two_score": 296,
+    "three_score": 410
+   },
+   "rewards": {
+    "first_clear_coins": 57
+   },
+   "unlock": {
+    "requires_level": 20
+   }
+  },
+  {
+   "level": 22,
+   "tier": "Challenging",
+   "objective": "Challenging: eat 16 stars (5 stones)",
+   "params": {
+    "goal": 16,
+    "three_eaten": 20,
+    "step_start": 0.254,
+    "speed_gain": 0.0028,
+    "step_min": 0.183,
+    "stones": [
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      7,
+      11
+     ],
+     [
+      8,
+      11
+     ],
+     [
+      12,
+      6
+     ]
+    ]
+   },
+   "goal_score": 296,
+   "stars": {
+    "two_score": 296,
+    "three_score": 410
+   },
+   "rewards": {
+    "first_clear_coins": 59
+   },
+   "unlock": {
+    "requires_level": 21
+   }
+  },
+  {
+   "level": 23,
+   "tier": "Challenging",
+   "objective": "Challenging: eat 17 stars (6 stones)",
+   "params": {
+    "goal": 17,
+    "three_eaten": 21,
+    "step_start": 0.251,
+    "speed_gain": 0.0028,
+    "step_min": 0.179,
+    "stones": [
+     [
+      8,
+      3
+     ],
+     [
+      9,
+      3
+     ],
+     [
+      9,
+      11
+     ],
+     [
+      9,
+      12
+     ],
+     [
+      10,
+      3
+     ],
+     [
+      12,
+      6
+     ]
+    ]
+   },
+   "goal_score": 323,
+   "stars": {
+    "two_score": 323,
+    "three_score": 440
+   },
+   "rewards": {
+    "first_clear_coins": 61
+   },
+   "unlock": {
+    "requires_level": 22
+   }
+  },
+  {
+   "level": 24,
+   "tier": "Challenging",
+   "objective": "Challenging: eat 18 stars (6 stones)",
+   "params": {
+    "goal": 18,
+    "three_eaten": 22,
+    "step_start": 0.249,
+    "speed_gain": 0.0028,
+    "step_min": 0.176,
+    "stones": [
+     [
+      7,
+      13
+     ],
+     [
+      8,
+      13
+     ],
+     [
+      10,
+      10
+     ],
+     [
+      11,
+      10
+     ],
+     [
+      13,
+      7
+     ],
+     [
+      13,
+      8
+     ]
+    ]
+   },
+   "goal_score": 351,
+   "stars": {
+    "two_score": 351,
+    "three_score": 470
+   },
+   "rewards": {
+    "first_clear_coins": 63
+   },
+   "unlock": {
+    "requires_level": 23
+   }
+  },
+  {
+   "level": 25,
+   "tier": "Challenging",
+   "objective": "Challenging: eat 18 stars (7 stones)",
+   "params": {
+    "goal": 18,
+    "three_eaten": 22,
+    "step_start": 0.247,
+    "speed_gain": 0.0029,
+    "step_min": 0.172,
+    "stones": [
+     [
+      3,
+      12
+     ],
+     [
+      4,
+      12
+     ],
+     [
+      7,
+      12
+     ],
+     [
+      7,
+      13
+     ],
+     [
+      10,
+      11
+     ],
+     [
+      11,
+      2
+     ],
+     [
+      11,
+      11
+     ]
+    ]
+   },
+   "goal_score": 351,
+   "stars": {
+    "two_score": 351,
+    "three_score": 470
+   },
+   "rewards": {
+    "first_clear_coins": 65
+   },
+   "unlock": {
+    "requires_level": 24
+   }
+  },
+  {
+   "level": 26,
+   "tier": "Challenging",
+   "objective": "Challenging: eat 19 stars (7 stones)",
+   "params": {
+    "goal": 19,
+    "three_eaten": 24,
+    "step_start": 0.244,
+    "speed_gain": 0.0029,
+    "step_min": 0.169,
+    "stones": [
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      3,
+      3
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      6,
+      10
+     ],
+     [
+      6,
+      11
+     ],
+     [
+      6,
+      12
+     ]
+    ]
+   },
+   "goal_score": 380,
+   "stars": {
+    "two_score": 380,
+    "three_score": 530
+   },
+   "rewards": {
+    "first_clear_coins": 67
+   },
+   "unlock": {
+    "requires_level": 25
+   }
+  },
+  {
+   "level": 27,
+   "tier": "Challenging",
+   "objective": "Challenging: eat 19 stars (8 stones)",
+   "params": {
+    "goal": 19,
+    "three_eaten": 24,
+    "step_start": 0.242,
+    "speed_gain": 0.003,
+    "step_min": 0.166,
+    "stones": [
+     [
+      1,
+      8
+     ],
+     [
+      1,
+      9
+     ],
+     [
+      6,
+      12
+     ],
+     [
+      6,
+      13
+     ],
+     [
+      11,
+      1
+     ],
+     [
+      12,
+      1
+     ],
+     [
+      12,
+      10
+     ],
+     [
+      13,
+      1
+     ]
+    ]
+   },
+   "goal_score": 380,
+   "stars": {
+    "two_score": 380,
+    "three_score": 530
+   },
+   "rewards": {
+    "first_clear_coins": 69
+   },
+   "unlock": {
+    "requires_level": 26
+   }
+  },
+  {
+   "level": 28,
+   "tier": "Challenging",
+   "objective": "Challenging: eat 20 stars (8 stones)",
+   "params": {
+    "goal": 20,
+    "three_eaten": 25,
+    "step_start": 0.239,
+    "speed_gain": 0.003,
+    "step_min": 0.162,
+    "stones": [
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      4,
+      10
+     ],
+     [
+      5,
+      12
+     ],
+     [
+      6,
+      1
+     ],
+     [
+      10,
+      3
+     ],
+     [
+      12,
+      11
+     ],
+     [
+      13,
+      11
+     ]
+    ]
+   },
+   "goal_score": 410,
+   "stars": {
+    "two_score": 410,
+    "three_score": 560
+   },
+   "rewards": {
+    "first_clear_coins": 71
+   },
+   "unlock": {
+    "requires_level": 27
+   }
+  },
+  {
+   "level": 29,
+   "tier": "Challenging",
+   "objective": "Challenging: eat 21 stars (9 stones)",
+   "params": {
+    "goal": 21,
+    "three_eaten": 26,
+    "step_start": 0.237,
+    "speed_gain": 0.003,
+    "step_min": 0.159,
+    "stones": [
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      9
+     ],
+     [
+      1,
+      12
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      2,
+      12
+     ],
+     [
+      3,
+      1
+     ],
+     [
+      8,
+      4
+     ],
+     [
+      12,
+      9
+     ],
+     [
+      12,
+      10
+     ]
+    ]
+   },
+   "goal_score": 440,
+   "stars": {
+    "two_score": 440,
+    "three_score": 590
+   },
+   "rewards": {
+    "first_clear_coins": 73
+   },
+   "unlock": {
+    "requires_level": 28
+   }
+  },
+  {
+   "level": 30,
+   "tier": "Challenging",
+   "objective": "Challenging: eat 21 stars (9 stones)",
+   "params": {
+    "goal": 21,
+    "three_eaten": 26,
+    "step_start": 0.235,
+    "speed_gain": 0.0031,
+    "step_min": 0.155,
+    "stones": [
+     [
+      3,
+      1
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      7,
+      1
+     ],
+     [
+      13,
+      2
+     ],
+     [
+      13,
+      3
+     ],
+     [
+      13,
+      4
+     ],
+     [
+      13,
+      10
+     ],
+     [
+      13,
+      11
+     ],
+     [
+      13,
+      12
+     ]
+    ]
+   },
+   "goal_score": 440,
+   "stars": {
+    "two_score": 440,
+    "three_score": 590
+   },
+   "rewards": {
+    "first_clear_coins": 125
+   },
+   "unlock": {
+    "requires_level": 29
+   }
+  },
+  {
+   "level": 31,
+   "tier": "Hard",
+   "objective": "Hard: eat 22 stars (9 stones)",
+   "params": {
+    "goal": 22,
+    "three_eaten": 28,
+    "step_start": 0.232,
+    "speed_gain": 0.0031,
+    "step_min": 0.153,
+    "stones": [
+     [
+      1,
+      6
+     ],
+     [
+      4,
+      10
+     ],
+     [
+      5,
+      10
+     ],
+     [
+      8,
+      3
+     ],
+     [
+      10,
+      12
+     ],
+     [
+      12,
+      1
+     ],
+     [
+      12,
+      2
+     ],
+     [
+      12,
+      10
+     ],
+     [
+      12,
+      11
+     ]
+    ]
+   },
+   "goal_score": 470,
+   "stars": {
+    "two_score": 470,
+    "three_score": 650
+   },
+   "rewards": {
+    "first_clear_coins": 77
+   },
+   "unlock": {
+    "requires_level": 30
+   }
+  },
+  {
+   "level": 32,
+   "tier": "Hard",
+   "objective": "Hard: eat 23 stars (10 stones)",
+   "params": {
+    "goal": 23,
+    "three_eaten": 29,
+    "step_start": 0.23,
+    "speed_gain": 0.0031,
+    "step_min": 0.152,
+    "stones": [
+     [
+      1,
+      4
+     ],
+     [
+      2,
+      4
+     ],
+     [
+      3,
+      1
+     ],
+     [
+      3,
+      2
+     ],
+     [
+      5,
+      12
+     ],
+     [
+      6,
+      12
+     ],
+     [
+      7,
+      12
+     ],
+     [
+      9,
+      12
+     ],
+     [
+      9,
+      13
+     ],
+     [
+      12,
+      1
+     ]
+    ]
+   },
+   "goal_score": 500,
+   "stars": {
+    "two_score": 500,
+    "three_score": 680
+   },
+   "rewards": {
+    "first_clear_coins": 79
+   },
+   "unlock": {
+    "requires_level": 31
+   }
+  },
+  {
+   "level": 33,
+   "tier": "Hard",
+   "objective": "Hard: eat 23 stars (10 stones)",
+   "params": {
+    "goal": 23,
+    "three_eaten": 29,
+    "step_start": 0.228,
+    "speed_gain": 0.0032,
+    "step_min": 0.15,
+    "stones": [
+     [
+      1,
+      7
+     ],
+     [
+      1,
+      8
+     ],
+     [
+      5,
+      2
+     ],
+     [
+      5,
+      3
+     ],
+     [
+      7,
+      2
+     ],
+     [
+      8,
+      2
+     ],
+     [
+      9,
+      2
+     ],
+     [
+      11,
+      2
+     ],
+     [
+      12,
+      5
+     ],
+     [
+      12,
+      6
+     ]
+    ]
+   },
+   "goal_score": 500,
+   "stars": {
+    "two_score": 500,
+    "three_score": 680
+   },
+   "rewards": {
+    "first_clear_coins": 81
+   },
+   "unlock": {
+    "requires_level": 32
+   }
+  },
+  {
+   "level": 34,
+   "tier": "Hard",
+   "objective": "Hard: eat 24 stars (11 stones)",
+   "params": {
+    "goal": 24,
+    "three_eaten": 30,
+    "step_start": 0.225,
+    "speed_gain": 0.0032,
+    "step_min": 0.148,
+    "stones": [
+     [
+      2,
+      2
+     ],
+     [
+      4,
+      4
+     ],
+     [
+      4,
+      10
+     ],
+     [
+      4,
+      11
+     ],
+     [
+      4,
+      12
+     ],
+     [
+      8,
+      11
+     ],
+     [
+      8,
+      12
+     ],
+     [
+      8,
+      13
+     ],
+     [
+      11,
+      11
+     ],
+     [
+      12,
+      4
+     ],
+     [
+      13,
+      4
+     ]
+    ]
+   },
+   "goal_score": 530,
+   "stars": {
+    "two_score": 530,
+    "three_score": 710
+   },
+   "rewards": {
+    "first_clear_coins": 83
+   },
+   "unlock": {
+    "requires_level": 33
+   }
+  },
+  {
+   "level": 35,
+   "tier": "Hard",
+   "objective": "Hard: eat 25 stars (11 stones)",
+   "params": {
+    "goal": 25,
+    "three_eaten": 31,
+    "step_start": 0.223,
+    "speed_gain": 0.0032,
+    "step_min": 0.147,
+    "stones": [
+     [
+      1,
+      4
+     ],
+     [
+      2,
+      4
+     ],
+     [
+      5,
+      3
+     ],
+     [
+      5,
+      4
+     ],
+     [
+      5,
+      13
+     ],
+     [
+      6,
+      13
+     ],
+     [
+      7,
+      1
+     ],
+     [
+      7,
+      13
+     ],
+     [
+      10,
+      12
+     ],
+     [
+      11,
+      3
+     ],
+     [
+      11,
+      4
+     ]
+    ]
+   },
+   "goal_score": 560,
+   "stars": {
+    "two_score": 560,
+    "three_score": 740
+   },
+   "rewards": {
+    "first_clear_coins": 85
+   },
+   "unlock": {
+    "requires_level": 34
+   }
+  },
+  {
+   "level": 36,
+   "tier": "Hard",
+   "objective": "Hard: eat 25 stars (12 stones)",
+   "params": {
+    "goal": 25,
+    "three_eaten": 31,
+    "step_start": 0.221,
+    "speed_gain": 0.0033,
+    "step_min": 0.145,
+    "stones": [
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      8
+     ],
+     [
+      1,
+      9
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      4,
+      11
+     ],
+     [
+      6,
+      1
+     ],
+     [
+      8,
+      3
+     ],
+     [
+      9,
+      3
+     ],
+     [
+      12,
+      2
+     ],
+     [
+      13,
+      8
+     ],
+     [
+      13,
+      9
+     ]
+    ]
+   },
+   "goal_score": 560,
+   "stars": {
+    "two_score": 560,
+    "three_score": 740
+   },
+   "rewards": {
+    "first_clear_coins": 87
+   },
+   "unlock": {
+    "requires_level": 35
+   }
+  },
+  {
+   "level": 37,
+   "tier": "Hard",
+   "objective": "Hard: eat 26 stars (12 stones)",
+   "params": {
+    "goal": 26,
+    "three_eaten": 32,
+    "step_start": 0.218,
+    "speed_gain": 0.0033,
+    "step_min": 0.143,
+    "stones": [
+     [
+      3,
+      4
+     ],
+     [
+      4,
+      4
+     ],
+     [
+      5,
+      1
+     ],
+     [
+      5,
+      2
+     ],
+     [
+      11,
+      2
+     ],
+     [
+      12,
+      2
+     ],
+     [
+      12,
+      11
+     ],
+     [
+      12,
+      12
+     ],
+     [
+      12,
+      13
+     ],
+     [
+      13,
+      2
+     ],
+     [
+      13,
+      8
+     ],
+     [
+      13,
+      9
+     ]
+    ]
+   },
+   "goal_score": 590,
+   "stars": {
+    "two_score": 590,
+    "three_score": 770
+   },
+   "rewards": {
+    "first_clear_coins": 89
+   },
+   "unlock": {
+    "requires_level": 36
+   }
+  },
+  {
+   "level": 38,
+   "tier": "Hard",
+   "objective": "Hard: eat 26 stars (13 stones)",
+   "params": {
+    "goal": 26,
+    "three_eaten": 32,
+    "step_start": 0.216,
+    "speed_gain": 0.0034,
+    "step_min": 0.141,
+    "stones": [
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      3,
+      2
+     ],
+     [
+      3,
+      11
+     ],
+     [
+      3,
+      12
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      5,
+      12
+     ],
+     [
+      5,
+      13
+     ],
+     [
+      8,
+      3
+     ],
+     [
+      8,
+      12
+     ],
+     [
+      10,
+      13
+     ],
+     [
+      11,
+      13
+     ],
+     [
+      13,
+      13
+     ]
+    ]
+   },
+   "goal_score": 590,
+   "stars": {
+    "two_score": 590,
+    "three_score": 770
+   },
+   "rewards": {
+    "first_clear_coins": 91
+   },
+   "unlock": {
+    "requires_level": 37
+   }
+  },
+  {
+   "level": 39,
+   "tier": "Hard",
+   "objective": "Hard: eat 27 stars (13 stones)",
+   "params": {
+    "goal": 27,
+    "three_eaten": 34,
+    "step_start": 0.214,
+    "speed_gain": 0.0034,
+    "step_min": 0.14,
+    "stones": [
+     [
+      1,
+      10
+     ],
+     [
+      2,
+      10
+     ],
+     [
+      4,
+      11
+     ],
+     [
+      4,
+      12
+     ],
+     [
+      6,
+      1
+     ],
+     [
+      6,
+      2
+     ],
+     [
+      6,
+      4
+     ],
+     [
+      9,
+      11
+     ],
+     [
+      12,
+      7
+     ],
+     [
+      13,
+      3
+     ],
+     [
+      13,
+      4
+     ],
+     [
+      13,
+      9
+     ],
+     [
+      13,
+      10
+     ]
+    ]
+   },
+   "goal_score": 620,
+   "stars": {
+    "two_score": 620,
+    "three_score": 830
+   },
+   "rewards": {
+    "first_clear_coins": 93
+   },
+   "unlock": {
+    "requires_level": 38
+   }
+  },
+  {
+   "level": 40,
+   "tier": "Hard",
+   "objective": "Hard: eat 28 stars (14 stones)",
+   "params": {
+    "goal": 28,
+    "three_eaten": 35,
+    "step_start": 0.212,
+    "speed_gain": 0.0034,
+    "step_min": 0.138,
+    "stones": [
+     [
+      1,
+      11
+     ],
+     [
+      1,
+      12
+     ],
+     [
+      5,
+      10
+     ],
+     [
+      6,
+      4
+     ],
+     [
+      6,
+      10
+     ],
+     [
+      6,
+      13
+     ],
+     [
+      7,
+      4
+     ],
+     [
+      7,
+      13
+     ],
+     [
+      8,
+      4
+     ],
+     [
+      10,
+      11
+     ],
+     [
+      10,
+      12
+     ],
+     [
+      12,
+      8
+     ],
+     [
+      12,
+      11
+     ],
+     [
+      13,
+      8
+     ]
+    ]
+   },
+   "goal_score": 650,
+   "stars": {
+    "two_score": 650,
+    "three_score": 860
+   },
+   "rewards": {
+    "first_clear_coins": 145
+   },
+   "unlock": {
+    "requires_level": 39
+   }
+  },
+  {
+   "level": 41,
+   "tier": "Expert",
+   "objective": "Expert: eat 28 stars (14 stones)",
+   "params": {
+    "goal": 28,
+    "three_eaten": 35,
+    "step_start": 0.209,
+    "speed_gain": 0.0035,
+    "step_min": 0.137,
+    "stones": [
+     [
+      3,
+      2
+     ],
+     [
+      3,
+      3
+     ],
+     [
+      3,
+      10
+     ],
+     [
+      4,
+      12
+     ],
+     [
+      7,
+      1
+     ],
+     [
+      8,
+      1
+     ],
+     [
+      9,
+      1
+     ],
+     [
+      11,
+      10
+     ],
+     [
+      11,
+      11
+     ],
+     [
+      11,
+      13
+     ],
+     [
+      12,
+      13
+     ],
+     [
+      13,
+      3
+     ],
+     [
+      13,
+      4
+     ],
+     [
+      13,
+      13
+     ]
+    ]
+   },
+   "goal_score": 650,
+   "stars": {
+    "two_score": 650,
+    "three_score": 860
+   },
+   "rewards": {
+    "first_clear_coins": 97
+   },
+   "unlock": {
+    "requires_level": 40
+   }
+  },
+  {
+   "level": 42,
+   "tier": "Expert",
+   "objective": "Expert: eat 29 stars (14 stones)",
+   "params": {
+    "goal": 29,
+    "three_eaten": 36,
+    "step_start": 0.207,
+    "speed_gain": 0.0035,
+    "step_min": 0.136,
+    "stones": [
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      3,
+      1
+     ],
+     [
+      6,
+      2
+     ],
+     [
+      8,
+      4
+     ],
+     [
+      9,
+      2
+     ],
+     [
+      9,
+      4
+     ],
+     [
+      9,
+      12
+     ],
+     [
+      10,
+      2
+     ],
+     [
+      11,
+      2
+     ],
+     [
+      12,
+      9
+     ],
+     [
+      13,
+      4
+     ],
+     [
+      13,
+      5
+     ],
+     [
+      13,
+      9
+     ]
+    ]
+   },
+   "goal_score": 680,
+   "stars": {
+    "two_score": 680,
+    "three_score": 890
+   },
+   "rewards": {
+    "first_clear_coins": 99
+   },
+   "unlock": {
+    "requires_level": 41
+   }
+  },
+  {
+   "level": 43,
+   "tier": "Expert",
+   "objective": "Expert: eat 30 stars (15 stones)",
+   "params": {
+    "goal": 30,
+    "three_eaten": 38,
+    "step_start": 0.205,
+    "speed_gain": 0.0035,
+    "step_min": 0.135,
+    "stones": [
+     [
+      1,
+      9
+     ],
+     [
+      1,
+      10
+     ],
+     [
+      1,
+      11
+     ],
+     [
+      5,
+      12
+     ],
+     [
+      6,
+      1
+     ],
+     [
+      8,
+      12
+     ],
+     [
+      8,
+      13
+     ],
+     [
+      11,
+      10
+     ],
+     [
+      11,
+      11
+     ],
+     [
+      12,
+      3
+     ],
+     [
+      12,
+      4
+     ],
+     [
+      12,
+      6
+     ],
+     [
+      13,
+      6
+     ],
+     [
+      13,
+      10
+     ],
+     [
+      13,
+      11
+     ]
+    ]
+   },
+   "goal_score": 710,
+   "stars": {
+    "two_score": 710,
+    "three_score": 950
+   },
+   "rewards": {
+    "first_clear_coins": 101
+   },
+   "unlock": {
+    "requires_level": 42
+   }
+  },
+  {
+   "level": 44,
+   "tier": "Expert",
+   "objective": "Expert: eat 30 stars (15 stones)",
+   "params": {
+    "goal": 30,
+    "three_eaten": 38,
+    "step_start": 0.203,
+    "speed_gain": 0.0036,
+    "step_min": 0.134,
+    "stones": [
+     [
+      1,
+      6
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      4,
+      10
+     ],
+     [
+      4,
+      12
+     ],
+     [
+      5,
+      3
+     ],
+     [
+      5,
+      10
+     ],
+     [
+      6,
+      3
+     ],
+     [
+      7,
+      10
+     ],
+     [
+      8,
+      10
+     ],
+     [
+      9,
+      4
+     ],
+     [
+      9,
+      10
+     ],
+     [
+      10,
+      4
+     ],
+     [
+      12,
+      9
+     ],
+     [
+      12,
+      10
+     ],
+     [
+      13,
+      1
+     ]
+    ]
+   },
+   "goal_score": 710,
+   "stars": {
+    "two_score": 710,
+    "three_score": 950
+   },
+   "rewards": {
+    "first_clear_coins": 103
+   },
+   "unlock": {
+    "requires_level": 43
+   }
+  },
+  {
+   "level": 45,
+   "tier": "Expert",
+   "objective": "Expert: eat 31 stars (16 stones)",
+   "params": {
+    "goal": 31,
+    "three_eaten": 39,
+    "step_start": 0.201,
+    "speed_gain": 0.0036,
+    "step_min": 0.133,
+    "stones": [
+     [
+      2,
+      13
+     ],
+     [
+      3,
+      13
+     ],
+     [
+      4,
+      13
+     ],
+     [
+      6,
+      13
+     ],
+     [
+      7,
+      13
+     ],
+     [
+      8,
+      3
+     ],
+     [
+      8,
+      11
+     ],
+     [
+      8,
+      13
+     ],
+     [
+      9,
+      11
+     ],
+     [
+      10,
+      2
+     ],
+     [
+      10,
+      11
+     ],
+     [
+      10,
+      13
+     ],
+     [
+      11,
+      2
+     ],
+     [
+      12,
+      6
+     ],
+     [
+      12,
+      7
+     ],
+     [
+      12,
+      11
+     ]
+    ]
+   },
+   "goal_score": 740,
+   "stars": {
+    "two_score": 740,
+    "three_score": 980
+   },
+   "rewards": {
+    "first_clear_coins": 105
+   },
+   "unlock": {
+    "requires_level": 44
+   }
+  },
+  {
+   "level": 46,
+   "tier": "Expert",
+   "objective": "Expert: eat 31 stars (16 stones)",
+   "params": {
+    "goal": 31,
+    "three_eaten": 39,
+    "step_start": 0.199,
+    "speed_gain": 0.0037,
+    "step_min": 0.131,
+    "stones": [
+     [
+      1,
+      6
+     ],
+     [
+      3,
+      1
+     ],
+     [
+      3,
+      11
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      4,
+      11
+     ],
+     [
+      6,
+      3
+     ],
+     [
+      6,
+      4
+     ],
+     [
+      7,
+      1
+     ],
+     [
+      7,
+      12
+     ],
+     [
+      8,
+      12
+     ],
+     [
+      12,
+      7
+     ],
+     [
+      12,
+      9
+     ],
+     [
+      13,
+      2
+     ],
+     [
+      13,
+      3
+     ],
+     [
+      13,
+      7
+     ],
+     [
+      13,
+      9
+     ]
+    ]
+   },
+   "goal_score": 740,
+   "stars": {
+    "two_score": 740,
+    "three_score": 980
+   },
+   "rewards": {
+    "first_clear_coins": 107
+   },
+   "unlock": {
+    "requires_level": 45
+   }
+  },
+  {
+   "level": 47,
+   "tier": "Expert",
+   "objective": "Expert: eat 32 stars (17 stones)",
+   "params": {
+    "goal": 32,
+    "three_eaten": 40,
+    "step_start": 0.196,
+    "speed_gain": 0.0037,
+    "step_min": 0.13,
+    "stones": [
+     [
+      1,
+      7
+     ],
+     [
+      1,
+      8
+     ],
+     [
+      1,
+      9
+     ],
+     [
+      2,
+      2
+     ],
+     [
+      3,
+      10
+     ],
+     [
+      3,
+      11
+     ],
+     [
+      3,
+      12
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      5,
+      11
+     ],
+     [
+      6,
+      11
+     ],
+     [
+      8,
+      1
+     ],
+     [
+      8,
+      13
+     ],
+     [
+      9,
+      13
+     ],
+     [
+      11,
+      10
+     ],
+     [
+      12,
+      4
+     ],
+     [
+      12,
+      5
+     ]
+    ]
+   },
+   "goal_score": 770,
+   "stars": {
+    "two_score": 770,
+    "three_score": 1010
+   },
+   "rewards": {
+    "first_clear_coins": 109
+   },
+   "unlock": {
+    "requires_level": 46
+   }
+  },
+  {
+   "level": 48,
+   "tier": "Expert",
+   "objective": "Expert: eat 33 stars (17 stones)",
+   "params": {
+    "goal": 33,
+    "three_eaten": 41,
+    "step_start": 0.194,
+    "speed_gain": 0.0037,
+    "step_min": 0.129,
+    "stones": [
+     [
+      1,
+      7
+     ],
+     [
+      1,
+      9
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      3,
+      3
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      5,
+      1
+     ],
+     [
+      5,
+      3
+     ],
+     [
+      6,
+      12
+     ],
+     [
+      7,
+      3
+     ],
+     [
+      8,
+      13
+     ],
+     [
+      9,
+      2
+     ],
+     [
+      10,
+      10
+     ],
+     [
+      10,
+      13
+     ],
+     [
+      11,
+      2
+     ],
+     [
+      11,
+      10
+     ],
+     [
+      13,
+      8
+     ]
+    ]
+   },
+   "goal_score": 800,
+   "stars": {
+    "two_score": 800,
+    "three_score": 1040
+   },
+   "rewards": {
+    "first_clear_coins": 111
+   },
+   "unlock": {
+    "requires_level": 47
+   }
+  },
+  {
+   "level": 49,
+   "tier": "Expert",
+   "objective": "Expert: eat 33 stars (18 stones)",
+   "params": {
+    "goal": 33,
+    "three_eaten": 41,
+    "step_start": 0.192,
+    "speed_gain": 0.0038,
+    "step_min": 0.128,
+    "stones": [
+     [
+      1,
+      2
+     ],
+     [
+      2,
+      4
+     ],
+     [
+      3,
+      4
+     ],
+     [
+      5,
+      3
+     ],
+     [
+      6,
+      11
+     ],
+     [
+      7,
+      1
+     ],
+     [
+      7,
+      2
+     ],
+     [
+      7,
+      3
+     ],
+     [
+      11,
+      1
+     ],
+     [
+      11,
+      2
+     ],
+     [
+      11,
+      4
+     ],
+     [
+      11,
+      12
+     ],
+     [
+      12,
+      12
+     ],
+     [
+      13,
+      1
+     ],
+     [
+      13,
+      2
+     ],
+     [
+      13,
+      3
+     ],
+     [
+      13,
+      7
+     ],
+     [
+      13,
+      12
+     ]
+    ]
+   },
+   "goal_score": 800,
+   "stars": {
+    "two_score": 800,
+    "three_score": 1040
+   },
+   "rewards": {
+    "first_clear_coins": 113
+   },
+   "unlock": {
+    "requires_level": 48
+   }
+  },
+  {
+   "level": 50,
+   "tier": "Master",
+   "objective": "Master: eat 34 stars (18 stones)",
+   "params": {
+    "goal": 34,
+    "three_eaten": 42,
+    "step_start": 0.19,
+    "speed_gain": 0.0038,
+    "step_min": 0.127,
+    "stones": [
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      12
+     ],
+     [
+      3,
+      11
+     ],
+     [
+      3,
+      12
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      6,
+      4
+     ],
+     [
+      7,
+      4
+     ],
+     [
+      7,
+      13
+     ],
+     [
+      8,
+      10
+     ],
+     [
+      8,
+      11
+     ],
+     [
+      8,
+      13
+     ],
+     [
+      9,
+      4
+     ],
+     [
+      9,
+      13
+     ],
+     [
+      10,
+      4
+     ],
+     [
+      12,
+      12
+     ],
+     [
+      13,
+      8
+     ],
+     [
+      13,
+      9
+     ]
+    ]
+   },
+   "goal_score": 830,
+   "stars": {
+    "two_score": 830,
+    "three_score": 1070
+   },
+   "rewards": {
+    "first_clear_coins": 315
+   },
+   "unlock": {
+    "requires_level": 49
+   }
+  }
+ ]
+}

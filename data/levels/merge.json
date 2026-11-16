@@ -1,0 +1,1157 @@
+{
+ "schema": 1,
+ "game": "merge",
+ "level_count": 50,
+ "levels": [
+  {
+   "level": 1,
+   "tier": "Tutorial",
+   "objective": "First Slides: reach 20 points by sliding and merging",
+   "params": {
+    "spawn_four": 0.1,
+    "start_tiles": 3,
+    "undos": 5,
+    "pattern_name": "FIRST SLIDES"
+   },
+   "goal_score": 20,
+   "stars": {
+    "two_moves": 7,
+    "three_moves": 6,
+    "three_needs_no_undo": 1
+   },
+   "rewards": {
+    "first_clear_coins": 17
+   },
+   "unlock": {
+    "requires_level": 0
+   }
+  },
+  {
+   "level": 2,
+   "tier": "Tutorial",
+   "objective": "First Slides: reach 24 points by sliding and merging",
+   "params": {
+    "spawn_four": 0.1,
+    "start_tiles": 3,
+    "undos": 5,
+    "pattern_name": "FIRST SLIDES"
+   },
+   "goal_score": 24,
+   "stars": {
+    "two_moves": 8,
+    "three_moves": 7,
+    "three_needs_no_undo": 1
+   },
+   "rewards": {
+    "first_clear_coins": 19
+   },
+   "unlock": {
+    "requires_level": 1
+   }
+  },
+  {
+   "level": 3,
+   "tier": "Tutorial",
+   "objective": "First Slides: reach 28 points by sliding and merging",
+   "params": {
+    "spawn_four": 0.1,
+    "start_tiles": 3,
+    "undos": 5,
+    "pattern_name": "FIRST SLIDES"
+   },
+   "goal_score": 28,
+   "stars": {
+    "two_moves": 9,
+    "three_moves": 8,
+    "three_needs_no_undo": 1
+   },
+   "rewards": {
+    "first_clear_coins": 21
+   },
+   "unlock": {
+    "requires_level": 2
+   }
+  },
+  {
+   "level": 4,
+   "tier": "Tutorial",
+   "objective": "First Slides: reach 35 points by sliding and merging",
+   "params": {
+    "spawn_four": 0.1,
+    "start_tiles": 3,
+    "undos": 5,
+    "pattern_name": "FIRST SLIDES"
+   },
+   "goal_score": 35,
+   "stars": {
+    "two_moves": 10,
+    "three_moves": 9,
+    "three_needs_no_undo": 1
+   },
+   "rewards": {
+    "first_clear_coins": 23
+   },
+   "unlock": {
+    "requires_level": 3
+   }
+  },
+  {
+   "level": 5,
+   "tier": "Tutorial",
+   "objective": "First Slides: reach 40 points by sliding and merging",
+   "params": {
+    "spawn_four": 0.1,
+    "start_tiles": 3,
+    "undos": 5,
+    "pattern_name": "FIRST SLIDES"
+   },
+   "goal_score": 40,
+   "stars": {
+    "two_moves": 11,
+    "three_moves": 10,
+    "three_needs_no_undo": 1
+   },
+   "rewards": {
+    "first_clear_coins": 25
+   },
+   "unlock": {
+    "requires_level": 4
+   }
+  },
+  {
+   "level": 6,
+   "tier": "Easy",
+   "objective": "Corner Habit: reach 50 points by sliding and merging",
+   "params": {
+    "spawn_four": 0.1,
+    "start_tiles": 2,
+    "undos": 3,
+    "pattern_name": "CORNER HABIT"
+   },
+   "goal_score": 50,
+   "stars": {
+    "two_moves": 13,
+    "three_moves": 12,
+    "three_needs_no_undo": 1
+   },
+   "rewards": {
+    "first_clear_coins": 27
+   },
+   "unlock": {
+    "requires_level": 5
+   }
+  },
+  {
+   "level": 7,
+   "tier": "Easy",
+   "objective": "Corner Habit: reach 60 points by sliding and merging",
+   "params": {
+    "spawn_four": 0.1,
+    "start_tiles": 2,
+    "undos": 3,
+    "pattern_name": "CORNER HABIT"
+   },
+   "goal_score": 60,
+   "stars": {
+    "two_moves": 14,
+    "three_moves": 13,
+    "three_needs_no_undo": 1
+   },
+   "rewards": {
+    "first_clear_coins": 29
+   },
+   "unlock": {
+    "requires_level": 6
+   }
+  },
+  {
+   "level": 8,
+   "tier": "Easy",
+   "objective": "Corner Habit: reach 75 points by sliding and merging",
+   "params": {
+    "spawn_four": 0.1,
+    "start_tiles": 2,
+    "undos": 3,
+    "pattern_name": "CORNER HABIT"
+   },
+   "goal_score": 75,
+   "stars": {
+    "two_moves": 18,
+    "three_moves": 17,
+    "three_needs_no_undo": 1
+   },
+   "rewards": {
+    "first_clear_coins": 31
+   },
+   "unlock": {
+    "requires_level": 7
+   }
+  },
+  {
+   "level": 9,
+   "tier": "Easy",
+   "objective": "Corner Habit: reach 90 points by sliding and merging",
+   "params": {
+    "spawn_four": 0.1,
+    "start_tiles": 2,
+    "undos": 3,
+    "pattern_name": "CORNER HABIT"
+   },
+   "goal_score": 90,
+   "stars": {
+    "two_moves": 22,
+    "three_moves": 21,
+    "three_needs_no_undo": 1
+   },
+   "rewards": {
+    "first_clear_coins": 33
+   },
+   "unlock": {
+    "requires_level": 8
+   }
+  },
+  {
+   "level": 10,
+   "tier": "Easy",
+   "objective": "Corner Habit: reach 110 points by sliding and merging",
+   "params": {
+    "spawn_four": 0.1,
+    "start_tiles": 2,
+    "undos": 3,
+    "pattern_name": "CORNER HABIT"
+   },
+   "goal_score": 110,
+   "stars": {
+    "two_moves": 24,
+    "three_moves": 22,
+    "three_needs_no_undo": 1
+   },
+   "rewards": {
+    "first_clear_coins": 85
+   },
+   "unlock": {
+    "requires_level": 9
+   }
+  },
+  {
+   "level": 11,
+   "tier": "Normal",
+   "objective": "Golden Chains: reach 130 points by sliding and merging",
+   "params": {
+    "spawn_four": 0.1,
+    "start_tiles": 2,
+    "undos": 2,
+    "pattern_name": "GOLDEN CHAINS"
+   },
+   "goal_score": 130,
+   "stars": {
+    "two_moves": 26,
+    "three_moves": 23,
+    "three_needs_no_undo": 1
+   },
+   "rewards": {
+    "first_clear_coins": 37
+   },
+   "unlock": {
+    "requires_level": 10
+   }
+  },
+  {
+   "level": 12,
+   "tier": "Normal",
+   "objective": "Golden Chains: reach 155 points by sliding and merging",
+   "params": {
+    "spawn_four": 0.1,
+    "start_tiles": 2,
+    "undos": 2,
+    "pattern_name": "GOLDEN CHAINS"
+   },
+   "goal_score": 155,
+   "stars": {
+    "two_moves": 28,
+    "three_moves": 26,
+    "three_needs_no_undo": 1
+   },
+   "rewards": {
+    "first_clear_coins": 39
+   },
+   "unlock": {
+    "requires_level": 11
+   }
+  },
+  {
+   "level": 13,
+   "tier": "Normal",
+   "objective": "Golden Chains: reach 190 points by sliding and merging",
+   "params": {
+    "spawn_four": 0.1,
+    "start_tiles": 2,
+    "undos": 2,
+    "pattern_name": "GOLDEN CHAINS"
+   },
+   "goal_score": 190,
+   "stars": {
+    "two_moves": 33,
+    "three_moves": 31,
+    "three_needs_no_undo": 1
+   },
+   "rewards": {
+    "first_clear_coins": 41
+   },
+   "unlock": {
+    "requires_level": 12
+   }
+  },
+  {
+   "level": 14,
+   "tier": "Normal",
+   "objective": "Golden Chains: reach 230 points by sliding and merging",
+   "params": {
+    "spawn_four": 0.1,
+    "start_tiles": 2,
+    "undos": 2,
+    "pattern_name": "GOLDEN CHAINS"
+   },
+   "goal_score": 230,
+   "stars": {
+    "two_moves": 39,
+    "three_moves": 37,
+    "three_needs_no_undo": 1
+   },
+   "rewards": {
+    "first_clear_coins": 43
+   },
+   "unlock": {
+    "requires_level": 13
+   }
+  },
+  {
+   "level": 15,
+   "tier": "Normal",
+   "objective": "Golden Chains: reach 275 points by sliding and merging",
+   "params": {
+    "spawn_four": 0.1,
+    "start_tiles": 2,
+    "undos": 2,
+    "pattern_name": "GOLDEN CHAINS"
+   },
+   "goal_score": 275,
+   "stars": {
+    "two_moves": 44,
+    "three_moves": 41,
+    "three_needs_no_undo": 1
+   },
+   "rewards": {
+    "first_clear_coins": 45
+   },
+   "unlock": {
+    "requires_level": 14
+   }
+  },
+  {
+   "level": 16,
+   "tier": "Normal",
+   "objective": "Golden Chains: reach 330 points by sliding and merging",
+   "params": {
+    "spawn_four": 0.1,
+    "start_tiles": 2,
+    "undos": 2,
+    "pattern_name": "GOLDEN CHAINS"
+   },
+   "goal_score": 330,
+   "stars": {
+    "two_moves": 50,
+    "three_moves": 43,
+    "three_needs_no_undo": 1
+   },
+   "rewards": {
+    "first_clear_coins": 47
+   },
+   "unlock": {
+    "requires_level": 15
+   }
+  },
+  {
+   "level": 17,
+   "tier": "Normal",
+   "objective": "Golden Chains: reach 400 points by sliding and merging",
+   "params": {
+    "spawn_four": 0.1,
+    "start_tiles": 2,
+    "undos": 2,
+    "pattern_name": "GOLDEN CHAINS"
+   },
+   "goal_score": 400,
+   "stars": {
+    "two_moves": 54,
+    "three_moves": 51,
+    "three_needs_no_undo": 1
+   },
+   "rewards": {
+    "first_clear_coins": 49
+   },
+   "unlock": {
+    "requires_level": 16
+   }
+  },
+  {
+   "level": 18,
+   "tier": "Normal",
+   "objective": "Golden Chains: reach 480 points by sliding and merging",
+   "params": {
+    "spawn_four": 0.1,
+    "start_tiles": 2,
+    "undos": 2,
+    "pattern_name": "GOLDEN CHAINS"
+   },
+   "goal_score": 480,
+   "stars": {
+    "two_moves": 63,
+    "three_moves": 59,
+    "three_needs_no_undo": 1
+   },
+   "rewards": {
+    "first_clear_coins": 51
+   },
+   "unlock": {
+    "requires_level": 17
+   }
+  },
+  {
+   "level": 19,
+   "tier": "Normal",
+   "objective": "Golden Chains: reach 580 points by sliding and merging",
+   "params": {
+    "spawn_four": 0.1,
+    "start_tiles": 2,
+    "undos": 2,
+    "pattern_name": "GOLDEN CHAINS"
+   },
+   "goal_score": 580,
+   "stars": {
+    "two_moves": 75,
+    "three_moves": 71,
+    "three_needs_no_undo": 1
+   },
+   "rewards": {
+    "first_clear_coins": 53
+   },
+   "unlock": {
+    "requires_level": 18
+   }
+  },
+  {
+   "level": 20,
+   "tier": "Normal",
+   "objective": "Golden Chains: reach 700 points by sliding and merging",
+   "params": {
+    "spawn_four": 0.1,
+    "start_tiles": 2,
+    "undos": 2,
+    "pattern_name": "GOLDEN CHAINS"
+   },
+   "goal_score": 700,
+   "stars": {
+    "two_moves": 88,
+    "three_moves": 80,
+    "three_needs_no_undo": 1
+   },
+   "rewards": {
+    "first_clear_coins": 105
+   },
+   "unlock": {
+    "requires_level": 19
+   }
+  },
+  {
+   "level": 21,
+   "tier": "Challenging",
+   "objective": "Rising Tide: reach 705 points by sliding and merging",
+   "params": {
+    "spawn_four": 0.12,
+    "start_tiles": 2,
+    "undos": 1,
+    "pattern_name": "RISING TIDE"
+   },
+   "goal_score": 705,
+   "stars": {
+    "two_moves": 86,
+    "three_moves": 79,
+    "three_needs_no_undo": 1
+   },
+   "rewards": {
+    "first_clear_coins": 57
+   },
+   "unlock": {
+    "requires_level": 20
+   }
+  },
+  {
+   "level": 22,
+   "tier": "Challenging",
+   "objective": "Rising Tide: reach 715 points by sliding and merging",
+   "params": {
+    "spawn_four": 0.12,
+    "start_tiles": 2,
+    "undos": 1,
+    "pattern_name": "RISING TIDE"
+   },
+   "goal_score": 715,
+   "stars": {
+    "two_moves": 86,
+    "three_moves": 81,
+    "three_needs_no_undo": 1
+   },
+   "rewards": {
+    "first_clear_coins": 59
+   },
+   "unlock": {
+    "requires_level": 21
+   }
+  },
+  {
+   "level": 23,
+   "tier": "Challenging",
+   "objective": "Rising Tide: reach 805 points by sliding and merging",
+   "params": {
+    "spawn_four": 0.12,
+    "start_tiles": 2,
+    "undos": 1,
+    "pattern_name": "RISING TIDE"
+   },
+   "goal_score": 805,
+   "stars": {
+    "two_moves": 92,
+    "three_moves": 83,
+    "three_needs_no_undo": 1
+   },
+   "rewards": {
+    "first_clear_coins": 61
+   },
+   "unlock": {
+    "requires_level": 22
+   }
+  },
+  {
+   "level": 24,
+   "tier": "Challenging",
+   "objective": "Rising Tide: reach 810 points by sliding and merging",
+   "params": {
+    "spawn_four": 0.12,
+    "start_tiles": 2,
+    "undos": 1,
+    "pattern_name": "RISING TIDE"
+   },
+   "goal_score": 810,
+   "stars": {
+    "two_moves": 92,
+    "three_moves": 86,
+    "three_needs_no_undo": 1
+   },
+   "rewards": {
+    "first_clear_coins": 63
+   },
+   "unlock": {
+    "requires_level": 23
+   }
+  },
+  {
+   "level": 25,
+   "tier": "Challenging",
+   "objective": "Rising Tide: reach 925 points by sliding and merging",
+   "params": {
+    "spawn_four": 0.12,
+    "start_tiles": 2,
+    "undos": 1,
+    "pattern_name": "RISING TIDE"
+   },
+   "goal_score": 925,
+   "stars": {
+    "two_moves": 101,
+    "three_moves": 91,
+    "three_needs_no_undo": 1
+   },
+   "rewards": {
+    "first_clear_coins": 65
+   },
+   "unlock": {
+    "requires_level": 24
+   }
+  },
+  {
+   "level": 26,
+   "tier": "Challenging",
+   "objective": "Rising Tide: reach 930 points by sliding and merging",
+   "params": {
+    "spawn_four": 0.12,
+    "start_tiles": 2,
+    "undos": 1,
+    "pattern_name": "RISING TIDE"
+   },
+   "goal_score": 930,
+   "stars": {
+    "two_moves": 102,
+    "three_moves": 91,
+    "three_needs_no_undo": 1
+   },
+   "rewards": {
+    "first_clear_coins": 67
+   },
+   "unlock": {
+    "requires_level": 25
+   }
+  },
+  {
+   "level": 27,
+   "tier": "Challenging",
+   "objective": "Rising Tide: reach 1000 points by sliding and merging",
+   "params": {
+    "spawn_four": 0.12,
+    "start_tiles": 2,
+    "undos": 1,
+    "pattern_name": "RISING TIDE"
+   },
+   "goal_score": 1000,
+   "stars": {
+    "two_moves": 104,
+    "three_moves": 100,
+    "three_needs_no_undo": 1
+   },
+   "rewards": {
+    "first_clear_coins": 69
+   },
+   "unlock": {
+    "requires_level": 26
+   }
+  },
+  {
+   "level": 28,
+   "tier": "Challenging",
+   "objective": "Rising Tide: reach 1130 points by sliding and merging",
+   "params": {
+    "spawn_four": 0.12,
+    "start_tiles": 2,
+    "undos": 1,
+    "pattern_name": "RISING TIDE"
+   },
+   "goal_score": 1130,
+   "stars": {
+    "two_moves": 117,
+    "three_moves": 109,
+    "three_needs_no_undo": 1
+   },
+   "rewards": {
+    "first_clear_coins": 71
+   },
+   "unlock": {
+    "requires_level": 27
+   }
+  },
+  {
+   "level": 29,
+   "tier": "Challenging",
+   "objective": "Rising Tide: reach 1135 points by sliding and merging",
+   "params": {
+    "spawn_four": 0.12,
+    "start_tiles": 2,
+    "undos": 1,
+    "pattern_name": "RISING TIDE"
+   },
+   "goal_score": 1135,
+   "stars": {
+    "two_moves": 117,
+    "three_moves": 110,
+    "three_needs_no_undo": 1
+   },
+   "rewards": {
+    "first_clear_coins": 73
+   },
+   "unlock": {
+    "requires_level": 28
+   }
+  },
+  {
+   "level": 30,
+   "tier": "Challenging",
+   "objective": "Rising Tide: reach 1150 points by sliding and merging",
+   "params": {
+    "spawn_four": 0.12,
+    "start_tiles": 2,
+    "undos": 1,
+    "pattern_name": "RISING TIDE"
+   },
+   "goal_score": 1150,
+   "stars": {
+    "two_moves": 116,
+    "three_moves": 111,
+    "three_needs_no_undo": 1
+   },
+   "rewards": {
+    "first_clear_coins": 125
+   },
+   "unlock": {
+    "requires_level": 29
+   }
+  },
+  {
+   "level": 31,
+   "tier": "Hard",
+   "objective": "Heavy Tiles: reach 1155 points by sliding and merging",
+   "params": {
+    "spawn_four": 0.14,
+    "start_tiles": 2,
+    "undos": 1,
+    "pattern_name": "HEAVY TILES"
+   },
+   "goal_score": 1155,
+   "stars": {
+    "two_moves": 115,
+    "three_moves": 110,
+    "three_needs_no_undo": 1
+   },
+   "rewards": {
+    "first_clear_coins": 77
+   },
+   "unlock": {
+    "requires_level": 30
+   }
+  },
+  {
+   "level": 32,
+   "tier": "Hard",
+   "objective": "Heavy Tiles: reach 1230 points by sliding and merging",
+   "params": {
+    "spawn_four": 0.14,
+    "start_tiles": 2,
+    "undos": 1,
+    "pattern_name": "HEAVY TILES"
+   },
+   "goal_score": 1230,
+   "stars": {
+    "two_moves": 122,
+    "three_moves": 117,
+    "three_needs_no_undo": 1
+   },
+   "rewards": {
+    "first_clear_coins": 79
+   },
+   "unlock": {
+    "requires_level": 31
+   }
+  },
+  {
+   "level": 33,
+   "tier": "Hard",
+   "objective": "Heavy Tiles: reach 1235 points by sliding and merging",
+   "params": {
+    "spawn_four": 0.14,
+    "start_tiles": 2,
+    "undos": 1,
+    "pattern_name": "HEAVY TILES"
+   },
+   "goal_score": 1235,
+   "stars": {
+    "two_moves": 121,
+    "three_moves": 117,
+    "three_needs_no_undo": 1
+   },
+   "rewards": {
+    "first_clear_coins": 81
+   },
+   "unlock": {
+    "requires_level": 32
+   }
+  },
+  {
+   "level": 34,
+   "tier": "Hard",
+   "objective": "Heavy Tiles: reach 1305 points by sliding and merging",
+   "params": {
+    "spawn_four": 0.14,
+    "start_tiles": 2,
+    "undos": 1,
+    "pattern_name": "HEAVY TILES"
+   },
+   "goal_score": 1305,
+   "stars": {
+    "two_moves": 130,
+    "three_moves": 127,
+    "three_needs_no_undo": 1
+   },
+   "rewards": {
+    "first_clear_coins": 83
+   },
+   "unlock": {
+    "requires_level": 33
+   }
+  },
+  {
+   "level": 35,
+   "tier": "Hard",
+   "objective": "Heavy Tiles: reach 1385 points by sliding and merging",
+   "params": {
+    "spawn_four": 0.14,
+    "start_tiles": 2,
+    "undos": 1,
+    "pattern_name": "HEAVY TILES"
+   },
+   "goal_score": 1385,
+   "stars": {
+    "two_moves": 137,
+    "three_moves": 134,
+    "three_needs_no_undo": 1
+   },
+   "rewards": {
+    "first_clear_coins": 85
+   },
+   "unlock": {
+    "requires_level": 34
+   }
+  },
+  {
+   "level": 36,
+   "tier": "Hard",
+   "objective": "Heavy Tiles: reach 1390 points by sliding and merging",
+   "params": {
+    "spawn_four": 0.14,
+    "start_tiles": 2,
+    "undos": 1,
+    "pattern_name": "HEAVY TILES"
+   },
+   "goal_score": 1390,
+   "stars": {
+    "two_moves": 138,
+    "three_moves": 134,
+    "three_needs_no_undo": 1
+   },
+   "rewards": {
+    "first_clear_coins": 87
+   },
+   "unlock": {
+    "requires_level": 35
+   }
+  },
+  {
+   "level": 37,
+   "tier": "Hard",
+   "objective": "Heavy Tiles: reach 1395 points by sliding and merging",
+   "params": {
+    "spawn_four": 0.14,
+    "start_tiles": 2,
+    "undos": 1,
+    "pattern_name": "HEAVY TILES"
+   },
+   "goal_score": 1395,
+   "stars": {
+    "two_moves": 138,
+    "three_moves": 135,
+    "three_needs_no_undo": 1
+   },
+   "rewards": {
+    "first_clear_coins": 89
+   },
+   "unlock": {
+    "requires_level": 36
+   }
+  },
+  {
+   "level": 38,
+   "tier": "Hard",
+   "objective": "Heavy Tiles: reach 1400 points by sliding and merging",
+   "params": {
+    "spawn_four": 0.14,
+    "start_tiles": 2,
+    "undos": 1,
+    "pattern_name": "HEAVY TILES"
+   },
+   "goal_score": 1400,
+   "stars": {
+    "two_moves": 139,
+    "three_moves": 136,
+    "three_needs_no_undo": 1
+   },
+   "rewards": {
+    "first_clear_coins": 91
+   },
+   "unlock": {
+    "requires_level": 37
+   }
+  },
+  {
+   "level": 39,
+   "tier": "Hard",
+   "objective": "Heavy Tiles: reach 1405 points by sliding and merging",
+   "params": {
+    "spawn_four": 0.14,
+    "start_tiles": 2,
+    "undos": 1,
+    "pattern_name": "HEAVY TILES"
+   },
+   "goal_score": 1405,
+   "stars": {
+    "two_moves": 139,
+    "three_moves": 135,
+    "three_needs_no_undo": 1
+   },
+   "rewards": {
+    "first_clear_coins": 93
+   },
+   "unlock": {
+    "requires_level": 38
+   }
+  },
+  {
+   "level": 40,
+   "tier": "Hard",
+   "objective": "Heavy Tiles: reach 1480 points by sliding and merging",
+   "params": {
+    "spawn_four": 0.14,
+    "start_tiles": 2,
+    "undos": 1,
+    "pattern_name": "HEAVY TILES"
+   },
+   "goal_score": 1480,
+   "stars": {
+    "two_moves": 145,
+    "three_moves": 139,
+    "three_needs_no_undo": 1
+   },
+   "rewards": {
+    "first_clear_coins": 145
+   },
+   "unlock": {
+    "requires_level": 39
+   }
+  },
+  {
+   "level": 41,
+   "tier": "Expert",
+   "objective": "Arcane Squeeze: reach 1485 points by sliding and merging",
+   "params": {
+    "spawn_four": 0.16,
+    "start_tiles": 2,
+    "undos": 1,
+    "pattern_name": "ARCANE SQUEEZE"
+   },
+   "goal_score": 1485,
+   "stars": {
+    "two_moves": 143,
+    "three_moves": 138,
+    "three_needs_no_undo": 1
+   },
+   "rewards": {
+    "first_clear_coins": 97
+   },
+   "unlock": {
+    "requires_level": 40
+   }
+  },
+  {
+   "level": 42,
+   "tier": "Expert",
+   "objective": "Arcane Squeeze: reach 1490 points by sliding and merging",
+   "params": {
+    "spawn_four": 0.16,
+    "start_tiles": 2,
+    "undos": 1,
+    "pattern_name": "ARCANE SQUEEZE"
+   },
+   "goal_score": 1490,
+   "stars": {
+    "two_moves": 143,
+    "three_moves": 138,
+    "three_needs_no_undo": 1
+   },
+   "rewards": {
+    "first_clear_coins": 99
+   },
+   "unlock": {
+    "requires_level": 41
+   }
+  },
+  {
+   "level": 43,
+   "tier": "Expert",
+   "objective": "Arcane Squeeze: reach 1495 points by sliding and merging",
+   "params": {
+    "spawn_four": 0.16,
+    "start_tiles": 2,
+    "undos": 1,
+    "pattern_name": "ARCANE SQUEEZE"
+   },
+   "goal_score": 1495,
+   "stars": {
+    "two_moves": 144,
+    "three_moves": 138,
+    "three_needs_no_undo": 1
+   },
+   "rewards": {
+    "first_clear_coins": 101
+   },
+   "unlock": {
+    "requires_level": 42
+   }
+  },
+  {
+   "level": 44,
+   "tier": "Expert",
+   "objective": "Arcane Squeeze: reach 1500 points by sliding and merging",
+   "params": {
+    "spawn_four": 0.16,
+    "start_tiles": 2,
+    "undos": 1,
+    "pattern_name": "ARCANE SQUEEZE"
+   },
+   "goal_score": 1500,
+   "stars": {
+    "two_moves": 144,
+    "three_moves": 138,
+    "three_needs_no_undo": 1
+   },
+   "rewards": {
+    "first_clear_coins": 103
+   },
+   "unlock": {
+    "requires_level": 43
+   }
+  },
+  {
+   "level": 45,
+   "tier": "Expert",
+   "objective": "Arcane Squeeze: reach 1505 points by sliding and merging",
+   "params": {
+    "spawn_four": 0.16,
+    "start_tiles": 2,
+    "undos": 1,
+    "pattern_name": "ARCANE SQUEEZE"
+   },
+   "goal_score": 1505,
+   "stars": {
+    "two_moves": 143,
+    "three_moves": 139,
+    "three_needs_no_undo": 1
+   },
+   "rewards": {
+    "first_clear_coins": 105
+   },
+   "unlock": {
+    "requires_level": 44
+   }
+  },
+  {
+   "level": 46,
+   "tier": "Expert",
+   "objective": "Arcane Squeeze: reach 1575 points by sliding and merging",
+   "params": {
+    "spawn_four": 0.16,
+    "start_tiles": 2,
+    "undos": 1,
+    "pattern_name": "ARCANE SQUEEZE"
+   },
+   "goal_score": 1575,
+   "stars": {
+    "two_moves": 150,
+    "three_moves": 145,
+    "three_needs_no_undo": 1
+   },
+   "rewards": {
+    "first_clear_coins": 107
+   },
+   "unlock": {
+    "requires_level": 45
+   }
+  },
+  {
+   "level": 47,
+   "tier": "Expert",
+   "objective": "Arcane Squeeze: reach 1580 points by sliding and merging",
+   "params": {
+    "spawn_four": 0.16,
+    "start_tiles": 2,
+    "undos": 1,
+    "pattern_name": "ARCANE SQUEEZE"
+   },
+   "goal_score": 1580,
+   "stars": {
+    "two_moves": 151,
+    "three_moves": 146,
+    "three_needs_no_undo": 1
+   },
+   "rewards": {
+    "first_clear_coins": 109
+   },
+   "unlock": {
+    "requires_level": 46
+   }
+  },
+  {
+   "level": 48,
+   "tier": "Expert",
+   "objective": "Arcane Squeeze: reach 1600 points by sliding and merging",
+   "params": {
+    "spawn_four": 0.16,
+    "start_tiles": 2,
+    "undos": 1,
+    "pattern_name": "ARCANE SQUEEZE"
+   },
+   "goal_score": 1600,
+   "stars": {
+    "two_moves": 151,
+    "three_moves": 147,
+    "three_needs_no_undo": 1
+   },
+   "rewards": {
+    "first_clear_coins": 111
+   },
+   "unlock": {
+    "requires_level": 47
+   }
+  },
+  {
+   "level": 49,
+   "tier": "Expert",
+   "objective": "Arcane Squeeze: reach 1605 points by sliding and merging",
+   "params": {
+    "spawn_four": 0.16,
+    "start_tiles": 2,
+    "undos": 1,
+    "pattern_name": "ARCANE SQUEEZE"
+   },
+   "goal_score": 1605,
+   "stars": {
+    "two_moves": 151,
+    "three_moves": 146,
+    "three_needs_no_undo": 1
+   },
+   "rewards": {
+    "first_clear_coins": 113
+   },
+   "unlock": {
+    "requires_level": 48
+   }
+  },
+  {
+   "level": 50,
+   "tier": "Master",
+   "objective": "Master'S Merge: reach 1935 points by sliding and merging",
+   "params": {
+    "spawn_four": 0.18,
+    "start_tiles": 2,
+    "undos": 1,
+    "pattern_name": "MASTER'S MERGE"
+   },
+   "goal_score": 1935,
+   "stars": {
+    "two_moves": 158,
+    "three_moves": 153,
+    "three_needs_no_undo": 1
+   },
+   "rewards": {
+    "first_clear_coins": 315
+   },
+   "unlock": {
+    "requires_level": 49
+   }
+  }
+ ]
+}

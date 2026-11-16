@@ -1,0 +1,28 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+QA_PASS isolated user-data directory
+QA_PASS the game is in the registry
+QA_PASS lights level data passes validation (50 levels)
+QA_PASS the game allows 50 levels and is a converted game
+QA_PASS level 1 is Tutorial, level 50 is Master and pays more
+QA_PASS the game builds and follows the game contract
+QA_PASS the game starts level 1 and is running
+QA_PASS plus: a corner flips itself and two neighbours
+QA_PASS plus: the centre flips five lanterns
+QA_PASS wrap-around: a corner reaches the opposite edges
+QA_PASS diagonal: a corner flips itself and one diagonal neighbour
+QA_PASS square: the centre flips nine, a corner four
+QA_PASS pressing the same lantern twice puts everything back
+QA_PASS all 50 stored solutions put every lantern out
+QA_PASS level 5 starts unsolved with its par
+QA_PASS taps off the board are ignored
+QA_PASS a hint points at a lantern from the solution
+QA_PASS after pressing one solution lantern, the hint list shrinks
+QA_PASS RESET restores the starting board and the move count
+QA_PASS playing the stored solution finishes the level in par moves and records the hint
+QA_PASS a hint caps the level at two stars
+QA_PASS stars: par = 3, up to the two-star limit = 2, beyond = 1
+QA_PASS a par solution scores the full 500
+QA_PASS level 50 is a 6x6 wrap-around board
+QA_PASS the game starts on levels 1, 8, 16, 27, 38 and 50
+QA_ALL_PASS newgame_lights

@@ -1,0 +1,1907 @@
+{
+ "schema": 1,
+ "game": "flash",
+ "level_count": 50,
+ "levels": [
+  {
+   "level": 1,
+   "tier": "Tutorial",
+   "objective": "Tutorial: count up to 3 flashing dots over 8 rounds, 4 lives, score 115+",
+   "params": {
+    "rounds": 8,
+    "counts": [
+     2,
+     2,
+     3,
+     3,
+     2,
+     3,
+     1,
+     1
+    ],
+    "max_dots": 3,
+    "show_time": 1.4,
+    "lives": 4,
+    "choices": 4
+   },
+   "goal_score": 115,
+   "stars": {
+    "two_score": 115,
+    "three_score": 170
+   },
+   "rewards": {
+    "first_clear_coins": 17
+   },
+   "unlock": {
+    "requires_level": 0
+   }
+  },
+  {
+   "level": 2,
+   "tier": "Tutorial",
+   "objective": "Tutorial: count up to 3 flashing dots over 8 rounds, 4 lives, score 115+",
+   "params": {
+    "rounds": 8,
+    "counts": [
+     3,
+     1,
+     1,
+     2,
+     2,
+     3,
+     3,
+     2
+    ],
+    "max_dots": 3,
+    "show_time": 1.39,
+    "lives": 4,
+    "choices": 4
+   },
+   "goal_score": 115,
+   "stars": {
+    "two_score": 115,
+    "three_score": 175
+   },
+   "rewards": {
+    "first_clear_coins": 19
+   },
+   "unlock": {
+    "requires_level": 1
+   }
+  },
+  {
+   "level": 3,
+   "tier": "Tutorial",
+   "objective": "Tutorial: count up to 3 flashing dots over 8 rounds, 4 lives, score 115+",
+   "params": {
+    "rounds": 8,
+    "counts": [
+     3,
+     3,
+     2,
+     1,
+     1,
+     2,
+     1,
+     1
+    ],
+    "max_dots": 3,
+    "show_time": 1.37,
+    "lives": 4,
+    "choices": 4
+   },
+   "goal_score": 115,
+   "stars": {
+    "two_score": 115,
+    "three_score": 175
+   },
+   "rewards": {
+    "first_clear_coins": 21
+   },
+   "unlock": {
+    "requires_level": 2
+   }
+  },
+  {
+   "level": 4,
+   "tier": "Tutorial",
+   "objective": "Tutorial: count up to 3 flashing dots over 9 rounds, 4 lives, score 140+",
+   "params": {
+    "rounds": 9,
+    "counts": [
+     3,
+     3,
+     2,
+     3,
+     1,
+     1,
+     3,
+     3,
+     2
+    ],
+    "max_dots": 3,
+    "show_time": 1.36,
+    "lives": 4,
+    "choices": 4
+   },
+   "goal_score": 140,
+   "stars": {
+    "two_score": 140,
+    "three_score": 205
+   },
+   "rewards": {
+    "first_clear_coins": 23
+   },
+   "unlock": {
+    "requires_level": 3
+   }
+  },
+  {
+   "level": 5,
+   "tier": "Tutorial",
+   "objective": "Tutorial: count up to 4 flashing dots over 9 rounds, 4 lives, score 140+",
+   "params": {
+    "rounds": 9,
+    "counts": [
+     2,
+     2,
+     3,
+     4,
+     3,
+     2,
+     1,
+     2,
+     1
+    ],
+    "max_dots": 4,
+    "show_time": 1.34,
+    "lives": 4,
+    "choices": 4
+   },
+   "goal_score": 140,
+   "stars": {
+    "two_score": 140,
+    "three_score": 205
+   },
+   "rewards": {
+    "first_clear_coins": 25
+   },
+   "unlock": {
+    "requires_level": 4
+   }
+  },
+  {
+   "level": 6,
+   "tier": "Easy",
+   "objective": "Easy: count up to 4 flashing dots over 9 rounds, 4 lives, score 140+",
+   "params": {
+    "rounds": 9,
+    "counts": [
+     3,
+     4,
+     2,
+     3,
+     3,
+     1,
+     1,
+     3,
+     2
+    ],
+    "max_dots": 4,
+    "show_time": 1.33,
+    "lives": 4,
+    "choices": 4
+   },
+   "goal_score": 140,
+   "stars": {
+    "two_score": 140,
+    "three_score": 210
+   },
+   "rewards": {
+    "first_clear_coins": 27
+   },
+   "unlock": {
+    "requires_level": 5
+   }
+  },
+  {
+   "level": 7,
+   "tier": "Easy",
+   "objective": "Easy: count up to 4 flashing dots over 9 rounds, 4 lives, score 145+",
+   "params": {
+    "rounds": 9,
+    "counts": [
+     3,
+     3,
+     4,
+     2,
+     1,
+     1,
+     3,
+     4,
+     1
+    ],
+    "max_dots": 4,
+    "show_time": 1.31,
+    "lives": 4,
+    "choices": 4
+   },
+   "goal_score": 145,
+   "stars": {
+    "two_score": 145,
+    "three_score": 210
+   },
+   "rewards": {
+    "first_clear_coins": 29
+   },
+   "unlock": {
+    "requires_level": 6
+   }
+  },
+  {
+   "level": 8,
+   "tier": "Easy",
+   "objective": "Easy: count up to 4 flashing dots over 9 rounds, 4 lives, score 145+",
+   "params": {
+    "rounds": 9,
+    "counts": [
+     1,
+     1,
+     3,
+     4,
+     4,
+     2,
+     2,
+     3,
+     1
+    ],
+    "max_dots": 4,
+    "show_time": 1.3,
+    "lives": 4,
+    "choices": 4
+   },
+   "goal_score": 145,
+   "stars": {
+    "two_score": 145,
+    "three_score": 210
+   },
+   "rewards": {
+    "first_clear_coins": 31
+   },
+   "unlock": {
+    "requires_level": 7
+   }
+  },
+  {
+   "level": 9,
+   "tier": "Easy",
+   "objective": "Easy: count up to 4 flashing dots over 10 rounds, 4 lives, score 170+",
+   "params": {
+    "rounds": 10,
+    "counts": [
+     1,
+     4,
+     3,
+     1,
+     1,
+     4,
+     2,
+     2,
+     1,
+     2
+    ],
+    "max_dots": 4,
+    "show_time": 1.29,
+    "lives": 4,
+    "choices": 4
+   },
+   "goal_score": 170,
+   "stars": {
+    "two_score": 170,
+    "three_score": 245
+   },
+   "rewards": {
+    "first_clear_coins": 33
+   },
+   "unlock": {
+    "requires_level": 8
+   }
+  },
+  {
+   "level": 10,
+   "tier": "Easy",
+   "objective": "Easy: count up to 4 flashing dots over 10 rounds, 4 lives, score 170+",
+   "params": {
+    "rounds": 10,
+    "counts": [
+     1,
+     3,
+     4,
+     3,
+     3,
+     2,
+     4,
+     4,
+     2,
+     4
+    ],
+    "max_dots": 4,
+    "show_time": 1.27,
+    "lives": 4,
+    "choices": 4
+   },
+   "goal_score": 170,
+   "stars": {
+    "two_score": 170,
+    "three_score": 245
+   },
+   "rewards": {
+    "first_clear_coins": 85
+   },
+   "unlock": {
+    "requires_level": 9
+   }
+  },
+  {
+   "level": 11,
+   "tier": "Normal",
+   "objective": "Normal: count up to 4 flashing dots over 10 rounds, 3 lives, score 175+",
+   "params": {
+    "rounds": 10,
+    "counts": [
+     4,
+     3,
+     3,
+     4,
+     4,
+     1,
+     4,
+     4,
+     3,
+     1
+    ],
+    "max_dots": 4,
+    "show_time": 1.26,
+    "lives": 3,
+    "choices": 4
+   },
+   "goal_score": 175,
+   "stars": {
+    "two_score": 175,
+    "three_score": 250
+   },
+   "rewards": {
+    "first_clear_coins": 37
+   },
+   "unlock": {
+    "requires_level": 10
+   }
+  },
+  {
+   "level": 12,
+   "tier": "Normal",
+   "objective": "Normal: count up to 5 flashing dots over 10 rounds, 3 lives, score 175+",
+   "params": {
+    "rounds": 10,
+    "counts": [
+     2,
+     2,
+     3,
+     2,
+     2,
+     3,
+     3,
+     5,
+     2,
+     1
+    ],
+    "max_dots": 5,
+    "show_time": 1.24,
+    "lives": 3,
+    "choices": 4
+   },
+   "goal_score": 175,
+   "stars": {
+    "two_score": 175,
+    "three_score": 250
+   },
+   "rewards": {
+    "first_clear_coins": 39
+   },
+   "unlock": {
+    "requires_level": 11
+   }
+  },
+  {
+   "level": 13,
+   "tier": "Normal",
+   "objective": "Normal: count up to 5 flashing dots over 10 rounds, 3 lives, score 180+",
+   "params": {
+    "rounds": 10,
+    "counts": [
+     1,
+     5,
+     2,
+     4,
+     1,
+     4,
+     3,
+     1,
+     1,
+     2
+    ],
+    "max_dots": 5,
+    "show_time": 1.23,
+    "lives": 3,
+    "choices": 4
+   },
+   "goal_score": 180,
+   "stars": {
+    "two_score": 180,
+    "three_score": 255
+   },
+   "rewards": {
+    "first_clear_coins": 41
+   },
+   "unlock": {
+    "requires_level": 12
+   }
+  },
+  {
+   "level": 14,
+   "tier": "Normal",
+   "objective": "Normal: count up to 5 flashing dots over 11 rounds, 3 lives, score 200+",
+   "params": {
+    "rounds": 11,
+    "counts": [
+     4,
+     5,
+     5,
+     4,
+     3,
+     3,
+     4,
+     5,
+     3,
+     3,
+     1
+    ],
+    "max_dots": 5,
+    "show_time": 1.21,
+    "lives": 3,
+    "choices": 4
+   },
+   "goal_score": 200,
+   "stars": {
+    "two_score": 200,
+    "three_score": 285
+   },
+   "rewards": {
+    "first_clear_coins": 43
+   },
+   "unlock": {
+    "requires_level": 13
+   }
+  },
+  {
+   "level": 15,
+   "tier": "Normal",
+   "objective": "Normal: count up to 5 flashing dots over 11 rounds, 3 lives, score 205+",
+   "params": {
+    "rounds": 11,
+    "counts": [
+     3,
+     2,
+     3,
+     4,
+     3,
+     4,
+     2,
+     1,
+     4,
+     2,
+     1
+    ],
+    "max_dots": 5,
+    "show_time": 1.2,
+    "lives": 3,
+    "choices": 4
+   },
+   "goal_score": 205,
+   "stars": {
+    "two_score": 205,
+    "three_score": 290
+   },
+   "rewards": {
+    "first_clear_coins": 45
+   },
+   "unlock": {
+    "requires_level": 14
+   }
+  },
+  {
+   "level": 16,
+   "tier": "Normal",
+   "objective": "Normal: count up to 5 flashing dots over 11 rounds, 3 lives, score 205+",
+   "params": {
+    "rounds": 11,
+    "counts": [
+     2,
+     3,
+     1,
+     5,
+     5,
+     3,
+     2,
+     5,
+     3,
+     4,
+     5
+    ],
+    "max_dots": 5,
+    "show_time": 1.19,
+    "lives": 3,
+    "choices": 4
+   },
+   "goal_score": 205,
+   "stars": {
+    "two_score": 205,
+    "three_score": 290
+   },
+   "rewards": {
+    "first_clear_coins": 47
+   },
+   "unlock": {
+    "requires_level": 15
+   }
+  },
+  {
+   "level": 17,
+   "tier": "Normal",
+   "objective": "Normal: count up to 5 flashing dots over 11 rounds, 3 lives, score 210+",
+   "params": {
+    "rounds": 11,
+    "counts": [
+     4,
+     2,
+     1,
+     4,
+     1,
+     5,
+     3,
+     2,
+     5,
+     3,
+     5
+    ],
+    "max_dots": 5,
+    "show_time": 1.17,
+    "lives": 3,
+    "choices": 4
+   },
+   "goal_score": 210,
+   "stars": {
+    "two_score": 210,
+    "three_score": 295
+   },
+   "rewards": {
+    "first_clear_coins": 49
+   },
+   "unlock": {
+    "requires_level": 16
+   }
+  },
+  {
+   "level": 18,
+   "tier": "Normal",
+   "objective": "Normal: count up to 5 flashing dots over 11 rounds, 3 lives, score 210+",
+   "params": {
+    "rounds": 11,
+    "counts": [
+     2,
+     1,
+     3,
+     5,
+     3,
+     3,
+     4,
+     5,
+     4,
+     3,
+     1
+    ],
+    "max_dots": 5,
+    "show_time": 1.16,
+    "lives": 3,
+    "choices": 4
+   },
+   "goal_score": 210,
+   "stars": {
+    "two_score": 210,
+    "three_score": 295
+   },
+   "rewards": {
+    "first_clear_coins": 51
+   },
+   "unlock": {
+    "requires_level": 17
+   }
+  },
+  {
+   "level": 19,
+   "tier": "Normal",
+   "objective": "Normal: count up to 6 flashing dots over 12 rounds, 3 lives, score 235+",
+   "params": {
+    "rounds": 12,
+    "counts": [
+     1,
+     1,
+     2,
+     3,
+     2,
+     4,
+     6,
+     4,
+     3,
+     5,
+     5,
+     1
+    ],
+    "max_dots": 6,
+    "show_time": 1.14,
+    "lives": 3,
+    "choices": 4
+   },
+   "goal_score": 235,
+   "stars": {
+    "two_score": 235,
+    "three_score": 330
+   },
+   "rewards": {
+    "first_clear_coins": 53
+   },
+   "unlock": {
+    "requires_level": 18
+   }
+  },
+  {
+   "level": 20,
+   "tier": "Normal",
+   "objective": "Normal: count up to 6 flashing dots over 12 rounds, 3 lives, score 240+",
+   "params": {
+    "rounds": 12,
+    "counts": [
+     2,
+     4,
+     5,
+     6,
+     4,
+     5,
+     1,
+     3,
+     3,
+     5,
+     6,
+     4
+    ],
+    "max_dots": 6,
+    "show_time": 1.13,
+    "lives": 3,
+    "choices": 4
+   },
+   "goal_score": 240,
+   "stars": {
+    "two_score": 240,
+    "three_score": 335
+   },
+   "rewards": {
+    "first_clear_coins": 105
+   },
+   "unlock": {
+    "requires_level": 19
+   }
+  },
+  {
+   "level": 21,
+   "tier": "Challenging",
+   "objective": "Challenging: count up to 6 flashing dots over 12 rounds, 3 lives, score 245+",
+   "params": {
+    "rounds": 12,
+    "counts": [
+     1,
+     6,
+     4,
+     5,
+     4,
+     6,
+     2,
+     5,
+     2,
+     1,
+     4,
+     3
+    ],
+    "max_dots": 6,
+    "show_time": 1.11,
+    "lives": 3,
+    "choices": 4
+   },
+   "goal_score": 245,
+   "stars": {
+    "two_score": 245,
+    "three_score": 335
+   },
+   "rewards": {
+    "first_clear_coins": 57
+   },
+   "unlock": {
+    "requires_level": 20
+   }
+  },
+  {
+   "level": 22,
+   "tier": "Challenging",
+   "objective": "Challenging: count up to 6 flashing dots over 12 rounds, 3 lives, score 245+",
+   "params": {
+    "rounds": 12,
+    "counts": [
+     3,
+     2,
+     2,
+     6,
+     3,
+     6,
+     3,
+     2,
+     4,
+     1,
+     6,
+     2
+    ],
+    "max_dots": 6,
+    "show_time": 1.1,
+    "lives": 3,
+    "choices": 4
+   },
+   "goal_score": 245,
+   "stars": {
+    "two_score": 245,
+    "three_score": 340
+   },
+   "rewards": {
+    "first_clear_coins": 59
+   },
+   "unlock": {
+    "requires_level": 21
+   }
+  },
+  {
+   "level": 23,
+   "tier": "Challenging",
+   "objective": "Challenging: count up to 6 flashing dots over 12 rounds, 3 lives, score 250+",
+   "params": {
+    "rounds": 12,
+    "counts": [
+     2,
+     6,
+     1,
+     5,
+     5,
+     6,
+     5,
+     3,
+     2,
+     6,
+     5,
+     2
+    ],
+    "max_dots": 6,
+    "show_time": 1.09,
+    "lives": 3,
+    "choices": 4
+   },
+   "goal_score": 250,
+   "stars": {
+    "two_score": 250,
+    "three_score": 340
+   },
+   "rewards": {
+    "first_clear_coins": 61
+   },
+   "unlock": {
+    "requires_level": 22
+   }
+  },
+  {
+   "level": 24,
+   "tier": "Challenging",
+   "objective": "Challenging: count up to 6 flashing dots over 13 rounds, 3 lives, score 275+",
+   "params": {
+    "rounds": 13,
+    "counts": [
+     1,
+     2,
+     6,
+     1,
+     5,
+     3,
+     3,
+     1,
+     6,
+     2,
+     3,
+     3,
+     6
+    ],
+    "max_dots": 6,
+    "show_time": 1.07,
+    "lives": 3,
+    "choices": 4
+   },
+   "goal_score": 275,
+   "stars": {
+    "two_score": 275,
+    "three_score": 380
+   },
+   "rewards": {
+    "first_clear_coins": 63
+   },
+   "unlock": {
+    "requires_level": 23
+   }
+  },
+  {
+   "level": 25,
+   "tier": "Challenging",
+   "objective": "Challenging: count up to 6 flashing dots over 13 rounds, 3 lives, score 280+",
+   "params": {
+    "rounds": 13,
+    "counts": [
+     1,
+     1,
+     3,
+     2,
+     4,
+     4,
+     2,
+     1,
+     2,
+     1,
+     5,
+     4,
+     4
+    ],
+    "max_dots": 6,
+    "show_time": 1.06,
+    "lives": 3,
+    "choices": 4
+   },
+   "goal_score": 280,
+   "stars": {
+    "two_score": 280,
+    "three_score": 380
+   },
+   "rewards": {
+    "first_clear_coins": 65
+   },
+   "unlock": {
+    "requires_level": 24
+   }
+  },
+  {
+   "level": 26,
+   "tier": "Challenging",
+   "objective": "Challenging: count up to 7 flashing dots over 13 rounds, 3 lives, score 280+",
+   "params": {
+    "rounds": 13,
+    "counts": [
+     2,
+     3,
+     1,
+     6,
+     7,
+     1,
+     5,
+     6,
+     5,
+     1,
+     6,
+     3,
+     1
+    ],
+    "max_dots": 7,
+    "show_time": 1.04,
+    "lives": 3,
+    "choices": 4
+   },
+   "goal_score": 280,
+   "stars": {
+    "two_score": 280,
+    "three_score": 385
+   },
+   "rewards": {
+    "first_clear_coins": 67
+   },
+   "unlock": {
+    "requires_level": 25
+   }
+  },
+  {
+   "level": 27,
+   "tier": "Challenging",
+   "objective": "Challenging: count up to 7 flashing dots over 13 rounds, 3 lives, score 285+",
+   "params": {
+    "rounds": 13,
+    "counts": [
+     4,
+     7,
+     4,
+     1,
+     1,
+     2,
+     2,
+     1,
+     4,
+     1,
+     2,
+     4,
+     5
+    ],
+    "max_dots": 7,
+    "show_time": 1.03,
+    "lives": 3,
+    "choices": 4
+   },
+   "goal_score": 285,
+   "stars": {
+    "two_score": 285,
+    "three_score": 385
+   },
+   "rewards": {
+    "first_clear_coins": 69
+   },
+   "unlock": {
+    "requires_level": 26
+   }
+  },
+  {
+   "level": 28,
+   "tier": "Challenging",
+   "objective": "Challenging: count up to 7 flashing dots over 14 rounds, 3 lives, score 315+",
+   "params": {
+    "rounds": 14,
+    "counts": [
+     5,
+     3,
+     2,
+     1,
+     5,
+     5,
+     7,
+     6,
+     2,
+     1,
+     6,
+     1,
+     5,
+     2
+    ],
+    "max_dots": 7,
+    "show_time": 1.01,
+    "lives": 3,
+    "choices": 4
+   },
+   "goal_score": 315,
+   "stars": {
+    "two_score": 315,
+    "three_score": 425
+   },
+   "rewards": {
+    "first_clear_coins": 71
+   },
+   "unlock": {
+    "requires_level": 27
+   }
+  },
+  {
+   "level": 29,
+   "tier": "Challenging",
+   "objective": "Challenging: count up to 7 flashing dots over 14 rounds, 3 lives, score 315+",
+   "params": {
+    "rounds": 14,
+    "counts": [
+     2,
+     6,
+     2,
+     6,
+     6,
+     1,
+     7,
+     4,
+     5,
+     3,
+     5,
+     6,
+     1,
+     1
+    ],
+    "max_dots": 7,
+    "show_time": 1.0,
+    "lives": 3,
+    "choices": 4
+   },
+   "goal_score": 315,
+   "stars": {
+    "two_score": 315,
+    "three_score": 430
+   },
+   "rewards": {
+    "first_clear_coins": 73
+   },
+   "unlock": {
+    "requires_level": 28
+   }
+  },
+  {
+   "level": 30,
+   "tier": "Challenging",
+   "objective": "Challenging: count up to 7 flashing dots over 14 rounds, 3 lives, score 320+",
+   "params": {
+    "rounds": 14,
+    "counts": [
+     7,
+     2,
+     4,
+     1,
+     1,
+     2,
+     2,
+     6,
+     3,
+     6,
+     2,
+     5,
+     6,
+     6
+    ],
+    "max_dots": 7,
+    "show_time": 0.99,
+    "lives": 3,
+    "choices": 4
+   },
+   "goal_score": 320,
+   "stars": {
+    "two_score": 320,
+    "three_score": 430
+   },
+   "rewards": {
+    "first_clear_coins": 125
+   },
+   "unlock": {
+    "requires_level": 29
+   }
+  },
+  {
+   "level": 31,
+   "tier": "Hard",
+   "objective": "Hard: count up to 7 flashing dots over 14 rounds, 2 lives, score 325+",
+   "params": {
+    "rounds": 14,
+    "counts": [
+     4,
+     2,
+     2,
+     5,
+     6,
+     2,
+     1,
+     7,
+     3,
+     7,
+     5,
+     1,
+     7,
+     4
+    ],
+    "max_dots": 7,
+    "show_time": 0.97,
+    "lives": 2,
+    "choices": 4
+   },
+   "goal_score": 325,
+   "stars": {
+    "two_score": 325,
+    "three_score": 435
+   },
+   "rewards": {
+    "first_clear_coins": 77
+   },
+   "unlock": {
+    "requires_level": 30
+   }
+  },
+  {
+   "level": 32,
+   "tier": "Hard",
+   "objective": "Hard: count up to 7 flashing dots over 14 rounds, 2 lives, score 325+",
+   "params": {
+    "rounds": 14,
+    "counts": [
+     5,
+     4,
+     6,
+     7,
+     1,
+     1,
+     5,
+     6,
+     3,
+     7,
+     3,
+     4,
+     4,
+     1
+    ],
+    "max_dots": 7,
+    "show_time": 0.96,
+    "lives": 2,
+    "choices": 4
+   },
+   "goal_score": 325,
+   "stars": {
+    "two_score": 325,
+    "three_score": 440
+   },
+   "rewards": {
+    "first_clear_coins": 79
+   },
+   "unlock": {
+    "requires_level": 31
+   }
+  },
+  {
+   "level": 33,
+   "tier": "Hard",
+   "objective": "Hard: count up to 8 flashing dots over 15 rounds, 2 lives, score 360+",
+   "params": {
+    "rounds": 15,
+    "counts": [
+     6,
+     6,
+     1,
+     2,
+     3,
+     3,
+     2,
+     3,
+     8,
+     6,
+     3,
+     1,
+     1,
+     3,
+     6
+    ],
+    "max_dots": 8,
+    "show_time": 0.94,
+    "lives": 2,
+    "choices": 4
+   },
+   "goal_score": 360,
+   "stars": {
+    "two_score": 360,
+    "three_score": 480
+   },
+   "rewards": {
+    "first_clear_coins": 81
+   },
+   "unlock": {
+    "requires_level": 32
+   }
+  },
+  {
+   "level": 34,
+   "tier": "Hard",
+   "objective": "Hard: count up to 8 flashing dots over 15 rounds, 2 lives, score 360+",
+   "params": {
+    "rounds": 15,
+    "counts": [
+     1,
+     2,
+     2,
+     6,
+     4,
+     2,
+     2,
+     5,
+     7,
+     8,
+     6,
+     5,
+     5,
+     1,
+     3
+    ],
+    "max_dots": 8,
+    "show_time": 0.93,
+    "lives": 2,
+    "choices": 4
+   },
+   "goal_score": 360,
+   "stars": {
+    "two_score": 360,
+    "three_score": 480
+   },
+   "rewards": {
+    "first_clear_coins": 83
+   },
+   "unlock": {
+    "requires_level": 33
+   }
+  },
+  {
+   "level": 35,
+   "tier": "Hard",
+   "objective": "Hard: count up to 8 flashing dots over 15 rounds, 2 lives, score 365+",
+   "params": {
+    "rounds": 15,
+    "counts": [
+     7,
+     4,
+     4,
+     1,
+     5,
+     2,
+     2,
+     4,
+     2,
+     4,
+     3,
+     4,
+     1,
+     1,
+     6
+    ],
+    "max_dots": 8,
+    "show_time": 0.91,
+    "lives": 2,
+    "choices": 4
+   },
+   "goal_score": 365,
+   "stars": {
+    "two_score": 365,
+    "three_score": 485
+   },
+   "rewards": {
+    "first_clear_coins": 85
+   },
+   "unlock": {
+    "requires_level": 34
+   }
+  },
+  {
+   "level": 36,
+   "tier": "Hard",
+   "objective": "Hard: count up to 8 flashing dots over 15 rounds, 2 lives, score 370+",
+   "params": {
+    "rounds": 15,
+    "counts": [
+     7,
+     5,
+     8,
+     6,
+     4,
+     4,
+     5,
+     4,
+     5,
+     4,
+     5,
+     4,
+     4,
+     1,
+     4
+    ],
+    "max_dots": 8,
+    "show_time": 0.9,
+    "lives": 2,
+    "choices": 4
+   },
+   "goal_score": 370,
+   "stars": {
+    "two_score": 370,
+    "three_score": 490
+   },
+   "rewards": {
+    "first_clear_coins": 87
+   },
+   "unlock": {
+    "requires_level": 35
+   }
+  },
+  {
+   "level": 37,
+   "tier": "Hard",
+   "objective": "Hard: count up to 8 flashing dots over 15 rounds, 2 lives, score 370+",
+   "params": {
+    "rounds": 15,
+    "counts": [
+     4,
+     4,
+     3,
+     7,
+     2,
+     7,
+     4,
+     8,
+     7,
+     8,
+     2,
+     2,
+     1,
+     5,
+     1
+    ],
+    "max_dots": 8,
+    "show_time": 0.89,
+    "lives": 2,
+    "choices": 4
+   },
+   "goal_score": 370,
+   "stars": {
+    "two_score": 370,
+    "three_score": 490
+   },
+   "rewards": {
+    "first_clear_coins": 89
+   },
+   "unlock": {
+    "requires_level": 36
+   }
+  },
+  {
+   "level": 38,
+   "tier": "Hard",
+   "objective": "Hard: count up to 8 flashing dots over 16 rounds, 2 lives, score 405+",
+   "params": {
+    "rounds": 16,
+    "counts": [
+     7,
+     4,
+     1,
+     1,
+     5,
+     7,
+     6,
+     3,
+     1,
+     1,
+     5,
+     8,
+     6,
+     1,
+     3,
+     7
+    ],
+    "max_dots": 8,
+    "show_time": 0.87,
+    "lives": 2,
+    "choices": 4
+   },
+   "goal_score": 405,
+   "stars": {
+    "two_score": 405,
+    "three_score": 535
+   },
+   "rewards": {
+    "first_clear_coins": 91
+   },
+   "unlock": {
+    "requires_level": 37
+   }
+  },
+  {
+   "level": 39,
+   "tier": "Hard",
+   "objective": "Hard: count up to 8 flashing dots over 16 rounds, 2 lives, score 410+",
+   "params": {
+    "rounds": 16,
+    "counts": [
+     5,
+     3,
+     8,
+     2,
+     8,
+     8,
+     5,
+     6,
+     3,
+     7,
+     3,
+     4,
+     6,
+     5,
+     5,
+     3
+    ],
+    "max_dots": 8,
+    "show_time": 0.86,
+    "lives": 2,
+    "choices": 4
+   },
+   "goal_score": 410,
+   "stars": {
+    "two_score": 410,
+    "three_score": 535
+   },
+   "rewards": {
+    "first_clear_coins": 93
+   },
+   "unlock": {
+    "requires_level": 38
+   }
+  },
+  {
+   "level": 40,
+   "tier": "Hard",
+   "objective": "Hard: count up to 9 flashing dots over 16 rounds, 2 lives, score 410+",
+   "params": {
+    "rounds": 16,
+    "counts": [
+     5,
+     4,
+     2,
+     8,
+     8,
+     3,
+     3,
+     5,
+     5,
+     6,
+     9,
+     3,
+     8,
+     4,
+     8,
+     8
+    ],
+    "max_dots": 9,
+    "show_time": 0.84,
+    "lives": 2,
+    "choices": 4
+   },
+   "goal_score": 410,
+   "stars": {
+    "two_score": 410,
+    "three_score": 540
+   },
+   "rewards": {
+    "first_clear_coins": 145
+   },
+   "unlock": {
+    "requires_level": 39
+   }
+  },
+  {
+   "level": 41,
+   "tier": "Expert",
+   "objective": "Expert: count up to 9 flashing dots over 16 rounds, 2 lives, score 415+",
+   "params": {
+    "rounds": 16,
+    "counts": [
+     1,
+     3,
+     3,
+     9,
+     3,
+     5,
+     1,
+     2,
+     4,
+     9,
+     9,
+     2,
+     3,
+     3,
+     1,
+     4
+    ],
+    "max_dots": 9,
+    "show_time": 0.83,
+    "lives": 2,
+    "choices": 4
+   },
+   "goal_score": 415,
+   "stars": {
+    "two_score": 415,
+    "three_score": 545
+   },
+   "rewards": {
+    "first_clear_coins": 97
+   },
+   "unlock": {
+    "requires_level": 40
+   }
+  },
+  {
+   "level": 42,
+   "tier": "Expert",
+   "objective": "Expert: count up to 9 flashing dots over 16 rounds, 2 lives, score 420+",
+   "params": {
+    "rounds": 16,
+    "counts": [
+     9,
+     5,
+     4,
+     1,
+     7,
+     2,
+     4,
+     5,
+     3,
+     6,
+     5,
+     1,
+     7,
+     3,
+     3,
+     6
+    ],
+    "max_dots": 9,
+    "show_time": 0.81,
+    "lives": 2,
+    "choices": 4
+   },
+   "goal_score": 420,
+   "stars": {
+    "two_score": 420,
+    "three_score": 550
+   },
+   "rewards": {
+    "first_clear_coins": 99
+   },
+   "unlock": {
+    "requires_level": 41
+   }
+  },
+  {
+   "level": 43,
+   "tier": "Expert",
+   "objective": "Expert: count up to 9 flashing dots over 17 rounds, 2 lives, score 455+",
+   "params": {
+    "rounds": 17,
+    "counts": [
+     2,
+     4,
+     2,
+     9,
+     4,
+     1,
+     2,
+     1,
+     5,
+     8,
+     1,
+     2,
+     3,
+     5,
+     9,
+     7,
+     2
+    ],
+    "max_dots": 9,
+    "show_time": 0.8,
+    "lives": 2,
+    "choices": 4
+   },
+   "goal_score": 455,
+   "stars": {
+    "two_score": 455,
+    "three_score": 590
+   },
+   "rewards": {
+    "first_clear_coins": 101
+   },
+   "unlock": {
+    "requires_level": 42
+   }
+  },
+  {
+   "level": 44,
+   "tier": "Expert",
+   "objective": "Expert: count up to 9 flashing dots over 17 rounds, 2 lives, score 460+",
+   "params": {
+    "rounds": 17,
+    "counts": [
+     5,
+     5,
+     8,
+     4,
+     4,
+     3,
+     3,
+     1,
+     1,
+     8,
+     4,
+     5,
+     1,
+     4,
+     1,
+     3,
+     5
+    ],
+    "max_dots": 9,
+    "show_time": 0.79,
+    "lives": 2,
+    "choices": 4
+   },
+   "goal_score": 460,
+   "stars": {
+    "two_score": 460,
+    "three_score": 595
+   },
+   "rewards": {
+    "first_clear_coins": 103
+   },
+   "unlock": {
+    "requires_level": 43
+   }
+  },
+  {
+   "level": 45,
+   "tier": "Expert",
+   "objective": "Expert: count up to 9 flashing dots over 17 rounds, 2 lives, score 460+",
+   "params": {
+    "rounds": 17,
+    "counts": [
+     3,
+     2,
+     3,
+     9,
+     8,
+     9,
+     9,
+     1,
+     6,
+     2,
+     6,
+     3,
+     8,
+     2,
+     5,
+     7,
+     5
+    ],
+    "max_dots": 9,
+    "show_time": 0.77,
+    "lives": 2,
+    "choices": 4
+   },
+   "goal_score": 460,
+   "stars": {
+    "two_score": 460,
+    "three_score": 600
+   },
+   "rewards": {
+    "first_clear_coins": 105
+   },
+   "unlock": {
+    "requires_level": 44
+   }
+  },
+  {
+   "level": 46,
+   "tier": "Expert",
+   "objective": "Expert: count up to 9 flashing dots over 17 rounds, 2 lives, score 465+",
+   "params": {
+    "rounds": 17,
+    "counts": [
+     9,
+     1,
+     2,
+     9,
+     7,
+     8,
+     7,
+     4,
+     9,
+     6,
+     9,
+     5,
+     9,
+     4,
+     6,
+     8,
+     1
+    ],
+    "max_dots": 9,
+    "show_time": 0.76,
+    "lives": 2,
+    "choices": 4
+   },
+   "goal_score": 465,
+   "stars": {
+    "two_score": 465,
+    "three_score": 605
+   },
+   "rewards": {
+    "first_clear_coins": 107
+   },
+   "unlock": {
+    "requires_level": 45
+   }
+  },
+  {
+   "level": 47,
+   "tier": "Expert",
+   "objective": "Expert: count up to 10 flashing dots over 17 rounds, 2 lives, score 470+",
+   "params": {
+    "rounds": 17,
+    "counts": [
+     10,
+     3,
+     1,
+     2,
+     9,
+     5,
+     1,
+     2,
+     10,
+     3,
+     8,
+     3,
+     8,
+     5,
+     10,
+     6,
+     2
+    ],
+    "max_dots": 10,
+    "show_time": 0.74,
+    "lives": 2,
+    "choices": 4
+   },
+   "goal_score": 470,
+   "stars": {
+    "two_score": 470,
+    "three_score": 610
+   },
+   "rewards": {
+    "first_clear_coins": 109
+   },
+   "unlock": {
+    "requires_level": 46
+   }
+  },
+  {
+   "level": 48,
+   "tier": "Expert",
+   "objective": "Expert: count up to 10 flashing dots over 18 rounds, 2 lives, score 505+",
+   "params": {
+    "rounds": 18,
+    "counts": [
+     4,
+     8,
+     6,
+     4,
+     1,
+     4,
+     3,
+     8,
+     10,
+     6,
+     8,
+     4,
+     5,
+     1,
+     9,
+     8,
+     5,
+     5
+    ],
+    "max_dots": 10,
+    "show_time": 0.73,
+    "lives": 2,
+    "choices": 4
+   },
+   "goal_score": 505,
+   "stars": {
+    "two_score": 505,
+    "three_score": 650
+   },
+   "rewards": {
+    "first_clear_coins": 111
+   },
+   "unlock": {
+    "requires_level": 47
+   }
+  },
+  {
+   "level": 49,
+   "tier": "Expert",
+   "objective": "Expert: count up to 10 flashing dots over 18 rounds, 2 lives, score 510+",
+   "params": {
+    "rounds": 18,
+    "counts": [
+     9,
+     9,
+     2,
+     3,
+     2,
+     3,
+     4,
+     9,
+     8,
+     4,
+     5,
+     5,
+     4,
+     2,
+     9,
+     3,
+     6,
+     7
+    ],
+    "max_dots": 10,
+    "show_time": 0.71,
+    "lives": 2,
+    "choices": 4
+   },
+   "goal_score": 510,
+   "stars": {
+    "two_score": 510,
+    "three_score": 655
+   },
+   "rewards": {
+    "first_clear_coins": 113
+   },
+   "unlock": {
+    "requires_level": 48
+   }
+  },
+  {
+   "level": 50,
+   "tier": "Master",
+   "objective": "Master: count up to 10 flashing dots over 18 rounds, 2 lives, score 515+",
+   "params": {
+    "rounds": 18,
+    "counts": [
+     2,
+     1,
+     7,
+     3,
+     1,
+     5,
+     3,
+     2,
+     8,
+     1,
+     5,
+     1,
+     10,
+     1,
+     10,
+     5,
+     4,
+     10
+    ],
+    "max_dots": 10,
+    "show_time": 0.7,
+    "lives": 2,
+    "choices": 4
+   },
+   "goal_score": 515,
+   "stars": {
+    "two_score": 515,
+    "three_score": 660
+   },
+   "rewards": {
+    "first_clear_coins": 315
+   },
+   "unlock": {
+    "requires_level": 49
+   }
+  }
+ ]
+}

@@ -1,0 +1,3838 @@
+{
+ "schema": 1,
+ "game": "dice",
+ "level_count": 50,
+ "levels": [
+  {
+   "level": 1,
+   "tier": "Tutorial",
+   "objective": "Tutorial: roll the die to the exit; numbered squares need that number on top",
+   "params": {
+    "cols": 4,
+    "rows": 4,
+    "walls": [
+     6
+    ],
+    "tiles": [
+     [
+      4,
+      6
+     ],
+     [
+      5,
+      5
+     ],
+     [
+      8,
+      3
+     ]
+    ],
+    "start": [
+     1,
+     3
+    ],
+    "exit": [
+     0,
+     0
+    ],
+    "par": 4,
+    "solution": "ULUU"
+   },
+   "stars": {
+    "three_moves": 4,
+    "two_moves": 7
+   },
+   "rewards": {
+    "first_clear_coins": 17
+   },
+   "unlock": {
+    "requires_level": 0
+   }
+  },
+  {
+   "level": 2,
+   "tier": "Tutorial",
+   "objective": "Tutorial: roll the die to the exit; numbered squares need that number on top",
+   "params": {
+    "cols": 4,
+    "rows": 4,
+    "walls": [
+     2
+    ],
+    "tiles": [
+     [
+      6,
+      6
+     ]
+    ],
+    "start": [
+     2,
+     3
+    ],
+    "exit": [
+     0,
+     1
+    ],
+    "par": 4,
+    "solution": "UULL"
+   },
+   "stars": {
+    "three_moves": 4,
+    "two_moves": 7
+   },
+   "rewards": {
+    "first_clear_coins": 19
+   },
+   "unlock": {
+    "requires_level": 1
+   }
+  },
+  {
+   "level": 3,
+   "tier": "Tutorial",
+   "objective": "Tutorial: roll the die to the exit; numbered squares need that number on top",
+   "params": {
+    "cols": 4,
+    "rows": 4,
+    "walls": [
+     5
+    ],
+    "tiles": [
+     [
+      1,
+      4
+     ],
+     [
+      7,
+      1
+     ]
+    ],
+    "start": [
+     2,
+     1
+    ],
+    "exit": [
+     0,
+     0
+    ],
+    "par": 5,
+    "solution": "DLLUU"
+   },
+   "stars": {
+    "three_moves": 5,
+    "two_moves": 8
+   },
+   "rewards": {
+    "first_clear_coins": 21
+   },
+   "unlock": {
+    "requires_level": 2
+   }
+  },
+  {
+   "level": 4,
+   "tier": "Tutorial",
+   "objective": "Tutorial: roll the die to the exit; numbered squares need that number on top",
+   "params": {
+    "cols": 4,
+    "rows": 4,
+    "walls": [
+     7,
+     9
+    ],
+    "tiles": [
+     [
+      1,
+      4
+     ],
+     [
+      2,
+      2
+     ],
+     [
+      6,
+      1
+     ],
+     [
+      14,
+      6
+     ]
+    ],
+    "start": [
+     0,
+     1
+    ],
+    "exit": [
+     3,
+     3
+    ],
+    "par": 7,
+    "solution": "URRDDDR"
+   },
+   "stars": {
+    "three_moves": 7,
+    "two_moves": 10
+   },
+   "rewards": {
+    "first_clear_coins": 23
+   },
+   "unlock": {
+    "requires_level": 3
+   }
+  },
+  {
+   "level": 5,
+   "tier": "Tutorial",
+   "objective": "Tutorial: roll the die to the exit; numbered squares need that number on top",
+   "params": {
+    "cols": 4,
+    "rows": 4,
+    "walls": [
+     4,
+     7
+    ],
+    "tiles": [
+     [
+      1,
+      3
+     ],
+     [
+      5,
+      2
+     ],
+     [
+      6,
+      1
+     ],
+     [
+      10,
+      4
+     ],
+     [
+      11,
+      5
+     ]
+    ],
+    "start": [
+     2,
+     0
+    ],
+    "exit": [
+     2,
+     3
+    ],
+    "par": 5,
+    "solution": "LDDDR"
+   },
+   "stars": {
+    "three_moves": 5,
+    "two_moves": 8
+   },
+   "rewards": {
+    "first_clear_coins": 25
+   },
+   "unlock": {
+    "requires_level": 4
+   }
+  },
+  {
+   "level": 6,
+   "tier": "Easy",
+   "objective": "Easy: roll the die to the exit; numbered squares need that number on top",
+   "params": {
+    "cols": 4,
+    "rows": 4,
+    "walls": [
+     1,
+     12
+    ],
+    "tiles": [
+     [
+      5,
+      1
+     ],
+     [
+      6,
+      4
+     ],
+     [
+      11,
+      2
+     ],
+     [
+      14,
+      3
+     ],
+     [
+      15,
+      6
+     ]
+    ],
+    "start": [
+     3,
+     1
+    ],
+    "exit": [
+     0,
+     0
+    ],
+    "par": 6,
+    "solution": "DLLULU"
+   },
+   "stars": {
+    "three_moves": 6,
+    "two_moves": 9
+   },
+   "rewards": {
+    "first_clear_coins": 27
+   },
+   "unlock": {
+    "requires_level": 5
+   }
+  },
+  {
+   "level": 7,
+   "tier": "Easy",
+   "objective": "Easy: roll the die to the exit; numbered squares need that number on top",
+   "params": {
+    "cols": 4,
+    "rows": 4,
+    "walls": [
+     7,
+     10
+    ],
+    "tiles": [
+     [
+      5,
+      5
+     ],
+     [
+      8,
+      1
+     ],
+     [
+      14,
+      3
+     ],
+     [
+      15,
+      2
+     ]
+    ],
+    "start": [
+     1,
+     2
+    ],
+    "exit": [
+     3,
+     2
+    ],
+    "par": 8,
+    "solution": "ULDDRRRU"
+   },
+   "stars": {
+    "three_moves": 8,
+    "two_moves": 11
+   },
+   "rewards": {
+    "first_clear_coins": 29
+   },
+   "unlock": {
+    "requires_level": 6
+   }
+  },
+  {
+   "level": 8,
+   "tier": "Easy",
+   "objective": "Easy: roll the die to the exit; numbered squares need that number on top",
+   "params": {
+    "cols": 5,
+    "rows": 5,
+    "walls": [
+     15,
+     17,
+     19
+    ],
+    "tiles": [
+     [
+      1,
+      2
+     ],
+     [
+      6,
+      2
+     ],
+     [
+      7,
+      6
+     ],
+     [
+      16,
+      5
+     ]
+    ],
+    "start": [
+     0,
+     4
+    ],
+    "exit": [
+     0,
+     0
+    ],
+    "par": 6,
+    "solution": "RUUULU"
+   },
+   "stars": {
+    "three_moves": 6,
+    "two_moves": 9
+   },
+   "rewards": {
+    "first_clear_coins": 31
+   },
+   "unlock": {
+    "requires_level": 7
+   }
+  },
+  {
+   "level": 9,
+   "tier": "Easy",
+   "objective": "Easy: roll the die to the exit; numbered squares need that number on top",
+   "params": {
+    "cols": 5,
+    "rows": 5,
+    "walls": [
+     11,
+     17,
+     18
+    ],
+    "tiles": [
+     [
+      5,
+      3
+     ],
+     [
+      6,
+      3
+     ],
+     [
+      20,
+      5
+     ]
+    ],
+    "start": [
+     2,
+     0
+    ],
+    "exit": [
+     1,
+     4
+    ],
+    "par": 9,
+    "solution": "DDRRDDLLL"
+   },
+   "stars": {
+    "three_moves": 9,
+    "two_moves": 12
+   },
+   "rewards": {
+    "first_clear_coins": 33
+   },
+   "unlock": {
+    "requires_level": 8
+   }
+  },
+  {
+   "level": 10,
+   "tier": "Easy",
+   "objective": "Easy: roll the die to the exit; numbered squares need that number on top",
+   "params": {
+    "cols": 5,
+    "rows": 5,
+    "walls": [
+     12,
+     20,
+     21
+    ],
+    "tiles": [
+     [
+      5,
+      4
+     ],
+     [
+      11,
+      6
+     ],
+     [
+      15,
+      2
+     ],
+     [
+      17,
+      5
+     ]
+    ],
+    "start": [
+     3,
+     4
+    ],
+    "exit": [
+     0,
+     0
+    ],
+    "par": 7,
+    "solution": "UUUULLL"
+   },
+   "stars": {
+    "three_moves": 7,
+    "two_moves": 10
+   },
+   "rewards": {
+    "first_clear_coins": 85
+   },
+   "unlock": {
+    "requires_level": 9
+   }
+  },
+  {
+   "level": 11,
+   "tier": "Normal",
+   "objective": "Normal: roll the die to the exit; numbered squares need that number on top",
+   "params": {
+    "cols": 5,
+    "rows": 5,
+    "walls": [
+     6,
+     8,
+     13
+    ],
+    "tiles": [
+     [
+      0,
+      3
+     ],
+     [
+      5,
+      2
+     ],
+     [
+      16,
+      5
+     ],
+     [
+      18,
+      2
+     ],
+     [
+      23,
+      6
+     ]
+    ],
+    "start": [
+     1,
+     0
+    ],
+    "exit": [
+     4,
+     4
+    ],
+    "par": 7,
+    "solution": "RDDDDRR"
+   },
+   "stars": {
+    "three_moves": 7,
+    "two_moves": 10
+   },
+   "rewards": {
+    "first_clear_coins": 37
+   },
+   "unlock": {
+    "requires_level": 10
+   }
+  },
+  {
+   "level": 12,
+   "tier": "Normal",
+   "objective": "Normal: roll the die to the exit; numbered squares need that number on top",
+   "params": {
+    "cols": 5,
+    "rows": 5,
+    "walls": [
+     10,
+     11,
+     16
+    ],
+    "tiles": [
+     [
+      7,
+      2
+     ],
+     [
+      8,
+      2
+     ],
+     [
+      9,
+      1
+     ],
+     [
+      12,
+      6
+     ],
+     [
+      13,
+      4
+     ],
+     [
+      17,
+      1
+     ],
+     [
+      18,
+      2
+     ],
+     [
+      19,
+      6
+     ]
+    ],
+    "start": [
+     2,
+     0
+    ],
+    "exit": [
+     2,
+     4
+    ],
+    "par": 10,
+    "solution": "DDRURDDDLL"
+   },
+   "stars": {
+    "three_moves": 10,
+    "two_moves": 13
+   },
+   "rewards": {
+    "first_clear_coins": 39
+   },
+   "unlock": {
+    "requires_level": 11
+   }
+  },
+  {
+   "level": 13,
+   "tier": "Normal",
+   "objective": "Normal: roll the die to the exit; numbered squares need that number on top",
+   "params": {
+    "cols": 5,
+    "rows": 5,
+    "walls": [
+     5,
+     12,
+     16,
+     17
+    ],
+    "tiles": [
+     [
+      2,
+      5
+     ],
+     [
+      3,
+      4
+     ],
+     [
+      8,
+      1
+     ],
+     [
+      18,
+      6
+     ],
+     [
+      19,
+      2
+     ],
+     [
+      23,
+      6
+     ]
+    ],
+    "start": [
+     2,
+     1
+    ],
+    "exit": [
+     1,
+     4
+    ],
+    "par": 6,
+    "solution": "LDLDDR"
+   },
+   "stars": {
+    "three_moves": 6,
+    "two_moves": 9
+   },
+   "rewards": {
+    "first_clear_coins": 41
+   },
+   "unlock": {
+    "requires_level": 12
+   }
+  },
+  {
+   "level": 14,
+   "tier": "Normal",
+   "objective": "Normal: roll the die to the exit; numbered squares need that number on top",
+   "params": {
+    "cols": 5,
+    "rows": 5,
+    "walls": [
+     2,
+     8,
+     12,
+     15
+    ],
+    "tiles": [
+     [
+      0,
+      3
+     ],
+     [
+      10,
+      4
+     ],
+     [
+      11,
+      5
+     ],
+     [
+      21,
+      6
+     ],
+     [
+      22,
+      2
+     ]
+    ],
+    "start": [
+     1,
+     1
+    ],
+    "exit": [
+     0,
+     4
+    ],
+    "par": 10,
+    "solution": "ULDDRDRDLL"
+   },
+   "stars": {
+    "three_moves": 10,
+    "two_moves": 13
+   },
+   "rewards": {
+    "first_clear_coins": 43
+   },
+   "unlock": {
+    "requires_level": 13
+   }
+  },
+  {
+   "level": 15,
+   "tier": "Normal",
+   "objective": "Normal: roll the die to the exit; numbered squares need that number on top",
+   "params": {
+    "cols": 5,
+    "rows": 5,
+    "walls": [
+     1,
+     2,
+     10,
+     20
+    ],
+    "tiles": [
+     [
+      5,
+      6
+     ],
+     [
+      6,
+      4
+     ],
+     [
+      13,
+      3
+     ],
+     [
+      14,
+      5
+     ],
+     [
+      18,
+      1
+     ],
+     [
+      19,
+      5
+     ]
+    ],
+    "start": [
+     3,
+     4
+    ],
+    "exit": [
+     0,
+     0
+    ],
+    "par": 9,
+    "solution": "LULURULLU"
+   },
+   "stars": {
+    "three_moves": 9,
+    "two_moves": 12
+   },
+   "rewards": {
+    "first_clear_coins": 45
+   },
+   "unlock": {
+    "requires_level": 14
+   }
+  },
+  {
+   "level": 16,
+   "tier": "Normal",
+   "objective": "Normal: roll the die to the exit; numbered squares need that number on top",
+   "params": {
+    "cols": 5,
+    "rows": 5,
+    "walls": [
+     5,
+     14,
+     21,
+     22
+    ],
+    "tiles": [
+     [
+      6,
+      6
+     ],
+     [
+      9,
+      5
+     ],
+     [
+      10,
+      5
+     ]
+    ],
+    "start": [
+     0,
+     3
+    ],
+    "exit": [
+     4,
+     0
+    ],
+    "par": 7,
+    "solution": "URUURRR"
+   },
+   "stars": {
+    "three_moves": 7,
+    "two_moves": 10
+   },
+   "rewards": {
+    "first_clear_coins": 47
+   },
+   "unlock": {
+    "requires_level": 15
+   }
+  },
+  {
+   "level": 17,
+   "tier": "Normal",
+   "objective": "Normal: roll the die to the exit; numbered squares need that number on top",
+   "params": {
+    "cols": 5,
+    "rows": 5,
+    "walls": [
+     4,
+     5,
+     10,
+     12,
+     16
+    ],
+    "tiles": [
+     [
+      2,
+      1
+     ],
+     [
+      7,
+      3
+     ],
+     [
+      8,
+      3
+     ],
+     [
+      9,
+      6
+     ],
+     [
+      19,
+      5
+     ]
+    ],
+    "start": [
+     3,
+     4
+    ],
+    "exit": [
+     1,
+     1
+    ],
+    "par": 11,
+    "solution": "RULURULULDL"
+   },
+   "stars": {
+    "three_moves": 11,
+    "two_moves": 14
+   },
+   "rewards": {
+    "first_clear_coins": 49
+   },
+   "unlock": {
+    "requires_level": 16
+   }
+  },
+  {
+   "level": 18,
+   "tier": "Normal",
+   "objective": "Normal: roll the die to the exit; numbered squares need that number on top",
+   "params": {
+    "cols": 5,
+    "rows": 5,
+    "walls": [
+     3,
+     9,
+     13,
+     16,
+     17
+    ],
+    "tiles": [
+     [
+      1,
+      5
+     ],
+     [
+      10,
+      1
+     ],
+     [
+      15,
+      4
+     ],
+     [
+      21,
+      5
+     ],
+     [
+      23,
+      2
+     ]
+    ],
+    "start": [
+     2,
+     1
+    ],
+    "exit": [
+     4,
+     3
+    ],
+    "par": 12,
+    "solution": "LULDDDDRRRUR"
+   },
+   "stars": {
+    "three_moves": 12,
+    "two_moves": 16
+   },
+   "rewards": {
+    "first_clear_coins": 51
+   },
+   "unlock": {
+    "requires_level": 17
+   }
+  },
+  {
+   "level": 19,
+   "tier": "Normal",
+   "objective": "Normal: roll the die to the exit; numbered squares need that number on top",
+   "params": {
+    "cols": 5,
+    "rows": 5,
+    "walls": [
+     13,
+     20,
+     21,
+     22,
+     23
+    ],
+    "tiles": [
+     [
+      1,
+      4
+     ],
+     [
+      2,
+      5
+     ],
+     [
+      3,
+      3
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      6,
+      6
+     ],
+     [
+      9,
+      6
+     ],
+     [
+      11,
+      3
+     ],
+     [
+      16,
+      1
+     ]
+    ],
+    "start": [
+     4,
+     3
+    ],
+    "exit": [
+     0,
+     1
+    ],
+    "par": 8,
+    "solution": "UUULLLDL"
+   },
+   "stars": {
+    "three_moves": 8,
+    "two_moves": 11
+   },
+   "rewards": {
+    "first_clear_coins": 53
+   },
+   "unlock": {
+    "requires_level": 18
+   }
+  },
+  {
+   "level": 20,
+   "tier": "Normal",
+   "objective": "Normal: roll the die to the exit; numbered squares need that number on top",
+   "params": {
+    "cols": 6,
+    "rows": 6,
+    "walls": [
+     5,
+     18,
+     29,
+     31,
+     32
+    ],
+    "tiles": [
+     [
+      2,
+      3
+     ],
+     [
+      3,
+      6
+     ],
+     [
+      7,
+      5
+     ],
+     [
+      8,
+      3
+     ],
+     [
+      14,
+      1
+     ],
+     [
+      21,
+      5
+     ],
+     [
+      22,
+      3
+     ]
+    ],
+    "start": [
+     5,
+     2
+    ],
+    "exit": [
+     0,
+     1
+    ],
+    "par": 8,
+    "solution": "DLLLULLU"
+   },
+   "stars": {
+    "three_moves": 8,
+    "two_moves": 11
+   },
+   "rewards": {
+    "first_clear_coins": 105
+   },
+   "unlock": {
+    "requires_level": 19
+   }
+  },
+  {
+   "level": 21,
+   "tier": "Challenging",
+   "objective": "Challenging: roll the die to the exit; numbered squares need that number on top",
+   "params": {
+    "cols": 6,
+    "rows": 6,
+    "walls": [
+     0,
+     11,
+     14,
+     17,
+     19
+    ],
+    "tiles": [
+     [
+      6,
+      6
+     ],
+     [
+      8,
+      1
+     ],
+     [
+      12,
+      4
+     ],
+     [
+      21,
+      2
+     ],
+     [
+      26,
+      3
+     ]
+    ],
+    "start": [
+     3,
+     5
+    ],
+    "exit": [
+     1,
+     2
+    ],
+    "par": 9,
+    "solution": "ULDLLUUUR"
+   },
+   "stars": {
+    "three_moves": 9,
+    "two_moves": 12
+   },
+   "rewards": {
+    "first_clear_coins": 57
+   },
+   "unlock": {
+    "requires_level": 20
+   }
+  },
+  {
+   "level": 22,
+   "tier": "Challenging",
+   "objective": "Challenging: roll the die to the exit; numbered squares need that number on top",
+   "params": {
+    "cols": 6,
+    "rows": 6,
+    "walls": [
+     3,
+     4,
+     5,
+     29,
+     30,
+     32
+    ],
+    "tiles": [
+     [
+      2,
+      2
+     ],
+     [
+      8,
+      3
+     ],
+     [
+      9,
+      6
+     ],
+     [
+      14,
+      3
+     ],
+     [
+      15,
+      5
+     ],
+     [
+      17,
+      2
+     ],
+     [
+      20,
+      1
+     ],
+     [
+      21,
+      1
+     ],
+     [
+      22,
+      3
+     ],
+     [
+      23,
+      6
+     ],
+     [
+      27,
+      5
+     ]
+    ],
+    "start": [
+     5,
+     1
+    ],
+    "exit": [
+     1,
+     0
+    ],
+    "par": 11,
+    "solution": "DDLLDLUULUU"
+   },
+   "stars": {
+    "three_moves": 11,
+    "two_moves": 14
+   },
+   "rewards": {
+    "first_clear_coins": 59
+   },
+   "unlock": {
+    "requires_level": 21
+   }
+  },
+  {
+   "level": 23,
+   "tier": "Challenging",
+   "objective": "Challenging: roll the die to the exit; numbered squares need that number on top",
+   "params": {
+    "cols": 6,
+    "rows": 6,
+    "walls": [
+     8,
+     10,
+     11,
+     15,
+     22,
+     35
+    ],
+    "tiles": [
+     [
+      12,
+      4
+     ],
+     [
+      13,
+      5
+     ],
+     [
+      19,
+      6
+     ],
+     [
+      25,
+      6
+     ],
+     [
+      26,
+      6
+     ],
+     [
+      31,
+      3
+     ],
+     [
+      32,
+      5
+     ]
+    ],
+    "start": [
+     1,
+     1
+    ],
+    "exit": [
+     3,
+     4
+    ],
+    "par": 9,
+    "solution": "ULDDRDRRD"
+   },
+   "stars": {
+    "three_moves": 9,
+    "two_moves": 12
+   },
+   "rewards": {
+    "first_clear_coins": 61
+   },
+   "unlock": {
+    "requires_level": 22
+   }
+  },
+  {
+   "level": 24,
+   "tier": "Challenging",
+   "objective": "Challenging: roll the die to the exit; numbered squares need that number on top",
+   "params": {
+    "cols": 6,
+    "rows": 6,
+    "walls": [
+     1,
+     3,
+     11,
+     20,
+     29,
+     35
+    ],
+    "tiles": [
+     [
+      15,
+      1
+     ],
+     [
+      18,
+      3
+     ],
+     [
+      19,
+      6
+     ],
+     [
+      22,
+      3
+     ],
+     [
+      25,
+      5
+     ],
+     [
+      27,
+      6
+     ],
+     [
+      31,
+      1
+     ],
+     [
+      32,
+      4
+     ]
+    ],
+    "start": [
+     3,
+     5
+    ],
+    "exit": [
+     0,
+     4
+    ],
+    "par": 10,
+    "solution": "RUUULLLLDD"
+   },
+   "stars": {
+    "three_moves": 10,
+    "two_moves": 13
+   },
+   "rewards": {
+    "first_clear_coins": 63
+   },
+   "unlock": {
+    "requires_level": 23
+   }
+  },
+  {
+   "level": 25,
+   "tier": "Challenging",
+   "objective": "Challenging: roll the die to the exit; numbered squares need that number on top",
+   "params": {
+    "cols": 6,
+    "rows": 6,
+    "walls": [
+     0,
+     7,
+     19,
+     21,
+     31,
+     35
+    ],
+    "tiles": [
+     [
+      5,
+      5
+     ],
+     [
+      8,
+      4
+     ],
+     [
+      9,
+      5
+     ],
+     [
+      10,
+      4
+     ],
+     [
+      13,
+      5
+     ],
+     [
+      14,
+      1
+     ],
+     [
+      16,
+      1
+     ]
+    ],
+    "start": [
+     3,
+     2
+    ],
+    "exit": [
+     0,
+     1
+    ],
+    "par": 12,
+    "solution": "URDDDLLLLUUU"
+   },
+   "stars": {
+    "three_moves": 12,
+    "two_moves": 16
+   },
+   "rewards": {
+    "first_clear_coins": 65
+   },
+   "unlock": {
+    "requires_level": 24
+   }
+  },
+  {
+   "level": 26,
+   "tier": "Challenging",
+   "objective": "Challenging: roll the die to the exit; numbered squares need that number on top",
+   "params": {
+    "cols": 6,
+    "rows": 6,
+    "walls": [
+     10,
+     15,
+     20,
+     21,
+     23,
+     25,
+     28
+    ],
+    "tiles": [
+     [
+      2,
+      1
+     ],
+     [
+      3,
+      5
+     ],
+     [
+      4,
+      6
+     ],
+     [
+      5,
+      2
+     ],
+     [
+      7,
+      2
+     ],
+     [
+      11,
+      4
+     ],
+     [
+      12,
+      6
+     ],
+     [
+      13,
+      2
+     ],
+     [
+      18,
+      6
+     ]
+    ],
+    "start": [
+     0,
+     5
+    ],
+    "exit": [
+     5,
+     2
+    ],
+    "par": 14,
+    "solution": "UURULURRURRRDD"
+   },
+   "stars": {
+    "three_moves": 14,
+    "two_moves": 18
+   },
+   "rewards": {
+    "first_clear_coins": 67
+   },
+   "unlock": {
+    "requires_level": 25
+   }
+  },
+  {
+   "level": 27,
+   "tier": "Challenging",
+   "objective": "Challenging: roll the die to the exit; numbered squares need that number on top",
+   "params": {
+    "cols": 6,
+    "rows": 6,
+    "walls": [
+     8,
+     9,
+     10,
+     11,
+     22,
+     23,
+     28
+    ],
+    "tiles": [
+     [
+      6,
+      4
+     ],
+     [
+      7,
+      5
+     ],
+     [
+      12,
+      6
+     ],
+     [
+      13,
+      5
+     ],
+     [
+      18,
+      6
+     ],
+     [
+      19,
+      3
+     ],
+     [
+      24,
+      2
+     ],
+     [
+      26,
+      6
+     ],
+     [
+      30,
+      1
+     ],
+     [
+      31,
+      3
+     ],
+     [
+      33,
+      3
+     ]
+    ],
+    "start": [
+     4,
+     5
+    ],
+    "exit": [
+     1,
+     0
+    ],
+    "par": 14,
+    "solution": "LUULLDRUULLUUR"
+   },
+   "stars": {
+    "three_moves": 14,
+    "two_moves": 18
+   },
+   "rewards": {
+    "first_clear_coins": 69
+   },
+   "unlock": {
+    "requires_level": 26
+   }
+  },
+  {
+   "level": 28,
+   "tier": "Challenging",
+   "objective": "Challenging: roll the die to the exit; numbered squares need that number on top",
+   "params": {
+    "cols": 6,
+    "rows": 6,
+    "walls": [
+     0,
+     3,
+     5,
+     11,
+     14,
+     23,
+     28
+    ],
+    "tiles": [
+     [
+      6,
+      5
+     ],
+     [
+      20,
+      2
+     ],
+     [
+      26,
+      6
+     ],
+     [
+      31,
+      3
+     ],
+     [
+      32,
+      2
+     ],
+     [
+      35,
+      3
+     ]
+    ],
+    "start": [
+     0,
+     2
+    ],
+    "exit": [
+     5,
+     4
+    ],
+    "par": 11,
+    "solution": "RDDLDRRRRRU"
+   },
+   "stars": {
+    "three_moves": 11,
+    "two_moves": 14
+   },
+   "rewards": {
+    "first_clear_coins": 71
+   },
+   "unlock": {
+    "requires_level": 27
+   }
+  },
+  {
+   "level": 29,
+   "tier": "Challenging",
+   "objective": "Challenging: roll the die to the exit; numbered squares need that number on top",
+   "params": {
+    "cols": 6,
+    "rows": 6,
+    "walls": [
+     4,
+     5,
+     8,
+     10,
+     24,
+     30,
+     33
+    ],
+    "tiles": [
+     [
+      7,
+      1
+     ],
+     [
+      13,
+      4
+     ],
+     [
+      14,
+      5
+     ],
+     [
+      15,
+      4
+     ],
+     [
+      18,
+      6
+     ],
+     [
+      21,
+      4
+     ],
+     [
+      25,
+      5
+     ],
+     [
+      26,
+      1
+     ]
+    ],
+    "start": [
+     1,
+     0
+    ],
+    "exit": [
+     4,
+     2
+    ],
+    "par": 13,
+    "solution": "LDRULDDDRRURR"
+   },
+   "stars": {
+    "three_moves": 13,
+    "two_moves": 17
+   },
+   "rewards": {
+    "first_clear_coins": 73
+   },
+   "unlock": {
+    "requires_level": 28
+   }
+  },
+  {
+   "level": 30,
+   "tier": "Challenging",
+   "objective": "Challenging: roll the die to the exit; numbered squares need that number on top",
+   "params": {
+    "cols": 6,
+    "rows": 6,
+    "walls": [
+     2,
+     3,
+     12,
+     17,
+     20,
+     26,
+     28,
+     29
+    ],
+    "tiles": [
+     [
+      0,
+      2
+     ],
+     [
+      6,
+      3
+     ],
+     [
+      7,
+      6
+     ],
+     [
+      15,
+      4
+     ],
+     [
+      19,
+      1
+     ],
+     [
+      24,
+      3
+     ],
+     [
+      25,
+      2
+     ],
+     [
+      27,
+      3
+     ],
+     [
+      30,
+      6
+     ],
+     [
+      31,
+      2
+     ],
+     [
+      32,
+      1
+     ],
+     [
+      33,
+      5
+     ]
+    ],
+    "start": [
+     2,
+     2
+    ],
+    "exit": [
+     1,
+     0
+    ],
+    "par": 11,
+    "solution": "URRDLULDLUU"
+   },
+   "stars": {
+    "three_moves": 11,
+    "two_moves": 14
+   },
+   "rewards": {
+    "first_clear_coins": 125
+   },
+   "unlock": {
+    "requires_level": 29
+   }
+  },
+  {
+   "level": 31,
+   "tier": "Hard",
+   "objective": "Hard: roll the die to the exit; numbered squares need that number on top",
+   "params": {
+    "cols": 6,
+    "rows": 6,
+    "walls": [
+     0,
+     12,
+     18,
+     19,
+     20,
+     24,
+     27,
+     31
+    ],
+    "tiles": [
+     [
+      2,
+      3
+     ],
+     [
+      3,
+      2
+     ],
+     [
+      4,
+      4
+     ],
+     [
+      11,
+      6
+     ],
+     [
+      15,
+      5
+     ],
+     [
+      16,
+      4
+     ],
+     [
+      17,
+      2
+     ],
+     [
+      21,
+      1
+     ],
+     [
+      28,
+      2
+     ],
+     [
+      29,
+      2
+     ],
+     [
+      34,
+      3
+     ],
+     [
+      35,
+      6
+     ]
+    ],
+    "start": [
+     5,
+     3
+    ],
+    "exit": [
+     1,
+     1
+    ],
+    "par": 10,
+    "solution": "DDLUULUULL"
+   },
+   "stars": {
+    "three_moves": 10,
+    "two_moves": 13
+   },
+   "rewards": {
+    "first_clear_coins": 77
+   },
+   "unlock": {
+    "requires_level": 30
+   }
+  },
+  {
+   "level": 32,
+   "tier": "Hard",
+   "objective": "Hard: roll the die to the exit; numbered squares need that number on top",
+   "params": {
+    "cols": 7,
+    "rows": 7,
+    "walls": [
+     3,
+     7,
+     13,
+     18,
+     28,
+     41,
+     44,
+     47
+    ],
+    "tiles": [
+     [
+      15,
+      6
+     ],
+     [
+      22,
+      5
+     ],
+     [
+      23,
+      4
+     ],
+     [
+      24,
+      2
+     ],
+     [
+      30,
+      5
+     ],
+     [
+      31,
+      4
+     ],
+     [
+      33,
+      5
+     ],
+     [
+      38,
+      1
+     ],
+     [
+      39,
+      1
+     ],
+     [
+      46,
+      2
+     ]
+    ],
+    "start": [
+     2,
+     5
+    ],
+    "exit": [
+     2,
+     1
+    ],
+    "par": 10,
+    "solution": "URRURUULLL"
+   },
+   "stars": {
+    "three_moves": 10,
+    "two_moves": 13
+   },
+   "rewards": {
+    "first_clear_coins": 79
+   },
+   "unlock": {
+    "requires_level": 31
+   }
+  },
+  {
+   "level": 33,
+   "tier": "Hard",
+   "objective": "Hard: roll the die to the exit; numbered squares need that number on top",
+   "params": {
+    "cols": 7,
+    "rows": 7,
+    "walls": [
+     2,
+     3,
+     15,
+     26,
+     28,
+     29,
+     35,
+     38
+    ],
+    "tiles": [
+     [
+      1,
+      5
+     ],
+     [
+      7,
+      1
+     ],
+     [
+      9,
+      1
+     ],
+     [
+      11,
+      6
+     ],
+     [
+      14,
+      4
+     ],
+     [
+      16,
+      3
+     ],
+     [
+      17,
+      2
+     ],
+     [
+      18,
+      4
+     ],
+     [
+      21,
+      6
+     ],
+     [
+      22,
+      5
+     ],
+     [
+      23,
+      1
+     ],
+     [
+      24,
+      2
+     ]
+    ],
+    "start": [
+     1,
+     1
+    ],
+    "exit": [
+     4,
+     0
+    ],
+    "par": 14,
+    "solution": "ULDDDRRRRURUUL"
+   },
+   "stars": {
+    "three_moves": 14,
+    "two_moves": 18
+   },
+   "rewards": {
+    "first_clear_coins": 81
+   },
+   "unlock": {
+    "requires_level": 32
+   }
+  },
+  {
+   "level": 34,
+   "tier": "Hard",
+   "objective": "Hard: roll the die to the exit; numbered squares need that number on top",
+   "params": {
+    "cols": 7,
+    "rows": 7,
+    "walls": [
+     6,
+     7,
+     27,
+     41,
+     42,
+     43,
+     46,
+     48
+    ],
+    "tiles": [
+     [
+      4,
+      6
+     ],
+     [
+      10,
+      4
+     ],
+     [
+      11,
+      4
+     ],
+     [
+      13,
+      4
+     ],
+     [
+      15,
+      5
+     ],
+     [
+      17,
+      2
+     ],
+     [
+      18,
+      1
+     ],
+     [
+      19,
+      2
+     ],
+     [
+      20,
+      6
+     ]
+    ],
+    "start": [
+     5,
+     0
+    ],
+    "exit": [
+     0,
+     0
+    ],
+    "par": 11,
+    "solution": "DRDLLUULLLL"
+   },
+   "stars": {
+    "three_moves": 11,
+    "two_moves": 14
+   },
+   "rewards": {
+    "first_clear_coins": 83
+   },
+   "unlock": {
+    "requires_level": 33
+   }
+  },
+  {
+   "level": 35,
+   "tier": "Hard",
+   "objective": "Hard: roll the die to the exit; numbered squares need that number on top",
+   "params": {
+    "cols": 7,
+    "rows": 7,
+    "walls": [
+     8,
+     9,
+     13,
+     20,
+     33,
+     34,
+     38,
+     39,
+     40
+    ],
+    "tiles": [
+     [
+      0,
+      6
+     ],
+     [
+      7,
+      2
+     ],
+     [
+      14,
+      1
+     ],
+     [
+      15,
+      3
+     ],
+     [
+      21,
+      1
+     ],
+     [
+      22,
+      5
+     ],
+     [
+      28,
+      4
+     ],
+     [
+      29,
+      5
+     ],
+     [
+      36,
+      6
+     ],
+     [
+      43,
+      6
+     ],
+     [
+      44,
+      5
+     ],
+     [
+      45,
+      1
+     ],
+     [
+      46,
+      2
+     ]
+    ],
+    "start": [
+     2,
+     0
+    ],
+    "exit": [
+     5,
+     6
+    ],
+    "par": 13,
+    "solution": "RDDRDLDLDDRRR"
+   },
+   "stars": {
+    "three_moves": 13,
+    "two_moves": 17
+   },
+   "rewards": {
+    "first_clear_coins": 85
+   },
+   "unlock": {
+    "requires_level": 34
+   }
+  },
+  {
+   "level": 36,
+   "tier": "Hard",
+   "objective": "Hard: roll the die to the exit; numbered squares need that number on top",
+   "params": {
+    "cols": 7,
+    "rows": 7,
+    "walls": [
+     7,
+     9,
+     15,
+     21,
+     22,
+     23,
+     28,
+     43,
+     46
+    ],
+    "tiles": [
+     [
+      12,
+      5
+     ],
+     [
+      13,
+      6
+     ],
+     [
+      18,
+      3
+     ],
+     [
+      19,
+      5
+     ],
+     [
+      20,
+      4
+     ],
+     [
+      24,
+      2
+     ],
+     [
+      31,
+      4
+     ],
+     [
+      32,
+      1
+     ],
+     [
+      33,
+      3
+     ],
+     [
+      37,
+      2
+     ],
+     [
+      38,
+      2
+     ],
+     [
+      39,
+      1
+     ],
+     [
+      45,
+      4
+     ]
+    ],
+    "start": [
+     2,
+     4
+    ],
+    "exit": [
+     4,
+     1
+    ],
+    "par": 13,
+    "solution": "DDRURRULLUUUR"
+   },
+   "stars": {
+    "three_moves": 13,
+    "two_moves": 17
+   },
+   "rewards": {
+    "first_clear_coins": 87
+   },
+   "unlock": {
+    "requires_level": 35
+   }
+  },
+  {
+   "level": 37,
+   "tier": "Hard",
+   "objective": "Hard: roll the die to the exit; numbered squares need that number on top",
+   "params": {
+    "cols": 7,
+    "rows": 7,
+    "walls": [
+     7,
+     23,
+     24,
+     30,
+     31,
+     32,
+     36,
+     41,
+     44
+    ],
+    "tiles": [
+     [
+      2,
+      6
+     ],
+     [
+      3,
+      3
+     ],
+     [
+      4,
+      6
+     ],
+     [
+      5,
+      3
+     ],
+     [
+      9,
+      2
+     ],
+     [
+      10,
+      2
+     ],
+     [
+      11,
+      2
+     ],
+     [
+      12,
+      2
+     ],
+     [
+      13,
+      2
+     ],
+     [
+      14,
+      5
+     ],
+     [
+      15,
+      1
+     ],
+     [
+      17,
+      4
+     ],
+     [
+      18,
+      1
+     ],
+     [
+      19,
+      4
+     ],
+     [
+      20,
+      1
+     ],
+     [
+      21,
+      3
+     ]
+    ],
+    "start": [
+     1,
+     3
+    ],
+    "exit": [
+     6,
+     0
+    ],
+    "par": 14,
+    "solution": "LURURURDDRUURR"
+   },
+   "stars": {
+    "three_moves": 14,
+    "two_moves": 18
+   },
+   "rewards": {
+    "first_clear_coins": 89
+   },
+   "unlock": {
+    "requires_level": 36
+   }
+  },
+  {
+   "level": 38,
+   "tier": "Hard",
+   "objective": "Hard: roll the die to the exit; numbered squares need that number on top",
+   "params": {
+    "cols": 7,
+    "rows": 7,
+    "walls": [
+     10,
+     11,
+     17,
+     19,
+     24,
+     27,
+     34,
+     39,
+     48
+    ],
+    "tiles": [
+     [
+      0,
+      3
+     ],
+     [
+      1,
+      6
+     ],
+     [
+      2,
+      4
+     ],
+     [
+      3,
+      1
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      7,
+      5
+     ],
+     [
+      8,
+      5
+     ],
+     [
+      9,
+      3
+     ],
+     [
+      16,
+      6
+     ],
+     [
+      21,
+      3
+     ],
+     [
+      22,
+      5
+     ],
+     [
+      23,
+      4
+     ],
+     [
+      28,
+      1
+     ],
+     [
+      29,
+      5
+     ],
+     [
+      36,
+      4
+     ]
+    ],
+    "start": [
+     0,
+     5
+    ],
+    "exit": [
+     5,
+     0
+    ],
+    "par": 18,
+    "solution": "RULURRUULDLUURRRRR"
+   },
+   "stars": {
+    "three_moves": 18,
+    "two_moves": 24
+   },
+   "rewards": {
+    "first_clear_coins": 91
+   },
+   "unlock": {
+    "requires_level": 37
+   }
+  },
+  {
+   "level": 39,
+   "tier": "Hard",
+   "objective": "Hard: roll the die to the exit; numbered squares need that number on top",
+   "params": {
+    "cols": 7,
+    "rows": 7,
+    "walls": [
+     4,
+     6,
+     8,
+     14,
+     16,
+     19,
+     21,
+     27,
+     32,
+     39
+    ],
+    "tiles": [
+     [
+      28,
+      6
+     ],
+     [
+      30,
+      1
+     ],
+     [
+      35,
+      4
+     ],
+     [
+      36,
+      2
+     ],
+     [
+      37,
+      1
+     ],
+     [
+      43,
+      1
+     ],
+     [
+      44,
+      2
+     ],
+     [
+      45,
+      4
+     ],
+     [
+      46,
+      5
+     ]
+    ],
+    "start": [
+     6,
+     5
+    ],
+    "exit": [
+     0,
+     6
+    ],
+    "par": 11,
+    "solution": "LUULLDLLLDD"
+   },
+   "stars": {
+    "three_moves": 11,
+    "two_moves": 14
+   },
+   "rewards": {
+    "first_clear_coins": 93
+   },
+   "unlock": {
+    "requires_level": 38
+   }
+  },
+  {
+   "level": 40,
+   "tier": "Hard",
+   "objective": "Hard: roll the die to the exit; numbered squares need that number on top",
+   "params": {
+    "cols": 7,
+    "rows": 7,
+    "walls": [
+     1,
+     4,
+     5,
+     6,
+     25,
+     31,
+     33,
+     38,
+     39,
+     45
+    ],
+    "tiles": [
+     [
+      10,
+      3
+     ],
+     [
+      11,
+      3
+     ],
+     [
+      15,
+      4
+     ],
+     [
+      17,
+      6
+     ],
+     [
+      18,
+      2
+     ],
+     [
+      23,
+      6
+     ],
+     [
+      28,
+      4
+     ],
+     [
+      29,
+      2
+     ],
+     [
+      30,
+      3
+     ],
+     [
+      35,
+      1
+     ],
+     [
+      42,
+      3
+     ],
+     [
+      43,
+      2
+     ]
+    ],
+    "start": [
+     1,
+     5
+    ],
+    "exit": [
+     6,
+     3
+    ],
+    "par": 15,
+    "solution": "DRUUULURURDRRDR"
+   },
+   "stars": {
+    "three_moves": 15,
+    "two_moves": 20
+   },
+   "rewards": {
+    "first_clear_coins": 145
+   },
+   "unlock": {
+    "requires_level": 39
+   }
+  },
+  {
+   "level": 41,
+   "tier": "Expert",
+   "objective": "Expert: roll the die to the exit; numbered squares need that number on top",
+   "params": {
+    "cols": 7,
+    "rows": 7,
+    "walls": [
+     6,
+     12,
+     13,
+     16,
+     21,
+     22,
+     28,
+     33,
+     41,
+     48
+    ],
+    "tiles": [
+     [
+      0,
+      3
+     ],
+     [
+      3,
+      5
+     ],
+     [
+      7,
+      2
+     ],
+     [
+      8,
+      2
+     ],
+     [
+      9,
+      3
+     ],
+     [
+      10,
+      3
+     ],
+     [
+      14,
+      4
+     ],
+     [
+      15,
+      1
+     ],
+     [
+      17,
+      2
+     ],
+     [
+      24,
+      4
+     ],
+     [
+      32,
+      1
+     ],
+     [
+      39,
+      3
+     ],
+     [
+      43,
+      2
+     ],
+     [
+      44,
+      1
+     ],
+     [
+      45,
+      5
+     ],
+     [
+      46,
+      6
+     ]
+    ],
+    "start": [
+     1,
+     0
+    ],
+    "exit": [
+     1,
+     5
+    ],
+    "par": 15,
+    "solution": "LDDRURURDDDDDLL"
+   },
+   "stars": {
+    "three_moves": 15,
+    "two_moves": 20
+   },
+   "rewards": {
+    "first_clear_coins": 97
+   },
+   "unlock": {
+    "requires_level": 40
+   }
+  },
+  {
+   "level": 42,
+   "tier": "Expert",
+   "objective": "Expert: roll the die to the exit; numbered squares need that number on top",
+   "params": {
+    "cols": 7,
+    "rows": 7,
+    "walls": [
+     4,
+     16,
+     24,
+     33,
+     35,
+     36,
+     39,
+     41,
+     43,
+     48
+    ],
+    "tiles": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      2,
+      5
+     ],
+     [
+      3,
+      3
+     ],
+     [
+      5,
+      4
+     ],
+     [
+      8,
+      4
+     ],
+     [
+      10,
+      6
+     ],
+     [
+      12,
+      1
+     ],
+     [
+      13,
+      2
+     ],
+     [
+      14,
+      6
+     ],
+     [
+      15,
+      5
+     ],
+     [
+      18,
+      4
+     ],
+     [
+      19,
+      1
+     ],
+     [
+      20,
+      3
+     ],
+     [
+      22,
+      3
+     ]
+    ],
+    "start": [
+     2,
+     3
+    ],
+    "exit": [
+     6,
+     0
+    ],
+    "par": 13,
+    "solution": "DRDLURRUURRUU"
+   },
+   "stars": {
+    "three_moves": 13,
+    "two_moves": 17
+   },
+   "rewards": {
+    "first_clear_coins": 99
+   },
+   "unlock": {
+    "requires_level": 41
+   }
+  },
+  {
+   "level": 43,
+   "tier": "Expert",
+   "objective": "Expert: roll the die to the exit; numbered squares need that number on top",
+   "params": {
+    "cols": 7,
+    "rows": 7,
+    "walls": [
+     4,
+     11,
+     12,
+     13,
+     22,
+     28,
+     40,
+     42,
+     43,
+     44
+    ],
+    "tiles": [
+     [
+      17,
+      5
+     ],
+     [
+      19,
+      2
+     ],
+     [
+      24,
+      4
+     ],
+     [
+      26,
+      2
+     ],
+     [
+      27,
+      4
+     ],
+     [
+      30,
+      6
+     ],
+     [
+      31,
+      2
+     ],
+     [
+      32,
+      2
+     ],
+     [
+      33,
+      6
+     ],
+     [
+      38,
+      4
+     ],
+     [
+      39,
+      1
+     ],
+     [
+      46,
+      4
+     ],
+     [
+      47,
+      6
+     ],
+     [
+      48,
+      3
+     ]
+    ],
+    "start": [
+     3,
+     6
+    ],
+    "exit": [
+     2,
+     3
+    ],
+    "par": 12,
+    "solution": "RRRUULULULLD"
+   },
+   "stars": {
+    "three_moves": 12,
+    "two_moves": 16
+   },
+   "rewards": {
+    "first_clear_coins": 101
+   },
+   "unlock": {
+    "requires_level": 42
+   }
+  },
+  {
+   "level": 44,
+   "tier": "Expert",
+   "objective": "Expert: roll the die to the exit; numbered squares need that number on top",
+   "params": {
+    "cols": 8,
+    "rows": 8,
+    "walls": [
+     4,
+     11,
+     18,
+     22,
+     26,
+     27,
+     28,
+     30,
+     34,
+     37,
+     39
+    ],
+    "tiles": [
+     [
+      0,
+      3
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      8,
+      1
+     ],
+     [
+      9,
+      5
+     ],
+     [
+      17,
+      4
+     ],
+     [
+      25,
+      2
+     ],
+     [
+      33,
+      3
+     ],
+     [
+      40,
+      1
+     ],
+     [
+      48,
+      4
+     ],
+     [
+      50,
+      1
+     ],
+     [
+      51,
+      3
+     ],
+     [
+      52,
+      3
+     ],
+     [
+      53,
+      2
+     ],
+     [
+      56,
+      6
+     ],
+     [
+      57,
+      5
+     ],
+     [
+      59,
+      5
+     ]
+    ],
+    "start": [
+     5,
+     5
+    ],
+    "exit": [
+     2,
+     0
+    ],
+    "par": 16,
+    "solution": "RRDLULLLLLUUUURU"
+   },
+   "stars": {
+    "three_moves": 16,
+    "two_moves": 21
+   },
+   "rewards": {
+    "first_clear_coins": 103
+   },
+   "unlock": {
+    "requires_level": 43
+   }
+  },
+  {
+   "level": 45,
+   "tier": "Expert",
+   "objective": "Expert: roll the die to the exit; numbered squares need that number on top",
+   "params": {
+    "cols": 8,
+    "rows": 8,
+    "walls": [
+     19,
+     28,
+     29,
+     38,
+     41,
+     42,
+     46,
+     48,
+     53,
+     55,
+     63
+    ],
+    "tiles": [
+     [
+      0,
+      6
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      3,
+      4
+     ],
+     [
+      4,
+      6
+     ],
+     [
+      5,
+      6
+     ],
+     [
+      6,
+      5
+     ],
+     [
+      8,
+      2
+     ],
+     [
+      9,
+      3
+     ],
+     [
+      12,
+      2
+     ],
+     [
+      13,
+      3
+     ],
+     [
+      17,
+      3
+     ],
+     [
+      18,
+      1
+     ],
+     [
+      24,
+      2
+     ],
+     [
+      25,
+      2
+     ],
+     [
+      32,
+      6
+     ],
+     [
+      33,
+      4
+     ]
+    ],
+    "start": [
+     0,
+     2
+    ],
+    "exit": [
+     7,
+     1
+    ],
+    "par": 12,
+    "solution": "DDRUURURRRRR"
+   },
+   "stars": {
+    "three_moves": 12,
+    "two_moves": 16
+   },
+   "rewards": {
+    "first_clear_coins": 105
+   },
+   "unlock": {
+    "requires_level": 44
+   }
+  },
+  {
+   "level": 46,
+   "tier": "Expert",
+   "objective": "Expert: roll the die to the exit; numbered squares need that number on top",
+   "params": {
+    "cols": 8,
+    "rows": 8,
+    "walls": [
+     17,
+     36,
+     38,
+     41,
+     43,
+     44,
+     48,
+     51,
+     53,
+     55,
+     56
+    ],
+    "tiles": [
+     [
+      0,
+      3
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      3,
+      6
+     ],
+     [
+      4,
+      4
+     ],
+     [
+      5,
+      1
+     ],
+     [
+      6,
+      5
+     ],
+     [
+      8,
+      2
+     ],
+     [
+      10,
+      5
+     ],
+     [
+      12,
+      4
+     ],
+     [
+      13,
+      5
+     ],
+     [
+      14,
+      6
+     ],
+     [
+      15,
+      3
+     ],
+     [
+      20,
+      6
+     ],
+     [
+      22,
+      6
+     ],
+     [
+      28,
+      3
+     ],
+     [
+      29,
+      5
+     ],
+     [
+      30,
+      4
+     ]
+    ],
+    "start": [
+     1,
+     0
+    ],
+    "exit": [
+     7,
+     0
+    ],
+    "par": 14,
+    "solution": "LDRRDRDRRRURUU"
+   },
+   "stars": {
+    "three_moves": 14,
+    "two_moves": 18
+   },
+   "rewards": {
+    "first_clear_coins": 107
+   },
+   "unlock": {
+    "requires_level": 45
+   }
+  },
+  {
+   "level": 47,
+   "tier": "Expert",
+   "objective": "Expert: roll the die to the exit; numbered squares need that number on top",
+   "params": {
+    "cols": 8,
+    "rows": 8,
+    "walls": [
+     1,
+     2,
+     9,
+     12,
+     25,
+     34,
+     37,
+     43,
+     49,
+     59,
+     60
+    ],
+    "tiles": [
+     [
+      20,
+      4
+     ],
+     [
+      21,
+      6
+     ],
+     [
+      22,
+      3
+     ],
+     [
+      23,
+      1
+     ],
+     [
+      29,
+      1
+     ],
+     [
+      30,
+      2
+     ],
+     [
+      31,
+      2
+     ],
+     [
+      36,
+      3
+     ],
+     [
+      38,
+      3
+     ],
+     [
+      39,
+      6
+     ],
+     [
+      44,
+      2
+     ],
+     [
+      45,
+      1
+     ],
+     [
+      46,
+      2
+     ],
+     [
+      47,
+      1
+     ],
+     [
+      53,
+      4
+     ],
+     [
+      54,
+      4
+     ],
+     [
+      55,
+      4
+     ],
+     [
+      61,
+      6
+     ],
+     [
+      62,
+      5
+     ]
+    ],
+    "start": [
+     3,
+     2
+    ],
+    "exit": [
+     7,
+     7
+    ],
+    "par": 13,
+    "solution": "ULDDRDRDRDDRR"
+   },
+   "stars": {
+    "three_moves": 13,
+    "two_moves": 17
+   },
+   "rewards": {
+    "first_clear_coins": 109
+   },
+   "unlock": {
+    "requires_level": 46
+   }
+  },
+  {
+   "level": 48,
+   "tier": "Expert",
+   "objective": "Expert: roll the die to the exit; numbered squares need that number on top",
+   "params": {
+    "cols": 8,
+    "rows": 8,
+    "walls": [
+     2,
+     7,
+     16,
+     17,
+     20,
+     24,
+     27,
+     28,
+     35,
+     47,
+     51,
+     60
+    ],
+    "tiles": [
+     [
+      11,
+      6
+     ],
+     [
+      12,
+      2
+     ],
+     [
+      13,
+      1
+     ],
+     [
+      14,
+      2
+     ],
+     [
+      18,
+      5
+     ],
+     [
+      19,
+      4
+     ],
+     [
+      21,
+      4
+     ],
+     [
+      23,
+      6
+     ],
+     [
+      26,
+      1
+     ],
+     [
+      29,
+      6
+     ],
+     [
+      30,
+      5
+     ],
+     [
+      31,
+      5
+     ],
+     [
+      33,
+      2
+     ],
+     [
+      38,
+      3
+     ],
+     [
+      40,
+      6
+     ],
+     [
+      41,
+      4
+     ]
+    ],
+    "start": [
+     0,
+     7
+    ],
+    "exit": [
+     6,
+     0
+    ],
+    "par": 13,
+    "solution": "UURUURURUURRR"
+   },
+   "stars": {
+    "three_moves": 13,
+    "two_moves": 17
+   },
+   "rewards": {
+    "first_clear_coins": 111
+   },
+   "unlock": {
+    "requires_level": 47
+   }
+  },
+  {
+   "level": 49,
+   "tier": "Expert",
+   "objective": "Expert: roll the die to the exit; numbered squares need that number on top",
+   "params": {
+    "cols": 8,
+    "rows": 8,
+    "walls": [
+     9,
+     18,
+     24,
+     36,
+     37,
+     40,
+     43,
+     47,
+     49,
+     51,
+     56,
+     61
+    ],
+    "tiles": [
+     [
+      0,
+      5
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      2,
+      2
+     ],
+     [
+      3,
+      4
+     ],
+     [
+      4,
+      4
+     ],
+     [
+      5,
+      1
+     ],
+     [
+      6,
+      1
+     ],
+     [
+      7,
+      2
+     ],
+     [
+      11,
+      6
+     ],
+     [
+      12,
+      5
+     ],
+     [
+      13,
+      5
+     ],
+     [
+      14,
+      3
+     ],
+     [
+      15,
+      3
+     ],
+     [
+      22,
+      1
+     ],
+     [
+      30,
+      4
+     ],
+     [
+      46,
+      3
+     ],
+     [
+      54,
+      1
+     ],
+     [
+      55,
+      5
+     ],
+     [
+      63,
+      4
+     ]
+    ],
+    "start": [
+     6,
+     7
+    ],
+    "exit": [
+     0,
+     1
+    ],
+    "par": 14,
+    "solution": "RULUUULLLLLULU"
+   },
+   "stars": {
+    "three_moves": 14,
+    "two_moves": 18
+   },
+   "rewards": {
+    "first_clear_coins": 113
+   },
+   "unlock": {
+    "requires_level": 48
+   }
+  },
+  {
+   "level": 50,
+   "tier": "Master",
+   "objective": "Master: roll the die to the exit; numbered squares need that number on top",
+   "params": {
+    "cols": 8,
+    "rows": 8,
+    "walls": [
+     0,
+     1,
+     3,
+     12,
+     17,
+     19,
+     42,
+     43,
+     47,
+     48,
+     51,
+     57
+    ],
+    "tiles": [
+     [
+      6,
+      6
+     ],
+     [
+      7,
+      4
+     ],
+     [
+      13,
+      5
+     ],
+     [
+      14,
+      6
+     ],
+     [
+      15,
+      5
+     ],
+     [
+      21,
+      4
+     ],
+     [
+      22,
+      3
+     ],
+     [
+      29,
+      5
+     ],
+     [
+      30,
+      1
+     ],
+     [
+      31,
+      1
+     ],
+     [
+      37,
+      3
+     ],
+     [
+      38,
+      3
+     ],
+     [
+      39,
+      2
+     ],
+     [
+      44,
+      6
+     ],
+     [
+      45,
+      2
+     ],
+     [
+      53,
+      2
+     ],
+     [
+      54,
+      3
+     ],
+     [
+      55,
+      5
+     ]
+    ],
+    "start": [
+     4,
+     2
+    ],
+    "exit": [
+     7,
+     7
+    ],
+    "par": 14,
+    "solution": "DDLULDRRDDDRRR"
+   },
+   "stars": {
+    "three_moves": 14,
+    "two_moves": 18
+   },
+   "rewards": {
+    "first_clear_coins": 315
+   },
+   "unlock": {
+    "requires_level": 49
+   }
+  }
+ ]
+}

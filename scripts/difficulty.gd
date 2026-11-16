@@ -1,6 +1,7 @@
 extends RefCounted
 # Device-local progression; each completed round unlocks one difficulty step.
 const SAVE := "user://miniverse_difficulty.cfg"
+const LevelData = preload("res://scripts/level_data.gd")
 static var retry_levels: Dictionary = {}
 static func set_retry_level(game_id: String, retry_level: int) -> void:
     retry_levels[game_id] = retry_level
@@ -12,7 +13,18 @@ static func level(game_id: String) -> int:
     var cfg := ConfigFile.new()
     if cfg.load(SAVE) != OK:
         return 1
-    return clampi(int(cfg.get_value("completed", game_id, 0)) + 1, 1, 20)
+    return clampi(int(cfg.get_value("completed", game_id, 0)) + 1, 1, LevelData.max_level(game_id))
+# Levels cleared per game, read once (the Library asks for every game at the same time).
+static func completed_map() -> Dictionary:
+    var result: Dictionary = {}
+    var cfg := ConfigFile.new()
+    if cfg.load(SAVE) != OK or not cfg.has_section("completed"):
+        return result
+    for key in cfg.get_section_keys("completed"):
+        result[str(key)] = int(cfg.get_value("completed", key, 0))
+    return result
+
+
 static func complete(game_id: String) -> void:
     # Replay does not erase progress or re-unlock levels already completed.
     if retry_levels.has(game_id):
@@ -21,7 +33,7 @@ static func complete(game_id: String) -> void:
     var cfg := ConfigFile.new()
     cfg.load(SAVE)
     var count: int = int(cfg.get_value("completed", game_id, 0))
-    cfg.set_value("completed", game_id, mini(count + 1, 19))
+    cfg.set_value("completed", game_id, mini(count + 1, LevelData.max_level(game_id) - 1))
     cfg.save(SAVE)
 
 

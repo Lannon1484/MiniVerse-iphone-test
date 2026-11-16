@@ -1,0 +1,2732 @@
+{
+ "schema": 1,
+ "game": "bubble",
+ "level_count": 50,
+ "levels": [
+  {
+   "level": 1,
+   "tier": "Tutorial",
+   "objective": "Tutorial: score 260 points with 24 shots, 3 colours",
+   "params": {
+    "colors": 3,
+    "shots": 24,
+    "push_every": 0,
+    "layout": [
+     [
+      0,
+      2,
+      1,
+      2,
+      1,
+      2,
+      2
+     ],
+     [
+      0,
+      2,
+      1,
+      2,
+      0,
+      1,
+      0
+     ]
+    ]
+   },
+   "goal_score": 260,
+   "stars": {
+    "two_score": 260,
+    "three_score": 405
+   },
+   "rewards": {
+    "first_clear_coins": 17
+   },
+   "unlock": {
+    "requires_level": 0
+   }
+  },
+  {
+   "level": 2,
+   "tier": "Tutorial",
+   "objective": "Tutorial: score 270 points with 24 shots, 3 colours",
+   "params": {
+    "colors": 3,
+    "shots": 24,
+    "push_every": 0,
+    "layout": [
+     [
+      2,
+      0,
+      2,
+      1,
+      0,
+      0,
+      1
+     ],
+     [
+      0,
+      1,
+      1,
+      0,
+      2,
+      0,
+      2
+     ]
+    ]
+   },
+   "goal_score": 270,
+   "stars": {
+    "two_score": 270,
+    "three_score": 415
+   },
+   "rewards": {
+    "first_clear_coins": 19
+   },
+   "unlock": {
+    "requires_level": 1
+   }
+  },
+  {
+   "level": 3,
+   "tier": "Tutorial",
+   "objective": "Tutorial: score 275 points with 24 shots, 3 colours",
+   "params": {
+    "colors": 3,
+    "shots": 24,
+    "push_every": 0,
+    "layout": [
+     [
+      1,
+      0,
+      2,
+      1,
+      0,
+      2,
+      1
+     ],
+     [
+      2,
+      1,
+      1,
+      2,
+      1,
+      2,
+      0
+     ]
+    ]
+   },
+   "goal_score": 275,
+   "stars": {
+    "two_score": 275,
+    "three_score": 425
+   },
+   "rewards": {
+    "first_clear_coins": 21
+   },
+   "unlock": {
+    "requires_level": 2
+   }
+  },
+  {
+   "level": 4,
+   "tier": "Tutorial",
+   "objective": "Tutorial: score 285 points with 24 shots, 3 colours",
+   "params": {
+    "colors": 3,
+    "shots": 24,
+    "push_every": 0,
+    "layout": [
+     [
+      1,
+      0,
+      2,
+      0,
+      0,
+      2,
+      1
+     ],
+     [
+      1,
+      1,
+      0,
+      1,
+      2,
+      0,
+      0
+     ]
+    ]
+   },
+   "goal_score": 285,
+   "stars": {
+    "two_score": 285,
+    "three_score": 435
+   },
+   "rewards": {
+    "first_clear_coins": 23
+   },
+   "unlock": {
+    "requires_level": 3
+   }
+  },
+  {
+   "level": 5,
+   "tier": "Tutorial",
+   "objective": "Tutorial: score 290 points with 24 shots, 3 colours",
+   "params": {
+    "colors": 3,
+    "shots": 24,
+    "push_every": 0,
+    "layout": [
+     [
+      1,
+      1,
+      2,
+      1,
+      2,
+      2,
+      0
+     ],
+     [
+      0,
+      2,
+      1,
+      0,
+      0,
+      2,
+      1
+     ]
+    ]
+   },
+   "goal_score": 290,
+   "stars": {
+    "two_score": 290,
+    "three_score": 440
+   },
+   "rewards": {
+    "first_clear_coins": 25
+   },
+   "unlock": {
+    "requires_level": 4
+   }
+  },
+  {
+   "level": 6,
+   "tier": "Easy",
+   "objective": "Easy: score 300 points with 25 shots, 3 colours",
+   "params": {
+    "colors": 3,
+    "shots": 25,
+    "push_every": 0,
+    "layout": [
+     [
+      0,
+      2,
+      2,
+      2,
+      0,
+      1,
+      1
+     ],
+     [
+      0,
+      1,
+      0,
+      0,
+      2,
+      0,
+      1
+     ]
+    ]
+   },
+   "goal_score": 300,
+   "stars": {
+    "two_score": 300,
+    "three_score": 455
+   },
+   "rewards": {
+    "first_clear_coins": 27
+   },
+   "unlock": {
+    "requires_level": 5
+   }
+  },
+  {
+   "level": 7,
+   "tier": "Easy",
+   "objective": "Easy: score 305 points with 25 shots, 3 colours",
+   "params": {
+    "colors": 3,
+    "shots": 25,
+    "push_every": 0,
+    "layout": [
+     [
+      0,
+      2,
+      1,
+      0,
+      0,
+      1,
+      2
+     ],
+     [
+      0,
+      1,
+      0,
+      0,
+      0,
+      2,
+      1
+     ]
+    ]
+   },
+   "goal_score": 305,
+   "stars": {
+    "two_score": 305,
+    "three_score": 460
+   },
+   "rewards": {
+    "first_clear_coins": 29
+   },
+   "unlock": {
+    "requires_level": 6
+   }
+  },
+  {
+   "level": 8,
+   "tier": "Easy",
+   "objective": "Easy: score 310 points with 25 shots, 3 colours",
+   "params": {
+    "colors": 3,
+    "shots": 25,
+    "push_every": 0,
+    "layout": [
+     [
+      0,
+      2,
+      0,
+      2,
+      0,
+      2,
+      1
+     ],
+     [
+      1,
+      2,
+      0,
+      0,
+      1,
+      0,
+      2
+     ]
+    ]
+   },
+   "goal_score": 310,
+   "stars": {
+    "two_score": 310,
+    "three_score": 465
+   },
+   "rewards": {
+    "first_clear_coins": 31
+   },
+   "unlock": {
+    "requires_level": 7
+   }
+  },
+  {
+   "level": 9,
+   "tier": "Easy",
+   "objective": "Easy: score 320 points with 25 shots, 4 colours",
+   "params": {
+    "colors": 4,
+    "shots": 25,
+    "push_every": 0,
+    "layout": [
+     [
+      1,
+      0,
+      0,
+      1,
+      2,
+      1,
+      0
+     ],
+     [
+      3,
+      3,
+      3,
+      2,
+      0,
+      2,
+      2
+     ]
+    ]
+   },
+   "goal_score": 320,
+   "stars": {
+    "two_score": 320,
+    "three_score": 480
+   },
+   "rewards": {
+    "first_clear_coins": 33
+   },
+   "unlock": {
+    "requires_level": 8
+   }
+  },
+  {
+   "level": 10,
+   "tier": "Easy",
+   "objective": "Easy: score 325 points with 25 shots, 4 colours",
+   "params": {
+    "colors": 4,
+    "shots": 25,
+    "push_every": 0,
+    "layout": [
+     [
+      3,
+      1,
+      0,
+      3,
+      2,
+      1,
+      1
+     ],
+     [
+      2,
+      2,
+      2,
+      1,
+      1,
+      0,
+      1
+     ],
+     [
+      1,
+      0,
+      0,
+      1,
+      2,
+      0,
+      3
+     ]
+    ]
+   },
+   "goal_score": 325,
+   "stars": {
+    "two_score": 325,
+    "three_score": 485
+   },
+   "rewards": {
+    "first_clear_coins": 85
+   },
+   "unlock": {
+    "requires_level": 9
+   }
+  },
+  {
+   "level": 11,
+   "tier": "Normal",
+   "objective": "Normal: score 330 points with 25 shots, 4 colours",
+   "params": {
+    "colors": 4,
+    "shots": 25,
+    "push_every": 0,
+    "layout": [
+     [
+      0,
+      1,
+      0,
+      1,
+      0,
+      2,
+      3
+     ],
+     [
+      2,
+      2,
+      0,
+      2,
+      1,
+      2,
+      2
+     ],
+     [
+      2,
+      1,
+      2,
+      0,
+      1,
+      3,
+      3
+     ]
+    ]
+   },
+   "goal_score": 330,
+   "stars": {
+    "two_score": 330,
+    "three_score": 490
+   },
+   "rewards": {
+    "first_clear_coins": 37
+   },
+   "unlock": {
+    "requires_level": 10
+   }
+  },
+  {
+   "level": 12,
+   "tier": "Normal",
+   "objective": "Normal: score 340 points with 25 shots, 4 colours",
+   "params": {
+    "colors": 4,
+    "shots": 25,
+    "push_every": 0,
+    "layout": [
+     [
+      2,
+      3,
+      3,
+      1,
+      1,
+      1,
+      3
+     ],
+     [
+      1,
+      0,
+      1,
+      2,
+      3,
+      2,
+      2
+     ],
+     [
+      2,
+      1,
+      1,
+      3,
+      2,
+      2,
+      1
+     ]
+    ]
+   },
+   "goal_score": 340,
+   "stars": {
+    "two_score": 340,
+    "three_score": 505
+   },
+   "rewards": {
+    "first_clear_coins": 39
+   },
+   "unlock": {
+    "requires_level": 11
+   }
+  },
+  {
+   "level": 13,
+   "tier": "Normal",
+   "objective": "Normal: score 345 points with 25 shots, 4 colours",
+   "params": {
+    "colors": 4,
+    "shots": 25,
+    "push_every": 0,
+    "layout": [
+     [
+      1,
+      3,
+      3,
+      3,
+      1,
+      3,
+      1
+     ],
+     [
+      0,
+      2,
+      2,
+      1,
+      3,
+      3,
+      1
+     ],
+     [
+      3,
+      3,
+      3,
+      0,
+      3,
+      2,
+      2
+     ]
+    ]
+   },
+   "goal_score": 345,
+   "stars": {
+    "two_score": 345,
+    "three_score": 510
+   },
+   "rewards": {
+    "first_clear_coins": 41
+   },
+   "unlock": {
+    "requires_level": 12
+   }
+  },
+  {
+   "level": 14,
+   "tier": "Normal",
+   "objective": "Normal: score 350 points with 26 shots, 4 colours",
+   "params": {
+    "colors": 4,
+    "shots": 26,
+    "push_every": 0,
+    "layout": [
+     [
+      2,
+      2,
+      3,
+      1,
+      0,
+      3,
+      3
+     ],
+     [
+      3,
+      0,
+      2,
+      2,
+      1,
+      0,
+      2
+     ],
+     [
+      0,
+      2,
+      1,
+      2,
+      2,
+      0,
+      2
+     ]
+    ]
+   },
+   "goal_score": 350,
+   "stars": {
+    "two_score": 350,
+    "three_score": 515
+   },
+   "rewards": {
+    "first_clear_coins": 43
+   },
+   "unlock": {
+    "requires_level": 13
+   }
+  },
+  {
+   "level": 15,
+   "tier": "Normal",
+   "objective": "Normal: score 355 points with 26 shots, 4 colours",
+   "params": {
+    "colors": 4,
+    "shots": 26,
+    "push_every": 0,
+    "layout": [
+     [
+      3,
+      1,
+      1,
+      2,
+      1,
+      0,
+      2
+     ],
+     [
+      0,
+      3,
+      3,
+      2,
+      3,
+      1,
+      0
+     ],
+     [
+      1,
+      1,
+      3,
+      3,
+      1,
+      3,
+      2
+     ]
+    ]
+   },
+   "goal_score": 355,
+   "stars": {
+    "two_score": 355,
+    "three_score": 520
+   },
+   "rewards": {
+    "first_clear_coins": 45
+   },
+   "unlock": {
+    "requires_level": 14
+   }
+  },
+  {
+   "level": 16,
+   "tier": "Normal",
+   "objective": "Normal: score 365 points with 26 shots, 4 colours",
+   "params": {
+    "colors": 4,
+    "shots": 26,
+    "push_every": 0,
+    "layout": [
+     [
+      3,
+      2,
+      0,
+      0,
+      3,
+      0,
+      1
+     ],
+     [
+      0,
+      3,
+      2,
+      3,
+      0,
+      0,
+      3
+     ],
+     [
+      2,
+      0,
+      2,
+      3,
+      0,
+      1,
+      2
+     ]
+    ]
+   },
+   "goal_score": 365,
+   "stars": {
+    "two_score": 365,
+    "three_score": 530
+   },
+   "rewards": {
+    "first_clear_coins": 47
+   },
+   "unlock": {
+    "requires_level": 15
+   }
+  },
+  {
+   "level": 17,
+   "tier": "Normal",
+   "objective": "Normal: score 370 points with 26 shots, 4 colours",
+   "params": {
+    "colors": 4,
+    "shots": 26,
+    "push_every": 0,
+    "layout": [
+     [
+      1,
+      3,
+      3,
+      2,
+      1,
+      3,
+      1
+     ],
+     [
+      3,
+      2,
+      3,
+      0,
+      0,
+      1,
+      1
+     ],
+     [
+      1,
+      0,
+      1,
+      1,
+      0,
+      1,
+      2
+     ]
+    ]
+   },
+   "goal_score": 370,
+   "stars": {
+    "two_score": 370,
+    "three_score": 535
+   },
+   "rewards": {
+    "first_clear_coins": 49
+   },
+   "unlock": {
+    "requires_level": 16
+   }
+  },
+  {
+   "level": 18,
+   "tier": "Normal",
+   "objective": "Normal: score 375 points with 26 shots, 4 colours",
+   "params": {
+    "colors": 4,
+    "shots": 26,
+    "push_every": 0,
+    "layout": [
+     [
+      3,
+      0,
+      0,
+      2,
+      1,
+      2,
+      3
+     ],
+     [
+      2,
+      1,
+      3,
+      3,
+      0,
+      3,
+      3
+     ],
+     [
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      0
+     ]
+    ]
+   },
+   "goal_score": 375,
+   "stars": {
+    "two_score": 375,
+    "three_score": 540
+   },
+   "rewards": {
+    "first_clear_coins": 51
+   },
+   "unlock": {
+    "requires_level": 17
+   }
+  },
+  {
+   "level": 19,
+   "tier": "Normal",
+   "objective": "Normal: score 380 points with 26 shots, 4 colours",
+   "params": {
+    "colors": 4,
+    "shots": 26,
+    "push_every": 0,
+    "layout": [
+     [
+      3,
+      3,
+      0,
+      2,
+      2,
+      1,
+      1
+     ],
+     [
+      0,
+      0,
+      0,
+      2,
+      2,
+      1,
+      3
+     ],
+     [
+      0,
+      3,
+      1,
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   },
+   "goal_score": 380,
+   "stars": {
+    "two_score": 380,
+    "three_score": 545
+   },
+   "rewards": {
+    "first_clear_coins": 53
+   },
+   "unlock": {
+    "requires_level": 18
+   }
+  },
+  {
+   "level": 20,
+   "tier": "Normal",
+   "objective": "Normal: score 390 points with 26 shots, 4 colours",
+   "params": {
+    "colors": 4,
+    "shots": 26,
+    "push_every": 0,
+    "layout": [
+     [
+      0,
+      2,
+      1,
+      3,
+      2,
+      1,
+      2
+     ],
+     [
+      0,
+      0,
+      2,
+      0,
+      2,
+      0,
+      0
+     ],
+     [
+      2,
+      1,
+      3,
+      3,
+      3,
+      3,
+      0
+     ]
+    ]
+   },
+   "goal_score": 390,
+   "stars": {
+    "two_score": 390,
+    "three_score": 560
+   },
+   "rewards": {
+    "first_clear_coins": 105
+   },
+   "unlock": {
+    "requires_level": 19
+   }
+  },
+  {
+   "level": 21,
+   "tier": "Challenging",
+   "objective": "Challenging: score 395 points with 26 shots, 4 colours (new row every 9 shots)",
+   "params": {
+    "colors": 4,
+    "shots": 26,
+    "push_every": 9,
+    "layout": [
+     [
+      1,
+      3,
+      2,
+      2,
+      2,
+      1,
+      2
+     ],
+     [
+      1,
+      0,
+      2,
+      2,
+      2,
+      1,
+      1
+     ],
+     [
+      3,
+      3,
+      3,
+      0,
+      2,
+      3,
+      0
+     ]
+    ]
+   },
+   "goal_score": 395,
+   "stars": {
+    "two_score": 395,
+    "three_score": 565
+   },
+   "rewards": {
+    "first_clear_coins": 57
+   },
+   "unlock": {
+    "requires_level": 20
+   }
+  },
+  {
+   "level": 22,
+   "tier": "Challenging",
+   "objective": "Challenging: score 400 points with 27 shots, 4 colours (new row every 9 shots)",
+   "params": {
+    "colors": 4,
+    "shots": 27,
+    "push_every": 9,
+    "layout": [
+     [
+      1,
+      3,
+      1,
+      3,
+      1,
+      1,
+      3
+     ],
+     [
+      3,
+      3,
+      0,
+      0,
+      1,
+      1,
+      3
+     ],
+     [
+      1,
+      2,
+      1,
+      2,
+      1,
+      1,
+      2
+     ]
+    ]
+   },
+   "goal_score": 400,
+   "stars": {
+    "two_score": 400,
+    "three_score": 570
+   },
+   "rewards": {
+    "first_clear_coins": 59
+   },
+   "unlock": {
+    "requires_level": 21
+   }
+  },
+  {
+   "level": 23,
+   "tier": "Challenging",
+   "objective": "Challenging: score 405 points with 27 shots, 4 colours (new row every 9 shots)",
+   "params": {
+    "colors": 4,
+    "shots": 27,
+    "push_every": 9,
+    "layout": [
+     [
+      3,
+      0,
+      3,
+      3,
+      0,
+      1,
+      2
+     ],
+     [
+      2,
+      1,
+      2,
+      1,
+      3,
+      1,
+      3
+     ],
+     [
+      1,
+      3,
+      3,
+      2,
+      2,
+      0,
+      3
+     ]
+    ]
+   },
+   "goal_score": 405,
+   "stars": {
+    "two_score": 405,
+    "three_score": 575
+   },
+   "rewards": {
+    "first_clear_coins": 61
+   },
+   "unlock": {
+    "requires_level": 22
+   }
+  },
+  {
+   "level": 24,
+   "tier": "Challenging",
+   "objective": "Challenging: score 410 points with 27 shots, 4 colours (new row every 9 shots)",
+   "params": {
+    "colors": 4,
+    "shots": 27,
+    "push_every": 9,
+    "layout": [
+     [
+      2,
+      2,
+      3,
+      3,
+      2,
+      1,
+      0
+     ],
+     [
+      3,
+      1,
+      0,
+      2,
+      1,
+      3,
+      3
+     ],
+     [
+      3,
+      1,
+      1,
+      3,
+      0,
+      1,
+      1
+     ]
+    ]
+   },
+   "goal_score": 410,
+   "stars": {
+    "two_score": 410,
+    "three_score": 580
+   },
+   "rewards": {
+    "first_clear_coins": 63
+   },
+   "unlock": {
+    "requires_level": 23
+   }
+  },
+  {
+   "level": 25,
+   "tier": "Challenging",
+   "objective": "Challenging: score 420 points with 27 shots, 5 colours (new row every 9 shots)",
+   "params": {
+    "colors": 5,
+    "shots": 27,
+    "push_every": 9,
+    "layout": [
+     [
+      4,
+      0,
+      2,
+      1,
+      4,
+      2,
+      1
+     ],
+     [
+      4,
+      2,
+      4,
+      4,
+      4,
+      0,
+      0
+     ],
+     [
+      4,
+      2,
+      4,
+      2,
+      2,
+      1,
+      4
+     ]
+    ]
+   },
+   "goal_score": 420,
+   "stars": {
+    "two_score": 420,
+    "three_score": 590
+   },
+   "rewards": {
+    "first_clear_coins": 65
+   },
+   "unlock": {
+    "requires_level": 24
+   }
+  },
+  {
+   "level": 26,
+   "tier": "Challenging",
+   "objective": "Challenging: score 425 points with 27 shots, 5 colours (new row every 8 shots)",
+   "params": {
+    "colors": 5,
+    "shots": 27,
+    "push_every": 8,
+    "layout": [
+     [
+      3,
+      4,
+      2,
+      2,
+      3,
+      0,
+      2
+     ],
+     [
+      4,
+      1,
+      3,
+      3,
+      1,
+      0,
+      0
+     ],
+     [
+      3,
+      1,
+      2,
+      4,
+      4,
+      3,
+      0
+     ],
+     [
+      1,
+      1,
+      2,
+      3,
+      3,
+      0,
+      2
+     ]
+    ]
+   },
+   "goal_score": 425,
+   "stars": {
+    "two_score": 425,
+    "three_score": 595
+   },
+   "rewards": {
+    "first_clear_coins": 67
+   },
+   "unlock": {
+    "requires_level": 25
+   }
+  },
+  {
+   "level": 27,
+   "tier": "Challenging",
+   "objective": "Challenging: score 430 points with 27 shots, 5 colours (new row every 8 shots)",
+   "params": {
+    "colors": 5,
+    "shots": 27,
+    "push_every": 8,
+    "layout": [
+     [
+      4,
+      0,
+      3,
+      4,
+      2,
+      4,
+      4
+     ],
+     [
+      0,
+      4,
+      3,
+      0,
+      3,
+      2,
+      2
+     ],
+     [
+      2,
+      2,
+      0,
+      0,
+      4,
+      1,
+      3
+     ],
+     [
+      0,
+      3,
+      0,
+      4,
+      0,
+      1,
+      3
+     ]
+    ]
+   },
+   "goal_score": 430,
+   "stars": {
+    "two_score": 430,
+    "three_score": 600
+   },
+   "rewards": {
+    "first_clear_coins": 69
+   },
+   "unlock": {
+    "requires_level": 26
+   }
+  },
+  {
+   "level": 28,
+   "tier": "Challenging",
+   "objective": "Challenging: score 435 points with 27 shots, 5 colours (new row every 8 shots)",
+   "params": {
+    "colors": 5,
+    "shots": 27,
+    "push_every": 8,
+    "layout": [
+     [
+      0,
+      2,
+      4,
+      2,
+      0,
+      4,
+      3
+     ],
+     [
+      3,
+      2,
+      1,
+      1,
+      3,
+      0,
+      0
+     ],
+     [
+      0,
+      2,
+      0,
+      1,
+      1,
+      2,
+      1
+     ],
+     [
+      1,
+      3,
+      3,
+      1,
+      4,
+      2,
+      4
+     ]
+    ]
+   },
+   "goal_score": 435,
+   "stars": {
+    "two_score": 435,
+    "three_score": 600
+   },
+   "rewards": {
+    "first_clear_coins": 71
+   },
+   "unlock": {
+    "requires_level": 27
+   }
+  },
+  {
+   "level": 29,
+   "tier": "Challenging",
+   "objective": "Challenging: score 440 points with 27 shots, 5 colours (new row every 8 shots)",
+   "params": {
+    "colors": 5,
+    "shots": 27,
+    "push_every": 8,
+    "layout": [
+     [
+      2,
+      3,
+      4,
+      4,
+      0,
+      1,
+      4
+     ],
+     [
+      2,
+      1,
+      4,
+      2,
+      0,
+      2,
+      0
+     ],
+     [
+      3,
+      1,
+      0,
+      2,
+      3,
+      1,
+      2
+     ],
+     [
+      3,
+      3,
+      4,
+      1,
+      3,
+      1,
+      2
+     ]
+    ]
+   },
+   "goal_score": 440,
+   "stars": {
+    "two_score": 440,
+    "three_score": 605
+   },
+   "rewards": {
+    "first_clear_coins": 73
+   },
+   "unlock": {
+    "requires_level": 28
+   }
+  },
+  {
+   "level": 30,
+   "tier": "Challenging",
+   "objective": "Challenging: score 445 points with 28 shots, 5 colours (new row every 8 shots)",
+   "params": {
+    "colors": 5,
+    "shots": 28,
+    "push_every": 8,
+    "layout": [
+     [
+      3,
+      2,
+      3,
+      4,
+      4,
+      4,
+      4
+     ],
+     [
+      2,
+      3,
+      4,
+      4,
+      2,
+      2,
+      2
+     ],
+     [
+      2,
+      2,
+      0,
+      2,
+      1,
+      2,
+      1
+     ],
+     [
+      0,
+      3,
+      1,
+      1,
+      3,
+      3,
+      0
+     ]
+    ]
+   },
+   "goal_score": 445,
+   "stars": {
+    "two_score": 445,
+    "three_score": 610
+   },
+   "rewards": {
+    "first_clear_coins": 125
+   },
+   "unlock": {
+    "requires_level": 29
+   }
+  },
+  {
+   "level": 31,
+   "tier": "Hard",
+   "objective": "Hard: score 455 points with 28 shots, 5 colours (new row every 8 shots)",
+   "params": {
+    "colors": 5,
+    "shots": 28,
+    "push_every": 8,
+    "layout": [
+     [
+      0,
+      2,
+      1,
+      1,
+      4,
+      0,
+      1
+     ],
+     [
+      1,
+      2,
+      4,
+      1,
+      0,
+      1,
+      1
+     ],
+     [
+      2,
+      0,
+      3,
+      1,
+      4,
+      1,
+      3
+     ],
+     [
+      0,
+      1,
+      3,
+      1,
+      0,
+      1,
+      0
+     ]
+    ]
+   },
+   "goal_score": 455,
+   "stars": {
+    "two_score": 455,
+    "three_score": 620
+   },
+   "rewards": {
+    "first_clear_coins": 77
+   },
+   "unlock": {
+    "requires_level": 30
+   }
+  },
+  {
+   "level": 32,
+   "tier": "Hard",
+   "objective": "Hard: score 460 points with 28 shots, 5 colours (new row every 8 shots)",
+   "params": {
+    "colors": 5,
+    "shots": 28,
+    "push_every": 8,
+    "layout": [
+     [
+      3,
+      2,
+      0,
+      4,
+      1,
+      3,
+      1
+     ],
+     [
+      1,
+      3,
+      1,
+      2,
+      1,
+      0,
+      1
+     ],
+     [
+      0,
+      4,
+      3,
+      1,
+      2,
+      0,
+      1
+     ],
+     [
+      2,
+      1,
+      0,
+      4,
+      4,
+      0,
+      0
+     ]
+    ]
+   },
+   "goal_score": 460,
+   "stars": {
+    "two_score": 460,
+    "three_score": 625
+   },
+   "rewards": {
+    "first_clear_coins": 79
+   },
+   "unlock": {
+    "requires_level": 31
+   }
+  },
+  {
+   "level": 33,
+   "tier": "Hard",
+   "objective": "Hard: score 465 points with 28 shots, 5 colours (new row every 8 shots)",
+   "params": {
+    "colors": 5,
+    "shots": 28,
+    "push_every": 8,
+    "layout": [
+     [
+      4,
+      3,
+      4,
+      2,
+      2,
+      0,
+      3
+     ],
+     [
+      3,
+      0,
+      2,
+      1,
+      3,
+      3,
+      3
+     ],
+     [
+      1,
+      4,
+      4,
+      1,
+      3,
+      1,
+      1
+     ],
+     [
+      3,
+      2,
+      2,
+      1,
+      2,
+      0,
+      2
+     ]
+    ]
+   },
+   "goal_score": 465,
+   "stars": {
+    "two_score": 465,
+    "three_score": 630
+   },
+   "rewards": {
+    "first_clear_coins": 81
+   },
+   "unlock": {
+    "requires_level": 32
+   }
+  },
+  {
+   "level": 34,
+   "tier": "Hard",
+   "objective": "Hard: score 470 points with 28 shots, 5 colours (new row every 8 shots)",
+   "params": {
+    "colors": 5,
+    "shots": 28,
+    "push_every": 8,
+    "layout": [
+     [
+      2,
+      3,
+      0,
+      1,
+      2,
+      2,
+      0
+     ],
+     [
+      4,
+      1,
+      1,
+      0,
+      3,
+      1,
+      1
+     ],
+     [
+      1,
+      2,
+      4,
+      3,
+      2,
+      4,
+      1
+     ],
+     [
+      1,
+      1,
+      4,
+      2,
+      3,
+      3,
+      1
+     ]
+    ]
+   },
+   "goal_score": 470,
+   "stars": {
+    "two_score": 470,
+    "three_score": 635
+   },
+   "rewards": {
+    "first_clear_coins": 83
+   },
+   "unlock": {
+    "requires_level": 33
+   }
+  },
+  {
+   "level": 35,
+   "tier": "Hard",
+   "objective": "Hard: score 475 points with 28 shots, 5 colours (new row every 8 shots)",
+   "params": {
+    "colors": 5,
+    "shots": 28,
+    "push_every": 8,
+    "layout": [
+     [
+      1,
+      1,
+      0,
+      0,
+      0,
+      3,
+      0
+     ],
+     [
+      0,
+      4,
+      1,
+      0,
+      1,
+      0,
+      1
+     ],
+     [
+      4,
+      3,
+      3,
+      1,
+      3,
+      1,
+      0
+     ],
+     [
+      4,
+      2,
+      3,
+      1,
+      3,
+      3,
+      2
+     ]
+    ]
+   },
+   "goal_score": 475,
+   "stars": {
+    "two_score": 475,
+    "three_score": 635
+   },
+   "rewards": {
+    "first_clear_coins": 85
+   },
+   "unlock": {
+    "requires_level": 34
+   }
+  },
+  {
+   "level": 36,
+   "tier": "Hard",
+   "objective": "Hard: score 480 points with 28 shots, 5 colours (new row every 7 shots)",
+   "params": {
+    "colors": 5,
+    "shots": 28,
+    "push_every": 7,
+    "layout": [
+     [
+      4,
+      4,
+      0,
+      0,
+      1,
+      3,
+      1
+     ],
+     [
+      3,
+      3,
+      2,
+      0,
+      0,
+      1,
+      0
+     ],
+     [
+      1,
+      2,
+      2,
+      4,
+      4,
+      3,
+      1
+     ],
+     [
+      0,
+      2,
+      2,
+      3,
+      2,
+      0,
+      0
+     ]
+    ]
+   },
+   "goal_score": 480,
+   "stars": {
+    "two_score": 480,
+    "three_score": 640
+   },
+   "rewards": {
+    "first_clear_coins": 87
+   },
+   "unlock": {
+    "requires_level": 35
+   }
+  },
+  {
+   "level": 37,
+   "tier": "Hard",
+   "objective": "Hard: score 485 points with 28 shots, 5 colours (new row every 7 shots)",
+   "params": {
+    "colors": 5,
+    "shots": 28,
+    "push_every": 7,
+    "layout": [
+     [
+      4,
+      0,
+      4,
+      4,
+      1,
+      0,
+      1
+     ],
+     [
+      3,
+      3,
+      1,
+      2,
+      2,
+      2,
+      2
+     ],
+     [
+      2,
+      1,
+      2,
+      0,
+      1,
+      0,
+      1
+     ],
+     [
+      2,
+      0,
+      4,
+      0,
+      1,
+      1,
+      3
+     ]
+    ]
+   },
+   "goal_score": 485,
+   "stars": {
+    "two_score": 485,
+    "three_score": 645
+   },
+   "rewards": {
+    "first_clear_coins": 89
+   },
+   "unlock": {
+    "requires_level": 36
+   }
+  },
+  {
+   "level": 38,
+   "tier": "Hard",
+   "objective": "Hard: score 495 points with 29 shots, 5 colours (new row every 7 shots)",
+   "params": {
+    "colors": 5,
+    "shots": 29,
+    "push_every": 7,
+    "layout": [
+     [
+      0,
+      4,
+      2,
+      3,
+      3,
+      3,
+      1
+     ],
+     [
+      0,
+      0,
+      2,
+      2,
+      3,
+      2,
+      2
+     ],
+     [
+      1,
+      4,
+      4,
+      1,
+      1,
+      0,
+      1
+     ],
+     [
+      2,
+      4,
+      0,
+      2,
+      1,
+      1,
+      2
+     ]
+    ]
+   },
+   "goal_score": 495,
+   "stars": {
+    "two_score": 495,
+    "three_score": 655
+   },
+   "rewards": {
+    "first_clear_coins": 91
+   },
+   "unlock": {
+    "requires_level": 37
+   }
+  },
+  {
+   "level": 39,
+   "tier": "Hard",
+   "objective": "Hard: score 500 points with 29 shots, 5 colours (new row every 7 shots)",
+   "params": {
+    "colors": 5,
+    "shots": 29,
+    "push_every": 7,
+    "layout": [
+     [
+      3,
+      2,
+      2,
+      2,
+      2,
+      4,
+      1
+     ],
+     [
+      1,
+      3,
+      2,
+      2,
+      1,
+      2,
+      3
+     ],
+     [
+      1,
+      3,
+      0,
+      3,
+      2,
+      3,
+      1
+     ],
+     [
+      1,
+      1,
+      3,
+      3,
+      0,
+      3,
+      0
+     ]
+    ]
+   },
+   "goal_score": 500,
+   "stars": {
+    "two_score": 500,
+    "three_score": 660
+   },
+   "rewards": {
+    "first_clear_coins": 93
+   },
+   "unlock": {
+    "requires_level": 38
+   }
+  },
+  {
+   "level": 40,
+   "tier": "Hard",
+   "objective": "Hard: score 505 points with 29 shots, 5 colours (new row every 7 shots)",
+   "params": {
+    "colors": 5,
+    "shots": 29,
+    "push_every": 7,
+    "layout": [
+     [
+      0,
+      4,
+      3,
+      1,
+      2,
+      0,
+      4
+     ],
+     [
+      1,
+      2,
+      2,
+      2,
+      3,
+      2,
+      3
+     ],
+     [
+      3,
+      2,
+      4,
+      1,
+      2,
+      3,
+      3
+     ],
+     [
+      3,
+      4,
+      0,
+      1,
+      0,
+      0,
+      1
+     ]
+    ]
+   },
+   "goal_score": 505,
+   "stars": {
+    "two_score": 505,
+    "three_score": 660
+   },
+   "rewards": {
+    "first_clear_coins": 145
+   },
+   "unlock": {
+    "requires_level": 39
+   }
+  },
+  {
+   "level": 41,
+   "tier": "Expert",
+   "objective": "Expert: score 510 points with 29 shots, 5 colours (new row every 7 shots)",
+   "params": {
+    "colors": 5,
+    "shots": 29,
+    "push_every": 7,
+    "layout": [
+     [
+      3,
+      3,
+      0,
+      4,
+      0,
+      4,
+      0
+     ],
+     [
+      1,
+      2,
+      4,
+      2,
+      1,
+      3,
+      4
+     ],
+     [
+      3,
+      3,
+      0,
+      4,
+      2,
+      1,
+      4
+     ],
+     [
+      1,
+      2,
+      0,
+      4,
+      4,
+      3,
+      3
+     ]
+    ]
+   },
+   "goal_score": 510,
+   "stars": {
+    "two_score": 510,
+    "three_score": 665
+   },
+   "rewards": {
+    "first_clear_coins": 97
+   },
+   "unlock": {
+    "requires_level": 40
+   }
+  },
+  {
+   "level": 42,
+   "tier": "Expert",
+   "objective": "Expert: score 515 points with 29 shots, 5 colours (new row every 7 shots)",
+   "params": {
+    "colors": 5,
+    "shots": 29,
+    "push_every": 7,
+    "layout": [
+     [
+      0,
+      2,
+      4,
+      4,
+      3,
+      0,
+      4
+     ],
+     [
+      0,
+      1,
+      1,
+      4,
+      0,
+      3,
+      4
+     ],
+     [
+      2,
+      2,
+      0,
+      4,
+      4,
+      4,
+      2
+     ],
+     [
+      1,
+      4,
+      0,
+      1,
+      4,
+      1,
+      3
+     ],
+     [
+      1,
+      0,
+      0,
+      1,
+      3,
+      0,
+      4
+     ]
+    ]
+   },
+   "goal_score": 515,
+   "stars": {
+    "two_score": 515,
+    "three_score": 670
+   },
+   "rewards": {
+    "first_clear_coins": 99
+   },
+   "unlock": {
+    "requires_level": 41
+   }
+  },
+  {
+   "level": 43,
+   "tier": "Expert",
+   "objective": "Expert: score 520 points with 29 shots, 5 colours (new row every 7 shots)",
+   "params": {
+    "colors": 5,
+    "shots": 29,
+    "push_every": 7,
+    "layout": [
+     [
+      2,
+      3,
+      0,
+      1,
+      0,
+      0,
+      3
+     ],
+     [
+      4,
+      1,
+      1,
+      2,
+      2,
+      3,
+      0
+     ],
+     [
+      2,
+      4,
+      3,
+      1,
+      2,
+      2,
+      0
+     ],
+     [
+      3,
+      0,
+      3,
+      4,
+      2,
+      3,
+      2
+     ],
+     [
+      3,
+      4,
+      0,
+      0,
+      0,
+      2,
+      3
+     ]
+    ]
+   },
+   "goal_score": 520,
+   "stars": {
+    "two_score": 520,
+    "three_score": 670
+   },
+   "rewards": {
+    "first_clear_coins": 101
+   },
+   "unlock": {
+    "requires_level": 42
+   }
+  },
+  {
+   "level": 44,
+   "tier": "Expert",
+   "objective": "Expert: score 525 points with 29 shots, 5 colours (new row every 7 shots)",
+   "params": {
+    "colors": 5,
+    "shots": 29,
+    "push_every": 7,
+    "layout": [
+     [
+      0,
+      4,
+      3,
+      4,
+      0,
+      2,
+      1
+     ],
+     [
+      1,
+      1,
+      2,
+      4,
+      2,
+      4,
+      2
+     ],
+     [
+      0,
+      0,
+      3,
+      3,
+      2,
+      1,
+      4
+     ],
+     [
+      4,
+      1,
+      1,
+      0,
+      3,
+      3,
+      0
+     ],
+     [
+      4,
+      0,
+      4,
+      0,
+      3,
+      3,
+      4
+     ]
+    ]
+   },
+   "goal_score": 525,
+   "stars": {
+    "two_score": 525,
+    "three_score": 675
+   },
+   "rewards": {
+    "first_clear_coins": 103
+   },
+   "unlock": {
+    "requires_level": 43
+   }
+  },
+  {
+   "level": 45,
+   "tier": "Expert",
+   "objective": "Expert: score 530 points with 29 shots, 5 colours (new row every 7 shots)",
+   "params": {
+    "colors": 5,
+    "shots": 29,
+    "push_every": 7,
+    "layout": [
+     [
+      1,
+      0,
+      2,
+      4,
+      3,
+      0,
+      2
+     ],
+     [
+      4,
+      0,
+      3,
+      4,
+      2,
+      0,
+      4
+     ],
+     [
+      3,
+      1,
+      0,
+      4,
+      4,
+      3,
+      1
+     ],
+     [
+      4,
+      3,
+      1,
+      0,
+      4,
+      0,
+      2
+     ],
+     [
+      4,
+      4,
+      1,
+      3,
+      2,
+      0,
+      4
+     ]
+    ]
+   },
+   "goal_score": 530,
+   "stars": {
+    "two_score": 530,
+    "three_score": 680
+   },
+   "rewards": {
+    "first_clear_coins": 105
+   },
+   "unlock": {
+    "requires_level": 44
+   }
+  },
+  {
+   "level": 46,
+   "tier": "Expert",
+   "objective": "Expert: score 540 points with 30 shots, 5 colours (new row every 6 shots)",
+   "params": {
+    "colors": 5,
+    "shots": 30,
+    "push_every": 6,
+    "layout": [
+     [
+      1,
+      2,
+      0,
+      3,
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      1,
+      0,
+      3,
+      0,
+      4,
+      3
+     ],
+     [
+      2,
+      3,
+      2,
+      3,
+      1,
+      0,
+      1
+     ],
+     [
+      3,
+      2,
+      1,
+      3,
+      2,
+      3,
+      3
+     ],
+     [
+      0,
+      4,
+      1,
+      4,
+      4,
+      4,
+      4
+     ]
+    ]
+   },
+   "goal_score": 540,
+   "stars": {
+    "two_score": 540,
+    "three_score": 690
+   },
+   "rewards": {
+    "first_clear_coins": 107
+   },
+   "unlock": {
+    "requires_level": 45
+   }
+  },
+  {
+   "level": 47,
+   "tier": "Expert",
+   "objective": "Expert: score 545 points with 30 shots, 5 colours (new row every 6 shots)",
+   "params": {
+    "colors": 5,
+    "shots": 30,
+    "push_every": 6,
+    "layout": [
+     [
+      3,
+      3,
+      1,
+      1,
+      2,
+      3,
+      4
+     ],
+     [
+      3,
+      0,
+      3,
+      3,
+      4,
+      3,
+      2
+     ],
+     [
+      1,
+      4,
+      2,
+      1,
+      1,
+      4,
+      2
+     ],
+     [
+      3,
+      1,
+      0,
+      1,
+      0,
+      2,
+      1
+     ],
+     [
+      4,
+      0,
+      2,
+      2,
+      2,
+      2,
+      2
+     ]
+    ]
+   },
+   "goal_score": 545,
+   "stars": {
+    "two_score": 545,
+    "three_score": 690
+   },
+   "rewards": {
+    "first_clear_coins": 109
+   },
+   "unlock": {
+    "requires_level": 46
+   }
+  },
+  {
+   "level": 48,
+   "tier": "Expert",
+   "objective": "Expert: score 550 points with 30 shots, 5 colours (new row every 6 shots)",
+   "params": {
+    "colors": 5,
+    "shots": 30,
+    "push_every": 6,
+    "layout": [
+     [
+      1,
+      4,
+      2,
+      0,
+      0,
+      4,
+      3
+     ],
+     [
+      1,
+      4,
+      2,
+      0,
+      1,
+      4,
+      4
+     ],
+     [
+      0,
+      1,
+      4,
+      0,
+      1,
+      4,
+      4
+     ],
+     [
+      4,
+      4,
+      4,
+      4,
+      4,
+      3,
+      4
+     ],
+     [
+      3,
+      1,
+      0,
+      0,
+      3,
+      0,
+      3
+     ]
+    ]
+   },
+   "goal_score": 550,
+   "stars": {
+    "two_score": 550,
+    "three_score": 695
+   },
+   "rewards": {
+    "first_clear_coins": 111
+   },
+   "unlock": {
+    "requires_level": 47
+   }
+  },
+  {
+   "level": 49,
+   "tier": "Expert",
+   "objective": "Expert: score 555 points with 30 shots, 5 colours (new row every 6 shots)",
+   "params": {
+    "colors": 5,
+    "shots": 30,
+    "push_every": 6,
+    "layout": [
+     [
+      1,
+      2,
+      0,
+      1,
+      1,
+      2,
+      1
+     ],
+     [
+      0,
+      4,
+      3,
+      3,
+      0,
+      0,
+      1
+     ],
+     [
+      2,
+      2,
+      3,
+      0,
+      4,
+      3,
+      2
+     ],
+     [
+      2,
+      4,
+      2,
+      2,
+      3,
+      2,
+      2
+     ],
+     [
+      3,
+      3,
+      3,
+      0,
+      3,
+      2,
+      0
+     ]
+    ]
+   },
+   "goal_score": 555,
+   "stars": {
+    "two_score": 555,
+    "three_score": 695
+   },
+   "rewards": {
+    "first_clear_coins": 113
+   },
+   "unlock": {
+    "requires_level": 48
+   }
+  },
+  {
+   "level": 50,
+   "tier": "Master",
+   "objective": "Master: score 560 points with 30 shots, 5 colours (new row every 6 shots)",
+   "params": {
+    "colors": 5,
+    "shots": 30,
+    "push_every": 6,
+    "layout": [
+     [
+      1,
+      3,
+      1,
+      0,
+      3,
+      3,
+      0
+     ],
+     [
+      4,
+      1,
+      3,
+      2,
+      1,
+      1,
+      3
+     ],
+     [
+      0,
+      2,
+      3,
+      1,
+      2,
+      4,
+      2
+     ],
+     [
+      1,
+      1,
+      2,
+      1,
+      0,
+      2,
+      0
+     ],
+     [
+      4,
+      1,
+      1,
+      0,
+      3,
+      2,
+      0
+     ]
+    ]
+   },
+   "goal_score": 560,
+   "stars": {
+    "two_score": 560,
+    "three_score": 700
+   },
+   "rewards": {
+    "first_clear_coins": 315
+   },
+   "unlock": {
+    "requires_level": 49
+   }
+  }
+ ]
+}

@@ -1,0 +1,1357 @@
+{
+ "schema": 1,
+ "game": "clock",
+ "level_count": 50,
+ "levels": [
+  {
+   "level": 1,
+   "tier": "Tutorial",
+   "objective": "Tutorial: 5 stops, 4 strikes allowed, score 180+",
+   "params": {
+    "stops": 5,
+    "speed": 100,
+    "speed_gain": 0,
+    "arc_width": 70,
+    "perfect_half": 14,
+    "arcs": 1,
+    "strikes": 4,
+    "reverse_chance": 0.0,
+    "arc_drift": 0
+   },
+   "goal_score": 180,
+   "stars": {
+    "two_score": 180,
+    "three_score": 300
+   },
+   "rewards": {
+    "first_clear_coins": 17
+   },
+   "unlock": {
+    "requires_level": 0
+   }
+  },
+  {
+   "level": 2,
+   "tier": "Tutorial",
+   "objective": "Tutorial: 5 stops, 4 strikes allowed, score 180+",
+   "params": {
+    "stops": 5,
+    "speed": 102,
+    "speed_gain": 0,
+    "arc_width": 69,
+    "perfect_half": 14,
+    "arcs": 1,
+    "strikes": 4,
+    "reverse_chance": 0.0,
+    "arc_drift": 0
+   },
+   "goal_score": 180,
+   "stars": {
+    "two_score": 180,
+    "three_score": 300
+   },
+   "rewards": {
+    "first_clear_coins": 19
+   },
+   "unlock": {
+    "requires_level": 1
+   }
+  },
+  {
+   "level": 3,
+   "tier": "Tutorial",
+   "objective": "Tutorial: 5 stops, 4 strikes allowed, score 190+",
+   "params": {
+    "stops": 5,
+    "speed": 104,
+    "speed_gain": 0,
+    "arc_width": 69,
+    "perfect_half": 14,
+    "arcs": 1,
+    "strikes": 4,
+    "reverse_chance": 0.0,
+    "arc_drift": 0
+   },
+   "goal_score": 190,
+   "stars": {
+    "two_score": 190,
+    "three_score": 310
+   },
+   "rewards": {
+    "first_clear_coins": 21
+   },
+   "unlock": {
+    "requires_level": 2
+   }
+  },
+  {
+   "level": 4,
+   "tier": "Tutorial",
+   "objective": "Tutorial: 5 stops, 4 strikes allowed, score 190+",
+   "params": {
+    "stops": 5,
+    "speed": 106,
+    "speed_gain": 0,
+    "arc_width": 68,
+    "perfect_half": 14,
+    "arcs": 1,
+    "strikes": 4,
+    "reverse_chance": 0.0,
+    "arc_drift": 0
+   },
+   "goal_score": 190,
+   "stars": {
+    "two_score": 190,
+    "three_score": 310
+   },
+   "rewards": {
+    "first_clear_coins": 23
+   },
+   "unlock": {
+    "requires_level": 3
+   }
+  },
+  {
+   "level": 5,
+   "tier": "Tutorial",
+   "objective": "Tutorial: 5 stops, 4 strikes allowed, score 200+",
+   "params": {
+    "stops": 5,
+    "speed": 108,
+    "speed_gain": 0,
+    "arc_width": 67,
+    "perfect_half": 14,
+    "arcs": 1,
+    "strikes": 4,
+    "reverse_chance": 0.0,
+    "arc_drift": 0
+   },
+   "goal_score": 200,
+   "stars": {
+    "two_score": 200,
+    "three_score": 320
+   },
+   "rewards": {
+    "first_clear_coins": 25
+   },
+   "unlock": {
+    "requires_level": 4
+   }
+  },
+  {
+   "level": 6,
+   "tier": "Easy",
+   "objective": "Easy: 5 stops, 4 strikes allowed, score 200+",
+   "params": {
+    "stops": 5,
+    "speed": 110,
+    "speed_gain": 0,
+    "arc_width": 66,
+    "perfect_half": 13,
+    "arcs": 1,
+    "strikes": 4,
+    "reverse_chance": 0.0,
+    "arc_drift": 0
+   },
+   "goal_score": 200,
+   "stars": {
+    "two_score": 200,
+    "three_score": 320
+   },
+   "rewards": {
+    "first_clear_coins": 27
+   },
+   "unlock": {
+    "requires_level": 5
+   }
+  },
+  {
+   "level": 7,
+   "tier": "Easy",
+   "objective": "Easy: 5 stops, 4 strikes allowed, score 210+",
+   "params": {
+    "stops": 5,
+    "speed": 112,
+    "speed_gain": 0,
+    "arc_width": 66,
+    "perfect_half": 13,
+    "arcs": 1,
+    "strikes": 4,
+    "reverse_chance": 0.0,
+    "arc_drift": 0
+   },
+   "goal_score": 210,
+   "stars": {
+    "two_score": 210,
+    "three_score": 330
+   },
+   "rewards": {
+    "first_clear_coins": 29
+   },
+   "unlock": {
+    "requires_level": 6
+   }
+  },
+  {
+   "level": 8,
+   "tier": "Easy",
+   "objective": "Easy: 6 stops, 4 strikes allowed, score 270+",
+   "params": {
+    "stops": 6,
+    "speed": 114,
+    "speed_gain": 0,
+    "arc_width": 65,
+    "perfect_half": 13,
+    "arcs": 1,
+    "strikes": 4,
+    "reverse_chance": 0.0,
+    "arc_drift": 0
+   },
+   "goal_score": 270,
+   "stars": {
+    "two_score": 270,
+    "three_score": 420
+   },
+   "rewards": {
+    "first_clear_coins": 31
+   },
+   "unlock": {
+    "requires_level": 7
+   }
+  },
+  {
+   "level": 9,
+   "tier": "Easy",
+   "objective": "Easy: 6 stops, 4 strikes allowed, score 270+",
+   "params": {
+    "stops": 6,
+    "speed": 116,
+    "speed_gain": 0,
+    "arc_width": 64,
+    "perfect_half": 13,
+    "arcs": 1,
+    "strikes": 4,
+    "reverse_chance": 0.0,
+    "arc_drift": 0
+   },
+   "goal_score": 270,
+   "stars": {
+    "two_score": 270,
+    "three_score": 420
+   },
+   "rewards": {
+    "first_clear_coins": 33
+   },
+   "unlock": {
+    "requires_level": 8
+   }
+  },
+  {
+   "level": 10,
+   "tier": "Easy",
+   "objective": "Easy: 6 stops, 4 strikes allowed, score 280+",
+   "params": {
+    "stops": 6,
+    "speed": 118,
+    "speed_gain": 0,
+    "arc_width": 63,
+    "perfect_half": 13,
+    "arcs": 1,
+    "strikes": 4,
+    "reverse_chance": 0.0,
+    "arc_drift": 0
+   },
+   "goal_score": 280,
+   "stars": {
+    "two_score": 280,
+    "three_score": 430
+   },
+   "rewards": {
+    "first_clear_coins": 85
+   },
+   "unlock": {
+    "requires_level": 9
+   }
+  },
+  {
+   "level": 11,
+   "tier": "Normal",
+   "objective": "Normal: 6 stops, 3 strikes allowed, score 290+",
+   "params": {
+    "stops": 6,
+    "speed": 120,
+    "speed_gain": 2,
+    "arc_width": 63,
+    "perfect_half": 13,
+    "arcs": 1,
+    "strikes": 3,
+    "reverse_chance": 0.0,
+    "arc_drift": 0
+   },
+   "goal_score": 290,
+   "stars": {
+    "two_score": 290,
+    "three_score": 440
+   },
+   "rewards": {
+    "first_clear_coins": 37
+   },
+   "unlock": {
+    "requires_level": 10
+   }
+  },
+  {
+   "level": 12,
+   "tier": "Normal",
+   "objective": "Normal: 6 stops, 3 strikes allowed, score 290+",
+   "params": {
+    "stops": 6,
+    "speed": 122,
+    "speed_gain": 2,
+    "arc_width": 62,
+    "perfect_half": 13,
+    "arcs": 1,
+    "strikes": 3,
+    "reverse_chance": 0.0,
+    "arc_drift": 0
+   },
+   "goal_score": 290,
+   "stars": {
+    "two_score": 290,
+    "three_score": 440
+   },
+   "rewards": {
+    "first_clear_coins": 39
+   },
+   "unlock": {
+    "requires_level": 11
+   }
+  },
+  {
+   "level": 13,
+   "tier": "Normal",
+   "objective": "Normal: 6 stops, 3 strikes allowed, score 300+",
+   "params": {
+    "stops": 6,
+    "speed": 124,
+    "speed_gain": 2,
+    "arc_width": 61,
+    "perfect_half": 13,
+    "arcs": 1,
+    "strikes": 3,
+    "reverse_chance": 0.0,
+    "arc_drift": 0
+   },
+   "goal_score": 300,
+   "stars": {
+    "two_score": 300,
+    "three_score": 450
+   },
+   "rewards": {
+    "first_clear_coins": 41
+   },
+   "unlock": {
+    "requires_level": 12
+   }
+  },
+  {
+   "level": 14,
+   "tier": "Normal",
+   "objective": "Normal: 6 stops, 3 strikes allowed, score 300+",
+   "params": {
+    "stops": 6,
+    "speed": 127,
+    "speed_gain": 3,
+    "arc_width": 60,
+    "perfect_half": 13,
+    "arcs": 1,
+    "strikes": 3,
+    "reverse_chance": 0.0,
+    "arc_drift": 0
+   },
+   "goal_score": 300,
+   "stars": {
+    "two_score": 300,
+    "three_score": 450
+   },
+   "rewards": {
+    "first_clear_coins": 43
+   },
+   "unlock": {
+    "requires_level": 13
+   }
+  },
+  {
+   "level": 15,
+   "tier": "Normal",
+   "objective": "Normal: 7 stops, 3 strikes allowed, score 370+",
+   "params": {
+    "stops": 7,
+    "speed": 129,
+    "speed_gain": 3,
+    "arc_width": 60,
+    "perfect_half": 13,
+    "arcs": 1,
+    "strikes": 3,
+    "reverse_chance": 0.0,
+    "arc_drift": 0
+   },
+   "goal_score": 370,
+   "stars": {
+    "two_score": 370,
+    "three_score": 550
+   },
+   "rewards": {
+    "first_clear_coins": 45
+   },
+   "unlock": {
+    "requires_level": 14
+   }
+  },
+  {
+   "level": 16,
+   "tier": "Normal",
+   "objective": "Normal: 7 stops, 3 strikes allowed, score 380+, the hand can reverse",
+   "params": {
+    "stops": 7,
+    "speed": 131,
+    "speed_gain": 3,
+    "arc_width": 59,
+    "perfect_half": 12,
+    "arcs": 1,
+    "strikes": 3,
+    "reverse_chance": 0.05,
+    "arc_drift": 0
+   },
+   "goal_score": 380,
+   "stars": {
+    "two_score": 380,
+    "three_score": 560
+   },
+   "rewards": {
+    "first_clear_coins": 47
+   },
+   "unlock": {
+    "requires_level": 15
+   }
+  },
+  {
+   "level": 17,
+   "tier": "Normal",
+   "objective": "Normal: 7 stops, 3 strikes allowed, score 390+, the hand can reverse",
+   "params": {
+    "stops": 7,
+    "speed": 133,
+    "speed_gain": 3,
+    "arc_width": 58,
+    "perfect_half": 12,
+    "arcs": 1,
+    "strikes": 3,
+    "reverse_chance": 0.06,
+    "arc_drift": 0
+   },
+   "goal_score": 390,
+   "stars": {
+    "two_score": 390,
+    "three_score": 570
+   },
+   "rewards": {
+    "first_clear_coins": 49
+   },
+   "unlock": {
+    "requires_level": 16
+   }
+  },
+  {
+   "level": 18,
+   "tier": "Normal",
+   "objective": "Normal: 7 stops, 3 strikes allowed, score 390+, the hand can reverse",
+   "params": {
+    "stops": 7,
+    "speed": 135,
+    "speed_gain": 3,
+    "arc_width": 58,
+    "perfect_half": 12,
+    "arcs": 1,
+    "strikes": 3,
+    "reverse_chance": 0.07,
+    "arc_drift": 0
+   },
+   "goal_score": 390,
+   "stars": {
+    "two_score": 390,
+    "three_score": 570
+   },
+   "rewards": {
+    "first_clear_coins": 51
+   },
+   "unlock": {
+    "requires_level": 17
+   }
+  },
+  {
+   "level": 19,
+   "tier": "Normal",
+   "objective": "Normal: 7 stops, 3 strikes allowed, score 400+, the hand can reverse",
+   "params": {
+    "stops": 7,
+    "speed": 137,
+    "speed_gain": 4,
+    "arc_width": 57,
+    "perfect_half": 12,
+    "arcs": 1,
+    "strikes": 3,
+    "reverse_chance": 0.08,
+    "arc_drift": 0
+   },
+   "goal_score": 400,
+   "stars": {
+    "two_score": 400,
+    "three_score": 580
+   },
+   "rewards": {
+    "first_clear_coins": 53
+   },
+   "unlock": {
+    "requires_level": 18
+   }
+  },
+  {
+   "level": 20,
+   "tier": "Normal",
+   "objective": "Normal: 7 stops, 3 strikes allowed, score 410+, the hand can reverse",
+   "params": {
+    "stops": 7,
+    "speed": 139,
+    "speed_gain": 4,
+    "arc_width": 56,
+    "perfect_half": 12,
+    "arcs": 1,
+    "strikes": 3,
+    "reverse_chance": 0.09,
+    "arc_drift": 0
+   },
+   "goal_score": 410,
+   "stars": {
+    "two_score": 410,
+    "three_score": 590
+   },
+   "rewards": {
+    "first_clear_coins": 105
+   },
+   "unlock": {
+    "requires_level": 19
+   }
+  },
+  {
+   "level": 21,
+   "tier": "Challenging",
+   "objective": "Challenging: 7 stops, 3 strikes allowed, score 420+, the hand can reverse",
+   "params": {
+    "stops": 7,
+    "speed": 141,
+    "speed_gain": 4,
+    "arc_width": 55,
+    "perfect_half": 12,
+    "arcs": 1,
+    "strikes": 3,
+    "reverse_chance": 0.09,
+    "arc_drift": 0
+   },
+   "goal_score": 420,
+   "stars": {
+    "two_score": 420,
+    "three_score": 600
+   },
+   "rewards": {
+    "first_clear_coins": 57
+   },
+   "unlock": {
+    "requires_level": 20
+   }
+  },
+  {
+   "level": 22,
+   "tier": "Challenging",
+   "objective": "Challenging: 8 stops, 3 strikes allowed, score 500+, the hand can reverse",
+   "params": {
+    "stops": 8,
+    "speed": 143,
+    "speed_gain": 4,
+    "arc_width": 55,
+    "perfect_half": 12,
+    "arcs": 1,
+    "strikes": 3,
+    "reverse_chance": 0.1,
+    "arc_drift": 0
+   },
+   "goal_score": 500,
+   "stars": {
+    "two_score": 500,
+    "three_score": 710
+   },
+   "rewards": {
+    "first_clear_coins": 59
+   },
+   "unlock": {
+    "requires_level": 21
+   }
+  },
+  {
+   "level": 23,
+   "tier": "Challenging",
+   "objective": "Challenging: 8 stops, 3 strikes allowed, score 500+, the hand can reverse",
+   "params": {
+    "stops": 8,
+    "speed": 145,
+    "speed_gain": 4,
+    "arc_width": 54,
+    "perfect_half": 12,
+    "arcs": 1,
+    "strikes": 3,
+    "reverse_chance": 0.11,
+    "arc_drift": 0
+   },
+   "goal_score": 500,
+   "stars": {
+    "two_score": 500,
+    "three_score": 710
+   },
+   "rewards": {
+    "first_clear_coins": 61
+   },
+   "unlock": {
+    "requires_level": 22
+   }
+  },
+  {
+   "level": 24,
+   "tier": "Challenging",
+   "objective": "Challenging: 8 stops, 3 strikes allowed, score 510+, the hand can reverse",
+   "params": {
+    "stops": 8,
+    "speed": 147,
+    "speed_gain": 5,
+    "arc_width": 53,
+    "perfect_half": 12,
+    "arcs": 1,
+    "strikes": 3,
+    "reverse_chance": 0.12,
+    "arc_drift": 0
+   },
+   "goal_score": 510,
+   "stars": {
+    "two_score": 510,
+    "three_score": 720
+   },
+   "rewards": {
+    "first_clear_coins": 63
+   },
+   "unlock": {
+    "requires_level": 23
+   }
+  },
+  {
+   "level": 25,
+   "tier": "Challenging",
+   "objective": "Challenging: 8 stops, 3 strikes allowed, score 520+, the hand can reverse",
+   "params": {
+    "stops": 8,
+    "speed": 149,
+    "speed_gain": 5,
+    "arc_width": 52,
+    "perfect_half": 12,
+    "arcs": 1,
+    "strikes": 3,
+    "reverse_chance": 0.13,
+    "arc_drift": 0
+   },
+   "goal_score": 520,
+   "stars": {
+    "two_score": 520,
+    "three_score": 730
+   },
+   "rewards": {
+    "first_clear_coins": 65
+   },
+   "unlock": {
+    "requires_level": 24
+   }
+  },
+  {
+   "level": 26,
+   "tier": "Challenging",
+   "objective": "Challenging: 8 stops, 3 strikes allowed, score 530+, two arcs, the hand can reverse",
+   "params": {
+    "stops": 8,
+    "speed": 151,
+    "speed_gain": 5,
+    "arc_width": 52,
+    "perfect_half": 11,
+    "arcs": 2,
+    "strikes": 3,
+    "reverse_chance": 0.14,
+    "arc_drift": 0
+   },
+   "goal_score": 530,
+   "stars": {
+    "two_score": 530,
+    "three_score": 740
+   },
+   "rewards": {
+    "first_clear_coins": 67
+   },
+   "unlock": {
+    "requires_level": 25
+   }
+  },
+  {
+   "level": 27,
+   "tier": "Challenging",
+   "objective": "Challenging: 8 stops, 3 strikes allowed, score 540+, two arcs, the hand can reverse",
+   "params": {
+    "stops": 8,
+    "speed": 153,
+    "speed_gain": 5,
+    "arc_width": 51,
+    "perfect_half": 11,
+    "arcs": 2,
+    "strikes": 3,
+    "reverse_chance": 0.15,
+    "arc_drift": 0
+   },
+   "goal_score": 540,
+   "stars": {
+    "two_score": 540,
+    "three_score": 750
+   },
+   "rewards": {
+    "first_clear_coins": 69
+   },
+   "unlock": {
+    "requires_level": 26
+   }
+  },
+  {
+   "level": 28,
+   "tier": "Challenging",
+   "objective": "Challenging: 8 stops, 3 strikes allowed, score 550+, two arcs, the hand can reverse",
+   "params": {
+    "stops": 8,
+    "speed": 155,
+    "speed_gain": 5,
+    "arc_width": 50,
+    "perfect_half": 11,
+    "arcs": 2,
+    "strikes": 3,
+    "reverse_chance": 0.16,
+    "arc_drift": 0
+   },
+   "goal_score": 550,
+   "stars": {
+    "two_score": 550,
+    "three_score": 760
+   },
+   "rewards": {
+    "first_clear_coins": 71
+   },
+   "unlock": {
+    "requires_level": 27
+   }
+  },
+  {
+   "level": 29,
+   "tier": "Challenging",
+   "objective": "Challenging: 9 stops, 3 strikes allowed, score 630+, two arcs, the hand can reverse",
+   "params": {
+    "stops": 9,
+    "speed": 157,
+    "speed_gain": 6,
+    "arc_width": 49,
+    "perfect_half": 11,
+    "arcs": 2,
+    "strikes": 3,
+    "reverse_chance": 0.16,
+    "arc_drift": 0
+   },
+   "goal_score": 630,
+   "stars": {
+    "two_score": 630,
+    "three_score": 870
+   },
+   "rewards": {
+    "first_clear_coins": 73
+   },
+   "unlock": {
+    "requires_level": 28
+   }
+  },
+  {
+   "level": 30,
+   "tier": "Challenging",
+   "objective": "Challenging: 9 stops, 3 strikes allowed, score 640+, two arcs, the hand can reverse",
+   "params": {
+    "stops": 9,
+    "speed": 159,
+    "speed_gain": 6,
+    "arc_width": 49,
+    "perfect_half": 11,
+    "arcs": 2,
+    "strikes": 3,
+    "reverse_chance": 0.17,
+    "arc_drift": 0
+   },
+   "goal_score": 640,
+   "stars": {
+    "two_score": 640,
+    "three_score": 880
+   },
+   "rewards": {
+    "first_clear_coins": 125
+   },
+   "unlock": {
+    "requires_level": 29
+   }
+  },
+  {
+   "level": 31,
+   "tier": "Hard",
+   "objective": "Hard: 9 stops, 2 strikes allowed, score 650+, two arcs, the hand can reverse, arcs drift",
+   "params": {
+    "stops": 9,
+    "speed": 161,
+    "speed_gain": 6,
+    "arc_width": 48,
+    "perfect_half": 11,
+    "arcs": 2,
+    "strikes": 2,
+    "reverse_chance": 0.18,
+    "arc_drift": 5
+   },
+   "goal_score": 650,
+   "stars": {
+    "two_score": 650,
+    "three_score": 890
+   },
+   "rewards": {
+    "first_clear_coins": 77
+   },
+   "unlock": {
+    "requires_level": 30
+   }
+  },
+  {
+   "level": 32,
+   "tier": "Hard",
+   "objective": "Hard: 9 stops, 2 strikes allowed, score 660+, two arcs, the hand can reverse, arcs drift",
+   "params": {
+    "stops": 9,
+    "speed": 163,
+    "speed_gain": 6,
+    "arc_width": 47,
+    "perfect_half": 11,
+    "arcs": 2,
+    "strikes": 2,
+    "reverse_chance": 0.19,
+    "arc_drift": 6
+   },
+   "goal_score": 660,
+   "stars": {
+    "two_score": 660,
+    "three_score": 900
+   },
+   "rewards": {
+    "first_clear_coins": 79
+   },
+   "unlock": {
+    "requires_level": 31
+   }
+  },
+  {
+   "level": 33,
+   "tier": "Hard",
+   "objective": "Hard: 9 stops, 2 strikes allowed, score 670+, two arcs, the hand can reverse, arcs drift",
+   "params": {
+    "stops": 9,
+    "speed": 165,
+    "speed_gain": 7,
+    "arc_width": 46,
+    "perfect_half": 11,
+    "arcs": 2,
+    "strikes": 2,
+    "reverse_chance": 0.2,
+    "arc_drift": 8
+   },
+   "goal_score": 670,
+   "stars": {
+    "two_score": 670,
+    "three_score": 910
+   },
+   "rewards": {
+    "first_clear_coins": 81
+   },
+   "unlock": {
+    "requires_level": 32
+   }
+  },
+  {
+   "level": 34,
+   "tier": "Hard",
+   "objective": "Hard: 9 stops, 2 strikes allowed, score 680+, two arcs, the hand can reverse, arcs drift",
+   "params": {
+    "stops": 9,
+    "speed": 167,
+    "speed_gain": 7,
+    "arc_width": 46,
+    "perfect_half": 11,
+    "arcs": 2,
+    "strikes": 2,
+    "reverse_chance": 0.21,
+    "arc_drift": 9
+   },
+   "goal_score": 680,
+   "stars": {
+    "two_score": 680,
+    "three_score": 920
+   },
+   "rewards": {
+    "first_clear_coins": 83
+   },
+   "unlock": {
+    "requires_level": 33
+   }
+  },
+  {
+   "level": 35,
+   "tier": "Hard",
+   "objective": "Hard: 9 stops, 2 strikes allowed, score 690+, two arcs, the hand can reverse, arcs drift",
+   "params": {
+    "stops": 9,
+    "speed": 169,
+    "speed_gain": 7,
+    "arc_width": 45,
+    "perfect_half": 11,
+    "arcs": 2,
+    "strikes": 2,
+    "reverse_chance": 0.22,
+    "arc_drift": 10
+   },
+   "goal_score": 690,
+   "stars": {
+    "two_score": 690,
+    "three_score": 930
+   },
+   "rewards": {
+    "first_clear_coins": 85
+   },
+   "unlock": {
+    "requires_level": 34
+   }
+  },
+  {
+   "level": 36,
+   "tier": "Hard",
+   "objective": "Hard: 10 stops, 2 strikes allowed, score 790+, two arcs, the hand can reverse, arcs drift",
+   "params": {
+    "stops": 10,
+    "speed": 171,
+    "speed_gain": 7,
+    "arc_width": 44,
+    "perfect_half": 10,
+    "arcs": 2,
+    "strikes": 2,
+    "reverse_chance": 0.23,
+    "arc_drift": 12
+   },
+   "goal_score": 790,
+   "stars": {
+    "two_score": 790,
+    "three_score": 1060
+   },
+   "rewards": {
+    "first_clear_coins": 87
+   },
+   "unlock": {
+    "requires_level": 35
+   }
+  },
+  {
+   "level": 37,
+   "tier": "Hard",
+   "objective": "Hard: 10 stops, 2 strikes allowed, score 800+, two arcs, the hand can reverse, arcs drift",
+   "params": {
+    "stops": 10,
+    "speed": 173,
+    "speed_gain": 7,
+    "arc_width": 44,
+    "perfect_half": 10,
+    "arcs": 2,
+    "strikes": 2,
+    "reverse_chance": 0.24,
+    "arc_drift": 13
+   },
+   "goal_score": 800,
+   "stars": {
+    "two_score": 800,
+    "three_score": 1070
+   },
+   "rewards": {
+    "first_clear_coins": 89
+   },
+   "unlock": {
+    "requires_level": 36
+   }
+  },
+  {
+   "level": 38,
+   "tier": "Hard",
+   "objective": "Hard: 10 stops, 2 strikes allowed, score 810+, two arcs, the hand can reverse, arcs drift",
+   "params": {
+    "stops": 10,
+    "speed": 176,
+    "speed_gain": 8,
+    "arc_width": 43,
+    "perfect_half": 10,
+    "arcs": 2,
+    "strikes": 2,
+    "reverse_chance": 0.24,
+    "arc_drift": 14
+   },
+   "goal_score": 810,
+   "stars": {
+    "two_score": 810,
+    "three_score": 1080
+   },
+   "rewards": {
+    "first_clear_coins": 91
+   },
+   "unlock": {
+    "requires_level": 37
+   }
+  },
+  {
+   "level": 39,
+   "tier": "Hard",
+   "objective": "Hard: 10 stops, 2 strikes allowed, score 820+, two arcs, the hand can reverse, arcs drift",
+   "params": {
+    "stops": 10,
+    "speed": 178,
+    "speed_gain": 8,
+    "arc_width": 42,
+    "perfect_half": 10,
+    "arcs": 2,
+    "strikes": 2,
+    "reverse_chance": 0.25,
+    "arc_drift": 16
+   },
+   "goal_score": 820,
+   "stars": {
+    "two_score": 820,
+    "three_score": 1090
+   },
+   "rewards": {
+    "first_clear_coins": 93
+   },
+   "unlock": {
+    "requires_level": 38
+   }
+  },
+  {
+   "level": 40,
+   "tier": "Hard",
+   "objective": "Hard: 10 stops, 2 strikes allowed, score 830+, two arcs, the hand can reverse, arcs drift",
+   "params": {
+    "stops": 10,
+    "speed": 180,
+    "speed_gain": 8,
+    "arc_width": 41,
+    "perfect_half": 10,
+    "arcs": 2,
+    "strikes": 2,
+    "reverse_chance": 0.26,
+    "arc_drift": 17
+   },
+   "goal_score": 830,
+   "stars": {
+    "two_score": 830,
+    "three_score": 1100
+   },
+   "rewards": {
+    "first_clear_coins": 145
+   },
+   "unlock": {
+    "requires_level": 39
+   }
+  },
+  {
+   "level": 41,
+   "tier": "Expert",
+   "objective": "Expert: 10 stops, 2 strikes allowed, score 850+, two arcs, the hand can reverse, arcs drift",
+   "params": {
+    "stops": 10,
+    "speed": 182,
+    "speed_gain": 8,
+    "arc_width": 41,
+    "perfect_half": 10,
+    "arcs": 2,
+    "strikes": 2,
+    "reverse_chance": 0.27,
+    "arc_drift": 18
+   },
+   "goal_score": 850,
+   "stars": {
+    "two_score": 850,
+    "three_score": 1120
+   },
+   "rewards": {
+    "first_clear_coins": 97
+   },
+   "unlock": {
+    "requires_level": 40
+   }
+  },
+  {
+   "level": 42,
+   "tier": "Expert",
+   "objective": "Expert: 10 stops, 2 strikes allowed, score 860+, two arcs, the hand can reverse, arcs drift",
+   "params": {
+    "stops": 10,
+    "speed": 184,
+    "speed_gain": 8,
+    "arc_width": 40,
+    "perfect_half": 10,
+    "arcs": 2,
+    "strikes": 2,
+    "reverse_chance": 0.28,
+    "arc_drift": 19
+   },
+   "goal_score": 860,
+   "stars": {
+    "two_score": 860,
+    "three_score": 1130
+   },
+   "rewards": {
+    "first_clear_coins": 99
+   },
+   "unlock": {
+    "requires_level": 41
+   }
+  },
+  {
+   "level": 43,
+   "tier": "Expert",
+   "objective": "Expert: 11 stops, 2 strikes allowed, score 960+, two arcs, the hand can reverse, arcs drift",
+   "params": {
+    "stops": 11,
+    "speed": 186,
+    "speed_gain": 9,
+    "arc_width": 39,
+    "perfect_half": 10,
+    "arcs": 2,
+    "strikes": 2,
+    "reverse_chance": 0.29,
+    "arc_drift": 21
+   },
+   "goal_score": 960,
+   "stars": {
+    "two_score": 960,
+    "three_score": 1260
+   },
+   "rewards": {
+    "first_clear_coins": 101
+   },
+   "unlock": {
+    "requires_level": 42
+   }
+  },
+  {
+   "level": 44,
+   "tier": "Expert",
+   "objective": "Expert: 11 stops, 2 strikes allowed, score 980+, two arcs, the hand can reverse, arcs drift",
+   "params": {
+    "stops": 11,
+    "speed": 188,
+    "speed_gain": 9,
+    "arc_width": 38,
+    "perfect_half": 10,
+    "arcs": 2,
+    "strikes": 2,
+    "reverse_chance": 0.3,
+    "arc_drift": 22
+   },
+   "goal_score": 980,
+   "stars": {
+    "two_score": 980,
+    "three_score": 1280
+   },
+   "rewards": {
+    "first_clear_coins": 103
+   },
+   "unlock": {
+    "requires_level": 43
+   }
+  },
+  {
+   "level": 45,
+   "tier": "Expert",
+   "objective": "Expert: 11 stops, 2 strikes allowed, score 990+, two arcs, the hand can reverse, arcs drift",
+   "params": {
+    "stops": 11,
+    "speed": 190,
+    "speed_gain": 9,
+    "arc_width": 38,
+    "perfect_half": 10,
+    "arcs": 2,
+    "strikes": 2,
+    "reverse_chance": 0.31,
+    "arc_drift": 23
+   },
+   "goal_score": 990,
+   "stars": {
+    "two_score": 990,
+    "three_score": 1290
+   },
+   "rewards": {
+    "first_clear_coins": 105
+   },
+   "unlock": {
+    "requires_level": 44
+   }
+  },
+  {
+   "level": 46,
+   "tier": "Expert",
+   "objective": "Expert: 11 stops, 2 strikes allowed, score 1000+, two arcs, the hand can reverse, arcs drift",
+   "params": {
+    "stops": 11,
+    "speed": 192,
+    "speed_gain": 9,
+    "arc_width": 37,
+    "perfect_half": 9,
+    "arcs": 2,
+    "strikes": 2,
+    "reverse_chance": 0.31,
+    "arc_drift": 25
+   },
+   "goal_score": 1000,
+   "stars": {
+    "two_score": 1000,
+    "three_score": 1300
+   },
+   "rewards": {
+    "first_clear_coins": 107
+   },
+   "unlock": {
+    "requires_level": 45
+   }
+  },
+  {
+   "level": 47,
+   "tier": "Expert",
+   "objective": "Expert: 11 stops, 2 strikes allowed, score 1010+, two arcs, the hand can reverse, arcs drift",
+   "params": {
+    "stops": 11,
+    "speed": 194,
+    "speed_gain": 9,
+    "arc_width": 36,
+    "perfect_half": 9,
+    "arcs": 2,
+    "strikes": 2,
+    "reverse_chance": 0.32,
+    "arc_drift": 26
+   },
+   "goal_score": 1010,
+   "stars": {
+    "two_score": 1010,
+    "three_score": 1310
+   },
+   "rewards": {
+    "first_clear_coins": 109
+   },
+   "unlock": {
+    "requires_level": 46
+   }
+  },
+  {
+   "level": 48,
+   "tier": "Expert",
+   "objective": "Expert: 11 stops, 2 strikes allowed, score 1030+, two arcs, the hand can reverse, arcs drift",
+   "params": {
+    "stops": 11,
+    "speed": 196,
+    "speed_gain": 10,
+    "arc_width": 35,
+    "perfect_half": 9,
+    "arcs": 2,
+    "strikes": 2,
+    "reverse_chance": 0.33,
+    "arc_drift": 27
+   },
+   "goal_score": 1030,
+   "stars": {
+    "two_score": 1030,
+    "three_score": 1330
+   },
+   "rewards": {
+    "first_clear_coins": 111
+   },
+   "unlock": {
+    "requires_level": 47
+   }
+  },
+  {
+   "level": 49,
+   "tier": "Expert",
+   "objective": "Expert: 11 stops, 2 strikes allowed, score 1040+, two arcs, the hand can reverse, arcs drift",
+   "params": {
+    "stops": 11,
+    "speed": 198,
+    "speed_gain": 10,
+    "arc_width": 35,
+    "perfect_half": 9,
+    "arcs": 2,
+    "strikes": 2,
+    "reverse_chance": 0.34,
+    "arc_drift": 29
+   },
+   "goal_score": 1040,
+   "stars": {
+    "two_score": 1040,
+    "three_score": 1340
+   },
+   "rewards": {
+    "first_clear_coins": 113
+   },
+   "unlock": {
+    "requires_level": 48
+   }
+  },
+  {
+   "level": 50,
+   "tier": "Master",
+   "objective": "Master: 12 stops, 2 strikes allowed, score 1160+, two arcs, the hand can reverse, arcs drift",
+   "params": {
+    "stops": 12,
+    "speed": 200,
+    "speed_gain": 10,
+    "arc_width": 34,
+    "perfect_half": 9,
+    "arcs": 2,
+    "strikes": 2,
+    "reverse_chance": 0.35,
+    "arc_drift": 30
+   },
+   "goal_score": 1160,
+   "stars": {
+    "two_score": 1160,
+    "three_score": 1480
+   },
+   "rewards": {
+    "first_clear_coins": 315
+   },
+   "unlock": {
+    "requires_level": 49
+   }
+  }
+ ]
+}

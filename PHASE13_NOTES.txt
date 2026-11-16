@@ -1,0 +1,7 @@
+MiniVerse Fantasy Arcade Phase 13 - Arcade Game Object Styling
+
+Updated: Fruit Catch, Whack-a-Mole, Bubble Burst.
+Fruit Catch: palette and restart button; Whack-a-Mole: slot colors and restart button; Bubble Burst: bubble palette and launcher buttons.
+Shared styling is loaded from res://scripts/fantasy_arcade_objects.gd.
+No intended gameplay or save data changes.
+Test all three games on Godot 4.7.2, including touch input and restarting.

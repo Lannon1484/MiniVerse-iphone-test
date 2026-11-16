@@ -1,0 +1,1257 @@
+{
+ "schema": 1,
+ "game": "fast",
+ "level_count": 50,
+ "levels": [
+  {
+   "level": 1,
+   "tier": "Tutorial",
+   "objective": "Warm-Up: 27 seconds, score 30+",
+   "params": {
+    "round_seconds": 27.0,
+    "target_size": 124.0,
+    "lifetime": 0.0,
+    "decoy_chance": 0.0,
+    "decoy_penalty": 0,
+    "move_speed": 0.0,
+    "pattern_name": ""
+   },
+   "goal_score": 30,
+   "stars": {
+    "two_score": 30,
+    "three_score": 48
+   },
+   "rewards": {
+    "first_clear_coins": 17
+   },
+   "unlock": {
+    "requires_level": 0
+   }
+  },
+  {
+   "level": 2,
+   "tier": "Tutorial",
+   "objective": "Warm-Up: 25 seconds, score 50+",
+   "params": {
+    "round_seconds": 25.0,
+    "target_size": 112.0,
+    "lifetime": 0.0,
+    "decoy_chance": 0.0,
+    "decoy_penalty": 0,
+    "move_speed": 0.0,
+    "pattern_name": ""
+   },
+   "goal_score": 50,
+   "stars": {
+    "two_score": 50,
+    "three_score": 80
+   },
+   "rewards": {
+    "first_clear_coins": 19
+   },
+   "unlock": {
+    "requires_level": 1
+   }
+  },
+  {
+   "level": 3,
+   "tier": "Tutorial",
+   "objective": "Warm-Up: 24 seconds, score 75+",
+   "params": {
+    "round_seconds": 24.0,
+    "target_size": 101.0,
+    "lifetime": 0.0,
+    "decoy_chance": 0.0,
+    "decoy_penalty": 0,
+    "move_speed": 0.0,
+    "pattern_name": ""
+   },
+   "goal_score": 75,
+   "stars": {
+    "two_score": 75,
+    "three_score": 120
+   },
+   "rewards": {
+    "first_clear_coins": 21
+   },
+   "unlock": {
+    "requires_level": 2
+   }
+  },
+  {
+   "level": 4,
+   "tier": "Tutorial",
+   "objective": "Warm-Up: 22 seconds, score 105+",
+   "params": {
+    "round_seconds": 22.0,
+    "target_size": 92.0,
+    "lifetime": 0.0,
+    "decoy_chance": 0.0,
+    "decoy_penalty": 0,
+    "move_speed": 0.0,
+    "pattern_name": ""
+   },
+   "goal_score": 105,
+   "stars": {
+    "two_score": 105,
+    "three_score": 168
+   },
+   "rewards": {
+    "first_clear_coins": 23
+   },
+   "unlock": {
+    "requires_level": 3
+   }
+  },
+  {
+   "level": 5,
+   "tier": "Tutorial",
+   "objective": "Warm-Up: 21 seconds, score 135+",
+   "params": {
+    "round_seconds": 21.0,
+    "target_size": 84.0,
+    "lifetime": 0.0,
+    "decoy_chance": 0.0,
+    "decoy_penalty": 0,
+    "move_speed": 0.0,
+    "pattern_name": ""
+   },
+   "goal_score": 135,
+   "stars": {
+    "two_score": 135,
+    "three_score": 216
+   },
+   "rewards": {
+    "first_clear_coins": 25
+   },
+   "unlock": {
+    "requires_level": 4
+   }
+  },
+  {
+   "level": 6,
+   "tier": "Easy",
+   "objective": "Smaller Targets: 20 seconds, score 149+",
+   "params": {
+    "round_seconds": 20.0,
+    "target_size": 82.5,
+    "lifetime": 0.0,
+    "decoy_chance": 0.0,
+    "decoy_penalty": 0,
+    "move_speed": 0.0,
+    "pattern_name": ""
+   },
+   "goal_score": 149,
+   "stars": {
+    "two_score": 149,
+    "three_score": 239
+   },
+   "rewards": {
+    "first_clear_coins": 27
+   },
+   "unlock": {
+    "requires_level": 5
+   }
+  },
+  {
+   "level": 7,
+   "tier": "Easy",
+   "objective": "Smaller Targets: 20 seconds, score 162+",
+   "params": {
+    "round_seconds": 20.0,
+    "target_size": 81.0,
+    "lifetime": 0.0,
+    "decoy_chance": 0.0,
+    "decoy_penalty": 0,
+    "move_speed": 0.0,
+    "pattern_name": ""
+   },
+   "goal_score": 162,
+   "stars": {
+    "two_score": 162,
+    "three_score": 260
+   },
+   "rewards": {
+    "first_clear_coins": 29
+   },
+   "unlock": {
+    "requires_level": 6
+   }
+  },
+  {
+   "level": 8,
+   "tier": "Easy",
+   "objective": "Smaller Targets: 20 seconds, score 176+",
+   "params": {
+    "round_seconds": 20.0,
+    "target_size": 79.5,
+    "lifetime": 0.0,
+    "decoy_chance": 0.0,
+    "decoy_penalty": 0,
+    "move_speed": 0.0,
+    "pattern_name": ""
+   },
+   "goal_score": 176,
+   "stars": {
+    "two_score": 176,
+    "three_score": 282
+   },
+   "rewards": {
+    "first_clear_coins": 31
+   },
+   "unlock": {
+    "requires_level": 7
+   }
+  },
+  {
+   "level": 9,
+   "tier": "Easy",
+   "objective": "Smaller Targets: 20 seconds, score 189+",
+   "params": {
+    "round_seconds": 20.0,
+    "target_size": 78.0,
+    "lifetime": 0.0,
+    "decoy_chance": 0.0,
+    "decoy_penalty": 0,
+    "move_speed": 0.0,
+    "pattern_name": ""
+   },
+   "goal_score": 189,
+   "stars": {
+    "two_score": 189,
+    "three_score": 303
+   },
+   "rewards": {
+    "first_clear_coins": 33
+   },
+   "unlock": {
+    "requires_level": 8
+   }
+  },
+  {
+   "level": 10,
+   "tier": "Easy",
+   "objective": "Smaller Targets: 20 seconds, score 203+",
+   "params": {
+    "round_seconds": 20.0,
+    "target_size": 76.5,
+    "lifetime": 0.0,
+    "decoy_chance": 0.0,
+    "decoy_penalty": 0,
+    "move_speed": 0.0,
+    "pattern_name": ""
+   },
+   "goal_score": 203,
+   "stars": {
+    "two_score": 203,
+    "three_score": 325
+   },
+   "rewards": {
+    "first_clear_coins": 85
+   },
+   "unlock": {
+    "requires_level": 9
+   }
+  },
+  {
+   "level": 11,
+   "tier": "Normal",
+   "objective": "Smaller Targets: 20 seconds, score 225+",
+   "params": {
+    "round_seconds": 20.0,
+    "target_size": 75.0,
+    "lifetime": 0.0,
+    "decoy_chance": 0.0,
+    "decoy_penalty": 0,
+    "move_speed": 0.0,
+    "pattern_name": ""
+   },
+   "goal_score": 225,
+   "stars": {
+    "two_score": 225,
+    "three_score": 360
+   },
+   "rewards": {
+    "first_clear_coins": 37
+   },
+   "unlock": {
+    "requires_level": 10
+   }
+  },
+  {
+   "level": 12,
+   "tier": "Normal",
+   "objective": "Smaller Targets: 20 seconds, score 250+",
+   "params": {
+    "round_seconds": 20.0,
+    "target_size": 73.5,
+    "lifetime": 0.0,
+    "decoy_chance": 0.0,
+    "decoy_penalty": 0,
+    "move_speed": 0.0,
+    "pattern_name": ""
+   },
+   "goal_score": 250,
+   "stars": {
+    "two_score": 250,
+    "three_score": 400
+   },
+   "rewards": {
+    "first_clear_coins": 39
+   },
+   "unlock": {
+    "requires_level": 11
+   }
+  },
+  {
+   "level": 13,
+   "tier": "Normal",
+   "objective": "Smaller Targets: 20 seconds, score 280+",
+   "params": {
+    "round_seconds": 20.0,
+    "target_size": 72.0,
+    "lifetime": 0.0,
+    "decoy_chance": 0.0,
+    "decoy_penalty": 0,
+    "move_speed": 0.0,
+    "pattern_name": ""
+   },
+   "goal_score": 280,
+   "stars": {
+    "two_score": 280,
+    "three_score": 448
+   },
+   "rewards": {
+    "first_clear_coins": 41
+   },
+   "unlock": {
+    "requires_level": 12
+   }
+  },
+  {
+   "level": 14,
+   "tier": "Normal",
+   "objective": "Smaller Targets: 20 seconds, score 315+",
+   "params": {
+    "round_seconds": 20.0,
+    "target_size": 70.5,
+    "lifetime": 0.0,
+    "decoy_chance": 0.0,
+    "decoy_penalty": 0,
+    "move_speed": 0.0,
+    "pattern_name": ""
+   },
+   "goal_score": 315,
+   "stars": {
+    "two_score": 315,
+    "three_score": 504
+   },
+   "rewards": {
+    "first_clear_coins": 43
+   },
+   "unlock": {
+    "requires_level": 13
+   }
+  },
+  {
+   "level": 15,
+   "tier": "Normal",
+   "objective": "Smaller Targets: 20 seconds, score 355+",
+   "params": {
+    "round_seconds": 20.0,
+    "target_size": 69.0,
+    "lifetime": 0.0,
+    "decoy_chance": 0.0,
+    "decoy_penalty": 0,
+    "move_speed": 0.0,
+    "pattern_name": ""
+   },
+   "goal_score": 355,
+   "stars": {
+    "two_score": 355,
+    "three_score": 568
+   },
+   "rewards": {
+    "first_clear_coins": 45
+   },
+   "unlock": {
+    "requires_level": 14
+   }
+  },
+  {
+   "level": 16,
+   "tier": "Normal",
+   "objective": "Smaller Targets: 20 seconds, score 400+",
+   "params": {
+    "round_seconds": 20.0,
+    "target_size": 68.0,
+    "lifetime": 0.0,
+    "decoy_chance": 0.0,
+    "decoy_penalty": 0,
+    "move_speed": 0.0,
+    "pattern_name": ""
+   },
+   "goal_score": 400,
+   "stars": {
+    "two_score": 400,
+    "three_score": 640
+   },
+   "rewards": {
+    "first_clear_coins": 47
+   },
+   "unlock": {
+    "requires_level": 15
+   }
+  },
+  {
+   "level": 17,
+   "tier": "Normal",
+   "objective": "Smaller Targets: 20 seconds, score 450+",
+   "params": {
+    "round_seconds": 20.0,
+    "target_size": 68.0,
+    "lifetime": 0.0,
+    "decoy_chance": 0.0,
+    "decoy_penalty": 0,
+    "move_speed": 0.0,
+    "pattern_name": ""
+   },
+   "goal_score": 450,
+   "stars": {
+    "two_score": 450,
+    "three_score": 720
+   },
+   "rewards": {
+    "first_clear_coins": 49
+   },
+   "unlock": {
+    "requires_level": 16
+   }
+  },
+  {
+   "level": 18,
+   "tier": "Normal",
+   "objective": "Smaller Targets: 20 seconds, score 505+",
+   "params": {
+    "round_seconds": 20.0,
+    "target_size": 68.0,
+    "lifetime": 0.0,
+    "decoy_chance": 0.0,
+    "decoy_penalty": 0,
+    "move_speed": 0.0,
+    "pattern_name": ""
+   },
+   "goal_score": 505,
+   "stars": {
+    "two_score": 505,
+    "three_score": 808
+   },
+   "rewards": {
+    "first_clear_coins": 51
+   },
+   "unlock": {
+    "requires_level": 17
+   }
+  },
+  {
+   "level": 19,
+   "tier": "Normal",
+   "objective": "Smaller Targets: 20 seconds, score 565+",
+   "params": {
+    "round_seconds": 20.0,
+    "target_size": 68.0,
+    "lifetime": 0.0,
+    "decoy_chance": 0.0,
+    "decoy_penalty": 0,
+    "move_speed": 0.0,
+    "pattern_name": ""
+   },
+   "goal_score": 565,
+   "stars": {
+    "two_score": 565,
+    "three_score": 904
+   },
+   "rewards": {
+    "first_clear_coins": 53
+   },
+   "unlock": {
+    "requires_level": 18
+   }
+  },
+  {
+   "level": 20,
+   "tier": "Normal",
+   "objective": "Smaller Targets: 20 seconds, score 635+",
+   "params": {
+    "round_seconds": 20.0,
+    "target_size": 68.0,
+    "lifetime": 0.0,
+    "decoy_chance": 0.0,
+    "decoy_penalty": 0,
+    "move_speed": 0.0,
+    "pattern_name": ""
+   },
+   "goal_score": 635,
+   "stars": {
+    "two_score": 635,
+    "three_score": 1000
+   },
+   "rewards": {
+    "first_clear_coins": 105
+   },
+   "unlock": {
+    "requires_level": 19
+   }
+  },
+  {
+   "level": 21,
+   "tier": "Challenging",
+   "objective": "Vanishing Targets: 20 seconds, targets vanish after 2.0s, score 640+",
+   "params": {
+    "round_seconds": 20.0,
+    "target_size": 66.0,
+    "lifetime": 2.0,
+    "decoy_chance": 0.0,
+    "decoy_penalty": 0,
+    "move_speed": 0.0,
+    "pattern_name": "VANISHING TARGETS"
+   },
+   "goal_score": 640,
+   "stars": {
+    "two_score": 640,
+    "three_score": 1000
+   },
+   "rewards": {
+    "first_clear_coins": 57
+   },
+   "unlock": {
+    "requires_level": 20
+   }
+  },
+  {
+   "level": 22,
+   "tier": "Challenging",
+   "objective": "Vanishing Targets: 20 seconds, targets vanish after 2.0s, score 640+",
+   "params": {
+    "round_seconds": 20.0,
+    "target_size": 65.7,
+    "lifetime": 1.98,
+    "decoy_chance": 0.0,
+    "decoy_penalty": 0,
+    "move_speed": 0.0,
+    "pattern_name": "VANISHING TARGETS"
+   },
+   "goal_score": 640,
+   "stars": {
+    "two_score": 640,
+    "three_score": 1000
+   },
+   "rewards": {
+    "first_clear_coins": 59
+   },
+   "unlock": {
+    "requires_level": 21
+   }
+  },
+  {
+   "level": 23,
+   "tier": "Challenging",
+   "objective": "Vanishing Targets: 20 seconds, targets vanish after 1.9s, score 670+",
+   "params": {
+    "round_seconds": 20.0,
+    "target_size": 65.3,
+    "lifetime": 1.95,
+    "decoy_chance": 0.0,
+    "decoy_penalty": 0,
+    "move_speed": 0.0,
+    "pattern_name": "VANISHING TARGETS"
+   },
+   "goal_score": 670,
+   "stars": {
+    "two_score": 670,
+    "three_score": 1000
+   },
+   "rewards": {
+    "first_clear_coins": 61
+   },
+   "unlock": {
+    "requires_level": 22
+   }
+  },
+  {
+   "level": 24,
+   "tier": "Challenging",
+   "objective": "Vanishing Targets: 20 seconds, targets vanish after 1.9s, score 670+",
+   "params": {
+    "round_seconds": 20.0,
+    "target_size": 65.0,
+    "lifetime": 1.93,
+    "decoy_chance": 0.0,
+    "decoy_penalty": 0,
+    "move_speed": 0.0,
+    "pattern_name": "VANISHING TARGETS"
+   },
+   "goal_score": 670,
+   "stars": {
+    "two_score": 670,
+    "three_score": 1000
+   },
+   "rewards": {
+    "first_clear_coins": 63
+   },
+   "unlock": {
+    "requires_level": 23
+   }
+  },
+  {
+   "level": 25,
+   "tier": "Challenging",
+   "objective": "Vanishing Targets: 20 seconds, targets vanish after 1.9s, score 670+",
+   "params": {
+    "round_seconds": 20.0,
+    "target_size": 64.6,
+    "lifetime": 1.9,
+    "decoy_chance": 0.0,
+    "decoy_penalty": 0,
+    "move_speed": 0.0,
+    "pattern_name": "VANISHING TARGETS"
+   },
+   "goal_score": 670,
+   "stars": {
+    "two_score": 670,
+    "three_score": 1000
+   },
+   "rewards": {
+    "first_clear_coins": 65
+   },
+   "unlock": {
+    "requires_level": 24
+   }
+  },
+  {
+   "level": 26,
+   "tier": "Challenging",
+   "objective": "Vanishing Targets: 20 seconds, targets vanish after 1.9s, score 670+",
+   "params": {
+    "round_seconds": 20.0,
+    "target_size": 64.3,
+    "lifetime": 1.88,
+    "decoy_chance": 0.0,
+    "decoy_penalty": 0,
+    "move_speed": 0.0,
+    "pattern_name": "VANISHING TARGETS"
+   },
+   "goal_score": 670,
+   "stars": {
+    "two_score": 670,
+    "three_score": 1000
+   },
+   "rewards": {
+    "first_clear_coins": 67
+   },
+   "unlock": {
+    "requires_level": 25
+   }
+  },
+  {
+   "level": 27,
+   "tier": "Challenging",
+   "objective": "Vanishing Targets: 20 seconds, targets vanish after 1.9s, score 670+",
+   "params": {
+    "round_seconds": 20.0,
+    "target_size": 63.9,
+    "lifetime": 1.86,
+    "decoy_chance": 0.0,
+    "decoy_penalty": 0,
+    "move_speed": 0.0,
+    "pattern_name": "VANISHING TARGETS"
+   },
+   "goal_score": 670,
+   "stars": {
+    "two_score": 670,
+    "three_score": 970
+   },
+   "rewards": {
+    "first_clear_coins": 69
+   },
+   "unlock": {
+    "requires_level": 26
+   }
+  },
+  {
+   "level": 28,
+   "tier": "Challenging",
+   "objective": "Vanishing Targets: 20 seconds, targets vanish after 1.8s, score 670+",
+   "params": {
+    "round_seconds": 20.0,
+    "target_size": 63.6,
+    "lifetime": 1.83,
+    "decoy_chance": 0.0,
+    "decoy_penalty": 0,
+    "move_speed": 0.0,
+    "pattern_name": "VANISHING TARGETS"
+   },
+   "goal_score": 670,
+   "stars": {
+    "two_score": 670,
+    "three_score": 1000
+   },
+   "rewards": {
+    "first_clear_coins": 71
+   },
+   "unlock": {
+    "requires_level": 27
+   }
+  },
+  {
+   "level": 29,
+   "tier": "Challenging",
+   "objective": "Vanishing Targets: 20 seconds, targets vanish after 1.8s, score 670+",
+   "params": {
+    "round_seconds": 20.0,
+    "target_size": 63.2,
+    "lifetime": 1.81,
+    "decoy_chance": 0.0,
+    "decoy_penalty": 0,
+    "move_speed": 0.0,
+    "pattern_name": "VANISHING TARGETS"
+   },
+   "goal_score": 670,
+   "stars": {
+    "two_score": 670,
+    "three_score": 970
+   },
+   "rewards": {
+    "first_clear_coins": 73
+   },
+   "unlock": {
+    "requires_level": 28
+   }
+  },
+  {
+   "level": 30,
+   "tier": "Challenging",
+   "objective": "Vanishing Targets: 20 seconds, targets vanish after 1.8s, score 670+",
+   "params": {
+    "round_seconds": 20.0,
+    "target_size": 62.9,
+    "lifetime": 1.78,
+    "decoy_chance": 0.0,
+    "decoy_penalty": 0,
+    "move_speed": 0.0,
+    "pattern_name": "VANISHING TARGETS"
+   },
+   "goal_score": 670,
+   "stars": {
+    "two_score": 670,
+    "three_score": 970
+   },
+   "rewards": {
+    "first_clear_coins": 125
+   },
+   "unlock": {
+    "requires_level": 29
+   }
+  },
+  {
+   "level": 31,
+   "tier": "Hard",
+   "objective": "Decoy Runes: 20 seconds, targets vanish after 1.8s, avoid the decoys, score 670+",
+   "params": {
+    "round_seconds": 20.0,
+    "target_size": 62.6,
+    "lifetime": 1.76,
+    "decoy_chance": 0.08,
+    "decoy_penalty": 20,
+    "move_speed": 0.0,
+    "pattern_name": "DECOY RUNES"
+   },
+   "goal_score": 670,
+   "stars": {
+    "two_score": 670,
+    "three_score": 970
+   },
+   "rewards": {
+    "first_clear_coins": 77
+   },
+   "unlock": {
+    "requires_level": 30
+   }
+  },
+  {
+   "level": 32,
+   "tier": "Hard",
+   "objective": "Decoy Runes: 20 seconds, targets vanish after 1.7s, avoid the decoys, score 670+",
+   "params": {
+    "round_seconds": 20.0,
+    "target_size": 62.2,
+    "lifetime": 1.73,
+    "decoy_chance": 0.09,
+    "decoy_penalty": 21,
+    "move_speed": 0.0,
+    "pattern_name": "DECOY RUNES"
+   },
+   "goal_score": 670,
+   "stars": {
+    "two_score": 670,
+    "three_score": 970
+   },
+   "rewards": {
+    "first_clear_coins": 79
+   },
+   "unlock": {
+    "requires_level": 31
+   }
+  },
+  {
+   "level": 33,
+   "tier": "Hard",
+   "objective": "Decoy Runes: 20 seconds, targets vanish after 1.7s, avoid the decoys, score 670+",
+   "params": {
+    "round_seconds": 20.0,
+    "target_size": 61.9,
+    "lifetime": 1.71,
+    "decoy_chance": 0.1,
+    "decoy_penalty": 21,
+    "move_speed": 0.0,
+    "pattern_name": "DECOY RUNES"
+   },
+   "goal_score": 670,
+   "stars": {
+    "two_score": 670,
+    "three_score": 970
+   },
+   "rewards": {
+    "first_clear_coins": 81
+   },
+   "unlock": {
+    "requires_level": 32
+   }
+  },
+  {
+   "level": 34,
+   "tier": "Hard",
+   "objective": "Decoy Runes: 20 seconds, targets vanish after 1.7s, avoid the decoys, score 670+",
+   "params": {
+    "round_seconds": 20.0,
+    "target_size": 61.5,
+    "lifetime": 1.69,
+    "decoy_chance": 0.11,
+    "decoy_penalty": 22,
+    "move_speed": 0.0,
+    "pattern_name": "DECOY RUNES"
+   },
+   "goal_score": 670,
+   "stars": {
+    "two_score": 670,
+    "three_score": 970
+   },
+   "rewards": {
+    "first_clear_coins": 83
+   },
+   "unlock": {
+    "requires_level": 33
+   }
+  },
+  {
+   "level": 35,
+   "tier": "Hard",
+   "objective": "Decoy Runes: 20 seconds, targets vanish after 1.7s, avoid the decoys, score 670+",
+   "params": {
+    "round_seconds": 20.0,
+    "target_size": 61.2,
+    "lifetime": 1.66,
+    "decoy_chance": 0.12,
+    "decoy_penalty": 22,
+    "move_speed": 0.0,
+    "pattern_name": "DECOY RUNES"
+   },
+   "goal_score": 670,
+   "stars": {
+    "two_score": 670,
+    "three_score": 970
+   },
+   "rewards": {
+    "first_clear_coins": 85
+   },
+   "unlock": {
+    "requires_level": 34
+   }
+  },
+  {
+   "level": 36,
+   "tier": "Hard",
+   "objective": "Decoy Runes: 20 seconds, targets vanish after 1.6s, avoid the decoys, score 670+",
+   "params": {
+    "round_seconds": 20.0,
+    "target_size": 60.8,
+    "lifetime": 1.64,
+    "decoy_chance": 0.12,
+    "decoy_penalty": 23,
+    "move_speed": 0.0,
+    "pattern_name": "DECOY RUNES"
+   },
+   "goal_score": 670,
+   "stars": {
+    "two_score": 670,
+    "three_score": 970
+   },
+   "rewards": {
+    "first_clear_coins": 87
+   },
+   "unlock": {
+    "requires_level": 35
+   }
+  },
+  {
+   "level": 37,
+   "tier": "Hard",
+   "objective": "Decoy Runes: 20 seconds, targets vanish after 1.6s, avoid the decoys, score 670+",
+   "params": {
+    "round_seconds": 20.0,
+    "target_size": 60.5,
+    "lifetime": 1.61,
+    "decoy_chance": 0.13,
+    "decoy_penalty": 23,
+    "move_speed": 0.0,
+    "pattern_name": "DECOY RUNES"
+   },
+   "goal_score": 670,
+   "stars": {
+    "two_score": 670,
+    "three_score": 970
+   },
+   "rewards": {
+    "first_clear_coins": 89
+   },
+   "unlock": {
+    "requires_level": 36
+   }
+  },
+  {
+   "level": 38,
+   "tier": "Hard",
+   "objective": "Decoy Runes: 20 seconds, targets vanish after 1.6s, avoid the decoys, score 670+",
+   "params": {
+    "round_seconds": 20.0,
+    "target_size": 60.1,
+    "lifetime": 1.59,
+    "decoy_chance": 0.14,
+    "decoy_penalty": 24,
+    "move_speed": 0.0,
+    "pattern_name": "DECOY RUNES"
+   },
+   "goal_score": 670,
+   "stars": {
+    "two_score": 670,
+    "three_score": 970
+   },
+   "rewards": {
+    "first_clear_coins": 91
+   },
+   "unlock": {
+    "requires_level": 37
+   }
+  },
+  {
+   "level": 39,
+   "tier": "Hard",
+   "objective": "Decoy Runes: 20 seconds, targets vanish after 1.6s, avoid the decoys, score 670+",
+   "params": {
+    "round_seconds": 20.0,
+    "target_size": 59.8,
+    "lifetime": 1.57,
+    "decoy_chance": 0.15,
+    "decoy_penalty": 24,
+    "move_speed": 0.0,
+    "pattern_name": "DECOY RUNES"
+   },
+   "goal_score": 670,
+   "stars": {
+    "two_score": 670,
+    "three_score": 970
+   },
+   "rewards": {
+    "first_clear_coins": 93
+   },
+   "unlock": {
+    "requires_level": 38
+   }
+  },
+  {
+   "level": 40,
+   "tier": "Hard",
+   "objective": "Decoy Runes: 20 seconds, targets vanish after 1.5s, avoid the decoys, score 670+",
+   "params": {
+    "round_seconds": 20.0,
+    "target_size": 59.4,
+    "lifetime": 1.54,
+    "decoy_chance": 0.16,
+    "decoy_penalty": 25,
+    "move_speed": 0.0,
+    "pattern_name": "DECOY RUNES"
+   },
+   "goal_score": 670,
+   "stars": {
+    "two_score": 670,
+    "three_score": 970
+   },
+   "rewards": {
+    "first_clear_coins": 145
+   },
+   "unlock": {
+    "requires_level": 39
+   }
+  },
+  {
+   "level": 41,
+   "tier": "Expert",
+   "objective": "Drifting Targets: 20 seconds, targets vanish after 1.5s, avoid the decoys, targets drift, score 670+",
+   "params": {
+    "round_seconds": 20.0,
+    "target_size": 59.1,
+    "lifetime": 1.52,
+    "decoy_chance": 0.17,
+    "decoy_penalty": 25,
+    "move_speed": 20.0,
+    "pattern_name": "DRIFTING TARGETS"
+   },
+   "goal_score": 670,
+   "stars": {
+    "two_score": 670,
+    "three_score": 880
+   },
+   "rewards": {
+    "first_clear_coins": 97
+   },
+   "unlock": {
+    "requires_level": 40
+   }
+  },
+  {
+   "level": 42,
+   "tier": "Expert",
+   "objective": "Drifting Targets: 20 seconds, targets vanish after 1.5s, avoid the decoys, targets drift, score 670+",
+   "params": {
+    "round_seconds": 20.0,
+    "target_size": 58.8,
+    "lifetime": 1.49,
+    "decoy_chance": 0.18,
+    "decoy_penalty": 26,
+    "move_speed": 23.3,
+    "pattern_name": "DRIFTING TARGETS"
+   },
+   "goal_score": 670,
+   "stars": {
+    "two_score": 670,
+    "three_score": 880
+   },
+   "rewards": {
+    "first_clear_coins": 99
+   },
+   "unlock": {
+    "requires_level": 41
+   }
+  },
+  {
+   "level": 43,
+   "tier": "Expert",
+   "objective": "Drifting Targets: 20 seconds, targets vanish after 1.5s, avoid the decoys, targets drift, score 670+",
+   "params": {
+    "round_seconds": 20.0,
+    "target_size": 58.4,
+    "lifetime": 1.47,
+    "decoy_chance": 0.19,
+    "decoy_penalty": 26,
+    "move_speed": 26.7,
+    "pattern_name": "DRIFTING TARGETS"
+   },
+   "goal_score": 670,
+   "stars": {
+    "two_score": 670,
+    "three_score": 855
+   },
+   "rewards": {
+    "first_clear_coins": 101
+   },
+   "unlock": {
+    "requires_level": 42
+   }
+  },
+  {
+   "level": 44,
+   "tier": "Expert",
+   "objective": "Drifting Targets: 20 seconds, targets vanish after 1.4s, avoid the decoys, targets drift, score 670+",
+   "params": {
+    "round_seconds": 20.0,
+    "target_size": 58.1,
+    "lifetime": 1.44,
+    "decoy_chance": 0.2,
+    "decoy_penalty": 27,
+    "move_speed": 30.0,
+    "pattern_name": "DRIFTING TARGETS"
+   },
+   "goal_score": 670,
+   "stars": {
+    "two_score": 670,
+    "three_score": 850
+   },
+   "rewards": {
+    "first_clear_coins": 103
+   },
+   "unlock": {
+    "requires_level": 43
+   }
+  },
+  {
+   "level": 45,
+   "tier": "Expert",
+   "objective": "Drifting Targets: 20 seconds, targets vanish after 1.4s, avoid the decoys, targets drift, score 670+",
+   "params": {
+    "round_seconds": 20.0,
+    "target_size": 57.7,
+    "lifetime": 1.42,
+    "decoy_chance": 0.21,
+    "decoy_penalty": 27,
+    "move_speed": 33.3,
+    "pattern_name": "DRIFTING TARGETS"
+   },
+   "goal_score": 670,
+   "stars": {
+    "two_score": 670,
+    "three_score": 850
+   },
+   "rewards": {
+    "first_clear_coins": 105
+   },
+   "unlock": {
+    "requires_level": 44
+   }
+  },
+  {
+   "level": 46,
+   "tier": "Expert",
+   "objective": "Drifting Targets: 20 seconds, targets vanish after 1.4s, avoid the decoys, targets drift, score 670+",
+   "params": {
+    "round_seconds": 20.0,
+    "target_size": 57.4,
+    "lifetime": 1.4,
+    "decoy_chance": 0.21,
+    "decoy_penalty": 28,
+    "move_speed": 36.7,
+    "pattern_name": "DRIFTING TARGETS"
+   },
+   "goal_score": 670,
+   "stars": {
+    "two_score": 670,
+    "three_score": 820
+   },
+   "rewards": {
+    "first_clear_coins": 107
+   },
+   "unlock": {
+    "requires_level": 45
+   }
+  },
+  {
+   "level": 47,
+   "tier": "Expert",
+   "objective": "Drifting Targets: 20 seconds, targets vanish after 1.4s, avoid the decoys, targets drift, score 670+",
+   "params": {
+    "round_seconds": 20.0,
+    "target_size": 57.0,
+    "lifetime": 1.37,
+    "decoy_chance": 0.22,
+    "decoy_penalty": 28,
+    "move_speed": 40.0,
+    "pattern_name": "DRIFTING TARGETS"
+   },
+   "goal_score": 670,
+   "stars": {
+    "two_score": 670,
+    "three_score": 820
+   },
+   "rewards": {
+    "first_clear_coins": 109
+   },
+   "unlock": {
+    "requires_level": 46
+   }
+  },
+  {
+   "level": 48,
+   "tier": "Expert",
+   "objective": "Drifting Targets: 20 seconds, targets vanish after 1.4s, avoid the decoys, targets drift, score 670+",
+   "params": {
+    "round_seconds": 20.0,
+    "target_size": 56.7,
+    "lifetime": 1.35,
+    "decoy_chance": 0.23,
+    "decoy_penalty": 29,
+    "move_speed": 43.3,
+    "pattern_name": "DRIFTING TARGETS"
+   },
+   "goal_score": 670,
+   "stars": {
+    "two_score": 670,
+    "three_score": 790
+   },
+   "rewards": {
+    "first_clear_coins": 111
+   },
+   "unlock": {
+    "requires_level": 47
+   }
+  },
+  {
+   "level": 49,
+   "tier": "Expert",
+   "objective": "Drifting Targets: 20 seconds, targets vanish after 1.3s, avoid the decoys, targets drift, score 670+",
+   "params": {
+    "round_seconds": 20.0,
+    "target_size": 56.3,
+    "lifetime": 1.32,
+    "decoy_chance": 0.24,
+    "decoy_penalty": 29,
+    "move_speed": 46.7,
+    "pattern_name": "DRIFTING TARGETS"
+   },
+   "goal_score": 670,
+   "stars": {
+    "two_score": 670,
+    "three_score": 790
+   },
+   "rewards": {
+    "first_clear_coins": 113
+   },
+   "unlock": {
+    "requires_level": 48
+   }
+  },
+  {
+   "level": 50,
+   "tier": "Master",
+   "objective": "Master'S Gauntlet: 20 seconds, targets vanish after 1.3s, avoid the decoys, targets drift, score 670+",
+   "params": {
+    "round_seconds": 20.0,
+    "target_size": 56.0,
+    "lifetime": 1.3,
+    "decoy_chance": 0.25,
+    "decoy_penalty": 30,
+    "move_speed": 50.0,
+    "pattern_name": "MASTER'S GAUNTLET"
+   },
+   "goal_score": 670,
+   "stars": {
+    "two_score": 670,
+    "three_score": 790
+   },
+   "rewards": {
+    "first_clear_coins": 315
+   },
+   "unlock": {
+    "requires_level": 49
+   }
+  }
+ ]
+}

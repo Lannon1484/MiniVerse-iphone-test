@@ -1,0 +1,1357 @@
+{
+ "schema": 1,
+ "game": "whack",
+ "level_count": 50,
+ "levels": [
+  {
+   "level": 1,
+   "tier": "Tutorial",
+   "objective": "Warm-Up: 20 seconds, score 35+",
+   "params": {
+    "round_seconds": 20.0,
+    "snake_chance": 0.0,
+    "visible_base": 2.0,
+    "visible_decay": 0.008,
+    "visible_min": 0.7,
+    "spawn_gap": 0.15,
+    "max_active": 1,
+    "snake_penalty": 25,
+    "pattern_name": ""
+   },
+   "goal_score": 35,
+   "stars": {
+    "two_score": 35,
+    "three_score": 56
+   },
+   "rewards": {
+    "first_clear_coins": 17
+   },
+   "unlock": {
+    "requires_level": 0
+   }
+  },
+  {
+   "level": 2,
+   "tier": "Tutorial",
+   "objective": "Warm-Up: 20 seconds, avoid the snakes, score 50+",
+   "params": {
+    "round_seconds": 20.0,
+    "snake_chance": 0.04,
+    "visible_base": 1.85,
+    "visible_decay": 0.008,
+    "visible_min": 0.7,
+    "spawn_gap": 0.15,
+    "max_active": 1,
+    "snake_penalty": 25,
+    "pattern_name": ""
+   },
+   "goal_score": 50,
+   "stars": {
+    "two_score": 50,
+    "three_score": 80
+   },
+   "rewards": {
+    "first_clear_coins": 19
+   },
+   "unlock": {
+    "requires_level": 1
+   }
+  },
+  {
+   "level": 3,
+   "tier": "Tutorial",
+   "objective": "Warm-Up: 20 seconds, avoid the snakes, score 65+",
+   "params": {
+    "round_seconds": 20.0,
+    "snake_chance": 0.07,
+    "visible_base": 1.7,
+    "visible_decay": 0.008,
+    "visible_min": 0.7,
+    "spawn_gap": 0.15,
+    "max_active": 1,
+    "snake_penalty": 25,
+    "pattern_name": ""
+   },
+   "goal_score": 65,
+   "stars": {
+    "two_score": 65,
+    "three_score": 104
+   },
+   "rewards": {
+    "first_clear_coins": 21
+   },
+   "unlock": {
+    "requires_level": 2
+   }
+  },
+  {
+   "level": 4,
+   "tier": "Tutorial",
+   "objective": "Warm-Up: 20 seconds, avoid the snakes, score 85+",
+   "params": {
+    "round_seconds": 20.0,
+    "snake_chance": 0.1,
+    "visible_base": 1.55,
+    "visible_decay": 0.008,
+    "visible_min": 0.7,
+    "spawn_gap": 0.15,
+    "max_active": 1,
+    "snake_penalty": 25,
+    "pattern_name": ""
+   },
+   "goal_score": 85,
+   "stars": {
+    "two_score": 85,
+    "three_score": 136
+   },
+   "rewards": {
+    "first_clear_coins": 23
+   },
+   "unlock": {
+    "requires_level": 3
+   }
+  },
+  {
+   "level": 5,
+   "tier": "Tutorial",
+   "objective": "Warm-Up: 20 seconds, avoid the snakes, score 105+",
+   "params": {
+    "round_seconds": 20.0,
+    "snake_chance": 0.13,
+    "visible_base": 1.4,
+    "visible_decay": 0.008,
+    "visible_min": 0.7,
+    "spawn_gap": 0.15,
+    "max_active": 1,
+    "snake_penalty": 25,
+    "pattern_name": ""
+   },
+   "goal_score": 105,
+   "stars": {
+    "two_score": 105,
+    "three_score": 168
+   },
+   "rewards": {
+    "first_clear_coins": 25
+   },
+   "unlock": {
+    "requires_level": 4
+   }
+  },
+  {
+   "level": 6,
+   "tier": "Easy",
+   "objective": "Faster Moles: 20 seconds, avoid the snakes, score 116+",
+   "params": {
+    "round_seconds": 20.0,
+    "snake_chance": 0.145,
+    "visible_base": 1.35,
+    "visible_decay": 0.009,
+    "visible_min": 0.7,
+    "spawn_gap": 0.15,
+    "max_active": 1,
+    "snake_penalty": 25,
+    "pattern_name": ""
+   },
+   "goal_score": 116,
+   "stars": {
+    "two_score": 116,
+    "three_score": 186
+   },
+   "rewards": {
+    "first_clear_coins": 27
+   },
+   "unlock": {
+    "requires_level": 5
+   }
+  },
+  {
+   "level": 7,
+   "tier": "Easy",
+   "objective": "Faster Moles: 20 seconds, avoid the snakes, score 126+",
+   "params": {
+    "round_seconds": 20.0,
+    "snake_chance": 0.16,
+    "visible_base": 1.3,
+    "visible_decay": 0.009,
+    "visible_min": 0.7,
+    "spawn_gap": 0.15,
+    "max_active": 1,
+    "snake_penalty": 25,
+    "pattern_name": ""
+   },
+   "goal_score": 126,
+   "stars": {
+    "two_score": 126,
+    "three_score": 202
+   },
+   "rewards": {
+    "first_clear_coins": 29
+   },
+   "unlock": {
+    "requires_level": 6
+   }
+  },
+  {
+   "level": 8,
+   "tier": "Easy",
+   "objective": "Faster Moles: 20 seconds, avoid the snakes, score 137+",
+   "params": {
+    "round_seconds": 20.0,
+    "snake_chance": 0.175,
+    "visible_base": 1.25,
+    "visible_decay": 0.009,
+    "visible_min": 0.7,
+    "spawn_gap": 0.15,
+    "max_active": 1,
+    "snake_penalty": 25,
+    "pattern_name": ""
+   },
+   "goal_score": 137,
+   "stars": {
+    "two_score": 137,
+    "three_score": 220
+   },
+   "rewards": {
+    "first_clear_coins": 31
+   },
+   "unlock": {
+    "requires_level": 7
+   }
+  },
+  {
+   "level": 9,
+   "tier": "Easy",
+   "objective": "Faster Moles: 20 seconds, avoid the snakes, score 147+",
+   "params": {
+    "round_seconds": 20.0,
+    "snake_chance": 0.19,
+    "visible_base": 1.2,
+    "visible_decay": 0.009,
+    "visible_min": 0.7,
+    "spawn_gap": 0.15,
+    "max_active": 1,
+    "snake_penalty": 25,
+    "pattern_name": ""
+   },
+   "goal_score": 147,
+   "stars": {
+    "two_score": 147,
+    "three_score": 236
+   },
+   "rewards": {
+    "first_clear_coins": 33
+   },
+   "unlock": {
+    "requires_level": 8
+   }
+  },
+  {
+   "level": 10,
+   "tier": "Easy",
+   "objective": "Faster Moles: 20 seconds, avoid the snakes, score 158+",
+   "params": {
+    "round_seconds": 20.0,
+    "snake_chance": 0.205,
+    "visible_base": 1.15,
+    "visible_decay": 0.009,
+    "visible_min": 0.7,
+    "spawn_gap": 0.15,
+    "max_active": 1,
+    "snake_penalty": 25,
+    "pattern_name": ""
+   },
+   "goal_score": 158,
+   "stars": {
+    "two_score": 158,
+    "three_score": 253
+   },
+   "rewards": {
+    "first_clear_coins": 85
+   },
+   "unlock": {
+    "requires_level": 9
+   }
+  },
+  {
+   "level": 11,
+   "tier": "Normal",
+   "objective": "Faster Moles: 20 seconds, avoid the snakes, score 175+",
+   "params": {
+    "round_seconds": 20.0,
+    "snake_chance": 0.22,
+    "visible_base": 1.1,
+    "visible_decay": 0.009,
+    "visible_min": 0.7,
+    "spawn_gap": 0.15,
+    "max_active": 1,
+    "snake_penalty": 25,
+    "pattern_name": ""
+   },
+   "goal_score": 175,
+   "stars": {
+    "two_score": 175,
+    "three_score": 280
+   },
+   "rewards": {
+    "first_clear_coins": 37
+   },
+   "unlock": {
+    "requires_level": 10
+   }
+  },
+  {
+   "level": 12,
+   "tier": "Normal",
+   "objective": "Faster Moles: 20 seconds, avoid the snakes, score 195+",
+   "params": {
+    "round_seconds": 20.0,
+    "snake_chance": 0.235,
+    "visible_base": 1.05,
+    "visible_decay": 0.009,
+    "visible_min": 0.7,
+    "spawn_gap": 0.15,
+    "max_active": 1,
+    "snake_penalty": 25,
+    "pattern_name": ""
+   },
+   "goal_score": 195,
+   "stars": {
+    "two_score": 195,
+    "three_score": 312
+   },
+   "rewards": {
+    "first_clear_coins": 39
+   },
+   "unlock": {
+    "requires_level": 11
+   }
+  },
+  {
+   "level": 13,
+   "tier": "Normal",
+   "objective": "Faster Moles: 20 seconds, avoid the snakes, score 220+",
+   "params": {
+    "round_seconds": 20.0,
+    "snake_chance": 0.25,
+    "visible_base": 1.0,
+    "visible_decay": 0.009,
+    "visible_min": 0.7,
+    "spawn_gap": 0.15,
+    "max_active": 1,
+    "snake_penalty": 25,
+    "pattern_name": ""
+   },
+   "goal_score": 220,
+   "stars": {
+    "two_score": 220,
+    "three_score": 352
+   },
+   "rewards": {
+    "first_clear_coins": 41
+   },
+   "unlock": {
+    "requires_level": 12
+   }
+  },
+  {
+   "level": 14,
+   "tier": "Normal",
+   "objective": "Faster Moles: 20 seconds, avoid the snakes, score 245+",
+   "params": {
+    "round_seconds": 20.0,
+    "snake_chance": 0.265,
+    "visible_base": 0.95,
+    "visible_decay": 0.009,
+    "visible_min": 0.7,
+    "spawn_gap": 0.15,
+    "max_active": 1,
+    "snake_penalty": 25,
+    "pattern_name": ""
+   },
+   "goal_score": 245,
+   "stars": {
+    "two_score": 245,
+    "three_score": 392
+   },
+   "rewards": {
+    "first_clear_coins": 43
+   },
+   "unlock": {
+    "requires_level": 13
+   }
+  },
+  {
+   "level": 15,
+   "tier": "Normal",
+   "objective": "Faster Moles: 20 seconds, avoid the snakes, score 275+",
+   "params": {
+    "round_seconds": 20.0,
+    "snake_chance": 0.28,
+    "visible_base": 0.9,
+    "visible_decay": 0.009,
+    "visible_min": 0.7,
+    "spawn_gap": 0.15,
+    "max_active": 1,
+    "snake_penalty": 25,
+    "pattern_name": ""
+   },
+   "goal_score": 275,
+   "stars": {
+    "two_score": 275,
+    "three_score": 440
+   },
+   "rewards": {
+    "first_clear_coins": 45
+   },
+   "unlock": {
+    "requires_level": 14
+   }
+  },
+  {
+   "level": 16,
+   "tier": "Normal",
+   "objective": "Faster Moles: 20 seconds, avoid the snakes, score 310+",
+   "params": {
+    "round_seconds": 20.0,
+    "snake_chance": 0.29,
+    "visible_base": 0.85,
+    "visible_decay": 0.009,
+    "visible_min": 0.7,
+    "spawn_gap": 0.15,
+    "max_active": 1,
+    "snake_penalty": 25,
+    "pattern_name": ""
+   },
+   "goal_score": 310,
+   "stars": {
+    "two_score": 310,
+    "three_score": 496
+   },
+   "rewards": {
+    "first_clear_coins": 47
+   },
+   "unlock": {
+    "requires_level": 15
+   }
+  },
+  {
+   "level": 17,
+   "tier": "Normal",
+   "objective": "Faster Moles: 20 seconds, avoid the snakes, score 340+",
+   "params": {
+    "round_seconds": 20.0,
+    "snake_chance": 0.29,
+    "visible_base": 0.8,
+    "visible_decay": 0.009,
+    "visible_min": 0.7,
+    "spawn_gap": 0.15,
+    "max_active": 1,
+    "snake_penalty": 25,
+    "pattern_name": ""
+   },
+   "goal_score": 340,
+   "stars": {
+    "two_score": 340,
+    "three_score": 544
+   },
+   "rewards": {
+    "first_clear_coins": 49
+   },
+   "unlock": {
+    "requires_level": 16
+   }
+  },
+  {
+   "level": 18,
+   "tier": "Normal",
+   "objective": "Faster Moles: 20 seconds, avoid the snakes, score 340+",
+   "params": {
+    "round_seconds": 20.0,
+    "snake_chance": 0.29,
+    "visible_base": 0.75,
+    "visible_decay": 0.009,
+    "visible_min": 0.7,
+    "spawn_gap": 0.15,
+    "max_active": 1,
+    "snake_penalty": 25,
+    "pattern_name": ""
+   },
+   "goal_score": 340,
+   "stars": {
+    "two_score": 340,
+    "three_score": 544
+   },
+   "rewards": {
+    "first_clear_coins": 51
+   },
+   "unlock": {
+    "requires_level": 17
+   }
+  },
+  {
+   "level": 19,
+   "tier": "Normal",
+   "objective": "Faster Moles: 20 seconds, avoid the snakes, score 340+",
+   "params": {
+    "round_seconds": 20.0,
+    "snake_chance": 0.29,
+    "visible_base": 0.7,
+    "visible_decay": 0.009,
+    "visible_min": 0.7,
+    "spawn_gap": 0.15,
+    "max_active": 1,
+    "snake_penalty": 25,
+    "pattern_name": ""
+   },
+   "goal_score": 340,
+   "stars": {
+    "two_score": 340,
+    "three_score": 544
+   },
+   "rewards": {
+    "first_clear_coins": 53
+   },
+   "unlock": {
+    "requires_level": 18
+   }
+  },
+  {
+   "level": 20,
+   "tier": "Normal",
+   "objective": "Faster Moles: 20 seconds, avoid the snakes, score 340+",
+   "params": {
+    "round_seconds": 20.0,
+    "snake_chance": 0.29,
+    "visible_base": 0.65,
+    "visible_decay": 0.009,
+    "visible_min": 0.7,
+    "spawn_gap": 0.15,
+    "max_active": 1,
+    "snake_penalty": 25,
+    "pattern_name": ""
+   },
+   "goal_score": 340,
+   "stars": {
+    "two_score": 340,
+    "three_score": 544
+   },
+   "rewards": {
+    "first_clear_coins": 105
+   },
+   "unlock": {
+    "requires_level": 19
+   }
+  },
+  {
+   "level": 21,
+   "tier": "Challenging",
+   "objective": "Quick Burrows: 20 seconds, snakes cost 26, score 345+",
+   "params": {
+    "round_seconds": 20.0,
+    "snake_chance": 0.3,
+    "visible_base": 0.7,
+    "visible_decay": 0.009,
+    "visible_min": 0.68,
+    "spawn_gap": 0.14,
+    "max_active": 1,
+    "snake_penalty": 26,
+    "pattern_name": "QUICK BURROWS"
+   },
+   "goal_score": 345,
+   "stars": {
+    "two_score": 345,
+    "three_score": 552
+   },
+   "rewards": {
+    "first_clear_coins": 57
+   },
+   "unlock": {
+    "requires_level": 20
+   }
+  },
+  {
+   "level": 22,
+   "tier": "Challenging",
+   "objective": "Quick Burrows: 20 seconds, snakes cost 27, score 345+",
+   "params": {
+    "round_seconds": 20.0,
+    "snake_chance": 0.304,
+    "visible_base": 0.691,
+    "visible_decay": 0.009,
+    "visible_min": 0.667,
+    "spawn_gap": 0.136,
+    "max_active": 1,
+    "snake_penalty": 27,
+    "pattern_name": "QUICK BURROWS"
+   },
+   "goal_score": 345,
+   "stars": {
+    "two_score": 345,
+    "three_score": 552
+   },
+   "rewards": {
+    "first_clear_coins": 59
+   },
+   "unlock": {
+    "requires_level": 21
+   }
+  },
+  {
+   "level": 23,
+   "tier": "Challenging",
+   "objective": "Quick Burrows: 20 seconds, snakes cost 27, score 345+",
+   "params": {
+    "round_seconds": 20.0,
+    "snake_chance": 0.309,
+    "visible_base": 0.682,
+    "visible_decay": 0.009,
+    "visible_min": 0.653,
+    "spawn_gap": 0.131,
+    "max_active": 1,
+    "snake_penalty": 27,
+    "pattern_name": "QUICK BURROWS"
+   },
+   "goal_score": 345,
+   "stars": {
+    "two_score": 345,
+    "three_score": 552
+   },
+   "rewards": {
+    "first_clear_coins": 61
+   },
+   "unlock": {
+    "requires_level": 22
+   }
+  },
+  {
+   "level": 24,
+   "tier": "Challenging",
+   "objective": "Quick Burrows: 20 seconds, snakes cost 28, score 345+",
+   "params": {
+    "round_seconds": 20.0,
+    "snake_chance": 0.313,
+    "visible_base": 0.673,
+    "visible_decay": 0.009,
+    "visible_min": 0.64,
+    "spawn_gap": 0.127,
+    "max_active": 1,
+    "snake_penalty": 28,
+    "pattern_name": "QUICK BURROWS"
+   },
+   "goal_score": 345,
+   "stars": {
+    "two_score": 345,
+    "three_score": 552
+   },
+   "rewards": {
+    "first_clear_coins": 63
+   },
+   "unlock": {
+    "requires_level": 23
+   }
+  },
+  {
+   "level": 25,
+   "tier": "Challenging",
+   "objective": "Quick Burrows: 20 seconds, snakes cost 29, score 345+",
+   "params": {
+    "round_seconds": 20.0,
+    "snake_chance": 0.318,
+    "visible_base": 0.664,
+    "visible_decay": 0.009,
+    "visible_min": 0.627,
+    "spawn_gap": 0.122,
+    "max_active": 1,
+    "snake_penalty": 29,
+    "pattern_name": "QUICK BURROWS"
+   },
+   "goal_score": 345,
+   "stars": {
+    "two_score": 345,
+    "three_score": 552
+   },
+   "rewards": {
+    "first_clear_coins": 65
+   },
+   "unlock": {
+    "requires_level": 24
+   }
+  },
+  {
+   "level": 26,
+   "tier": "Challenging",
+   "objective": "Quick Burrows: 20 seconds, snakes cost 29, score 345+",
+   "params": {
+    "round_seconds": 20.0,
+    "snake_chance": 0.322,
+    "visible_base": 0.656,
+    "visible_decay": 0.009,
+    "visible_min": 0.613,
+    "spawn_gap": 0.118,
+    "max_active": 1,
+    "snake_penalty": 29,
+    "pattern_name": "QUICK BURROWS"
+   },
+   "goal_score": 345,
+   "stars": {
+    "two_score": 345,
+    "three_score": 552
+   },
+   "rewards": {
+    "first_clear_coins": 67
+   },
+   "unlock": {
+    "requires_level": 25
+   }
+  },
+  {
+   "level": 27,
+   "tier": "Challenging",
+   "objective": "Quick Burrows: 20 seconds, snakes cost 30, score 345+",
+   "params": {
+    "round_seconds": 20.0,
+    "snake_chance": 0.327,
+    "visible_base": 0.647,
+    "visible_decay": 0.009,
+    "visible_min": 0.6,
+    "spawn_gap": 0.113,
+    "max_active": 1,
+    "snake_penalty": 30,
+    "pattern_name": "QUICK BURROWS"
+   },
+   "goal_score": 345,
+   "stars": {
+    "two_score": 345,
+    "three_score": 552
+   },
+   "rewards": {
+    "first_clear_coins": 69
+   },
+   "unlock": {
+    "requires_level": 26
+   }
+  },
+  {
+   "level": 28,
+   "tier": "Challenging",
+   "objective": "Quick Burrows: 20 seconds, snakes cost 31, score 345+",
+   "params": {
+    "round_seconds": 20.0,
+    "snake_chance": 0.331,
+    "visible_base": 0.638,
+    "visible_decay": 0.009,
+    "visible_min": 0.587,
+    "spawn_gap": 0.109,
+    "max_active": 1,
+    "snake_penalty": 31,
+    "pattern_name": "QUICK BURROWS"
+   },
+   "goal_score": 345,
+   "stars": {
+    "two_score": 345,
+    "three_score": 552
+   },
+   "rewards": {
+    "first_clear_coins": 71
+   },
+   "unlock": {
+    "requires_level": 27
+   }
+  },
+  {
+   "level": 29,
+   "tier": "Challenging",
+   "objective": "Quick Burrows: 20 seconds, snakes cost 31, score 345+",
+   "params": {
+    "round_seconds": 20.0,
+    "snake_chance": 0.336,
+    "visible_base": 0.629,
+    "visible_decay": 0.009,
+    "visible_min": 0.573,
+    "spawn_gap": 0.104,
+    "max_active": 1,
+    "snake_penalty": 31,
+    "pattern_name": "QUICK BURROWS"
+   },
+   "goal_score": 345,
+   "stars": {
+    "two_score": 345,
+    "three_score": 552
+   },
+   "rewards": {
+    "first_clear_coins": 73
+   },
+   "unlock": {
+    "requires_level": 28
+   }
+  },
+  {
+   "level": 30,
+   "tier": "Challenging",
+   "objective": "Quick Burrows: 20 seconds, snakes cost 32, score 345+",
+   "params": {
+    "round_seconds": 20.0,
+    "snake_chance": 0.34,
+    "visible_base": 0.62,
+    "visible_decay": 0.009,
+    "visible_min": 0.56,
+    "spawn_gap": 0.1,
+    "max_active": 1,
+    "snake_penalty": 32,
+    "pattern_name": "QUICK BURROWS"
+   },
+   "goal_score": 345,
+   "stars": {
+    "two_score": 345,
+    "three_score": 552
+   },
+   "rewards": {
+    "first_clear_coins": 125
+   },
+   "unlock": {
+    "requires_level": 29
+   }
+  },
+  {
+   "level": 31,
+   "tier": "Hard",
+   "objective": "Twin Burrows: 20 seconds, up to 2 moles at once, snakes cost 32, score 560+",
+   "params": {
+    "round_seconds": 20.0,
+    "snake_chance": 0.3,
+    "visible_base": 1.0,
+    "visible_decay": 0.009,
+    "visible_min": 0.78,
+    "spawn_gap": 0.5,
+    "max_active": 2,
+    "snake_penalty": 32,
+    "pattern_name": "TWIN BURROWS"
+   },
+   "goal_score": 560,
+   "stars": {
+    "two_score": 560,
+    "three_score": 720
+   },
+   "rewards": {
+    "first_clear_coins": 77
+   },
+   "unlock": {
+    "requires_level": 30
+   }
+  },
+  {
+   "level": 32,
+   "tier": "Hard",
+   "objective": "Twin Burrows: 20 seconds, up to 2 moles at once, snakes cost 32, score 570+",
+   "params": {
+    "round_seconds": 20.0,
+    "snake_chance": 0.303,
+    "visible_base": 0.982,
+    "visible_decay": 0.009,
+    "visible_min": 0.764,
+    "spawn_gap": 0.487,
+    "max_active": 2,
+    "snake_penalty": 32,
+    "pattern_name": "TWIN BURROWS"
+   },
+   "goal_score": 570,
+   "stars": {
+    "two_score": 570,
+    "three_score": 720
+   },
+   "rewards": {
+    "first_clear_coins": 79
+   },
+   "unlock": {
+    "requires_level": 31
+   }
+  },
+  {
+   "level": 33,
+   "tier": "Hard",
+   "objective": "Twin Burrows: 20 seconds, up to 2 moles at once, snakes cost 33, score 590+",
+   "params": {
+    "round_seconds": 20.0,
+    "snake_chance": 0.307,
+    "visible_base": 0.964,
+    "visible_decay": 0.009,
+    "visible_min": 0.749,
+    "spawn_gap": 0.473,
+    "max_active": 2,
+    "snake_penalty": 33,
+    "pattern_name": "TWIN BURROWS"
+   },
+   "goal_score": 590,
+   "stars": {
+    "two_score": 590,
+    "three_score": 730
+   },
+   "rewards": {
+    "first_clear_coins": 81
+   },
+   "unlock": {
+    "requires_level": 32
+   }
+  },
+  {
+   "level": 34,
+   "tier": "Hard",
+   "objective": "Twin Burrows: 20 seconds, up to 2 moles at once, snakes cost 33, score 605+",
+   "params": {
+    "round_seconds": 20.0,
+    "snake_chance": 0.31,
+    "visible_base": 0.947,
+    "visible_decay": 0.009,
+    "visible_min": 0.733,
+    "spawn_gap": 0.46,
+    "max_active": 2,
+    "snake_penalty": 33,
+    "pattern_name": "TWIN BURROWS"
+   },
+   "goal_score": 605,
+   "stars": {
+    "two_score": 605,
+    "three_score": 750
+   },
+   "rewards": {
+    "first_clear_coins": 83
+   },
+   "unlock": {
+    "requires_level": 33
+   }
+  },
+  {
+   "level": 35,
+   "tier": "Hard",
+   "objective": "Twin Burrows: 20 seconds, up to 2 moles at once, snakes cost 34, score 610+",
+   "params": {
+    "round_seconds": 20.0,
+    "snake_chance": 0.313,
+    "visible_base": 0.929,
+    "visible_decay": 0.009,
+    "visible_min": 0.718,
+    "spawn_gap": 0.447,
+    "max_active": 2,
+    "snake_penalty": 34,
+    "pattern_name": "TWIN BURROWS"
+   },
+   "goal_score": 610,
+   "stars": {
+    "two_score": 610,
+    "three_score": 780
+   },
+   "rewards": {
+    "first_clear_coins": 85
+   },
+   "unlock": {
+    "requires_level": 34
+   }
+  },
+  {
+   "level": 36,
+   "tier": "Hard",
+   "objective": "Twin Burrows: 20 seconds, up to 2 moles at once, snakes cost 34, score 625+",
+   "params": {
+    "round_seconds": 20.0,
+    "snake_chance": 0.317,
+    "visible_base": 0.911,
+    "visible_decay": 0.009,
+    "visible_min": 0.702,
+    "spawn_gap": 0.433,
+    "max_active": 2,
+    "snake_penalty": 34,
+    "pattern_name": "TWIN BURROWS"
+   },
+   "goal_score": 625,
+   "stars": {
+    "two_score": 625,
+    "three_score": 805
+   },
+   "rewards": {
+    "first_clear_coins": 87
+   },
+   "unlock": {
+    "requires_level": 35
+   }
+  },
+  {
+   "level": 37,
+   "tier": "Hard",
+   "objective": "Twin Burrows: 20 seconds, up to 2 moles at once, snakes cost 35, score 630+",
+   "params": {
+    "round_seconds": 20.0,
+    "snake_chance": 0.32,
+    "visible_base": 0.893,
+    "visible_decay": 0.009,
+    "visible_min": 0.687,
+    "spawn_gap": 0.42,
+    "max_active": 2,
+    "snake_penalty": 35,
+    "pattern_name": "TWIN BURROWS"
+   },
+   "goal_score": 630,
+   "stars": {
+    "two_score": 630,
+    "three_score": 810
+   },
+   "rewards": {
+    "first_clear_coins": 89
+   },
+   "unlock": {
+    "requires_level": 36
+   }
+  },
+  {
+   "level": 38,
+   "tier": "Hard",
+   "objective": "Twin Burrows: 20 seconds, up to 2 moles at once, snakes cost 35, score 635+",
+   "params": {
+    "round_seconds": 20.0,
+    "snake_chance": 0.323,
+    "visible_base": 0.876,
+    "visible_decay": 0.009,
+    "visible_min": 0.671,
+    "spawn_gap": 0.407,
+    "max_active": 2,
+    "snake_penalty": 35,
+    "pattern_name": "TWIN BURROWS"
+   },
+   "goal_score": 635,
+   "stars": {
+    "two_score": 635,
+    "three_score": 840
+   },
+   "rewards": {
+    "first_clear_coins": 91
+   },
+   "unlock": {
+    "requires_level": 37
+   }
+  },
+  {
+   "level": 39,
+   "tier": "Hard",
+   "objective": "Twin Burrows: 20 seconds, up to 2 moles at once, snakes cost 36, score 655+",
+   "params": {
+    "round_seconds": 20.0,
+    "snake_chance": 0.327,
+    "visible_base": 0.858,
+    "visible_decay": 0.009,
+    "visible_min": 0.656,
+    "spawn_gap": 0.393,
+    "max_active": 2,
+    "snake_penalty": 36,
+    "pattern_name": "TWIN BURROWS"
+   },
+   "goal_score": 655,
+   "stars": {
+    "two_score": 655,
+    "three_score": 850
+   },
+   "rewards": {
+    "first_clear_coins": 93
+   },
+   "unlock": {
+    "requires_level": 38
+   }
+  },
+  {
+   "level": 40,
+   "tier": "Hard",
+   "objective": "Twin Burrows: 20 seconds, up to 2 moles at once, snakes cost 36, score 660+",
+   "params": {
+    "round_seconds": 20.0,
+    "snake_chance": 0.33,
+    "visible_base": 0.84,
+    "visible_decay": 0.009,
+    "visible_min": 0.64,
+    "spawn_gap": 0.38,
+    "max_active": 2,
+    "snake_penalty": 36,
+    "pattern_name": "TWIN BURROWS"
+   },
+   "goal_score": 660,
+   "stars": {
+    "two_score": 660,
+    "three_score": 870
+   },
+   "rewards": {
+    "first_clear_coins": 145
+   },
+   "unlock": {
+    "requires_level": 39
+   }
+  },
+  {
+   "level": 41,
+   "tier": "Expert",
+   "objective": "Mole Swarm: 20 seconds, up to 2 moles at once, snakes cost 36, score 660+",
+   "params": {
+    "round_seconds": 20.0,
+    "snake_chance": 0.33,
+    "visible_base": 0.84,
+    "visible_decay": 0.009,
+    "visible_min": 0.62,
+    "spawn_gap": 0.36,
+    "max_active": 2,
+    "snake_penalty": 36,
+    "pattern_name": "MOLE SWARM"
+   },
+   "goal_score": 660,
+   "stars": {
+    "two_score": 660,
+    "three_score": 910
+   },
+   "rewards": {
+    "first_clear_coins": 97
+   },
+   "unlock": {
+    "requires_level": 40
+   }
+  },
+  {
+   "level": 42,
+   "tier": "Expert",
+   "objective": "Mole Swarm: 20 seconds, up to 2 moles at once, snakes cost 36, score 665+",
+   "params": {
+    "round_seconds": 20.0,
+    "snake_chance": 0.334,
+    "visible_base": 0.828,
+    "visible_decay": 0.009,
+    "visible_min": 0.61,
+    "spawn_gap": 0.35,
+    "max_active": 2,
+    "snake_penalty": 36,
+    "pattern_name": "MOLE SWARM"
+   },
+   "goal_score": 665,
+   "stars": {
+    "two_score": 665,
+    "three_score": 910
+   },
+   "rewards": {
+    "first_clear_coins": 99
+   },
+   "unlock": {
+    "requires_level": 41
+   }
+  },
+  {
+   "level": 43,
+   "tier": "Expert",
+   "objective": "Mole Swarm: 20 seconds, up to 2 moles at once, snakes cost 37, score 665+",
+   "params": {
+    "round_seconds": 20.0,
+    "snake_chance": 0.338,
+    "visible_base": 0.815,
+    "visible_decay": 0.009,
+    "visible_min": 0.6,
+    "spawn_gap": 0.34,
+    "max_active": 2,
+    "snake_penalty": 37,
+    "pattern_name": "MOLE SWARM"
+   },
+   "goal_score": 665,
+   "stars": {
+    "two_score": 665,
+    "three_score": 930
+   },
+   "rewards": {
+    "first_clear_coins": 101
+   },
+   "unlock": {
+    "requires_level": 42
+   }
+  },
+  {
+   "level": 44,
+   "tier": "Expert",
+   "objective": "Mole Swarm: 20 seconds, up to 2 moles at once, snakes cost 38, score 665+",
+   "params": {
+    "round_seconds": 20.0,
+    "snake_chance": 0.341,
+    "visible_base": 0.802,
+    "visible_decay": 0.009,
+    "visible_min": 0.59,
+    "spawn_gap": 0.33,
+    "max_active": 2,
+    "snake_penalty": 38,
+    "pattern_name": "MOLE SWARM"
+   },
+   "goal_score": 665,
+   "stars": {
+    "two_score": 665,
+    "three_score": 950
+   },
+   "rewards": {
+    "first_clear_coins": 103
+   },
+   "unlock": {
+    "requires_level": 43
+   }
+  },
+  {
+   "level": 45,
+   "tier": "Expert",
+   "objective": "Mole Swarm: 20 seconds, up to 2 moles at once, snakes cost 38, score 665+",
+   "params": {
+    "round_seconds": 20.0,
+    "snake_chance": 0.345,
+    "visible_base": 0.79,
+    "visible_decay": 0.009,
+    "visible_min": 0.58,
+    "spawn_gap": 0.32,
+    "max_active": 2,
+    "snake_penalty": 38,
+    "pattern_name": "MOLE SWARM"
+   },
+   "goal_score": 665,
+   "stars": {
+    "two_score": 665,
+    "three_score": 960
+   },
+   "rewards": {
+    "first_clear_coins": 105
+   },
+   "unlock": {
+    "requires_level": 44
+   }
+  },
+  {
+   "level": 46,
+   "tier": "Expert",
+   "objective": "Mole Swarm: 20 seconds, up to 2 moles at once, snakes cost 38, score 665+",
+   "params": {
+    "round_seconds": 20.0,
+    "snake_chance": 0.349,
+    "visible_base": 0.777,
+    "visible_decay": 0.009,
+    "visible_min": 0.57,
+    "spawn_gap": 0.31,
+    "max_active": 2,
+    "snake_penalty": 38,
+    "pattern_name": "MOLE SWARM"
+   },
+   "goal_score": 665,
+   "stars": {
+    "two_score": 665,
+    "three_score": 960
+   },
+   "rewards": {
+    "first_clear_coins": 107
+   },
+   "unlock": {
+    "requires_level": 45
+   }
+  },
+  {
+   "level": 47,
+   "tier": "Expert",
+   "objective": "Mole Swarm: 20 seconds, up to 2 moles at once, snakes cost 39, score 665+",
+   "params": {
+    "round_seconds": 20.0,
+    "snake_chance": 0.352,
+    "visible_base": 0.765,
+    "visible_decay": 0.009,
+    "visible_min": 0.56,
+    "spawn_gap": 0.3,
+    "max_active": 2,
+    "snake_penalty": 39,
+    "pattern_name": "MOLE SWARM"
+   },
+   "goal_score": 665,
+   "stars": {
+    "two_score": 665,
+    "three_score": 990
+   },
+   "rewards": {
+    "first_clear_coins": 109
+   },
+   "unlock": {
+    "requires_level": 46
+   }
+  },
+  {
+   "level": 48,
+   "tier": "Expert",
+   "objective": "Mole Swarm: 20 seconds, up to 2 moles at once, snakes cost 40, score 665+",
+   "params": {
+    "round_seconds": 20.0,
+    "snake_chance": 0.356,
+    "visible_base": 0.752,
+    "visible_decay": 0.009,
+    "visible_min": 0.55,
+    "spawn_gap": 0.29,
+    "max_active": 2,
+    "snake_penalty": 40,
+    "pattern_name": "MOLE SWARM"
+   },
+   "goal_score": 665,
+   "stars": {
+    "two_score": 665,
+    "three_score": 990
+   },
+   "rewards": {
+    "first_clear_coins": 111
+   },
+   "unlock": {
+    "requires_level": 47
+   }
+  },
+  {
+   "level": 49,
+   "tier": "Expert",
+   "objective": "Mole Swarm: 20 seconds, up to 2 moles at once, snakes cost 40, score 665+",
+   "params": {
+    "round_seconds": 20.0,
+    "snake_chance": 0.36,
+    "visible_base": 0.74,
+    "visible_decay": 0.009,
+    "visible_min": 0.54,
+    "spawn_gap": 0.28,
+    "max_active": 2,
+    "snake_penalty": 40,
+    "pattern_name": "MOLE SWARM"
+   },
+   "goal_score": 665,
+   "stars": {
+    "two_score": 665,
+    "three_score": 1020
+   },
+   "rewards": {
+    "first_clear_coins": 113
+   },
+   "unlock": {
+    "requires_level": 48
+   }
+  },
+  {
+   "level": 50,
+   "tier": "Master",
+   "objective": "Master'S Whack: 20 seconds, up to 3 moles at once, snakes cost 40, score 850+",
+   "params": {
+    "round_seconds": 20.0,
+    "snake_chance": 0.36,
+    "visible_base": 0.78,
+    "visible_decay": 0.009,
+    "visible_min": 0.5,
+    "spawn_gap": 0.26,
+    "max_active": 3,
+    "snake_penalty": 40,
+    "pattern_name": "MASTER'S WHACK"
+   },
+   "goal_score": 850,
+   "stars": {
+    "two_score": 850,
+    "three_score": 1080
+   },
+   "rewards": {
+    "first_clear_coins": 315
+   },
+   "unlock": {
+    "requires_level": 49
+   }
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+QA_PASS forge level data passes validation (50 levels)
+QA_PASS Forge Master allows 50 levels
+QA_PASS levels 1-10 keep the original score goals
+QA_PASS the shared results logic uses the data goals
+QA_PASS every level can reach 3 stars; the goal score earns 2 stars
+QA_PASS forge level 1 loads its data rules
+QA_PASS forge level 1 perfect run equals the maximum the data assumes
+QA_PASS forge level 1 goal is reachable with perfect play
+QA_PASS forge level 12 loads its data rules
+QA_PASS forge level 12 perfect run equals the maximum the data assumes
+QA_PASS forge level 12 goal is reachable with perfect play
+QA_PASS forge level 21 loads its data rules
+QA_PASS forge level 21 perfect run equals the maximum the data assumes
+QA_PASS forge level 21 goal is reachable with perfect play
+QA_PASS forge level 35 loads its data rules
+QA_PASS forge level 35 perfect run equals the maximum the data assumes
+QA_PASS forge level 35 goal is reachable with perfect play
+QA_PASS forge level 50 loads its data rules
+QA_PASS forge level 50 perfect run equals the maximum the data assumes
+QA_PASS forge level 50 goal is reachable with perfect play
+QA_PASS level 35 target drifts and stays on the meter
+QA_PASS a missed strike scores 10 points
+QA_PASS levels without drift keep a fixed target
+QA_RESULT=PASS Forge Master 50-level data and rules

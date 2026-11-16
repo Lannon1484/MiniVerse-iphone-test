@@ -1,0 +1,122 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+QA_PASS dots level data passes validation (50 levels)
+QA_PASS Connect Dots allows 50 levels
+QA_PASS a full board gives 3 stars
+QA_PASS joined but not full gives 2 stars
+QA_PASS level 1: board never shrinks
+QA_PASS level 1: enough pair colours
+QA_PASS level 2: board never shrinks
+QA_PASS level 2: enough pair colours
+QA_PASS level 3: board never shrinks
+QA_PASS level 3: enough pair colours
+QA_PASS level 4: board never shrinks
+QA_PASS level 4: enough pair colours
+QA_PASS level 5: board never shrinks
+QA_PASS level 5: enough pair colours
+QA_PASS level 6: board never shrinks
+QA_PASS level 6: enough pair colours
+QA_PASS level 7: board never shrinks
+QA_PASS level 7: enough pair colours
+QA_PASS level 8: board never shrinks
+QA_PASS level 8: enough pair colours
+QA_PASS level 9: board never shrinks
+QA_PASS level 9: enough pair colours
+QA_PASS level 10: board never shrinks
+QA_PASS level 10: enough pair colours
+QA_PASS level 11: board never shrinks
+QA_PASS level 11: enough pair colours
+QA_PASS level 12: board never shrinks
+QA_PASS level 12: enough pair colours
+QA_PASS level 13: board never shrinks
+QA_PASS level 13: enough pair colours
+QA_PASS level 14: board never shrinks
+QA_PASS level 14: enough pair colours
+QA_PASS level 15: board never shrinks
+QA_PASS level 15: enough pair colours
+QA_PASS level 16: board never shrinks
+QA_PASS level 16: enough pair colours
+QA_PASS level 17: board never shrinks
+QA_PASS level 17: enough pair colours
+QA_PASS level 18: board never shrinks
+QA_PASS level 18: enough pair colours
+QA_PASS level 19: board never shrinks
+QA_PASS level 19: enough pair colours
+QA_PASS level 20: board never shrinks
+QA_PASS level 20: enough pair colours
+QA_PASS level 21: board never shrinks
+QA_PASS level 21: enough pair colours
+QA_PASS level 22: board never shrinks
+QA_PASS level 22: enough pair colours
+QA_PASS level 23: board never shrinks
+QA_PASS level 23: enough pair colours
+QA_PASS level 24: board never shrinks
+QA_PASS level 24: enough pair colours
+QA_PASS level 25: board never shrinks
+QA_PASS level 25: enough pair colours
+QA_PASS level 26: board never shrinks
+QA_PASS level 26: enough pair colours
+QA_PASS level 27: board never shrinks
+QA_PASS level 27: enough pair colours
+QA_PASS level 28: board never shrinks
+QA_PASS level 28: enough pair colours
+QA_PASS level 29: board never shrinks
+QA_PASS level 29: enough pair colours
+QA_PASS level 30: board never shrinks
+QA_PASS level 30: enough pair colours
+QA_PASS level 31: board never shrinks
+QA_PASS level 31: enough pair colours
+QA_PASS level 32: board never shrinks
+QA_PASS level 32: enough pair colours
+QA_PASS level 33: board never shrinks
+QA_PASS level 33: enough pair colours
+QA_PASS level 34: board never shrinks
+QA_PASS level 34: enough pair colours
+QA_PASS level 35: board never shrinks
+QA_PASS level 35: enough pair colours
+QA_PASS level 36: board never shrinks
+QA_PASS level 36: enough pair colours
+QA_PASS level 37: board never shrinks
+QA_PASS level 37: enough pair colours
+QA_PASS level 38: board never shrinks
+QA_PASS level 38: enough pair colours
+QA_PASS level 39: board never shrinks
+QA_PASS level 39: enough pair colours
+QA_PASS level 40: board never shrinks
+QA_PASS level 40: enough pair colours
+QA_PASS level 41: board never shrinks
+QA_PASS level 41: enough pair colours
+QA_PASS level 42: board never shrinks
+QA_PASS level 42: enough pair colours
+QA_PASS level 43: board never shrinks
+QA_PASS level 43: enough pair colours
+QA_PASS level 44: board never shrinks
+QA_PASS level 44: enough pair colours
+QA_PASS level 45: board never shrinks
+QA_PASS level 45: enough pair colours
+QA_PASS level 46: board never shrinks
+QA_PASS level 46: enough pair colours
+QA_PASS level 47: board never shrinks
+QA_PASS level 47: enough pair colours
+QA_PASS level 48: board never shrinks
+QA_PASS level 48: enough pair colours
+QA_PASS level 49: board never shrinks
+QA_PASS level 49: enough pair colours
+QA_PASS level 50: board never shrinks
+QA_PASS level 50: enough pair colours
+QA_PASS level 1 loads its board size and pairs
+QA_PASS at the start only the dots are covered
+QA_PASS pair 1 joined, the level goes on
+QA_PASS pair 2 joined, the level goes on
+QA_PASS joining every pair along the stored solution fills the board
+QA_PASS the result reports a full board and earns 3 stars
+QA_PASS two of three pairs joined does not win
+QA_PASS a path cannot cross another path
+QA_PASS joining all pairs wins but is not full
+QA_PASS a non-full win earns 2 stars
+QA_PASS level 25 loads a 7x7 board with 6 pairs
+QA_PASS level 25 is solved by its stored solution
+QA_PASS level 50 loads a 8x8 board with 8 pairs
+QA_PASS level 50 is solved by its stored solution
+QA_PASS a level without data falls back to the original 5x5 puzzle
+QA_ALL_PASS dots_levels

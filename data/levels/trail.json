@@ -1,0 +1,3339 @@
+{
+ "schema": 1,
+ "game": "trail",
+ "level_count": 50,
+ "levels": [
+  {
+   "level": 1,
+   "tier": "Tutorial",
+   "objective": "Tutorial: draw one path through all 16 cells, visiting 1 to 3 in order",
+   "params": {
+    "cols": 4,
+    "rows": 4,
+    "numbers": [
+     10,
+     15,
+     12
+    ],
+    "path": [
+     10,
+     6,
+     5,
+     9,
+     13,
+     14,
+     15,
+     11,
+     7,
+     3,
+     2,
+     1,
+     0,
+     4,
+     8,
+     12
+    ],
+    "par": 15
+   },
+   "stars": {
+    "three_moves": 15,
+    "two_moves": 22
+   },
+   "rewards": {
+    "first_clear_coins": 17
+   },
+   "unlock": {
+    "requires_level": 0
+   }
+  },
+  {
+   "level": 2,
+   "tier": "Tutorial",
+   "objective": "Tutorial: draw one path through all 16 cells, visiting 1 to 3 in order",
+   "params": {
+    "cols": 4,
+    "rows": 4,
+    "numbers": [
+     5,
+     13,
+     1
+    ],
+    "path": [
+     5,
+     9,
+     10,
+     6,
+     2,
+     3,
+     7,
+     11,
+     15,
+     14,
+     13,
+     12,
+     8,
+     4,
+     0,
+     1
+    ],
+    "par": 15
+   },
+   "stars": {
+    "three_moves": 15,
+    "two_moves": 22
+   },
+   "rewards": {
+    "first_clear_coins": 19
+   },
+   "unlock": {
+    "requires_level": 1
+   }
+  },
+  {
+   "level": 3,
+   "tier": "Tutorial",
+   "objective": "Tutorial: draw one path through all 16 cells, visiting 1 to 3 in order",
+   "params": {
+    "cols": 4,
+    "rows": 4,
+    "numbers": [
+     12,
+     10,
+     5
+    ],
+    "path": [
+     12,
+     8,
+     4,
+     0,
+     1,
+     2,
+     3,
+     7,
+     6,
+     10,
+     11,
+     15,
+     14,
+     13,
+     9,
+     5
+    ],
+    "par": 15
+   },
+   "stars": {
+    "three_moves": 15,
+    "two_moves": 22
+   },
+   "rewards": {
+    "first_clear_coins": 21
+   },
+   "unlock": {
+    "requires_level": 2
+   }
+  },
+  {
+   "level": 4,
+   "tier": "Tutorial",
+   "objective": "Tutorial: draw one path through all 16 cells, visiting 1 to 3 in order",
+   "params": {
+    "cols": 4,
+    "rows": 4,
+    "numbers": [
+     12,
+     14,
+     0
+    ],
+    "path": [
+     12,
+     8,
+     4,
+     5,
+     9,
+     13,
+     14,
+     15,
+     11,
+     10,
+     6,
+     7,
+     3,
+     2,
+     1,
+     0
+    ],
+    "par": 15
+   },
+   "stars": {
+    "three_moves": 15,
+    "two_moves": 22
+   },
+   "rewards": {
+    "first_clear_coins": 23
+   },
+   "unlock": {
+    "requires_level": 3
+   }
+  },
+  {
+   "level": 5,
+   "tier": "Tutorial",
+   "objective": "Tutorial: draw one path through all 16 cells, visiting 1 to 3 in order",
+   "params": {
+    "cols": 4,
+    "rows": 4,
+    "numbers": [
+     15,
+     10,
+     3
+    ],
+    "path": [
+     15,
+     11,
+     10,
+     14,
+     13,
+     12,
+     8,
+     9,
+     5,
+     4,
+     0,
+     1,
+     2,
+     6,
+     7,
+     3
+    ],
+    "par": 15
+   },
+   "stars": {
+    "three_moves": 15,
+    "two_moves": 22
+   },
+   "rewards": {
+    "first_clear_coins": 25
+   },
+   "unlock": {
+    "requires_level": 4
+   }
+  },
+  {
+   "level": 6,
+   "tier": "Easy",
+   "objective": "Easy: draw one path through all 16 cells, visiting 1 to 4 in order",
+   "params": {
+    "cols": 4,
+    "rows": 4,
+    "numbers": [
+     14,
+     1,
+     5,
+     8
+    ],
+    "path": [
+     14,
+     15,
+     11,
+     7,
+     3,
+     2,
+     1,
+     0,
+     4,
+     5,
+     6,
+     10,
+     9,
+     13,
+     12,
+     8
+    ],
+    "par": 15
+   },
+   "stars": {
+    "three_moves": 15,
+    "two_moves": 22
+   },
+   "rewards": {
+    "first_clear_coins": 27
+   },
+   "unlock": {
+    "requires_level": 5
+   }
+  },
+  {
+   "level": 7,
+   "tier": "Easy",
+   "objective": "Easy: draw one path through all 16 cells, visiting 1 to 4 in order",
+   "params": {
+    "cols": 4,
+    "rows": 4,
+    "numbers": [
+     3,
+     8,
+     1,
+     5
+    ],
+    "path": [
+     3,
+     7,
+     11,
+     15,
+     14,
+     10,
+     9,
+     13,
+     12,
+     8,
+     4,
+     0,
+     1,
+     2,
+     6,
+     5
+    ],
+    "par": 15
+   },
+   "stars": {
+    "three_moves": 15,
+    "two_moves": 22
+   },
+   "rewards": {
+    "first_clear_coins": 29
+   },
+   "unlock": {
+    "requires_level": 6
+   }
+  },
+  {
+   "level": 8,
+   "tier": "Easy",
+   "objective": "Easy: draw one path through all 16 cells, visiting 1 to 4 in order",
+   "params": {
+    "cols": 4,
+    "rows": 4,
+    "numbers": [
+     5,
+     0,
+     3,
+     12
+    ],
+    "path": [
+     5,
+     9,
+     8,
+     4,
+     0,
+     1,
+     2,
+     3,
+     7,
+     6,
+     10,
+     11,
+     15,
+     14,
+     13,
+     12
+    ],
+    "par": 15
+   },
+   "stars": {
+    "three_moves": 15,
+    "two_moves": 22
+   },
+   "rewards": {
+    "first_clear_coins": 31
+   },
+   "unlock": {
+    "requires_level": 7
+   }
+  },
+  {
+   "level": 9,
+   "tier": "Easy",
+   "objective": "Easy: draw one path through all 25 cells, visiting 1 to 4 in order",
+   "params": {
+    "cols": 5,
+    "rows": 5,
+    "numbers": [
+     4,
+     17,
+     8,
+     6
+    ],
+    "path": [
+     4,
+     9,
+     14,
+     13,
+     18,
+     19,
+     24,
+     23,
+     22,
+     21,
+     20,
+     15,
+     16,
+     17,
+     12,
+     11,
+     10,
+     5,
+     0,
+     1,
+     2,
+     3,
+     8,
+     7,
+     6
+    ],
+    "par": 24
+   },
+   "stars": {
+    "three_moves": 24,
+    "two_moves": 36
+   },
+   "rewards": {
+    "first_clear_coins": 33
+   },
+   "unlock": {
+    "requires_level": 8
+   }
+  },
+  {
+   "level": 10,
+   "tier": "Easy",
+   "objective": "Easy: draw one path through all 25 cells, visiting 1 to 4 in order",
+   "params": {
+    "cols": 5,
+    "rows": 5,
+    "numbers": [
+     0,
+     10,
+     4,
+     24
+    ],
+    "path": [
+     0,
+     5,
+     6,
+     1,
+     2,
+     7,
+     12,
+     17,
+     16,
+     11,
+     10,
+     15,
+     20,
+     21,
+     22,
+     23,
+     18,
+     13,
+     8,
+     3,
+     4,
+     9,
+     14,
+     19,
+     24
+    ],
+    "par": 24
+   },
+   "stars": {
+    "three_moves": 24,
+    "two_moves": 36
+   },
+   "rewards": {
+    "first_clear_coins": 85
+   },
+   "unlock": {
+    "requires_level": 9
+   }
+  },
+  {
+   "level": 11,
+   "tier": "Normal",
+   "objective": "Normal: draw one path through all 25 cells, visiting 1 to 4 in order",
+   "params": {
+    "cols": 5,
+    "rows": 5,
+    "numbers": [
+     6,
+     15,
+     21,
+     18
+    ],
+    "path": [
+     6,
+     5,
+     0,
+     1,
+     2,
+     3,
+     4,
+     9,
+     14,
+     13,
+     8,
+     7,
+     12,
+     17,
+     16,
+     11,
+     10,
+     15,
+     20,
+     21,
+     22,
+     23,
+     24,
+     19,
+     18
+    ],
+    "par": 24
+   },
+   "stars": {
+    "three_moves": 24,
+    "two_moves": 36
+   },
+   "rewards": {
+    "first_clear_coins": 37
+   },
+   "unlock": {
+    "requires_level": 10
+   }
+  },
+  {
+   "level": 12,
+   "tier": "Normal",
+   "objective": "Normal: draw one path through all 25 cells, visiting 1 to 4 in order",
+   "params": {
+    "cols": 5,
+    "rows": 5,
+    "numbers": [
+     4,
+     23,
+     18,
+     12
+    ],
+    "path": [
+     4,
+     9,
+     14,
+     19,
+     24,
+     23,
+     22,
+     17,
+     18,
+     13,
+     8,
+     3,
+     2,
+     1,
+     0,
+     5,
+     10,
+     15,
+     20,
+     21,
+     16,
+     11,
+     6,
+     7,
+     12
+    ],
+    "par": 24
+   },
+   "stars": {
+    "three_moves": 24,
+    "two_moves": 36
+   },
+   "rewards": {
+    "first_clear_coins": 39
+   },
+   "unlock": {
+    "requires_level": 11
+   }
+  },
+  {
+   "level": 13,
+   "tier": "Normal",
+   "objective": "Normal: draw one path through all 25 cells, visiting 1 to 4 in order",
+   "params": {
+    "cols": 5,
+    "rows": 5,
+    "numbers": [
+     18,
+     4,
+     15,
+     0
+    ],
+    "path": [
+     18,
+     23,
+     24,
+     19,
+     14,
+     9,
+     4,
+     3,
+     8,
+     13,
+     12,
+     7,
+     2,
+     1,
+     6,
+     11,
+     16,
+     17,
+     22,
+     21,
+     20,
+     15,
+     10,
+     5,
+     0
+    ],
+    "par": 24
+   },
+   "stars": {
+    "three_moves": 24,
+    "two_moves": 36
+   },
+   "rewards": {
+    "first_clear_coins": 41
+   },
+   "unlock": {
+    "requires_level": 12
+   }
+  },
+  {
+   "level": 14,
+   "tier": "Normal",
+   "objective": "Normal: draw one path through all 25 cells, visiting 1 to 5 in order",
+   "params": {
+    "cols": 5,
+    "rows": 5,
+    "numbers": [
+     2,
+     8,
+     9,
+     16,
+     18
+    ],
+    "path": [
+     2,
+     7,
+     8,
+     3,
+     4,
+     9,
+     14,
+     19,
+     24,
+     23,
+     22,
+     17,
+     16,
+     21,
+     20,
+     15,
+     10,
+     5,
+     0,
+     1,
+     6,
+     11,
+     12,
+     13,
+     18
+    ],
+    "par": 24
+   },
+   "stars": {
+    "three_moves": 24,
+    "two_moves": 36
+   },
+   "rewards": {
+    "first_clear_coins": 43
+   },
+   "unlock": {
+    "requires_level": 13
+   }
+  },
+  {
+   "level": 15,
+   "tier": "Normal",
+   "objective": "Normal: draw one path through all 25 cells, visiting 1 to 5 in order",
+   "params": {
+    "cols": 5,
+    "rows": 5,
+    "numbers": [
+     16,
+     9,
+     4,
+     3,
+     0
+    ],
+    "path": [
+     16,
+     15,
+     20,
+     21,
+     22,
+     23,
+     24,
+     19,
+     14,
+     9,
+     4,
+     3,
+     8,
+     13,
+     18,
+     17,
+     12,
+     11,
+     10,
+     5,
+     6,
+     7,
+     2,
+     1,
+     0
+    ],
+    "par": 24
+   },
+   "stars": {
+    "three_moves": 24,
+    "two_moves": 36
+   },
+   "rewards": {
+    "first_clear_coins": 45
+   },
+   "unlock": {
+    "requires_level": 14
+   }
+  },
+  {
+   "level": 16,
+   "tier": "Normal",
+   "objective": "Normal: draw one path through all 25 cells, visiting 1 to 5 in order",
+   "params": {
+    "cols": 5,
+    "rows": 5,
+    "numbers": [
+     0,
+     15,
+     20,
+     16,
+     14
+    ],
+    "path": [
+     0,
+     1,
+     6,
+     5,
+     10,
+     15,
+     20,
+     21,
+     22,
+     23,
+     24,
+     19,
+     18,
+     17,
+     16,
+     11,
+     12,
+     13,
+     8,
+     7,
+     2,
+     3,
+     4,
+     9,
+     14
+    ],
+    "par": 24
+   },
+   "stars": {
+    "three_moves": 24,
+    "two_moves": 36
+   },
+   "rewards": {
+    "first_clear_coins": 47
+   },
+   "unlock": {
+    "requires_level": 15
+   }
+  },
+  {
+   "level": 17,
+   "tier": "Normal",
+   "objective": "Normal: draw one path through all 25 cells, visiting 1 to 5 in order",
+   "params": {
+    "cols": 5,
+    "rows": 5,
+    "numbers": [
+     6,
+     18,
+     13,
+     5,
+     22
+    ],
+    "path": [
+     6,
+     7,
+     12,
+     11,
+     16,
+     17,
+     18,
+     23,
+     24,
+     19,
+     14,
+     13,
+     8,
+     9,
+     4,
+     3,
+     2,
+     1,
+     0,
+     5,
+     10,
+     15,
+     20,
+     21,
+     22
+    ],
+    "par": 24
+   },
+   "stars": {
+    "three_moves": 24,
+    "two_moves": 36
+   },
+   "rewards": {
+    "first_clear_coins": 49
+   },
+   "unlock": {
+    "requires_level": 16
+   }
+  },
+  {
+   "level": 18,
+   "tier": "Normal",
+   "objective": "Normal: draw one path through all 25 cells, visiting 1 to 5 in order",
+   "params": {
+    "cols": 5,
+    "rows": 5,
+    "numbers": [
+     8,
+     4,
+     12,
+     24,
+     18
+    ],
+    "path": [
+     8,
+     7,
+     2,
+     3,
+     4,
+     9,
+     14,
+     13,
+     12,
+     11,
+     6,
+     1,
+     0,
+     5,
+     10,
+     15,
+     20,
+     21,
+     16,
+     17,
+     22,
+     23,
+     24,
+     19,
+     18
+    ],
+    "par": 24
+   },
+   "stars": {
+    "three_moves": 24,
+    "two_moves": 36
+   },
+   "rewards": {
+    "first_clear_coins": 51
+   },
+   "unlock": {
+    "requires_level": 17
+   }
+  },
+  {
+   "level": 19,
+   "tier": "Normal",
+   "objective": "Normal: draw one path through all 25 cells, visiting 1 to 5 in order",
+   "params": {
+    "cols": 5,
+    "rows": 5,
+    "numbers": [
+     8,
+     3,
+     13,
+     14,
+     16
+    ],
+    "path": [
+     8,
+     9,
+     4,
+     3,
+     2,
+     7,
+     12,
+     13,
+     14,
+     19,
+     24,
+     23,
+     18,
+     17,
+     22,
+     21,
+     20,
+     15,
+     10,
+     5,
+     0,
+     1,
+     6,
+     11,
+     16
+    ],
+    "par": 24
+   },
+   "stars": {
+    "three_moves": 24,
+    "two_moves": 36
+   },
+   "rewards": {
+    "first_clear_coins": 53
+   },
+   "unlock": {
+    "requires_level": 18
+   }
+  },
+  {
+   "level": 20,
+   "tier": "Normal",
+   "objective": "Normal: draw one path through all 25 cells, visiting 1 to 5 in order",
+   "params": {
+    "cols": 5,
+    "rows": 5,
+    "numbers": [
+     18,
+     24,
+     20,
+     16,
+     2
+    ],
+    "path": [
+     18,
+     23,
+     24,
+     19,
+     14,
+     9,
+     4,
+     3,
+     8,
+     13,
+     12,
+     17,
+     22,
+     21,
+     20,
+     15,
+     16,
+     11,
+     10,
+     5,
+     0,
+     1,
+     6,
+     7,
+     2
+    ],
+    "par": 24
+   },
+   "stars": {
+    "three_moves": 24,
+    "two_moves": 36
+   },
+   "rewards": {
+    "first_clear_coins": 105
+   },
+   "unlock": {
+    "requires_level": 19
+   }
+  },
+  {
+   "level": 21,
+   "tier": "Challenging",
+   "objective": "Challenging: draw one path through all 36 cells, visiting 1 to 5 in order",
+   "params": {
+    "cols": 6,
+    "rows": 6,
+    "numbers": [
+     18,
+     28,
+     5,
+     14,
+     12
+    ],
+    "path": [
+     18,
+     24,
+     30,
+     31,
+     25,
+     19,
+     20,
+     26,
+     32,
+     33,
+     34,
+     35,
+     29,
+     28,
+     27,
+     21,
+     22,
+     23,
+     17,
+     11,
+     5,
+     4,
+     3,
+     2,
+     1,
+     0,
+     6,
+     7,
+     8,
+     9,
+     10,
+     16,
+     15,
+     14,
+     13,
+     12
+    ],
+    "par": 35
+   },
+   "stars": {
+    "three_moves": 35,
+    "two_moves": 52
+   },
+   "rewards": {
+    "first_clear_coins": 57
+   },
+   "unlock": {
+    "requires_level": 20
+   }
+  },
+  {
+   "level": 22,
+   "tier": "Challenging",
+   "objective": "Challenging: draw one path through all 36 cells, visiting 1 to 6 in order",
+   "params": {
+    "cols": 6,
+    "rows": 6,
+    "numbers": [
+     13,
+     0,
+     24,
+     31,
+     34,
+     16
+    ],
+    "path": [
+     13,
+     7,
+     8,
+     9,
+     10,
+     11,
+     5,
+     4,
+     3,
+     2,
+     1,
+     0,
+     6,
+     12,
+     18,
+     24,
+     30,
+     31,
+     25,
+     19,
+     20,
+     14,
+     15,
+     21,
+     27,
+     26,
+     32,
+     33,
+     34,
+     35,
+     29,
+     28,
+     22,
+     23,
+     17,
+     16
+    ],
+    "par": 35
+   },
+   "stars": {
+    "three_moves": 35,
+    "two_moves": 52
+   },
+   "rewards": {
+    "first_clear_coins": 59
+   },
+   "unlock": {
+    "requires_level": 21
+   }
+  },
+  {
+   "level": 23,
+   "tier": "Challenging",
+   "objective": "Challenging: draw one path through all 36 cells, visiting 1 to 6 in order",
+   "params": {
+    "cols": 6,
+    "rows": 6,
+    "numbers": [
+     21,
+     28,
+     29,
+     33,
+     25,
+     15
+    ],
+    "path": [
+     21,
+     20,
+     26,
+     27,
+     28,
+     22,
+     16,
+     10,
+     4,
+     5,
+     11,
+     17,
+     23,
+     29,
+     35,
+     34,
+     33,
+     32,
+     31,
+     30,
+     24,
+     25,
+     19,
+     18,
+     12,
+     6,
+     0,
+     1,
+     2,
+     3,
+     9,
+     8,
+     7,
+     13,
+     14,
+     15
+    ],
+    "par": 35
+   },
+   "stars": {
+    "three_moves": 35,
+    "two_moves": 52
+   },
+   "rewards": {
+    "first_clear_coins": 61
+   },
+   "unlock": {
+    "requires_level": 22
+   }
+  },
+  {
+   "level": 24,
+   "tier": "Challenging",
+   "objective": "Challenging: draw one path through all 36 cells, visiting 1 to 6 in order",
+   "params": {
+    "cols": 6,
+    "rows": 6,
+    "numbers": [
+     10,
+     21,
+     33,
+     14,
+     2,
+     7
+    ],
+    "path": [
+     10,
+     9,
+     3,
+     4,
+     5,
+     11,
+     17,
+     16,
+     15,
+     21,
+     22,
+     23,
+     29,
+     35,
+     34,
+     28,
+     27,
+     33,
+     32,
+     26,
+     25,
+     31,
+     30,
+     24,
+     18,
+     19,
+     20,
+     14,
+     8,
+     2,
+     1,
+     0,
+     6,
+     12,
+     13,
+     7
+    ],
+    "par": 35
+   },
+   "stars": {
+    "three_moves": 35,
+    "two_moves": 52
+   },
+   "rewards": {
+    "first_clear_coins": 63
+   },
+   "unlock": {
+    "requires_level": 23
+   }
+  },
+  {
+   "level": 25,
+   "tier": "Challenging",
+   "objective": "Challenging: draw one path through all 36 cells, visiting 1 to 6 in order",
+   "params": {
+    "cols": 6,
+    "rows": 6,
+    "numbers": [
+     12,
+     30,
+     19,
+     28,
+     10,
+     20
+    ],
+    "path": [
+     12,
+     6,
+     0,
+     1,
+     7,
+     13,
+     14,
+     8,
+     2,
+     3,
+     4,
+     5,
+     11,
+     17,
+     23,
+     29,
+     35,
+     34,
+     33,
+     32,
+     31,
+     30,
+     24,
+     18,
+     19,
+     25,
+     26,
+     27,
+     28,
+     22,
+     16,
+     10,
+     9,
+     15,
+     21,
+     20
+    ],
+    "par": 35
+   },
+   "stars": {
+    "three_moves": 35,
+    "two_moves": 52
+   },
+   "rewards": {
+    "first_clear_coins": 65
+   },
+   "unlock": {
+    "requires_level": 24
+   }
+  },
+  {
+   "level": 26,
+   "tier": "Challenging",
+   "objective": "Challenging: draw one path through all 36 cells, visiting 1 to 6 in order",
+   "params": {
+    "cols": 6,
+    "rows": 6,
+    "numbers": [
+     7,
+     14,
+     19,
+     18,
+     32,
+     5
+    ],
+    "path": [
+     7,
+     6,
+     0,
+     1,
+     2,
+     8,
+     9,
+     3,
+     4,
+     10,
+     16,
+     22,
+     21,
+     15,
+     14,
+     20,
+     19,
+     13,
+     12,
+     18,
+     24,
+     30,
+     31,
+     25,
+     26,
+     32,
+     33,
+     27,
+     28,
+     34,
+     35,
+     29,
+     23,
+     17,
+     11,
+     5
+    ],
+    "par": 35
+   },
+   "stars": {
+    "three_moves": 35,
+    "two_moves": 52
+   },
+   "rewards": {
+    "first_clear_coins": 67
+   },
+   "unlock": {
+    "requires_level": 25
+   }
+  },
+  {
+   "level": 27,
+   "tier": "Challenging",
+   "objective": "Challenging: draw one path through all 36 cells, visiting 1 to 6 in order",
+   "params": {
+    "cols": 6,
+    "rows": 6,
+    "numbers": [
+     22,
+     23,
+     17,
+     31,
+     18,
+     14
+    ],
+    "path": [
+     22,
+     28,
+     27,
+     33,
+     34,
+     35,
+     29,
+     23,
+     17,
+     16,
+     10,
+     11,
+     5,
+     4,
+     3,
+     9,
+     15,
+     21,
+     20,
+     26,
+     32,
+     31,
+     30,
+     24,
+     25,
+     19,
+     18,
+     12,
+     13,
+     7,
+     6,
+     0,
+     1,
+     2,
+     8,
+     14
+    ],
+    "par": 35
+   },
+   "stars": {
+    "three_moves": 35,
+    "two_moves": 52
+   },
+   "rewards": {
+    "first_clear_coins": 69
+   },
+   "unlock": {
+    "requires_level": 26
+   }
+  },
+  {
+   "level": 28,
+   "tier": "Challenging",
+   "objective": "Challenging: draw one path through all 36 cells, visiting 1 to 6 in order",
+   "params": {
+    "cols": 6,
+    "rows": 6,
+    "numbers": [
+     5,
+     32,
+     26,
+     24,
+     2,
+     19
+    ],
+    "path": [
+     5,
+     11,
+     10,
+     4,
+     3,
+     9,
+     15,
+     21,
+     22,
+     16,
+     17,
+     23,
+     29,
+     35,
+     34,
+     28,
+     27,
+     33,
+     32,
+     26,
+     25,
+     31,
+     30,
+     24,
+     18,
+     12,
+     13,
+     7,
+     6,
+     0,
+     1,
+     2,
+     8,
+     14,
+     20,
+     19
+    ],
+    "par": 35
+   },
+   "stars": {
+    "three_moves": 35,
+    "two_moves": 52
+   },
+   "rewards": {
+    "first_clear_coins": 71
+   },
+   "unlock": {
+    "requires_level": 27
+   }
+  },
+  {
+   "level": 29,
+   "tier": "Challenging",
+   "objective": "Challenging: draw one path through all 36 cells, visiting 1 to 6 in order",
+   "params": {
+    "cols": 6,
+    "rows": 6,
+    "numbers": [
+     1,
+     14,
+     15,
+     21,
+     31,
+     28
+    ],
+    "path": [
+     1,
+     0,
+     6,
+     12,
+     18,
+     19,
+     20,
+     14,
+     13,
+     7,
+     8,
+     2,
+     3,
+     4,
+     5,
+     11,
+     10,
+     9,
+     15,
+     16,
+     17,
+     23,
+     22,
+     21,
+     27,
+     26,
+     25,
+     24,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     29,
+     28
+    ],
+    "par": 35
+   },
+   "stars": {
+    "three_moves": 35,
+    "two_moves": 52
+   },
+   "rewards": {
+    "first_clear_coins": 73
+   },
+   "unlock": {
+    "requires_level": 28
+   }
+  },
+  {
+   "level": 30,
+   "tier": "Challenging",
+   "objective": "Challenging: draw one path through all 36 cells, visiting 1 to 7 in order",
+   "params": {
+    "cols": 6,
+    "rows": 6,
+    "numbers": [
+     0,
+     8,
+     16,
+     21,
+     35,
+     23,
+     5
+    ],
+    "path": [
+     0,
+     6,
+     12,
+     18,
+     24,
+     30,
+     31,
+     25,
+     19,
+     13,
+     7,
+     1,
+     2,
+     8,
+     14,
+     15,
+     16,
+     22,
+     21,
+     20,
+     26,
+     32,
+     33,
+     27,
+     28,
+     34,
+     35,
+     29,
+     23,
+     17,
+     11,
+     10,
+     9,
+     3,
+     4,
+     5
+    ],
+    "par": 35
+   },
+   "stars": {
+    "three_moves": 35,
+    "two_moves": 52
+   },
+   "rewards": {
+    "first_clear_coins": 125
+   },
+   "unlock": {
+    "requires_level": 29
+   }
+  },
+  {
+   "level": 31,
+   "tier": "Hard",
+   "objective": "Hard: draw one path through all 36 cells, visiting 1 to 7 in order",
+   "params": {
+    "cols": 6,
+    "rows": 6,
+    "numbers": [
+     17,
+     21,
+     20,
+     34,
+     30,
+     8,
+     11
+    ],
+    "path": [
+     17,
+     23,
+     22,
+     21,
+     20,
+     19,
+     25,
+     26,
+     27,
+     28,
+     29,
+     35,
+     34,
+     33,
+     32,
+     31,
+     30,
+     24,
+     18,
+     12,
+     13,
+     7,
+     6,
+     0,
+     1,
+     2,
+     8,
+     14,
+     15,
+     16,
+     10,
+     9,
+     3,
+     4,
+     5,
+     11
+    ],
+    "par": 35
+   },
+   "stars": {
+    "three_moves": 35,
+    "two_moves": 52
+   },
+   "rewards": {
+    "first_clear_coins": 77
+   },
+   "unlock": {
+    "requires_level": 30
+   }
+  },
+  {
+   "level": 32,
+   "tier": "Hard",
+   "objective": "Hard: draw one path through all 36 cells, visiting 1 to 7 in order",
+   "params": {
+    "cols": 6,
+    "rows": 6,
+    "numbers": [
+     7,
+     16,
+     9,
+     15,
+     13,
+     19,
+     25
+    ],
+    "path": [
+     7,
+     6,
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     11,
+     17,
+     16,
+     10,
+     9,
+     8,
+     14,
+     15,
+     21,
+     22,
+     23,
+     29,
+     35,
+     34,
+     28,
+     27,
+     33,
+     32,
+     31,
+     30,
+     24,
+     18,
+     12,
+     13,
+     19,
+     20,
+     26,
+     25
+    ],
+    "par": 35
+   },
+   "stars": {
+    "three_moves": 35,
+    "two_moves": 52
+   },
+   "rewards": {
+    "first_clear_coins": 79
+   },
+   "unlock": {
+    "requires_level": 31
+   }
+  },
+  {
+   "level": 33,
+   "tier": "Hard",
+   "objective": "Hard: draw one path through all 49 cells, visiting 1 to 7 in order",
+   "params": {
+    "cols": 7,
+    "rows": 7,
+    "numbers": [
+     12,
+     20,
+     15,
+     11,
+     48,
+     35,
+     30
+    ],
+    "path": [
+     12,
+     19,
+     20,
+     13,
+     6,
+     5,
+     4,
+     3,
+     2,
+     1,
+     0,
+     7,
+     14,
+     15,
+     8,
+     9,
+     16,
+     23,
+     24,
+     17,
+     10,
+     11,
+     18,
+     25,
+     26,
+     27,
+     34,
+     41,
+     48,
+     47,
+     40,
+     33,
+     32,
+     39,
+     46,
+     45,
+     44,
+     43,
+     42,
+     35,
+     28,
+     21,
+     22,
+     29,
+     36,
+     37,
+     38,
+     31,
+     30
+    ],
+    "par": 48
+   },
+   "stars": {
+    "three_moves": 48,
+    "two_moves": 72
+   },
+   "rewards": {
+    "first_clear_coins": 81
+   },
+   "unlock": {
+    "requires_level": 32
+   }
+  },
+  {
+   "level": 34,
+   "tier": "Hard",
+   "objective": "Hard: draw one path through all 49 cells, visiting 1 to 7 in order",
+   "params": {
+    "cols": 7,
+    "rows": 7,
+    "numbers": [
+     36,
+     38,
+     44,
+     7,
+     24,
+     33,
+     4
+    ],
+    "path": [
+     36,
+     37,
+     38,
+     31,
+     32,
+     39,
+     40,
+     41,
+     48,
+     47,
+     46,
+     45,
+     44,
+     43,
+     42,
+     35,
+     28,
+     21,
+     14,
+     15,
+     22,
+     29,
+     30,
+     23,
+     16,
+     9,
+     8,
+     7,
+     0,
+     1,
+     2,
+     3,
+     10,
+     17,
+     24,
+     25,
+     18,
+     11,
+     12,
+     19,
+     26,
+     33,
+     34,
+     27,
+     20,
+     13,
+     6,
+     5,
+     4
+    ],
+    "par": 48
+   },
+   "stars": {
+    "three_moves": 48,
+    "two_moves": 72
+   },
+   "rewards": {
+    "first_clear_coins": 83
+   },
+   "unlock": {
+    "requires_level": 33
+   }
+  },
+  {
+   "level": 35,
+   "tier": "Hard",
+   "objective": "Hard: draw one path through all 49 cells, visiting 1 to 7 in order",
+   "params": {
+    "cols": 7,
+    "rows": 7,
+    "numbers": [
+     12,
+     3,
+     26,
+     23,
+     34,
+     41,
+     36
+    ],
+    "path": [
+     12,
+     13,
+     6,
+     5,
+     4,
+     3,
+     2,
+     9,
+     10,
+     11,
+     18,
+     19,
+     20,
+     27,
+     26,
+     25,
+     32,
+     31,
+     24,
+     17,
+     16,
+     23,
+     30,
+     37,
+     38,
+     39,
+     40,
+     33,
+     34,
+     41,
+     48,
+     47,
+     46,
+     45,
+     44,
+     43,
+     42,
+     35,
+     28,
+     21,
+     14,
+     7,
+     0,
+     1,
+     8,
+     15,
+     22,
+     29,
+     36
+    ],
+    "par": 48
+   },
+   "stars": {
+    "three_moves": 48,
+    "two_moves": 72
+   },
+   "rewards": {
+    "first_clear_coins": 85
+   },
+   "unlock": {
+    "requires_level": 34
+   }
+  },
+  {
+   "level": 36,
+   "tier": "Hard",
+   "objective": "Hard: draw one path through all 49 cells, visiting 1 to 7 in order",
+   "params": {
+    "cols": 7,
+    "rows": 7,
+    "numbers": [
+     18,
+     41,
+     39,
+     33,
+     28,
+     8,
+     10
+    ],
+    "path": [
+     18,
+     11,
+     12,
+     19,
+     26,
+     25,
+     24,
+     31,
+     38,
+     37,
+     44,
+     45,
+     46,
+     47,
+     48,
+     41,
+     40,
+     39,
+     32,
+     33,
+     34,
+     27,
+     20,
+     13,
+     6,
+     5,
+     4,
+     3,
+     2,
+     1,
+     0,
+     7,
+     14,
+     21,
+     28,
+     35,
+     42,
+     43,
+     36,
+     29,
+     30,
+     23,
+     22,
+     15,
+     8,
+     9,
+     16,
+     17,
+     10
+    ],
+    "par": 48
+   },
+   "stars": {
+    "three_moves": 48,
+    "two_moves": 72
+   },
+   "rewards": {
+    "first_clear_coins": 87
+   },
+   "unlock": {
+    "requires_level": 35
+   }
+  },
+  {
+   "level": 37,
+   "tier": "Hard",
+   "objective": "Hard: draw one path through all 49 cells, visiting 1 to 7 in order",
+   "params": {
+    "cols": 7,
+    "rows": 7,
+    "numbers": [
+     26,
+     9,
+     37,
+     35,
+     43,
+     34,
+     18
+    ],
+    "path": [
+     26,
+     33,
+     32,
+     25,
+     24,
+     17,
+     10,
+     11,
+     12,
+     13,
+     6,
+     5,
+     4,
+     3,
+     2,
+     9,
+     16,
+     23,
+     30,
+     31,
+     38,
+     37,
+     36,
+     29,
+     22,
+     15,
+     8,
+     1,
+     0,
+     7,
+     14,
+     21,
+     28,
+     35,
+     42,
+     43,
+     44,
+     45,
+     46,
+     39,
+     40,
+     47,
+     48,
+     41,
+     34,
+     27,
+     20,
+     19,
+     18
+    ],
+    "par": 48
+   },
+   "stars": {
+    "three_moves": 48,
+    "two_moves": 72
+   },
+   "rewards": {
+    "first_clear_coins": 89
+   },
+   "unlock": {
+    "requires_level": 36
+   }
+  },
+  {
+   "level": 38,
+   "tier": "Hard",
+   "objective": "Hard: draw one path through all 49 cells, visiting 1 to 8 in order",
+   "params": {
+    "cols": 7,
+    "rows": 7,
+    "numbers": [
+     16,
+     21,
+     45,
+     47,
+     34,
+     40,
+     4,
+     12
+    ],
+    "path": [
+     16,
+     23,
+     22,
+     15,
+     8,
+     9,
+     2,
+     1,
+     0,
+     7,
+     14,
+     21,
+     28,
+     29,
+     30,
+     31,
+     38,
+     37,
+     36,
+     35,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     48,
+     41,
+     34,
+     27,
+     26,
+     33,
+     40,
+     39,
+     32,
+     25,
+     24,
+     17,
+     18,
+     11,
+     10,
+     3,
+     4,
+     5,
+     6,
+     13,
+     20,
+     19,
+     12
+    ],
+    "par": 48
+   },
+   "stars": {
+    "three_moves": 48,
+    "two_moves": 72
+   },
+   "rewards": {
+    "first_clear_coins": 91
+   },
+   "unlock": {
+    "requires_level": 37
+   }
+  },
+  {
+   "level": 39,
+   "tier": "Hard",
+   "objective": "Hard: draw one path through all 49 cells, visiting 1 to 8 in order",
+   "params": {
+    "cols": 7,
+    "rows": 7,
+    "numbers": [
+     30,
+     36,
+     0,
+     2,
+     17,
+     5,
+     27,
+     28
+    ],
+    "path": [
+     30,
+     23,
+     24,
+     31,
+     38,
+     37,
+     36,
+     29,
+     22,
+     21,
+     14,
+     15,
+     8,
+     7,
+     0,
+     1,
+     2,
+     3,
+     10,
+     9,
+     16,
+     17,
+     18,
+     25,
+     32,
+     33,
+     26,
+     19,
+     12,
+     11,
+     4,
+     5,
+     6,
+     13,
+     20,
+     27,
+     34,
+     41,
+     48,
+     47,
+     40,
+     39,
+     46,
+     45,
+     44,
+     43,
+     42,
+     35,
+     28
+    ],
+    "par": 48
+   },
+   "stars": {
+    "three_moves": 48,
+    "two_moves": 72
+   },
+   "rewards": {
+    "first_clear_coins": 93
+   },
+   "unlock": {
+    "requires_level": 38
+   }
+  },
+  {
+   "level": 40,
+   "tier": "Hard",
+   "objective": "Hard: draw one path through all 49 cells, visiting 1 to 8 in order",
+   "params": {
+    "cols": 7,
+    "rows": 7,
+    "numbers": [
+     0,
+     23,
+     3,
+     13,
+     43,
+     47,
+     34,
+     20
+    ],
+    "path": [
+     0,
+     1,
+     2,
+     9,
+     16,
+     23,
+     24,
+     17,
+     10,
+     3,
+     4,
+     5,
+     6,
+     13,
+     12,
+     11,
+     18,
+     25,
+     32,
+     31,
+     30,
+     37,
+     36,
+     29,
+     22,
+     15,
+     8,
+     7,
+     14,
+     21,
+     28,
+     35,
+     42,
+     43,
+     44,
+     45,
+     38,
+     39,
+     46,
+     47,
+     48,
+     41,
+     40,
+     33,
+     34,
+     27,
+     26,
+     19,
+     20
+    ],
+    "par": 48
+   },
+   "stars": {
+    "three_moves": 48,
+    "two_moves": 72
+   },
+   "rewards": {
+    "first_clear_coins": 145
+   },
+   "unlock": {
+    "requires_level": 39
+   }
+  },
+  {
+   "level": 41,
+   "tier": "Expert",
+   "objective": "Expert: draw one path through all 49 cells, visiting 1 to 8 in order",
+   "params": {
+    "cols": 7,
+    "rows": 7,
+    "numbers": [
+     46,
+     29,
+     44,
+     7,
+     6,
+     13,
+     26,
+     34
+    ],
+    "path": [
+     46,
+     39,
+     32,
+     31,
+     30,
+     29,
+     36,
+     37,
+     38,
+     45,
+     44,
+     43,
+     42,
+     35,
+     28,
+     21,
+     14,
+     7,
+     0,
+     1,
+     8,
+     15,
+     22,
+     23,
+     16,
+     9,
+     2,
+     3,
+     4,
+     11,
+     10,
+     17,
+     24,
+     25,
+     18,
+     19,
+     12,
+     5,
+     6,
+     13,
+     20,
+     27,
+     26,
+     33,
+     40,
+     47,
+     48,
+     41,
+     34
+    ],
+    "par": 48
+   },
+   "stars": {
+    "three_moves": 48,
+    "two_moves": 72
+   },
+   "rewards": {
+    "first_clear_coins": 97
+   },
+   "unlock": {
+    "requires_level": 40
+   }
+  },
+  {
+   "level": 42,
+   "tier": "Expert",
+   "objective": "Expert: draw one path through all 49 cells, visiting 1 to 8 in order",
+   "params": {
+    "cols": 7,
+    "rows": 7,
+    "numbers": [
+     10,
+     44,
+     39,
+     15,
+     17,
+     34,
+     20,
+     18
+    ],
+    "path": [
+     10,
+     3,
+     2,
+     9,
+     8,
+     1,
+     0,
+     7,
+     14,
+     21,
+     28,
+     35,
+     42,
+     43,
+     44,
+     45,
+     46,
+     39,
+     38,
+     37,
+     36,
+     29,
+     30,
+     23,
+     22,
+     15,
+     16,
+     17,
+     24,
+     31,
+     32,
+     25,
+     26,
+     33,
+     40,
+     47,
+     48,
+     41,
+     34,
+     27,
+     20,
+     19,
+     12,
+     13,
+     6,
+     5,
+     4,
+     11,
+     18
+    ],
+    "par": 48
+   },
+   "stars": {
+    "three_moves": 48,
+    "two_moves": 72
+   },
+   "rewards": {
+    "first_clear_coins": 99
+   },
+   "unlock": {
+    "requires_level": 41
+   }
+  },
+  {
+   "level": 43,
+   "tier": "Expert",
+   "objective": "Expert: draw one path through all 49 cells, visiting 1 to 8 in order",
+   "params": {
+    "cols": 7,
+    "rows": 7,
+    "numbers": [
+     6,
+     27,
+     11,
+     10,
+     2,
+     22,
+     35,
+     18
+    ],
+    "path": [
+     6,
+     13,
+     20,
+     27,
+     26,
+     19,
+     12,
+     5,
+     4,
+     11,
+     10,
+     3,
+     2,
+     1,
+     0,
+     7,
+     8,
+     9,
+     16,
+     17,
+     24,
+     23,
+     22,
+     15,
+     14,
+     21,
+     28,
+     35,
+     42,
+     43,
+     36,
+     29,
+     30,
+     31,
+     38,
+     37,
+     44,
+     45,
+     46,
+     39,
+     40,
+     47,
+     48,
+     41,
+     34,
+     33,
+     32,
+     25,
+     18
+    ],
+    "par": 48
+   },
+   "stars": {
+    "three_moves": 48,
+    "two_moves": 72
+   },
+   "rewards": {
+    "first_clear_coins": 101
+   },
+   "unlock": {
+    "requires_level": 42
+   }
+  },
+  {
+   "level": 44,
+   "tier": "Expert",
+   "objective": "Expert: draw one path through all 49 cells, visiting 1 to 8 in order",
+   "params": {
+    "cols": 7,
+    "rows": 7,
+    "numbers": [
+     22,
+     8,
+     16,
+     40,
+     42,
+     11,
+     6,
+     10
+    ],
+    "path": [
+     22,
+     15,
+     8,
+     9,
+     16,
+     23,
+     24,
+     25,
+     32,
+     39,
+     40,
+     33,
+     26,
+     27,
+     34,
+     41,
+     48,
+     47,
+     46,
+     45,
+     44,
+     43,
+     42,
+     35,
+     36,
+     37,
+     38,
+     31,
+     30,
+     29,
+     28,
+     21,
+     14,
+     7,
+     0,
+     1,
+     2,
+     3,
+     4,
+     11,
+     12,
+     5,
+     6,
+     13,
+     20,
+     19,
+     18,
+     17,
+     10
+    ],
+    "par": 48
+   },
+   "stars": {
+    "three_moves": 48,
+    "two_moves": 72
+   },
+   "rewards": {
+    "first_clear_coins": 103
+   },
+   "unlock": {
+    "requires_level": 43
+   }
+  },
+  {
+   "level": 45,
+   "tier": "Expert",
+   "objective": "Expert: draw one path through all 64 cells, visiting 1 to 8 in order",
+   "params": {
+    "cols": 8,
+    "rows": 8,
+    "numbers": [
+     58,
+     53,
+     38,
+     39,
+     7,
+     52,
+     32,
+     41
+    ],
+    "path": [
+     58,
+     59,
+     60,
+     61,
+     53,
+     45,
+     37,
+     38,
+     46,
+     54,
+     62,
+     63,
+     55,
+     47,
+     39,
+     31,
+     23,
+     15,
+     7,
+     6,
+     14,
+     22,
+     30,
+     29,
+     28,
+     36,
+     35,
+     34,
+     42,
+     43,
+     44,
+     52,
+     51,
+     50,
+     49,
+     57,
+     56,
+     48,
+     40,
+     32,
+     24,
+     16,
+     8,
+     0,
+     1,
+     9,
+     17,
+     18,
+     10,
+     2,
+     3,
+     4,
+     5,
+     13,
+     21,
+     20,
+     12,
+     11,
+     19,
+     27,
+     26,
+     25,
+     33,
+     41
+    ],
+    "par": 63
+   },
+   "stars": {
+    "three_moves": 63,
+    "two_moves": 94
+   },
+   "rewards": {
+    "first_clear_coins": 105
+   },
+   "unlock": {
+    "requires_level": 44
+   }
+  },
+  {
+   "level": 46,
+   "tier": "Expert",
+   "objective": "Expert: draw one path through all 64 cells, visiting 1 to 9 in order",
+   "params": {
+    "cols": 8,
+    "rows": 8,
+    "numbers": [
+     14,
+     28,
+     45,
+     23,
+     5,
+     33,
+     53,
+     17,
+     9
+    ],
+    "path": [
+     14,
+     13,
+     12,
+     20,
+     28,
+     29,
+     21,
+     22,
+     30,
+     38,
+     37,
+     45,
+     46,
+     54,
+     62,
+     63,
+     55,
+     47,
+     39,
+     31,
+     23,
+     15,
+     7,
+     6,
+     5,
+     4,
+     3,
+     2,
+     1,
+     0,
+     8,
+     16,
+     24,
+     32,
+     40,
+     41,
+     33,
+     34,
+     42,
+     43,
+     51,
+     50,
+     49,
+     48,
+     56,
+     57,
+     58,
+     59,
+     60,
+     61,
+     53,
+     52,
+     44,
+     36,
+     35,
+     27,
+     26,
+     25,
+     17,
+     18,
+     19,
+     11,
+     10,
+     9
+    ],
+    "par": 63
+   },
+   "stars": {
+    "three_moves": 63,
+    "two_moves": 94
+   },
+   "rewards": {
+    "first_clear_coins": 107
+   },
+   "unlock": {
+    "requires_level": 45
+   }
+  },
+  {
+   "level": 47,
+   "tier": "Expert",
+   "objective": "Expert: draw one path through all 64 cells, visiting 1 to 9 in order",
+   "params": {
+    "cols": 8,
+    "rows": 8,
+    "numbers": [
+     17,
+     51,
+     48,
+     56,
+     58,
+     60,
+     45,
+     30,
+     18
+    ],
+    "path": [
+     17,
+     9,
+     1,
+     0,
+     8,
+     16,
+     24,
+     25,
+     33,
+     32,
+     40,
+     41,
+     42,
+     34,
+     26,
+     27,
+     35,
+     43,
+     51,
+     50,
+     49,
+     48,
+     56,
+     57,
+     58,
+     59,
+     60,
+     61,
+     53,
+     52,
+     44,
+     45,
+     46,
+     54,
+     62,
+     63,
+     55,
+     47,
+     39,
+     31,
+     23,
+     15,
+     7,
+     6,
+     5,
+     4,
+     3,
+     2,
+     10,
+     11,
+     12,
+     13,
+     14,
+     22,
+     30,
+     38,
+     37,
+     36,
+     28,
+     29,
+     21,
+     20,
+     19,
+     18
+    ],
+    "par": 63
+   },
+   "stars": {
+    "three_moves": 63,
+    "two_moves": 94
+   },
+   "rewards": {
+    "first_clear_coins": 109
+   },
+   "unlock": {
+    "requires_level": 46
+   }
+  },
+  {
+   "level": 48,
+   "tier": "Expert",
+   "objective": "Expert: draw one path through all 64 cells, visiting 1 to 9 in order",
+   "params": {
+    "cols": 8,
+    "rows": 8,
+    "numbers": [
+     54,
+     49,
+     32,
+     55,
+     39,
+     23,
+     8,
+     24,
+     26
+    ],
+    "path": [
+     54,
+     46,
+     45,
+     53,
+     52,
+     51,
+     50,
+     49,
+     41,
+     42,
+     43,
+     44,
+     36,
+     35,
+     34,
+     33,
+     32,
+     40,
+     48,
+     56,
+     57,
+     58,
+     59,
+     60,
+     61,
+     62,
+     63,
+     55,
+     47,
+     39,
+     38,
+     37,
+     29,
+     21,
+     20,
+     28,
+     27,
+     19,
+     11,
+     12,
+     13,
+     14,
+     22,
+     30,
+     31,
+     23,
+     15,
+     7,
+     6,
+     5,
+     4,
+     3,
+     2,
+     10,
+     18,
+     17,
+     9,
+     1,
+     0,
+     8,
+     16,
+     24,
+     25,
+     26
+    ],
+    "par": 63
+   },
+   "stars": {
+    "three_moves": 63,
+    "two_moves": 94
+   },
+   "rewards": {
+    "first_clear_coins": 111
+   },
+   "unlock": {
+    "requires_level": 47
+   }
+  },
+  {
+   "level": 49,
+   "tier": "Expert",
+   "objective": "Expert: draw one path through all 64 cells, visiting 1 to 9 in order",
+   "params": {
+    "cols": 8,
+    "rows": 8,
+    "numbers": [
+     50,
+     32,
+     41,
+     57,
+     52,
+     43,
+     19,
+     9,
+     21
+    ],
+    "path": [
+     50,
+     42,
+     34,
+     26,
+     18,
+     17,
+     16,
+     24,
+     25,
+     33,
+     32,
+     40,
+     41,
+     49,
+     48,
+     56,
+     57,
+     58,
+     59,
+     60,
+     52,
+     51,
+     43,
+     35,
+     27,
+     19,
+     11,
+     10,
+     9,
+     8,
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     15,
+     14,
+     13,
+     12,
+     20,
+     28,
+     29,
+     30,
+     38,
+     37,
+     36,
+     44,
+     45,
+     53,
+     61,
+     62,
+     63,
+     55,
+     54,
+     46,
+     47,
+     39,
+     31,
+     23,
+     22,
+     21
+    ],
+    "par": 63
+   },
+   "stars": {
+    "three_moves": 63,
+    "two_moves": 94
+   },
+   "rewards": {
+    "first_clear_coins": 113
+   },
+   "unlock": {
+    "requires_level": 48
+   }
+  },
+  {
+   "level": 50,
+   "tier": "Master",
+   "objective": "Master: draw one path through all 64 cells, visiting 1 to 9 in order",
+   "params": {
+    "cols": 8,
+    "rows": 8,
+    "numbers": [
+     63,
+     31,
+     22,
+     13,
+     49,
+     11,
+     60,
+     0,
+     33
+    ],
+    "path": [
+     63,
+     62,
+     61,
+     53,
+     54,
+     55,
+     47,
+     39,
+     31,
+     23,
+     22,
+     21,
+     13,
+     14,
+     15,
+     7,
+     6,
+     5,
+     4,
+     3,
+     2,
+     10,
+     18,
+     26,
+     34,
+     42,
+     41,
+     49,
+     50,
+     51,
+     43,
+     35,
+     27,
+     19,
+     11,
+     12,
+     20,
+     28,
+     29,
+     30,
+     38,
+     46,
+     45,
+     37,
+     36,
+     44,
+     52,
+     60,
+     59,
+     58,
+     57,
+     56,
+     48,
+     40,
+     32,
+     24,
+     16,
+     8,
+     0,
+     1,
+     9,
+     17,
+     25,
+     33
+    ],
+    "par": 63
+   },
+   "stars": {
+    "three_moves": 63,
+    "two_moves": 94
+   },
+   "rewards": {
+    "first_clear_coins": 315
+   },
+   "unlock": {
+    "requires_level": 49
+   }
+  }
+ ]
+}
