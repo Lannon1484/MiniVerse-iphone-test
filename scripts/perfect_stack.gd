@@ -5,6 +5,7 @@ class_name PerfectStack
 # stands on. Score = blocks placed. Rules: scripts/stack_rules.gd.
 const StackPlayfield = preload("res://scripts/stack_playfield.gd")
 const Difficulty = preload("res://scripts/difficulty.gd")
+const GameWait = preload("res://scripts/game_wait.gd")
 const LevelData = preload("res://scripts/level_data.gd")
 const StackRules = preload("res://scripts/stack_rules.gd")
 signal finished(game_id: String, score: int, extra: Dictionary)
@@ -201,7 +202,7 @@ func _end_round(message: String, completed: bool) -> void:
     _sync_playfield()
     var extra := {"height": score, "blocks": score, "completed_tower": completed, "toppled": not completed, "min_margin": snappedf(minf(min_margin, 999.0), 0.1)}
     if topple_delay > 0.0 and not completed and is_inside_tree():
-        await get_tree().create_timer(topple_delay).timeout
+        await GameWait.seconds(self, topple_delay)
     finished.emit("stack", score, extra)
 
 func _button_style(c: Color) -> StyleBoxFlat:

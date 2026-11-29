@@ -2,7 +2,9 @@ extends "res://scripts/games/mini_base.gd"
 # Phase 53: Block Fit. Tap a piece in the tray, then tap the board to drop it. Tap a placed piece to pick it back up.
 const Rules = preload("res://scripts/games/block_fit_rules.gd")
 const PALETTE := [Color("#ff6b8a"), Color("#4fb8ff"), Color("#ffd166"), Color("#7ee08a"), Color("#b794ff"), Color("#ff9f5a")]
-const TRAY_CELL := 20.0
+const TRAY_CELL_MIN := 20.0
+const TRAY_CELL_MAX := 44.0
+const TRAY_FOOTER := 40.0        # space kept free for the MOVES line under the tray
 
 var cols := 3
 var rows := 3
@@ -65,6 +67,26 @@ func _layout() -> Dictionary:
 
 # Where each unplaced piece sits in the tray: {"piece": i, "rect": Rect2}.
 func tray_slots() -> Array:
+    return _pack_tray(tray_cell(), false)
+
+# The biggest square size at which every piece fits under the board. Placed pieces are counted too,
+# so the tray does not change size while the player is solving.
+func tray_cell() -> float:
+    var s: Vector2 = _size()
+    var size := TRAY_CELL_MAX
+    while size > TRAY_CELL_MIN:
+        var fits := true
+        for slot in _pack_tray(size, true):
+            var corner: Vector2 = (slot["rect"] as Rect2).end
+            if corner.x > s.x - 12.0 or corner.y > s.y - TRAY_FOOTER:
+                fits = false
+                break
+        if fits:
+            return size
+        size -= 2.0
+    return TRAY_CELL_MIN
+
+func _pack_tray(tray_size: float, include_placed: bool) -> Array:
     var s: Vector2 = _size()
     var lay: Dictionary = _layout()
     var slots: Array = []
@@ -72,7 +94,7 @@ func tray_slots() -> Array:
     var y: float = lay["tray_top"]
     var row_h := 0.0
     for i in range(pieces.size()):
-        if is_placed(i):
+        if is_placed(i) and not include_placed:
             continue
         var cells: Array = piece_cells(i)
         var w := 0
@@ -80,7 +102,7 @@ func tray_slots() -> Array:
         for c in cells:
             w = maxi(w, int((c as Array)[0]) + 1)
             h = maxi(h, int((c as Array)[1]) + 1)
-        var box := Vector2(float(w) * TRAY_CELL, float(h) * TRAY_CELL)
+        var box := Vector2(float(w), float(h)) * tray_size
         if x + box.x > s.x - 12.0 and x > 12.0:
             x = 12.0
             y += row_h + 14.0
@@ -181,10 +203,11 @@ func _draw_field(f: Control) -> void:
             var color: Color = PALETTE[int((pieces[v] as Dictionary)["color"]) % PALETTE.size()]
             f.draw_rect(rect, color)
             f.draw_rect(Rect2(rect.position, Vector2(rect.size.x, 5.0)), color.lightened(0.45))
-    for slot in tray_slots():
+    var tray_size: float = tray_cell()
+    for slot in _pack_tray(tray_size, false):
         var i: int = int(slot["piece"])
         var rect: Rect2 = slot["rect"]
         if i == selected:
             f.draw_rect(rect.grow(7.0), Color("#fef08a"), false, 3.0)
-        _draw_piece(f, piece_cells(i), rect.position, TRAY_CELL, PALETTE[int((pieces[i] as Dictionary)["color"]) % PALETTE.size()])
+        _draw_piece(f, piece_cells(i), rect.position, tray_size, PALETTE[int((pieces[i] as Dictionary)["color"]) % PALETTE.size()])
     _text(Vector2(f.size.x * 0.5, f.size.y - 8.0), "MOVES %d     PAR %d" % [moves, par], 20, Color("#e8ecff"), 400.0)

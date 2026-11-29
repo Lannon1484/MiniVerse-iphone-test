@@ -382,7 +382,7 @@ const PROFILE_TITLES := [
     {"id":"collector", "name":"Star Collector", "requirement":"Earn 20 best-rating stars."},
     {"id":"hunter", "name":"Achievement Hunter", "requirement":"Unlock 10 achievements."},
     {"id":"veteran", "name":"Arcade Veteran", "requirement":"Play 100 rounds."},
-    {"id":"master", "name":"Master of MiniVerse", "requirement":"Master all ten games."}
+    {"id":"master", "name":"Master of MiniVerse", "requirement":"Master all 50 games."}
 ]
 
 var tutorial_overlay: Control
@@ -1048,7 +1048,7 @@ func _shell():
     brand.add_child(header_crystal)
     var wallet_group := HBoxContainer.new()
     wallet_group.alignment = BoxContainer.ALIGNMENT_END
-    wallet_group.add_theme_constant_override("separation", 5)
+    wallet_group.add_theme_constant_override("separation", 12)
     header.add_child(wallet_group)
     var coin_icon := TextureRect.new()
     coin_icon.texture = preload("res://assets/ui/coin.png")
@@ -1071,7 +1071,9 @@ func _shell():
         settings_button.vertical_icon_alignment = VERTICAL_ALIGNMENT_CENTER
         settings_button.add_theme_constant_override("icon_max_width", 30)
         settings_button.tooltip_text = "Settings"
-        settings_button.custom_minimum_size = Vector2(48, 48)
+        settings_button.name = "HeaderSettings"
+        settings_button.custom_minimum_size = Vector2(56, 56)
+        settings_button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
         settings_button.focus_mode = Control.FOCUS_NONE
         settings_button.add_theme_font_size_override("font_size", 27)
         settings_button.add_theme_color_override("font_color", Color("#ffffff"))
@@ -2626,18 +2628,27 @@ func _result_ad_button(reward: int) -> void:
         return
     var ad_button := _button("WATCH AN AD: +%d BONUS COINS" % bonus, func(): pass, Color("#344a9b"), 52)
     ad_button.name = "ResultAdButton"
+    # A real ad answers later, when the player may have left this screen and the button is gone.
+    # Hold it weakly, pay first, and only then update the button if it still exists.
+    var button_ref: WeakRef = weakref(ad_button)
     ad_button.pressed.connect(func():
-        ad_button.disabled = true
+        var pressed_button: Button = button_ref.get_ref() as Button
+        if pressed_button != null:
+            pressed_button.disabled = true
         _run_ad("result_bonus", func(outcome: String):
-            if not is_instance_valid(ad_button):
-                return
             if outcome == "rewarded":
                 coins += bonus
                 _save()
-                ad_button.text = "+%d BONUS COINS ADDED" % bonus
+                if is_instance_valid(lobby_wallet_label):
+                    lobby_wallet_label.text = "%d" % coins
+            var shown_button: Button = button_ref.get_ref() as Button
+            if shown_button == null:
+                return
+            if outcome == "rewarded":
+                shown_button.text = "+%d BONUS COINS ADDED" % bonus
             else:
-                ad_button.text = _ad_outcome_text(outcome)
-                ad_button.disabled = outcome == "cap"
+                shown_button.text = _ad_outcome_text(outcome)
+                shown_button.disabled = outcome == "cap"
         )
     )
     content.add_child(ad_button)
@@ -4567,7 +4578,7 @@ func level_records_page() -> void:
             var clears: int = _level_stat(level_wins, id, str(level_key))
             var best: int = _level_stat(level_records, id, str(level_key))
             details.append("Level %s: best %d • %d clears / %d attempts" % [str(level_key), best, clears, attempts])
-        _card(str(g["title"]), progress + ("\\n" + "\\n".join(details) if not details.is_empty() else "\\nNo recorded levels yet."))
+        _card(str(g["title"]), progress + ("\n" + "\n".join(details) if not details.is_empty() else "\nNo recorded levels yet."))
         _replay_progress_widget(id, rounds)
     content.add_child(_button("BACK TO GAME LIBRARY", library, _theme_color(), 52))
 
@@ -5981,19 +5992,35 @@ func _login_claim() -> void:
 
 
 func _weekly_period_key() -> String:
-    # ISO-style Monday week boundary using the local device calendar.
-    var today: Dictionary = Time.get_date_dict_from_system()
-    var weekday: int = int(today.get("weekday", 1))
+    return _monday_of(Time.get_date_string_from_system())
+
+
+# The Monday that starts the week of a calendar date ("YYYY-MM-DD"). Only the date is used, never the clock:
+# mixing the local weekday with the UTC date used to change the key (and wipe progress) every day outside UTC.
+static func _monday_of(date_text: String) -> String:
+    var noon: int = int(Time.get_unix_time_from_datetime_string(date_text + "T12:00:00"))
     # Godot: Sunday=0, Monday=1, ..., Saturday=6.
-    var days_since_monday: int = (weekday + 6) % 7
-    var now: float = Time.get_unix_time_from_system()
-    var date_text: String = Time.get_date_string_from_unix_time(now - float(days_since_monday) * 86400.0)
-    return date_text
+    var weekday: int = int(Time.get_date_dict_from_unix_time(noon)["weekday"])
+    return Time.get_date_string_from_unix_time(noon - ((weekday + 6) % 7) * 86400)
+
+
+# Saves from before Phase 59.2 can hold a key one day off: Tuesday (west of UTC) or Sunday (east of UTC).
+# Both belong to the week of the nearest Monday, so that week's progress is kept.
+static func _same_week_key(saved_key: String, period: String) -> bool:
+    if saved_key == period:
+        return true
+    if saved_key.length() != 10:
+        return false
+    var saved_noon: int = int(Time.get_unix_time_from_datetime_string(saved_key + "T12:00:00"))
+    var period_noon: int = int(Time.get_unix_time_from_datetime_string(period + "T12:00:00"))
+    return absi(saved_noon - period_noon) <= 86400
 
 
 func _weekly_reset_if_needed() -> void:
     var period: String = _weekly_period_key()
-    if weekly_key != period:
+    if _same_week_key(weekly_key, period):
+        weekly_key = period
+    else:
         weekly_key = period
         weekly_progress = {}
         weekly_claimed = {}
@@ -6275,14 +6302,14 @@ func daily_game_history() -> void:
         total_attempts += int(entry.get("attempts", 0))
         if bool(entry.get("completed", false)):
             completed_days += 1
-    _card("YOUR DAILY DASH RECORD", "Days participated: %d\\nChallenges completed: %d\\nTotal featured-game attempts: %d" % [dates.size(), completed_days, total_attempts])
+    _card("YOUR DAILY DASH RECORD", "Days participated: %d\nChallenges completed: %d\nTotal featured-game attempts: %d" % [dates.size(), completed_days, total_attempts])
     if dates.is_empty():
         _card("NO DAILY GAMES YET", "Play today's featured game from the lobby to start your history.")
     else:
         for date in dates:
             var entry: Dictionary = daily_feature_history[date]
             var status: String = "COMPLETED" if bool(entry.get("completed", false)) else "IN PROGRESS"
-            _card(str(date) + "  -  " + status, "%s\\nAttempts: %d  |  Best score: %d" % [_game_name(str(entry.get("game", ""))), int(entry.get("attempts", 0)), int(entry.get("best", 0))])
+            _card(str(date) + "  -  " + status, "%s\nAttempts: %d  |  Best score: %d" % [_game_name(str(entry.get("game", ""))), int(entry.get("attempts", 0)), int(entry.get("best", 0))])
     content.add_child(_button("BACK TO LOBBY", home, Color("#344a9b"), 54))
 
 

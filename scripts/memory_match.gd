@@ -1,6 +1,7 @@
 extends Control
 class_name MemoryMatch
 const GameplayPop = preload("res://scripts/gameplay_pop.gd")
+const GameWait = preload("res://scripts/game_wait.gd")
 const FantasyObjects = preload("res://scripts/fantasy_arcade_objects.gd")
 
 signal finished(game_id: String, score: int, extra: Dictionary)
@@ -47,6 +48,14 @@ var score_label: Label
 var grid: GridContainer
 var running := true
 var round_serial := 0
+
+# The pause and tutorial overlays are see-through, so hide the cards while the game is frozen.
+# Otherwise pausing would give unlimited time to memorize them.
+func _notification(what: int) -> void:
+    if what == NOTIFICATION_DISABLED and is_instance_valid(grid):
+        grid.modulate.a = 0.0
+    elif what == NOTIFICATION_ENABLED and is_instance_valid(grid):
+        grid.modulate.a = 1.0
 
 func start_game() -> void:
     _build_ui()
@@ -161,7 +170,7 @@ func _new_round() -> void:
     status_label.text = "Level %d • Memorize the pictures! (%.1f seconds)" % [difficulty_level, preview_seconds]
     for i in range(buttons.size()):
         buttons[i].icon = PICTURES[cards[i]]
-    await get_tree().create_timer(preview_seconds).timeout
+    await GameWait.seconds(self, preview_seconds)
     if not is_inside_tree() or this_round != round_serial:
         return
     for i in range(buttons.size()):
@@ -232,7 +241,7 @@ func _pick(index: int) -> void:
         first_pick = -1
         var this_round: int = round_serial
         _refresh_stats()
-        await get_tree().create_timer(flip_back_seconds).timeout
+        await GameWait.seconds(self, flip_back_seconds)
         if not is_inside_tree() or this_round != round_serial or not running: return
         if not matched[old_pick]:
             buttons[old_pick].text = ""

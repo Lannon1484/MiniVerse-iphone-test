@@ -1,6 +1,7 @@
 extends Control
 class_name ColorSort
 const GameplayPop = preload("res://scripts/gameplay_pop.gd")
+const GameWait = preload("res://scripts/game_wait.gd")
 
 signal finished(game_id: String, score: int, extra: Dictionary)
 signal gameplay_sound(kind: String)
@@ -236,7 +237,7 @@ func _pick(index: int) -> void:
     status.text = "Pouring..."
     # Leave the source and destination unchanged visually until the liquid travels.
     _play_pour_effect(source_index, index, moved_color)
-    await get_tree().create_timer(0.52).timeout
+    await GameWait.seconds(self, 0.52)
     if not is_inside_tree():
         return
     animating = false

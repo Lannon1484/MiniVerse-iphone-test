@@ -57,6 +57,8 @@ call :run_test frames_screen     frames_screen_test.gd       phase_45_frames_san
 call :run_test profile_pages     profile_pages_test.gd       phase_46_profile_sandbox   ""
 call :run_test results_screen   results_screen_test.gd     phase_47_results_sandbox   ""
 call :run_test monetization     monetization_test.gd        phase_59_monetization_sandbox ""
+call :run_test phase_59_2      phase_59_2_test.gd          phase_59_2_sandbox       ""
+call :run_test phase_59_3      phase_59_3_test.gd          phase_59_3_sandbox       ""
 call :run_test hud_screen       hud_screen_test.gd         phase_48_hud_sandbox       ""
 call :run_test tutorial_screen tutorial_screen_test.gd    phase_52_tutorial_sandbox  ""
 call :run_test pulse_game      newgame_test.gd           phase_49_pulse_sandbox   "--game=pulse"

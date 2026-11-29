@@ -38,11 +38,17 @@ func start_game() -> void:
         # No level data: a short straight course.
         gates = 6
         centers = [0.5, 0.5, 0.5, 0.5, 0.5, 0.5]
-    ly = _height() * 0.5
     _build_frame("LANTERN LIFT", "Level %d: tap to lift the lantern through the gaps. Pass %d gates to clear the level (%d in all)." % [difficulty_level, int(ceil(float(goal) / 10.0)), gates], 560.0)
     field.draw_cb = _draw_field
     field.input_cb = _on_input
+    field.resized.connect(_center_lantern)
+    _center_lantern()
     running = true
+
+# The field gets its real height after start_game(), so the lantern is centred again when its size changes.
+func _center_lantern() -> void:
+    if not started:
+        ly = _height() * 0.5
 
 func _process(delta: float) -> void:
     clock += delta

@@ -114,6 +114,14 @@ func start_game() -> void:
     fx_shake = 0.0
     fx_hammer_swing = 0.0
     fx_glow = 0.0
+    # The shared backdrop repeats the sword and fire behind the text, so shade it to keep the controls readable.
+    # The forge picture in the panel above is drawn on top of this and stays bright.
+    var shade := ColorRect.new()
+    shade.name = "ForgeShade"
+    shade.color = Color("#150f2e", 0.93)
+    shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    add_child(shade)
     var root := VBoxContainer.new()
     root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
     # Compact layout: the title and level are already shown by the banner above this screen, and the STRIKE button sits
