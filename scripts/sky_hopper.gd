@@ -28,7 +28,8 @@ var mover_amp: float = 50.0
 var mover_w: float = 1.2
 var star_chance: float = 0.55
 var star_value: int = 25
-# One entry per platform in `platforms`: kind 0 normal, 1 moving, 2 crumbling; base_x; phase; broke_at (-1 = still whole); gone.
+# One entry per platform in `platforms`: kind 0 normal, 1 moving, 2 crumbling; base_x; phase; broke_at (-1 = still whole); gone;
+# back_at (when a crumbling platform last came back, if it has).
 var plat_info: Array = []
 var clock: float = 0.0
 var star_points: int = 0
@@ -246,6 +247,7 @@ func _physics_process(delta: float) -> void:
                 velocity.y = JUMP
                 if int(plat_info[i]["kind"]) == 2:
                     plat_info[i]["broke_at"] = clock
+                _restore_next(i)
                 break
     if player.y < highest:
         highest = player.y
@@ -278,6 +280,17 @@ func _physics_process(delta: float) -> void:
         for i in range(12):
             _add_platform()
     _refresh()
+
+# A jump can never cross two gaps, so a player who falls below a used crumbling platform has no way back up.
+# That platform comes back when they land just below it, and crumbles again after one more bounce.
+func _restore_next(landed: int) -> void:
+    var next: int = landed + 1
+    if next >= plat_info.size() or not bool(plat_info[next]["gone"]):
+        return
+    plat_info[next]["gone"] = false
+    plat_info[next]["broke_at"] = -1.0
+    plat_info[next]["back_at"] = clock
+    GameplayPop.celebrate(message, "PLATFORM RESTORED!", GOLD)
 
 # Moving platforms slide around their base position; crumbling ones vanish shortly after being bounced on.
 func _update_platforms() -> void:
@@ -353,6 +366,10 @@ class HopperArena extends Control:
                 top_color = Color("#ffb86b")         # crumbling: orange, turns red as it breaks
                 if float(info["broke_at"]) >= 0.0:
                     top_color = Color("#ff6b5e")
+            # A short glow shows which platform came back.
+            var glow: float = 1.0 - (g.clock - float(info.get("back_at", -10.0))) / 0.8
+            if glow > 0.0:
+                draw_rect(Rect2(pos + Vector2(-hw - 8.0, -16.0) * scale_factor, Vector2(hw * 2.0 + 16.0, 40.0) * scale_factor), Color("#fff3a5", 0.75 * glow), true)
             draw_rect(Rect2(pos + Vector2(-hw, -2) * scale_factor, Vector2(hw * 2.0, 18) * scale_factor), side_color, true)
             draw_rect(Rect2(pos + Vector2(-hw, -7) * scale_factor, Vector2(hw * 2.0, 10) * scale_factor), top_color, true)
             draw_line(pos + Vector2(-hw + 1.0, -8) * scale_factor, pos + Vector2(hw - 1.0, -8) * scale_factor, Color("#ffe3a0"), 3.0 * scale_factor)
