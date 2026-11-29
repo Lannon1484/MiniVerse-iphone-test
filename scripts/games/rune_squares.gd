@@ -1,6 +1,8 @@
 extends "res://scripts/games/mini_base.gd"
 # Phase 52: Rune Squares. Fill every blank so each rune appears once in every row and column.
+const FantasyObjects = preload("res://scripts/fantasy_arcade_objects.gd")
 const Rules = preload("res://scripts/games/rune_squares_rules.gd")
+const FOOTER := 34.0          # space for the counters below the board
 const PALETTE := [Color("#ff6b8a"), Color("#4fb8ff"), Color("#ffd166"), Color("#7ee08a"), Color("#c49bff"), Color("#ff9a3d")]
 
 var n_size := 4
@@ -61,7 +63,7 @@ func start_game() -> void:
         hover.bg_color = (PALETTE[v - 1] as Color).lightened(0.2)
         b.add_theme_stylebox_override("hover", hover)
         b.add_theme_stylebox_override("pressed", hover)
-        b.add_theme_color_override("font_color", Color("#1a1040"))
+        FantasyObjects.set_text_color(b, Color("#1a1040"))
         b.pressed.connect(place_rune.bind(v))
         palette.add_child(b)
         buttons.append(b)
@@ -98,8 +100,8 @@ func _layout() -> Dictionary:
     var s: Vector2 = field.size if is_instance_valid(field) else Vector2.ZERO
     if s.x < 60.0 or s.y < 60.0:
         s = Vector2(520.0, 400.0)
-    var cell: float = minf(minf((s.x - 24.0) / float(n_size), (s.y - 24.0) / float(n_size)), 72.0)
-    return {"cell": cell, "origin": Vector2((s.x - cell * float(n_size)) * 0.5, (s.y - cell * float(n_size)) * 0.5)}
+    var cell: float = minf(minf((s.x - 24.0) / float(n_size), (s.y - 14.0 - FOOTER) / float(n_size)), 96.0)
+    return {"cell": cell, "origin": Vector2((s.x - cell * float(n_size)) * 0.5, (s.y - FOOTER - cell * float(n_size)) * 0.5)}
 
 func _on_input(event: InputEvent) -> void:
     var p: Vector2 = _tap_position(event)
@@ -173,16 +175,17 @@ func _draw_field(f: Control) -> void:
     var cell: float = lay["cell"]
     var o: Vector2 = lay["origin"]
     var bad: Array = Rules.conflicts(grid_cells, n_size)
+    _board_panel(Rect2(o, Vector2(cell, cell) * float(n_size)))
     for i in range(n_size * n_size):
         var x: int = i % n_size
         var y: int = floori(float(i) / float(n_size))
         var rect := Rect2(o + Vector2(float(x), float(y)) * cell, Vector2(cell, cell)).grow(-2.5)
         var v: int = int(grid_cells[i])
         var given: bool = int(givens[i]) != 0
-        var fill: Color = Color(0.08, 0.06, 0.24, 0.75)
         if v > 0:
-            fill = (PALETTE[(v - 1) % PALETTE.size()] as Color).darkened(0.25 if given else 0.0)
-        f.draw_rect(rect, fill)
+            f.draw_rect(rect, (PALETTE[(v - 1) % PALETTE.size()] as Color).darkened(0.25 if given else 0.0))
+        else:
+            _open_cell(rect)
         if bad.has(i):
             f.draw_rect(rect, Color("#ff3b5c"), false, 4.0)
         if i == selected:

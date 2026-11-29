@@ -119,7 +119,7 @@ func _build_ui() -> void:
     var viewport: Vector2 = get_viewport_rect().size
     # Cap by both dimensions: the board and all three piece choices
     # must fit on short phones without pushing controls below the fold.
-    var width: float = minf(minf(370.0, viewport.x - 52.0), viewport.y * 0.46)
+    var width: float = minf(minf(500.0, viewport.x - 52.0), viewport.y * 0.46)
     var side: float = maxf(24.0, floorf((width - 21.0) / float(SIZE)))
     cell_side = int(side)
     for y in range(SIZE):
@@ -136,6 +136,9 @@ func _build_ui() -> void:
     title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     title.add_theme_font_size_override("font_size", 17)
     title.add_theme_color_override("font_color", Color("#ffde94"))
+    # The title sits on the crystal picture.
+    title.add_theme_color_override("font_outline_color", Color("#170b38"))
+    title.add_theme_constant_override("outline_size", 8)
     root.add_child(title)
     var offer_row := HBoxContainer.new()
     offer_row.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -143,9 +146,9 @@ func _build_ui() -> void:
     root.add_child(offer_row)
     for i in range(3):
         var offer := Button.new()
-        offer.custom_minimum_size = Vector2(94, 76)
+        offer.custom_minimum_size = Vector2(128, 96)
         offer.focus_mode = Control.FOCUS_NONE
-        offer.add_theme_font_size_override("font_size", 22)
+        offer.add_theme_font_size_override("font_size", 26)
         offer.pressed.connect(_select.bind(i))
         offer_row.add_child(offer)
         offer_buttons.append(offer)

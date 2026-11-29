@@ -83,7 +83,7 @@ func _build() -> void:
     root.add_child(grid)
     for i in range(9):
         var b := Button.new()
-        b.custom_minimum_size = Vector2(0, 102)
+        b.custom_minimum_size = Vector2(0, 150)
         b.icon = HOLE_IMAGE
         b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
         b.expand_icon = true

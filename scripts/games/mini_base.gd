@@ -9,6 +9,10 @@ const LevelData = preload("res://scripts/level_data.gd")
 const FieldScript = preload("res://scripts/games/mini_field.gd")
 const GOLD_TEXT := Color("#ffe9a8")
 const SOFT_TEXT := Color("#aeb8df")
+const PANEL := Color("#171238")
+const PANEL_EDGE := Color("#8f7fe0")
+const OPEN_CELL := Color("#3b3280")
+const OPEN_EDGE := Color("#7d70cf")
 
 var game_id := ""
 var difficulty_level := 1
@@ -69,3 +73,20 @@ func _tap_position(event: InputEvent) -> Vector2:
 func _text(at: Vector2, text: String, size: int, color: Color, width: float = 200.0) -> void:
     var font: Font = ThemeDB.fallback_font
     field.draw_string(font, at - Vector2(width * 0.5, 0.0), text, HORIZONTAL_ALIGNMENT_CENTER, width, size, color)
+
+# A solid panel behind a board, so the background picture does not show through it.
+func _board_panel(rect: Rect2, margin: float = 4.0) -> void:
+    field.draw_rect(rect.grow(margin), PANEL)
+    field.draw_rect(rect.grow(margin), PANEL_EDGE, false, 2.0)
+
+# An empty square that is easy to see on the panel.
+func _open_cell(rect: Rect2) -> void:
+    field.draw_rect(rect, OPEN_CELL)
+    field.draw_rect(rect.grow(-1.0), OPEN_EDGE, false, 2.0)
+
+# Text on its own dark label, for places where game pieces pass behind it.
+func _badge(at: Vector2, text: String, size: int, color: Color) -> void:
+    var text_size: Vector2 = ThemeDB.fallback_font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, size)
+    var rect := Rect2(at.x - text_size.x * 0.5, at.y - float(size), text_size.x, float(size) * 1.25)
+    field.draw_rect(rect.grow_individual(10.0, 4.0, 10.0, 4.0), Color(PANEL, 0.92))
+    _text(at, text, size, color, text_size.x + 20.0)

@@ -5,12 +5,16 @@ const W := 360.0
 const H := 440.0
 const RAIL_Y := 34.0
 const FLOOR_Y := 352.0
+const VALUE_W := 27.0         # size of a value label, in the same units as W and H
+const VALUE_H := 15.0
+const VALUE_ROWS := 5
 
 var st: Dictionary = {}
 var drops_left := 6
 var acc := 0.0
 var drop_button: Button
 var flashes: Array = []
+var value_rows: Dictionary = {}
 
 func start_game() -> void:
     game_id = "claw"
@@ -106,6 +110,41 @@ func _claw_pos() -> Vector2:
         depth = 0.0
     return Vector2(float(st["drop_x"]), RAIL_Y + (FLOOR_Y - 40.0 - RAIL_Y) * depth)
 
+# Values sit in rows below the prizes, so they can be read when prizes overlap. A value stays in its row until that
+# row is taken, and may move sideways to find room when a crowd fills every row.
+# Returns {"x": prize x, "at": label centre, "value": v}.
+func _value_spots() -> Array:
+    var spots: Array = []
+    var prizes: Array = st["prizes"]
+    for i in range(prizes.size()):
+        if not bool(prizes[i]["alive"]):
+            continue
+        var x: float = Rules.prize_x(prizes[i], float(st["clock"]))
+        var at: Vector2 = _free_value_spot(spots, x, int(value_rows.get(i, i % VALUE_ROWS)))
+        value_rows[i] = roundi((at.y - FLOOR_Y - 10.0) / VALUE_H)
+        spots.append({"x": x, "at": at, "value": int(prizes[i]["v"])})
+    return spots
+
+func _free_value_spot(spots: Array, x: float, first_row: int) -> Vector2:
+    var home: float = clampf(x, VALUE_W * 0.5 + 2.0, W - VALUE_W * 0.5 - 2.0)
+    for shift in [0.0, 14.0, -14.0, 28.0, -28.0, 42.0, -42.0]:
+        for step in range(VALUE_ROWS):
+            var at := Vector2(home + shift, FLOOR_Y + 10.0 + VALUE_H * float((first_row + step) % VALUE_ROWS))
+            if at.x < VALUE_W * 0.5 or at.x > W - VALUE_W * 0.5:
+                continue
+            var free := true
+            for other in spots:
+                var gap: Vector2 = ((other["at"] as Vector2) - at).abs()
+                if gap.x < VALUE_W and gap.y < VALUE_H - 0.01:
+                    free = false
+                    break
+            if free:
+                return at
+    return Vector2(home, FLOOR_Y + 10.0)
+
+func _prize_color(value: int) -> Color:
+    return Color("#ff6b8a") if value <= 10 else (Color("#ffb54d") if value <= 20 else (Color("#7ee08a") if value <= 30 else Color("#9b80ff")))
+
 func _draw_field(f: Control) -> void:
     var v: Dictionary = _view()
     var k: float = float(v["k"])
@@ -119,11 +158,16 @@ func _draw_field(f: Control) -> void:
         if not bool(pz["alive"]):
             continue
         var c: Vector2 = o + Vector2(Rules.prize_x(pz, clock), FLOOR_Y - 18.0) * k
-        var val: int = int(pz["v"])
-        var col := Color("#ff6b8a") if val <= 10 else (Color("#ffb54d") if val <= 20 else (Color("#7ee08a") if val <= 30 else Color("#9b80ff")))
-        f.draw_circle(c, 18.0 * k, col)
+        f.draw_circle(c, 18.0 * k, _prize_color(int(pz["v"])))
+        f.draw_arc(c, 18.0 * k, 0.0, TAU, 28, Color("#2a1030"), 2.0)
         f.draw_circle(c + Vector2(-5, -5) * k, 5.0 * k, Color(1, 1, 1, 0.5))
-        _text(c + Vector2(0, 6.0 * k), str(val), int(clampf(15.0 * k, 11.0, 20.0)), Color("#2a1030"), 50.0)
+    var spots: Array = _value_spots()
+    for spot in spots:
+        f.draw_line(o + Vector2(float(spot["x"]), FLOOR_Y) * k, o + (spot["at"] as Vector2) * k, Color(1, 1, 1, 0.45), 2.0)
+    for spot in spots:
+        var label := Rect2(o + ((spot["at"] as Vector2) - Vector2(VALUE_W, VALUE_H) * 0.5) * k, Vector2(VALUE_W, VALUE_H) * k).grow(-1.0)
+        f.draw_rect(label, _prize_color(int(spot["value"])))
+        _text(label.get_center() + Vector2(0.0, 4.6 * k), str(int(spot["value"])), int(clampf(13.0 * k, 11.0, 22.0)), Color("#2a1030"), VALUE_W * k)
     var cp: Vector2 = _claw_pos()
     var cs: Vector2 = o + cp * k
     var gw: float = float(st["gw"]) * k

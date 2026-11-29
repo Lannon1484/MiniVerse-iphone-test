@@ -1,6 +1,7 @@
 extends "res://scripts/games/mini_base.gd"
 # Phase 50: Paint Flood. Pick a colour to repaint the corner region. Make the whole board one colour within the move limit.
 const Rules = preload("res://scripts/games/paint_flood_rules.gd")
+const FOOTER := 36.0          # space for the counters below the board
 const PALETTE := [Color("#ff6b8a"), Color("#4fb8ff"), Color("#ffd166"), Color("#7ee08a"), Color("#c49bff"), Color("#ff9a3d")]
 
 var cols := 5
@@ -82,8 +83,8 @@ func _layout() -> Dictionary:
     var s: Vector2 = field.size if is_instance_valid(field) else Vector2.ZERO
     if s.x < 60.0 or s.y < 60.0:
         s = Vector2(520.0, 440.0)
-    var cell: float = minf(minf((s.x - 24.0) / float(cols), (s.y - 24.0) / float(rows)), 80.0)
-    return {"cell": cell, "origin": Vector2((s.x - cell * float(cols)) * 0.5, (s.y - cell * float(rows)) * 0.5)}
+    var cell: float = minf(minf((s.x - 24.0) / float(cols), (s.y - 14.0 - FOOTER) / float(rows)), 80.0)
+    return {"cell": cell, "origin": Vector2((s.x - cell * float(cols)) * 0.5, (s.y - FOOTER - cell * float(rows)) * 0.5)}
 
 func _on_input(event: InputEvent) -> void:
     var p: Vector2 = _tap_position(event)

@@ -66,6 +66,7 @@ func start_game() -> void:
     hud.add_theme_color_override("font_color", Color("#f6f1e8"))
     root.add_child(hud)
     arena = Control.new()
+    arena.clip_contents = true
     arena.custom_minimum_size = Vector2(0, 440)
     arena.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     arena.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -83,7 +84,7 @@ func start_game() -> void:
     restart.text = "RESTART ROUND"
     restart.custom_minimum_size.y = 52
     restart.add_theme_stylebox_override("normal", FantasyObjects.action_button(true))
-    restart.add_theme_stylebox_override("hover", FantasyObjects.surface(Color("#4796ff")))
+    restart.add_theme_stylebox_override("hover", FantasyObjects.surface(Color("#3a86ee")))
     restart.add_theme_stylebox_override("pressed", FantasyObjects.surface(Color("#1955ad")))
     restart.add_theme_color_override("font_color", Color.WHITE)
     restart.pressed.connect(_restart)

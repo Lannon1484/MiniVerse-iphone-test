@@ -1,8 +1,10 @@
 extends RefCounted
 # Phase 47: pure rules for the results screen (no UI).
 
-# Puzzle games have no score-vs-goal meter.
-const NO_METER_GAMES := ["memory", "sort", "dots"]
+const GameRegistry = preload("res://scripts/game_registry.gd")
+
+# Puzzles are cleared by solving them, so they have no score goal or meter. Newer puzzles are listed in the registry.
+const NO_METER_GAMES := ["memory", "sort", "dots", "slide"]
 
 
 static func headline(passed: bool) -> String:
@@ -14,7 +16,11 @@ static func subtitle(played_level: int, passed: bool) -> String:
 
 
 static func has_goal_meter(game_id: String) -> bool:
-    return not NO_METER_GAMES.has(game_id)
+    return not NO_METER_GAMES.has(game_id) and not GameRegistry.is_puzzle(game_id)
+
+
+static func score_line(game_id: String, score: int, goal: int) -> String:
+    return "SCORE  %d  /  GOAL %d" % [score, goal] if has_goal_meter(game_id) else "SCORE  %d" % score
 
 
 # Score as a percent of the goal (can pass 100).

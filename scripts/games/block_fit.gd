@@ -188,17 +188,18 @@ func _draw_field(f: Control) -> void:
     var lay: Dictionary = _layout()
     var cell: float = lay["cell"]
     var o: Vector2 = lay["origin"]
+    _board_panel(Rect2(o, Vector2(float(cols), float(rows)) * cell))
     for i in range(cols * rows):
         var x: int = i % cols
         var y: int = floori(float(i) / float(cols))
         var rect := Rect2(o + Vector2(float(x), float(y)) * cell, Vector2(cell, cell)).grow(-1.5)
         var v: int = int(grid[i])
         if v == Rules.BLOCKED:
-            f.draw_rect(rect, Color("#2b2140"))
-            f.draw_line(rect.position, rect.end, Color("#4a3c70"), 3.0)
-            f.draw_line(Vector2(rect.end.x, rect.position.y), Vector2(rect.position.x, rect.end.y), Color("#4a3c70"), 3.0)
+            f.draw_rect(rect, Color("#0c0820"))
+            f.draw_line(rect.position, rect.end, Color("#7a6ba8"), 3.0)
+            f.draw_line(Vector2(rect.end.x, rect.position.y), Vector2(rect.position.x, rect.end.y), Color("#7a6ba8"), 3.0)
         elif v == Rules.FREE:
-            f.draw_rect(rect, Color(0.05, 0.03, 0.18, 0.6))
+            _open_cell(rect)
         else:
             var color: Color = PALETTE[int((pieces[v] as Dictionary)["color"]) % PALETTE.size()]
             f.draw_rect(rect, color)

@@ -135,8 +135,16 @@ func _finish() -> void:
 func _draw_field(f: Control) -> void:
     var s: Vector2 = f.size
     var belt_x: float = s.x * 0.5
-    f.draw_rect(Rect2(belt_x - 44.0, 0.0, 88.0, s.y - 24.0), Color("#2a2347"))
-    f.draw_rect(Rect2(belt_x - 44.0, s.y - 60.0, 88.0, 4.0), Color("#fef08a"))
+    var belt_w: float = minf(240.0, s.x - 40.0)
+    var belt_left: float = belt_x - belt_w * 0.5
+    f.draw_rect(Rect2(belt_left, 0.0, belt_w, s.y - 24.0), Color("#2a2347"))
+    var slat := 20.0
+    while slat < s.y - 70.0:
+        f.draw_rect(Rect2(belt_left, slat, belt_w, 3.0), Color("#3d3466"))
+        slat += 34.0
+    for rail_x in [belt_left - 12.0, belt_left + belt_w]:
+        f.draw_rect(Rect2(rail_x, 0.0, 12.0, s.y - 24.0), Color("#8f7fe0"))
+    f.draw_rect(Rect2(belt_left, s.y - 60.0, belt_w, 5.0), Color("#fef08a"))
     var top: float = 30.0
     var bottom: float = s.y - 80.0
     for i in range(belt.size() - 1, -1, -1):

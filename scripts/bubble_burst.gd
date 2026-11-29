@@ -137,10 +137,10 @@ func _build_ui() -> void:
     for col in range(COLS):
         var button := Button.new()
         button.text = "↑"
-        button.custom_minimum_size = Vector2(0, 46)
+        button.custom_minimum_size = Vector2(0, 68)
         button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
         button.size_flags_stretch_ratio = 1.0
-        button.add_theme_font_size_override("font_size", 22)
+        button.add_theme_font_size_override("font_size", 28)
         button.add_theme_color_override("font_color", Color("#fff4c6"))
         button.add_theme_stylebox_override("normal", FantasyObjects.action_button(false))
         button.add_theme_stylebox_override("hover", FantasyObjects.surface(Color("#8855c5")))

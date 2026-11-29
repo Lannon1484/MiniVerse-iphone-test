@@ -135,4 +135,4 @@ func _draw_field(f: Control) -> void:
     f.draw_line(p + Vector2(0, -RADIUS), p + Vector2(0, -RADIUS - 8.0), Color("#c9962e"), 3.0)
     if not started:
         _text(Vector2(s.x * 0.5, s.y * 0.25), "TAP TO FLY", 28, Color("#fef08a"), 360.0)
-    _text(Vector2(s.x - 80.0, 30.0), "GATES %d / %d" % [passed, gates], 20, Color("#e8ecff"), 160.0)
+    _badge(Vector2(s.x - 90.0, 34.0), "GATES %d / %d" % [passed, gates], 20, Color("#e8ecff"))

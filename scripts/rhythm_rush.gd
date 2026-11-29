@@ -76,6 +76,7 @@ func start_game() -> void:
     stats.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     layout.add_child(stats)
     arena = BeatBoard.new()
+    arena.clip_contents = true
     arena.game = self
     arena.custom_minimum_size = Vector2(0, 495)
     arena.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -94,8 +95,13 @@ func start_game() -> void:
         b.text = ["PINK", "BLUE", "GOLD", "PURPLE"][i]
         b.custom_minimum_size.y = 82
         b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-        b.add_theme_font_size_override("font_size", 12)
-        b.add_theme_color_override("font_color", COLORS[i])
+        # Each button is the colour of its lane, with dark text.
+        b.add_theme_stylebox_override("normal", FantasyObjects.surface(COLORS[i]))
+        b.add_theme_stylebox_override("hover", FantasyObjects.surface(COLORS[i].lightened(0.2), true))
+        b.add_theme_stylebox_override("pressed", FantasyObjects.surface(COLORS[i].lightened(0.4), true))
+        b.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+        b.add_theme_font_size_override("font_size", 22)
+        FantasyObjects.set_text_color(b, Color("#1d0a3f"))
         b.pressed.connect(_hit.bind(i))
         controls.add_child(b)
     var restart := Button.new()

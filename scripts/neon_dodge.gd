@@ -60,6 +60,7 @@ func start_game() -> void:
     hud.add_theme_color_override("font_color", GOLD)
     root.add_child(hud)
     arena = Control.new()
+    arena.clip_contents = true
     arena.custom_minimum_size = Vector2(0, 460)
     arena.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     arena.size_flags_vertical = Control.SIZE_EXPAND_FILL

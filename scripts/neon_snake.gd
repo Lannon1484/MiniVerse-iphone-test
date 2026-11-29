@@ -375,7 +375,9 @@ class SnakeBoard extends Control:
         draw_colored_polygon(star_points, Color("#ffda68"))
         if old_food.x >= 0 and t < 1.0:
             var shrink: float = 1.0 - smoothstep(0.55, 1.0, t)
-            draw_colored_polygon(_star_points(origin + (Vector2(old_food) + Vector2(0.5, 0.5)) * cell, cell, shrink), Color("#ffda68", shrink))
+            # A star this small cannot be seen, and is too small to draw.
+            if shrink > 0.05:
+                draw_colored_polygon(_star_points(origin + (Vector2(old_food) + Vector2(0.5, 0.5)) * cell, cell, shrink), Color("#ffda68", shrink))
         # Each segment glides from where it was to where it is now.
         var points: Array[Vector2] = []
         for i in range(snake.size()):

@@ -44,7 +44,7 @@ func start_game() -> void:
         rows = 2
         sequence = [0, 1, 3]
         rounds = 3
-    _build_frame("ECHO TILES", "Level %d: watch the tiles, then %s the sequence. %d lives." % [difficulty_level, "repeat it in REVERSE" if reverse else "repeat", lives], 520.0)
+    _build_frame("ECHO TILES", "Level %d: watch the tiles, then repeat the sequence%s. %d lives." % [difficulty_level, " in REVERSE ORDER (last tile first)" if reverse else "", lives], 520.0)
     field.draw_cb = _draw_field
     field.input_cb = _on_input
     _start_show()

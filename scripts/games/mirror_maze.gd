@@ -144,8 +144,8 @@ func _draw_field(f: Control) -> void:
         var h: float = cell * 0.36
         var a: Vector2 = Vector2(-h, h) if int(orient[k]) == 0 else Vector2(-h, -h)
         var b: Vector2 = Vector2(h, -h) if int(orient[k]) == 0 else Vector2(h, h)
-        f.draw_line(mc + a, mc + b, Color("#9fe8ff"), 8.0)
-        f.draw_line(mc + a, mc + b, Color.WHITE, 3.0)
+        f.draw_line(mc + a, mc + b, Color("#4fc3f7"), 15.0)
+        f.draw_line(mc + a, mc + b, Color.WHITE, 6.0)
     var sc: Vector2 = _center(source, lay)
     f.draw_circle(sc, cell * 0.2, Color("#ff9a3d"))
     _text(Vector2(f.size.x * 0.5, f.size.y - 8.0), "TURNS %d     PAR %d" % [moves, par], 20, Color("#e8ecff"), 400.0)

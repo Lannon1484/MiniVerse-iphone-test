@@ -2,7 +2,7 @@ extends RefCounted
 # Phase 48: pure rules for the in-game HUD (no UI): which live stats each game shows and how they read.
 
 # Games that expose a `goal` value next to `score`.
-const GOAL_GAMES := ["snake", "hopper", "rhythm", "dodge", "fruit", "bubble", "runner", "gems", "pulse", "clock", "lift"]
+const GOAL_GAMES := ["hopper", "rhythm", "dodge", "fruit", "bubble", "runner", "gems", "pulse", "clock", "lift"]
 const MOVE_GAMES := ["sort", "dots", "slide", "lights", "pipes", "glide", "swap", "mirror", "runes", "trail", "blocks", "golf", "sprites", "rally", "maze", "herd", "pyramid", "blend", "bridges", "dice"]
 
 
@@ -17,6 +17,9 @@ static func stat_defs(game_id: String) -> Array:
             return [score, moves]
         "stack":
             return [score]
+        "snake":
+            # The level goal counts stars, not points.
+            return [score, {"label": "STARS", "prop": "eaten", "prop2": "goal", "kind": "pair"}]
         "memory":
             return [score, moves]
         "forge":
@@ -52,7 +55,7 @@ static func value_text(kind: String, value, value2 = null) -> String:
         "goal":
             return "—" if int(value) <= 0 else str(int(value))
         "pair":
-            return "%d / %d" % [int(value), int(value2)]
+            return "%d / %d" % [int(value), int(value2)] if int(value2) > 0 else str(int(value))
     return str(int(value))
 
 

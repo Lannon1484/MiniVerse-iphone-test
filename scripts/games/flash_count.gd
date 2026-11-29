@@ -1,5 +1,6 @@
 extends "res://scripts/games/mini_base.gd"
 # Phase 51: Flash Count. Dots flash on screen for a moment. Count them and tap the right number.
+const FantasyObjects = preload("res://scripts/fantasy_arcade_objects.gd")
 const Rules = preload("res://scripts/games/flash_count_rules.gd")
 const FALLBACK_AREA := Vector2(520.0, 440.0)
 
@@ -48,6 +49,11 @@ func start_game() -> void:
     root_box.add_child(bar)
     for i in range(choices):
         var b := Button.new()
+        FantasyObjects.style_button(b, true)
+        b.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+        b.add_theme_stylebox_override("normal", FantasyObjects.surface(Color("#1f66d6")))
+        b.add_theme_stylebox_override("disabled", FantasyObjects.surface(Color("#2b2558")))
+        b.add_theme_color_override("font_disabled_color", Color("#c3bde6"))
         b.custom_minimum_size = Vector2(0, 72)
         b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
         b.add_theme_font_size_override("font_size", 30)
@@ -150,6 +156,9 @@ func _finish() -> void:
 
 func _draw_field(f: Control) -> void:
     var s: Vector2 = f.size
+    # A plain background: the specks in the picture look like dots to count.
+    f.draw_rect(Rect2(Vector2.ZERO, s), Color("#1b1740"))
+    f.draw_rect(Rect2(Vector2.ZERO, s).grow(-2.0), PANEL_EDGE, false, 3.0)
     _text(Vector2(s.x * 0.5, 34.0), "ROUND %d / %d     LIVES %d" % [round_now, rounds, maxi(lives, 0)], 20, Color("#e8ecff"), 420.0)
     if phase == "ready":
         _text(Vector2(s.x * 0.5, s.y * 0.5), "GET READY", 34, Color("#fef08a"), 360.0)

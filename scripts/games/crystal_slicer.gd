@@ -159,7 +159,24 @@ func _finish() -> void:
     finished.emit("slicer", score, {"completed": score >= goal, "goal": goal, "sliced": sliced, "bombs": bombs_hit, "missed": missed})
 
 func _effect(at: Vector2, text: String, color: Color) -> void:
-    effects.append({"pos": at, "text": text, "color": color, "age": 0.0})
+    effects.append({"pos": _free_spot(at), "text": text, "color": color, "age": 0.0})
+
+# The nearest free place for a score message: upwards first, then downwards near the top edge.
+func _free_spot(at: Vector2) -> Vector2:
+    for step in range(16):
+        for way in [-1.0, 1.0]:
+            var spot := at + Vector2(0.0, 32.0 * float(step) * way)
+            if spot.y < 50.0 and at.y >= 50.0:
+                continue
+            var free := true
+            for e in effects:
+                var gap: Vector2 = ((e["pos"] as Vector2) - spot).abs()
+                if gap.x < 110.0 and gap.y < 28.0:
+                    free = false
+                    break
+            if free:
+                return spot
+    return at
 
 func _age(delta: float) -> void:
     var i: int = effects.size() - 1

@@ -62,7 +62,7 @@ func _build_grid() -> void:
     grid.columns = cols
     for index in range(cols * rows):
         var cell := Button.new()
-        cell.custom_minimum_size = Vector2(80, 88) if cols >= 4 else Vector2(85, 92)
+        cell.custom_minimum_size = Vector2(80, 130)
         cell.size_flags_horizontal = Control.SIZE_EXPAND_FILL
         cell.add_theme_font_size_override("font_size", 31)
         var target: int = index

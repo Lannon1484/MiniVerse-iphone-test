@@ -43,8 +43,13 @@ func _view() -> Dictionary:
     var s: Vector2 = field.size if is_instance_valid(field) else Vector2.ZERO
     if s.x < 60.0 or s.y < 60.0:
         s = Vector2(520.0, 540.0)
-    var k: float = minf(s.x / Rules.W, (s.y - 34.0) / Rules.H)
-    return {"k": k, "o": Vector2((s.x - Rules.W * k) * 0.5, 4.0)}
+    var h: float = _board_height()
+    var k: float = minf(s.x / Rules.W, (s.y - 38.0) / h)
+    return {"k": k, "o": Vector2((s.x - Rules.W * k) * 0.5, 4.0 + maxf(0.0, s.y - 38.0 - h * k) * 0.5)}
+
+# Only the lanes in use, so there is no empty space below them.
+func _board_height() -> float:
+    return Rules.LANE_TOP + Rules.LANE_H * float(st["lanes"]) + 12.0
 
 func _on_input(event: InputEvent) -> void:
     var pos: Vector2 = _tap_position(event)
@@ -105,7 +110,7 @@ func _draw_field(f: Control) -> void:
     var v: Dictionary = _view()
     var k: float = float(v["k"])
     var o: Vector2 = v["o"]
-    f.draw_rect(Rect2(o, Vector2(Rules.W, Rules.H) * k), Color("#24344f"))
+    f.draw_rect(Rect2(o, Vector2(Rules.W, _board_height()) * k), Color("#24344f"))
     var lanes: int = int(st["lanes"])
     for l in range(lanes):
         var top: float = Rules.LANE_TOP + Rules.LANE_H * float(l)

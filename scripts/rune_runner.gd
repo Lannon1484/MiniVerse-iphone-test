@@ -73,6 +73,7 @@ func start_game() -> void:
     hint.add_theme_color_override("font_color", Color("#e5d7ff"))
     root.add_child(hint)
     arena = Control.new()
+    arena.clip_contents = true
     arena.custom_minimum_size = Vector2(0, 290)
     arena.size_flags_vertical = Control.SIZE_EXPAND_FILL
     arena.size_flags_horizontal = Control.SIZE_EXPAND_FILL

@@ -6582,7 +6582,7 @@ func _results_page(id: String, score: int, reward: int, record: bool, earned_xp:
             pop.set_parallel(true)
             pop.tween_property(star_icon, "scale", Vector2.ONE, 0.35).set_delay(0.15 + 0.2 * star_index).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
             pop.tween_property(star_icon, "modulate:a", 1.0, 0.2).set_delay(0.15 + 0.2 * star_index)
-    column.add_child(_pf_text("SCORE  %d  /  GOAL %d" % [score, goal], 22, Color("#f7f0ff"), true))
+    column.add_child(_pf_text(ResultsRules.score_line(id, score, goal), 22, Color("#f7f0ff"), true))
     if ResultsRules.has_goal_meter(id):
         var goal_meter := ProgressBar.new()
         goal_meter.name = "GoalMeter"

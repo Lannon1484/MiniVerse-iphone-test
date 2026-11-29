@@ -10,7 +10,10 @@ func _ready() -> void:
 func _draw() -> void:
     if size.x <= 1.0 or size.y <= 1.0:
         return
-    draw_texture_rect(SKY_TEXTURE, Rect2(Vector2.ZERO, size), false)
+    # Crop the picture to fit instead of stretching it.
+    var art: Vector2 = SKY_TEXTURE.get_size()
+    var shown: Vector2 = size / maxf(size.x / art.x, size.y / art.y)
+    draw_texture_rect_region(SKY_TEXTURE, Rect2(Vector2.ZERO, size), Rect2((art - shown) * 0.5, shown))
     # A translucent dark edge keeps targets and text legible without hiding the scenery.
     var edge := Color("#231943")
     edge.a = 0.24

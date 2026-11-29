@@ -3,6 +3,7 @@ class_name PerfectStack
 # Perfect Stack (balance version): blocks of different sizes and weights slide across the top; tap DROP BLOCK to place the
 # current one (the next one is shown). The tower falls when the centre of mass of any block plus its load leaves what it
 # stands on. Score = blocks placed. Rules: scripts/stack_rules.gd.
+const FantasyObjects = preload("res://scripts/fantasy_arcade_objects.gd")
 const StackPlayfield = preload("res://scripts/stack_playfield.gd")
 const Difficulty = preload("res://scripts/difficulty.gd")
 const GameWait = preload("res://scripts/game_wait.gd")
@@ -49,7 +50,7 @@ func start_game():
     area=StackPlayfield.new(); area.name="StackPlayfield"; area.size_flags_horizontal=Control.SIZE_EXPAND_FILL; area.size_flags_vertical=Control.SIZE_EXPAND_FILL; area.custom_minimum_size=Vector2(280, 400); area.clip_contents=true; root.add_child(area)
     hint=Label.new(); hint.text="Heavy blocks tip the tower. Balance the weight over what is below."; hint.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER; hint.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART; hint.add_theme_color_override("font_color",Color("#aeb8df")); root.add_child(hint)
     var buttons:=HBoxContainer.new(); root.add_child(buttons)
-    var drop:=Button.new(); drop.text="DROP BLOCK"; drop.custom_minimum_size.y=60; drop.size_flags_horizontal=Control.SIZE_EXPAND_FILL; drop.add_theme_font_size_override("font_size",18); drop.add_theme_color_override("font_color",Color("#17172b")); drop.add_theme_stylebox_override("normal",_button_style(Color("#fbbf24"))); drop.add_theme_stylebox_override("hover",_button_style(Color("#fde68a"))); drop.pressed.connect(_drop); buttons.add_child(drop)
+    var drop:=Button.new(); drop.text="DROP BLOCK"; drop.custom_minimum_size.y=60; drop.size_flags_horizontal=Control.SIZE_EXPAND_FILL; drop.add_theme_font_size_override("font_size",18); FantasyObjects.set_text_color(drop, Color("#17172b")); drop.add_theme_stylebox_override("pressed",_button_style(Color("#e0a316"))); drop.add_theme_stylebox_override("normal",_button_style(Color("#fbbf24"))); drop.add_theme_stylebox_override("hover",_button_style(Color("#fde68a"))); drop.pressed.connect(_drop); buttons.add_child(drop)
     var reset:=Button.new(); reset.text="RESTART"; reset.custom_minimum_size.y=60; reset.add_theme_stylebox_override("normal",_button_style(Color("#252b4c"))); reset.add_theme_stylebox_override("hover",_button_style(Color("#353d66"))); reset.pressed.connect(_restart); buttons.add_child(reset)
     # Wait for the container layout pass so area.size is valid before the table is placed.
     _setup_after_layout()

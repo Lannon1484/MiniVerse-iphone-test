@@ -162,10 +162,11 @@ func _draw_field(f: Control) -> void:
     f.draw_rect(Rect2(o, Vector2(Rules.W, Rules.H) * k), Color("#1d5b32"), false, 4.0)
     for s in sand:
         f.draw_rect(Rect2(o + Vector2(float(s[0]), float(s[1])) * k, Vector2(float(s[2]), float(s[3])) * k), Color("#e6cf8a"))
-    for w in walls:
-        var r := Rect2(o + Vector2(float(w[0]), float(w[1])) * k, Vector2(float(w[2]), float(w[3])) * k)
-        f.draw_rect(r, Color("#8a5a35"))
-        f.draw_rect(r, Color("#4a2e17"), false, 2.0)
+    # All the edges, then all the wood, so walls that touch look like one wall.
+    for layer in [[1.0, Color("#4a2e17")], [-1.0, Color("#8a5a35")]]:
+        for w in walls:
+            var r := Rect2(o + Vector2(float(w[0]), float(w[1])) * k, Vector2(float(w[2]), float(w[3])) * k)
+            f.draw_rect(r.grow(layer[0]), layer[1])
     var hp: Vector2 = o + Vector2(float(hole_pos[0]), float(hole_pos[1])) * k
     f.draw_circle(hp, Rules.HOLE_R * k, Color("#12091f"))
     f.draw_line(hp, hp + Vector2(0, -34.0 * k), Color("#f5f0e6"), 2.0)

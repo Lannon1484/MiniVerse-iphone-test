@@ -147,10 +147,16 @@ func _draw_field(f: Control) -> void:
     f.draw_line(ex + Vector2(cell * 0.38, cell * 0.8), ex + Vector2(cell * 0.38, cell * 0.2), Color("#f4f0ff"), 3.0)
     f.draw_colored_polygon(PackedVector2Array([ex + Vector2(cell * 0.38, cell * 0.2), ex + Vector2(cell * 0.8, cell * 0.36), ex + Vector2(cell * 0.38, cell * 0.52)]), Color("#7ee08a"))
     var dc: Vector2 = o + Vector2(float(px), float(py)) * cell
-    var dr := Rect2(dc + Vector2(cell * 0.12, cell * 0.12), Vector2(cell * 0.76, cell * 0.76))
-    f.draw_rect(dr, Color("#f6f1e4"))
-    f.draw_rect(dr, Color("#2a1a4a"), false, 3.0)
-    _text(dc + Vector2(cell * 0.5, cell * 0.68), str(die[0]), int(clampf(cell * 0.55, 16.0, 36.0)), Color("#b3203a"), cell)
-    _text(dc + Vector2(cell * 0.5, cell * 0.28), str(die[1]), int(clampf(cell * 0.22, 10.0, 16.0)), Color("#5a5470"), cell)
-    _text(dc + Vector2(cell * 0.86, cell * 0.56), str(die[2]), int(clampf(cell * 0.22, 10.0, 16.0)), Color("#5a5470"), cell * 0.4)
-    _text(Vector2(f.size.x * 0.5, f.size.y - 10.0), "ROLLS %d     BEST %d     TOP FACE BIG, NORTH AND EAST SMALL" % [moves, par], 15, Color("#e8ecff"), 500.0)
+    # The top face, with the north side above it (blue) and the east side to its right (green).
+    var dr := Rect2(dc + Vector2(cell, cell) * 0.04, Vector2(cell, cell) * 0.92)
+    var strip: float = dr.size.x * 0.33
+    var face := Rect2(dr.position + Vector2(0.0, strip), Vector2(dr.size.x - strip, dr.size.y - strip))
+    var north := Rect2(dr.position, Vector2(dr.size.x - strip, strip))
+    var east := Rect2(Vector2(face.end.x, face.position.y), Vector2(strip, face.size.y))
+    var side_font: int = int(clampf(strip * 0.92, 14.0, 34.0))
+    for part in [[face, "#f6f1e4", "#b3203a", str(die[0]), int(clampf(face.size.y * 0.8, 18.0, 64.0))], [north, "#2459b8", "#ffffff", str(die[1]), side_font], [east, "#1c7a45", "#ffffff", str(die[2]), side_font]]:
+        var r: Rect2 = part[0]
+        f.draw_rect(r, Color(part[1]))
+        f.draw_rect(r, Color("#2a1a4a"), false, 3.0)
+        _text(r.get_center() + Vector2(0.0, float(part[4]) * 0.36), part[3], part[4], Color(part[2]), r.size.x)
+    _text(Vector2(f.size.x * 0.5, f.size.y - 10.0), "ROLLS %d     BEST %d     RED = TOP   BLUE = NORTH   GREEN = EAST" % [moves, par], 17, Color("#e8ecff"), 640.0)

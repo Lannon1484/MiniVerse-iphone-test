@@ -69,8 +69,9 @@ func start_game() -> void:
     score_label.add_theme_font_size_override("font_size", 19)
     layout.add_child(score_label)
     arena = HopperArena.new()
+    arena.clip_contents = true
     arena.owner_game = self
-    arena.custom_minimum_size = Vector2(0, 535)
+    arena.custom_minimum_size = Vector2(0, 589)
     arena.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     arena.size_flags_vertical = Control.SIZE_EXPAND_FILL
     arena.mouse_filter = Control.MOUSE_FILTER_STOP
@@ -93,18 +94,23 @@ func start_game() -> void:
         controls.add_child(button)
         button.button_down.connect(_set_button.bind(sign, true))
         button.button_up.connect(_set_button.bind(sign, false))
+    var run_buttons := HBoxContainer.new()
+    run_buttons.add_theme_constant_override("separation", 12)
+    layout.add_child(run_buttons)
     var restart := Button.new()
+    restart.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     FantasyObjects.style_button(restart, false)
     restart.text = "NEW RUN"
     restart.custom_minimum_size.y = 52
     restart.pressed.connect(_restart)
-    layout.add_child(restart)
+    run_buttons.add_child(restart)
     var finish_button := Button.new()
     FantasyObjects.style_button(finish_button, false)
     finish_button.text = "FINISH RUN & CLAIM SCORE"
-    finish_button.custom_minimum_size.y = 46
+    finish_button.custom_minimum_size.y = 52
+    finish_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     finish_button.pressed.connect(_finish_run)
-    layout.add_child(finish_button)
+    run_buttons.add_child(finish_button)
     _restart()
 
 # Reads this level's rules. Without level data the original values are used.
@@ -319,7 +325,10 @@ class HopperArena extends Control:
         var offset: Vector2 = (size - Vector2(WIDTH, HEIGHT) * scale_factor) * 0.5
         draw_rect(Rect2(Vector2.ZERO, size), Color("#35206f"), true)
         # Decorative sky glow and a gold-framed arcade playfield.
-        draw_circle(offset + Vector2(WIDTH * 0.75, HEIGHT * 0.22) * scale_factor, 105.0 * scale_factor, Color("#bc76ff", 0.12))
+        draw_circle(offset + Vector2(WIDTH * 0.62, HEIGHT * 0.22) * scale_factor, 105.0 * scale_factor, Color("#bc76ff", 0.12))
+        # Darker sides make the part you can move in stand out.
+        for side_x in [0.0, size.x - offset.x]:
+            draw_rect(Rect2(side_x, 0.0, offset.x, size.y), Color("#130a35", 0.6), true)
         draw_rect(Rect2(offset, Vector2(WIDTH, HEIGHT) * scale_factor), Color("#ffd77e", 0.62), false, 3.0)
         for i in range(22):
             var sx: float = fposmod(float(i * 97), WIDTH)

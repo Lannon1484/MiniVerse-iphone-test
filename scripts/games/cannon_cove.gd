@@ -143,16 +143,33 @@ func _finish() -> void:
     running = false
     finished.emit("cove", score, {"completed": score >= goal, "goal": goal, "shots_left": shots_left})
 
+# The sea reaches both edges of the screen, because ships sail in and out past the sides of the course.
+func _water_rect() -> Rect2:
+    var v: Dictionary = _view()
+    var top: float = (v["o"] as Vector2).y + 225.0 * float(v["k"])
+    return Rect2(0.0, top, field.size.x, (Rules.H - 225.0) * float(v["k"]))
+
 func _draw_field(f: Control) -> void:
     var v: Dictionary = _view()
     var k: float = float(v["k"])
     var o: Vector2 = v["o"]
-    f.draw_rect(Rect2(o, Vector2(Rules.W, 225.0) * k), Color("#2f4f9e"))
-    f.draw_rect(Rect2(o + Vector2(0, 225.0) * k, Vector2(Rules.W, Rules.H - 225.0) * k), Color("#2a7fb5"))
+    var water: Rect2 = _water_rect()
+    var sky := Rect2(0.0, o.y, water.size.x, water.position.y - o.y)
+    f.draw_rect(sky, Color("#2f4f9e"))
+    f.draw_rect(Rect2(0.0, sky.end.y - 50.0 * k, sky.size.x, 50.0 * k), Color("#4a74c4"))
+    f.draw_circle(Vector2(sky.size.x * 0.8, sky.position.y + 60.0 * k), 24.0 * k, Color("#ffe9a8"))
+    for cloud in [Vector2(0.2, 46.0), Vector2(0.52, 96.0)]:
+        for puff in [Vector3(-22, 4, 13), Vector3(0, -4, 18), Vector3(22, 4, 14)]:
+            f.draw_circle(Vector2(sky.size.x * cloud.x, sky.position.y + cloud.y * k) + Vector2(puff.x, puff.y) * k, puff.z * k, Color("#7f9fe0"))
+    f.draw_rect(water, Color("#2a7fb5"))
     for i in range(6):
-        var wy: float = 232.0 + float(i) * 38.0
-        f.draw_line(o + Vector2(10.0, wy) * k, o + Vector2(Rules.W - 10.0, wy) * k, Color(1, 1, 1, 0.12), 2.0)
-    f.draw_rect(Rect2(o + Vector2(0, 408.0) * k, Vector2(70.0, 72.0) * k), Color("#c9a56a"))
+        var wy: float = o.y + (232.0 + float(i) * 38.0) * k
+        var wx: float = 16.0 + float(i % 2) * 34.0
+        while wx < water.size.x - 20.0:
+            f.draw_line(Vector2(wx, wy), Vector2(minf(wx + 44.0, water.size.x - 8.0), wy), Color(1, 1, 1, 0.2), 2.0)
+            wx += 68.0
+    f.draw_rect(Rect2(0.0, o.y + 408.0 * k, o.x + 70.0 * k, 72.0 * k), Color("#c9a56a"))
+    f.draw_rect(Rect2(0.0, o.y + 408.0 * k, o.x + 70.0 * k, 5.0 * k), Color("#e6cf8a"))
     for s in ships:
         if not bool(s["alive"]) or not Rules.ship_active(s, clock):
             continue

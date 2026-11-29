@@ -117,9 +117,13 @@ func _draw_field(f: Control) -> void:
     var lay: Dictionary = _layout()
     var cell: float = lay["cell"]
     var o: Vector2 = lay["origin"]
+    _board_panel(Rect2(o, Vector2(float(cols), float(rows)) * cell))
     for i in range(cols * rows):
         var rect := Rect2(o + Vector2(float(i % cols), floorf(float(i) / float(cols))) * cell, Vector2(cell, cell)).grow(-1.5)
-        f.draw_rect(rect, Color(0.08, 0.06, 0.24, 0.7) if not path.has(i) else Color(0.2, 0.16, 0.5, 0.8))
+        if path.has(i):
+            f.draw_rect(rect, Color("#6a5ad6"))
+        else:
+            _open_cell(rect)
     for k in range(1, path.size()):
         f.draw_line(_center(int(path[k - 1]), lay), _center(int(path[k]), lay), Color("#6ee7ff"), cell * 0.28)
     if not path.is_empty():
@@ -127,6 +131,6 @@ func _draw_field(f: Control) -> void:
     var hit: int = Rules.numbers_hit(path, numbers)
     for k in range(numbers.size()):
         var c: Vector2 = _center(int(numbers[k]), lay)
-        f.draw_circle(c, cell * 0.3, Color("#ffd166") if k < hit else Color("#7a5cd6"))
+        f.draw_circle(c, cell * 0.3, Color("#ffd166") if k < hit else Color("#d6409f"))
         _text(c + Vector2(0.0, cell * 0.12), str(k + 1), int(cell * 0.36), Color("#1a1040") if k < hit else Color.WHITE, cell)
     _text(Vector2(f.size.x * 0.5, f.size.y - 8.0), "STEPS %d     PAR %d     CELLS %d / %d" % [moves, par, path.size(), cols * rows], 18, Color("#e8ecff"), 480.0)

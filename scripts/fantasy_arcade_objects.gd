@@ -31,10 +31,16 @@ static func action_button(primary: bool = true) -> StyleBoxFlat:
     return surface(Color("#287bff") if primary else Color("#62409d"))
 
 
+## Use one text colour in every state. Tapping a button focuses it, and Godot's focused text is white by default.
+static func set_text_color(button: Button, color: Color) -> void:
+    for state in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color", "font_hover_pressed_color"]:
+        button.add_theme_color_override(state, color)
+
+
 ## Apply a consistent Fantasy Arcade skin without replacing button signals.
 static func style_button(button: Button, primary: bool = true) -> void:
     var normal := action_button(primary)
-    var hover := surface(Color("#4699ff") if primary else Color("#8459c2"), true)
+    var hover := surface(Color("#3a86ee") if primary else Color("#8459c2"), true)
     var pressed := surface(Color("#194b9b") if primary else Color("#41296d"), true)
     button.add_theme_stylebox_override("normal", normal)
     button.add_theme_stylebox_override("hover", hover)
