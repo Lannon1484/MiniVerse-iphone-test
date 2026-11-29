@@ -975,7 +975,11 @@ func _fantasy_section_art() -> void:
     frame.add_child(illustration)
 
 
-func _shell():
+# keep_level: the game and its results keep the level chosen with Retry or the level picker. Every menu goes back
+# to the player's current level, so Play never starts an old one.
+func _shell(keep_level: bool = false):
+    if not keep_level:
+        Difficulty.clear_retry_level(game_id)
     tutorial_overlay = null
     pause_overlay = null
     lobby_touch_scrolling = true
@@ -4894,8 +4898,75 @@ func library_game_page(id: String) -> void:
     var max_level: int = LevelData.max_level(id)
     var progress: String = "Levels cleared: %d / %d\nCurrent level: %d" % [mini(completed, max_level), max_level, Difficulty.level(id)]
     progress += "\nRounds played: %d" % int(game_play_counts.get(id, 0))
+    var choose := _button("CHOOSE LEVEL", func(): level_picker_page(id), ACCENT, 64)
+    choose.name = "ChooseLevelButton"
+    content.add_child(choose)
     _card("YOUR PROGRESS", progress)
-    content.add_child(_button("LEVEL RECORDS & REPLAY", level_records_page, _theme_color(), 52))
+    content.add_child(_button("LEVEL RECORDS", level_records_page, _theme_color(), 52))
+
+
+# Phase 60: every level with its stars. Cleared levels and the current one can be played; later ones are locked.
+func level_picker_page(id: String) -> void:
+    var g: Dictionary = _game_data(id)
+    if g.is_empty():
+        library()
+        return
+    current_tab = "games"
+    _shell()
+    var current: int = Difficulty.level(id)
+    var max_level: int = LevelData.max_level(id)
+    var total_stars := 0
+    for n in range(1, max_level + 1):
+        total_stars += clampi(_level_stat(level_stars, id, str(n)), 0, 3)
+    content.add_child(_menu_button("BACK TO %s" % str(g.title).to_upper(), func(): library_game_page(id), PANEL2, "back"))
+    _heading(str(g.title), "★ %d / %d stars  •  Level %d of %d\nReplay any unlocked level to earn more stars." % [total_stars, max_level * 3, current, max_level])
+    var grid := GridContainer.new()
+    grid.name = "LevelGrid"
+    grid.columns = 5
+    grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    grid.add_theme_constant_override("h_separation", 10)
+    grid.add_theme_constant_override("v_separation", 12)
+    content.add_child(grid)
+    var current_button: Button
+    for n in range(1, max_level + 1):
+        var button := _level_button(id, n, current)
+        grid.add_child(button)
+        if n == current:
+            current_button = button
+    _show_level_button(current_button)
+
+
+func _level_button(id: String, n: int, current: int) -> Button:
+    var stars: int = clampi(_level_stat(level_stars, id, str(n)), 0, 3)
+    var color: Color = Color("#2b2558") if n > current else (Color("#36e58a") if n == current else PANEL2)
+    var button := _button(str(n), func(): _play_level(id, n), color, 100)
+    button.name = "Level_%d" % n
+    button.custom_minimum_size = Vector2(0, 124)
+    button.add_theme_font_size_override("font_size", TextSize.px(26))
+    if n > current:
+        button.disabled = true
+        button.add_theme_stylebox_override("disabled", _lobby_button_style(color))
+        button.add_theme_color_override("font_disabled_color", Color("#b9b0e0"))
+        button.icon = preload("res://assets/ui/earn_lock.png")
+        button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+        button.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
+        button.add_theme_constant_override("icon_max_width", 24)
+        button.add_theme_constant_override("h_separation", 0)
+    elif n == current and stars == 0:
+        button.text += "\nPLAY"
+    else:
+        button.text += "\n" + "★".repeat(stars) + "☆".repeat(3 - stars)
+        if n == current:
+            button.text += "\nPLAY"
+    return button
+
+
+# Scrolls to the current level once the page has its real size.
+func _show_level_button(button: Button) -> void:
+    for i in range(2):
+        await get_tree().process_frame
+    if is_instance_valid(button) and button.is_inside_tree() and lobby_scroll.is_ancestor_of(button):
+        lobby_scroll.ensure_control_visible(button)
 
 
 func _library_collection_section() -> void:
@@ -5665,7 +5736,7 @@ const TEXT_ROOM := {"fast": 31, "stack": 32, "rhythm": 18, "dodge": 13, "fruit":
 func _mount_game(g: Control):
     if g.has_signal("gameplay_sound"):
         g.connect("gameplay_sound", _gameplay_sound)
-    _shell()
+    _shell(true)
     lobby_touch_scrolling = false
     game_root = g
     # Shared fantasy gameplay identity for all 17 mini-games.
@@ -6529,7 +6600,7 @@ func _results(id: String, score: int, reward: int, record: bool, earned_xp: int,
 # Phase 47: the results screen. A hero card (art, headline, stars, score, goal meter, rewards), then the action
 # buttons right away (no scrolling past notices), then everything you earned as compact cards. Rules: results_rules.gd.
 func _results_page(id: String, score: int, reward: int, record: bool, earned_xp: int, stars_earned: int, played_level: int, goal: int, passed: bool) -> void:
-    _shell()
+    _shell(true)
     var hero := PanelContainer.new()
     hero.name = "ResultHero"
     var hero_style: StyleBoxFlat = _lobby_card_style(FantasyTheme.GOLD if passed else Color("#9da7ed"))
@@ -6621,7 +6692,8 @@ func _results_page(id: String, score: int, reward: int, record: bool, earned_xp:
     for action in ResultsRules.actions(passed, id):
         match action:
             "next":
-                var next_button := _button("NEXT LEVEL", func(): launch(id), ACCENT, 60)
+                var last_level: bool = played_level >= LevelData.max_level(id)
+                var next_button := _button("CHOOSE A LEVEL" if last_level else "NEXT LEVEL", func(): _next_level(id, played_level), ACCENT, 60)
                 next_button.name = "NextButton"
                 next_button.icon = preload("res://assets/ui/next_level.png")
                 next_button.icon_alignment = HORIZONTAL_ALIGNMENT_RIGHT
@@ -6632,7 +6704,14 @@ func _results_page(id: String, score: int, reward: int, record: bool, earned_xp:
             "retry":
                 var retry_button := _button("↻ RETRY LEVEL %d" % played_level, func(): _retry_level(id, played_level), PANEL2, 56)
                 retry_button.name = "RetryButton"
-                content.add_child(retry_button)
+                var replay_row := HBoxContainer.new()
+                replay_row.add_theme_constant_override("separation", 8)
+                replay_row.add_child(retry_button)
+                retry_button.size_flags_stretch_ratio = 1.6
+                var levels_button := _button("LEVELS", func(): level_picker_page(id), PANEL2, 56)
+                levels_button.name = "LevelsButton"
+                replay_row.add_child(levels_button)
+                content.add_child(replay_row)
             "home":
                 var home_button := _menu_button("BACK TO MINIVERSE", home, PANEL2, "home")
                 home_button.name = "HomeButton"
@@ -6700,6 +6779,26 @@ func _result_tip(id: String, passed: bool, stars_earned: int) -> String:
         "bubble": "Tip: Match three touching bubbles of one color; plan each shot."
     }
     return str(hints.get(id, "Try again — every attempt helps you improve."))
+
+# Goes on from the level just played. After the last one, the player chooses what to play.
+func _next_level(id: String, played_level: int) -> void:
+    if played_level >= LevelData.max_level(id):
+        level_picker_page(id)
+    else:
+        _play_level(id, played_level + 1)
+
+
+# Plays any unlocked level. Only a win on the current level counts as progress (see Difficulty.complete).
+func _play_level(id: String, chosen: int) -> void:
+    Difficulty.clear_retry_level(id)
+    var current: int = Difficulty.level(id)
+    if chosen < 1 or chosen > current:
+        return
+    if chosen == current:
+        launch(id)
+    else:
+        _retry_level(id, chosen)
+
 
 func _retry_level(id: String, played_level: int) -> void:
     Difficulty.set_retry_level(id, played_level)
