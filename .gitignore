@@ -1,0 +1,3 @@
+# Godot's cache and local editor files. Godot recreates this folder when the project is opened.
+# Saved export passwords and keys (.godot/export_credentials.cfg) are stored here too.
+.godot/
