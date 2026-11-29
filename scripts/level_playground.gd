@@ -32,6 +32,7 @@ var holder: Control
 var current: Control
 
 func _ready() -> void:
+    preload("res://scripts/symbol_font.gd").install()
     var bg := ColorRect.new()
     bg.color = Color("#17152f")
     bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)

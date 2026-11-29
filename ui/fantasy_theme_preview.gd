@@ -2,6 +2,7 @@ extends Control
 const FantasyTheme = preload("res://ui/fantasy_theme.gd")
 
 func _ready() -> void:
+    preload("res://scripts/symbol_font.gd").install()
     var background := TextureRect.new()
     background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
     background.texture = load("res://assets/lobby/fantasy_menu_backdrop.png")

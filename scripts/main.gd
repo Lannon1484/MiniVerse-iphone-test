@@ -28,6 +28,7 @@ const GameRegistry = preload("res://scripts/game_registry.gd")
 const ForgeMaster = preload("res://scripts/forge_master.gd")
 const ConnectDots = preload("res://scripts/connect_dots.gd")
 const Difficulty = preload("res://scripts/difficulty.gd")
+const SymbolFont = preload("res://scripts/symbol_font.gd")
 const LevelData = preload("res://scripts/level_data.gd")
 const LibraryRules = preload("res://scripts/library_rules.gd")
 const ShopRules = preload("res://scripts/shop_rules.gd")
@@ -390,6 +391,7 @@ var pause_overlay: Control
 
 
 func _ready():
+    SymbolFont.install()
     rng.randomize()
     _load_save()
     _apply_audio()
