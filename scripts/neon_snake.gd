@@ -1,4 +1,5 @@
 extends Control
+const TextSize = preload("res://scripts/text_size.gd")
 const FantasyObjects = preload("res://scripts/fantasy_arcade_objects.gd")
 const GameplayPop = preload("res://scripts/gameplay_pop.gd")
 
@@ -53,13 +54,14 @@ func _build_ui() -> void:
     add_child(root)
     var title := Label.new()
     title.text = "NEON SNAKE"
+    title.visible = false    # the bar above the game already shows it
     title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    title.add_theme_font_size_override("font_size", 23)
+    title.add_theme_font_size_override("font_size", TextSize.px(23))
     title.add_theme_color_override("font_color", AQUA)
     root.add_child(title)
     score_label = Label.new()
     score_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    score_label.add_theme_font_size_override("font_size", 20)
+    score_label.add_theme_font_size_override("font_size", TextSize.px(20))
     score_label.add_theme_color_override("font_color", GOLD)
     root.add_child(score_label)
     board = SnakeBoard.new()

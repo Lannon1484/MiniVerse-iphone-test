@@ -1,4 +1,5 @@
 extends Control
+const TextSize = preload("res://scripts/text_size.gd")
 
 const BG := Color("#17152f")
 const PANEL := Color("#30216c")
@@ -392,6 +393,7 @@ var pause_overlay: Control
 
 func _ready():
     SymbolFont.install()
+    theme = TextSize.default_theme()
     rng.randomize()
     _load_save()
     _apply_audio()
@@ -530,7 +532,7 @@ func _earn_strip(label_text: String, done: int, total: int, accent: Color) -> vo
     var label := Label.new()
     label.text = label_text
     label.custom_minimum_size.x = 120
-    label.add_theme_font_size_override("font_size", 17)
+    label.add_theme_font_size_override("font_size", TextSize.px(17))
     label.add_theme_color_override("font_color", Color("#ffe39c"))
     row.add_child(label)
     var bar := ProgressBar.new()
@@ -544,7 +546,7 @@ func _earn_strip(label_text: String, done: int, total: int, accent: Color) -> vo
     row.add_child(bar)
     var count := Label.new()
     count.text = "%d / %d" % [done, total]
-    count.add_theme_font_size_override("font_size", 17)
+    count.add_theme_font_size_override("font_size", TextSize.px(17))
     row.add_child(count)
 
 
@@ -647,7 +649,7 @@ func _earn_tile_grid() -> void:
             badge.offset_right = -8.0
             badge.offset_top = 8.0
             badge.offset_bottom = 40.0
-            badge.add_theme_font_size_override("font_size", 18)
+            badge.add_theme_font_size_override("font_size", TextSize.px(18))
             badge.add_theme_color_override("font_color", Color.WHITE)
             var badge_style := StyleBoxFlat.new()
             badge_style.bg_color = Color("#ff3b5c")
@@ -660,7 +662,7 @@ func _earn_tile_grid() -> void:
         caption.text = _earn_tile_caption(key)
         caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
         caption.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-        caption.add_theme_font_size_override("font_size", 14)
+        caption.add_theme_font_size_override("font_size", TextSize.px(14))
         caption.add_theme_color_override("font_color", MUTED)
         column.add_child(caption)
 
@@ -685,7 +687,7 @@ func _rewards_hub() -> void:
     if challenge_streak > 0:
         var streak_label := Label.new()
         streak_label.text = "Mission streak: %d day%s" % [challenge_streak, "" if challenge_streak == 1 else "s"]
-        streak_label.add_theme_font_size_override("font_size", 16)
+        streak_label.add_theme_font_size_override("font_size", TextSize.px(16))
         streak_label.add_theme_color_override("font_color", MUTED)
         content.add_child(streak_label)
     _home_section_title("WAYS TO EARN")
@@ -720,7 +722,7 @@ func _earn_reward_row(coins_reward: int, xp_reward: int) -> HBoxContainer:
     row.add_child(coin_icon)
     var coin_label := Label.new()
     coin_label.text = "+%d" % coins_reward
-    coin_label.add_theme_font_size_override("font_size", 18)
+    coin_label.add_theme_font_size_override("font_size", TextSize.px(18))
     coin_label.add_theme_color_override("font_color", Color("#ffe39c"))
     row.add_child(coin_label)
     var spacer := Control.new()
@@ -734,7 +736,7 @@ func _earn_reward_row(coins_reward: int, xp_reward: int) -> HBoxContainer:
     row.add_child(xp_icon)
     var xp_label := Label.new()
     xp_label.text = "+%d XP" % xp_reward
-    xp_label.add_theme_font_size_override("font_size", 18)
+    xp_label.add_theme_font_size_override("font_size", TextSize.px(18))
     xp_label.add_theme_color_override("font_color", Color("#c9b8ff"))
     row.add_child(xp_label)
     return row
@@ -763,7 +765,7 @@ func _earn_task_card(title: String, detail: String, progress: int, target: int, 
     title_label.text = title
     title_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     title_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-    title_label.add_theme_font_size_override("font_size", 21)
+    title_label.add_theme_font_size_override("font_size", TextSize.px(21))
     title_label.add_theme_color_override("font_color", FantasyTheme.CYAN if state == "ready" else FantasyTheme.GOLD)
     head.add_child(title_label)
     if state == "claimed":
@@ -775,13 +777,13 @@ func _earn_task_card(title: String, detail: String, progress: int, target: int, 
         head.add_child(check)
     var status := Label.new()
     status.text = EarnRules.status_text(state, progress, target)
-    status.add_theme_font_size_override("font_size", 17)
+    status.add_theme_font_size_override("font_size", TextSize.px(17))
     status.add_theme_color_override("font_color", Color("#9dffc6") if state != "progress" else MUTED)
     head.add_child(status)
     var detail_label := Label.new()
     detail_label.text = detail
     detail_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-    detail_label.add_theme_font_size_override("font_size", 16)
+    detail_label.add_theme_font_size_override("font_size", TextSize.px(16))
     detail_label.add_theme_color_override("font_color", Color("#e4eaff"))
     col.add_child(detail_label)
     var bar := ProgressBar.new()
@@ -846,7 +848,7 @@ func _login_day_tile(day: int, state: String) -> PanelContainer:
     var day_label := Label.new()
     day_label.text = "DAY %d" % day
     day_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    day_label.add_theme_font_size_override("font_size", 15)
+    day_label.add_theme_font_size_override("font_size", TextSize.px(15))
     day_label.add_theme_color_override("font_color", FantasyTheme.CYAN if state == "next" else FantasyTheme.GOLD)
     col.add_child(day_label)
     var icon := TextureRect.new()
@@ -859,12 +861,12 @@ func _login_day_tile(day: int, state: String) -> PanelContainer:
     var amount := Label.new()
     amount.text = "%d" % int(EarnRules.LOGIN_COINS[day - 1])
     amount.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    amount.add_theme_font_size_override("font_size", 19)
+    amount.add_theme_font_size_override("font_size", TextSize.px(19))
     col.add_child(amount)
     var xp_label := Label.new()
     xp_label.text = "+%d XP" % int(EarnRules.LOGIN_XP[day - 1]) if day < 7 else "+%d XP  •  BIG REWARD" % int(EarnRules.LOGIN_XP[day - 1])
     xp_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    xp_label.add_theme_font_size_override("font_size", 12 if day < 7 else 14)
+    xp_label.add_theme_font_size_override("font_size", TextSize.px(12 if day < 7 else 14))
     xp_label.add_theme_color_override("font_color", Color("#c9b8ff"))
     col.add_child(xp_label)
     return tile
@@ -903,7 +905,7 @@ func _bottom_navigation(root: VBoxContainer) -> void:
         button.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
         button.expand_icon = true
         button.add_theme_constant_override("icon_max_width", 30)
-        button.add_theme_font_size_override("font_size", 20)
+        button.add_theme_font_size_override("font_size", TextSize.px(20))
         var nav_bg: Color = _theme_color().darkened(0.32) if selected else PANEL2
         button.add_theme_color_override("font_color", _button_text_color(nav_bg))
         button.add_theme_color_override("font_hover_color", _button_text_color(_theme_color().darkened(0.18)))
@@ -934,7 +936,7 @@ func _section_chips(options: Array[String], selected: String, callback: Callable
     for option in options:
         var chip := _button(option, func(): callback.call(option), _theme_color() if option == selected else PANEL2, 58)
         chip.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-        chip.add_theme_font_size_override("font_size", 21)
+        chip.add_theme_font_size_override("font_size", TextSize.px(21))
         chips.add_child(chip)
 
 
@@ -1036,7 +1038,7 @@ func _shell():
     brand.add_child(logo)
     var subtitle := Label.new()
     subtitle.text = "A UNIVERSE OF QUICK FUN"
-    subtitle.add_theme_font_size_override("font_size", 15)
+    subtitle.add_theme_font_size_override("font_size", TextSize.px(15))
     subtitle.add_theme_color_override("font_color", MUTED)
     if show_header_tagline:
         brand.add_child(subtitle)
@@ -1060,7 +1062,7 @@ func _shell():
     wallet_group.add_child(coin_icon)
     var wallet := Label.new()
     wallet.text = "%d" % coins
-    wallet.add_theme_font_size_override("font_size", 18)
+    wallet.add_theme_font_size_override("font_size", TextSize.px(18))
     wallet.add_theme_color_override("font_color", Color("#fcd34d"))
     wallet_group.add_child(wallet)
     lobby_wallet_label = wallet
@@ -1077,7 +1079,7 @@ func _shell():
         settings_button.custom_minimum_size = Vector2(56, 56)
         settings_button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
         settings_button.focus_mode = Control.FOCUS_NONE
-        settings_button.add_theme_font_size_override("font_size", 27)
+        settings_button.add_theme_font_size_override("font_size", TextSize.px(27))
         settings_button.add_theme_color_override("font_color", Color("#ffffff"))
         settings_button.add_theme_stylebox_override("normal", _lobby_button_style(Color("#344a76")))
         settings_button.add_theme_stylebox_override("hover", _lobby_button_style(Color("#49679b")))
@@ -1220,7 +1222,7 @@ func _button(text: String, cb: Callable, color := ACCENT, height := 56) -> Butto
     # Keep every interactive button comfortably tappable on phones.
     b.custom_minimum_size.y = maxi(height, 62)
     b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-    b.add_theme_font_size_override("font_size", 21)
+    b.add_theme_font_size_override("font_size", TextSize.px(21))
     var button_color: Color = _theme_button_color(color)
     var normal_text := _button_text_color(button_color)
     b.add_theme_color_override("font_color", normal_text)
@@ -1310,20 +1312,20 @@ func _profile_banner_preview(banner_id: String, large: bool = false) -> PanelCon
     var symbol := Label.new()
     symbol.text = _banner_decoration_symbol() if banner_id == equipped_banner else "✦  ◆  ✦"
     symbol.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    symbol.add_theme_font_size_override("font_size", 26 if large else 21)
+    symbol.add_theme_font_size_override("font_size", TextSize.px(26 if large else 21))
     symbol.add_theme_color_override("font_color", Color.WHITE)
     stack.add_child(symbol)
     var name_label := Label.new()
     name_label.text = str(banner_item["name"]).to_upper()
     name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    name_label.add_theme_font_size_override("font_size", 26 if large else 20)
+    name_label.add_theme_font_size_override("font_size", TextSize.px(26 if large else 20))
     name_label.add_theme_color_override("font_color", Color.WHITE)
     stack.add_child(name_label)
     if large:
         var subtitle := Label.new()
         subtitle.text = "MY MINIVERSE PROFILE"
         subtitle.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-        subtitle.add_theme_font_size_override("font_size", 15)
+        subtitle.add_theme_font_size_override("font_size", TextSize.px(15))
         subtitle.add_theme_color_override("font_color", Color.WHITE)
         stack.add_child(subtitle)
     return panel
@@ -1664,7 +1666,7 @@ func _pf_text(text: String, size: int, color: Color, center: bool = false) -> La
     var label := Label.new()
     label.text = text
     label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-    label.add_theme_font_size_override("font_size", size)
+    label.add_theme_font_size_override("font_size", TextSize.px(size))
     label.add_theme_color_override("font_color", color)
     if center:
         label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -1675,7 +1677,7 @@ func _pf_chip(text: String, state: String) -> Label:
     var chip := Label.new()
     chip.text = " " + text + " "
     chip.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-    chip.add_theme_font_size_override("font_size", 13)
+    chip.add_theme_font_size_override("font_size", TextSize.px(13))
     chip.add_theme_color_override("font_color", Color("#0b1026"))
     var style := StyleBoxFlat.new()
     style.bg_color = FantasyTheme.CYAN if state == "equipped" else (Color("#36e58a") if state == "owned" else Color("#a99bd0"))
@@ -1726,7 +1728,7 @@ func _pf_cosmetic_card(spec: Dictionary) -> PanelContainer:
     var cb: Callable = spec["on_press"]
     var accent: Color = spec.get("color", Color("#344a76"))
     var button := _button(str(spec["button"]), cb, accent if state != "equipped" else PANEL2, 48)
-    button.add_theme_font_size_override("font_size", 15)
+    button.add_theme_font_size_override("font_size", TextSize.px(15))
     button.disabled = bool(spec.get("disabled", false)) or state == "equipped"
     col.add_child(button)
     return card
@@ -2004,7 +2006,7 @@ func _pf_showcase_game_row(g: Dictionary) -> PanelContainer:
     var button := _button("FEATURED" if selected else "FEATURE", func(): _choose_showcase_game(chosen), PANEL2 if selected else _theme_color(), 44)
     button.custom_minimum_size = Vector2(120, 48)
     button.size_flags_horizontal = Control.SIZE_SHRINK_END
-    button.add_theme_font_size_override("font_size", 14)
+    button.add_theme_font_size_override("font_size", TextSize.px(14))
     button.disabled = selected
     row.add_child(button)
     return card
@@ -2112,17 +2114,17 @@ func _profile_frames_page() -> void:
     preview_row.add_child(preview_text)
     var now_label := Label.new()
     now_label.text = "WEARING"
-    now_label.add_theme_font_size_override("font_size", 14)
+    now_label.add_theme_font_size_override("font_size", TextSize.px(14))
     now_label.add_theme_color_override("font_color", MUTED)
     preview_text.add_child(now_label)
     var name_label := Label.new()
     name_label.text = equipped_name
-    name_label.add_theme_font_size_override("font_size", 24)
+    name_label.add_theme_font_size_override("font_size", TextSize.px(24))
     name_label.add_theme_color_override("font_color", FantasyTheme.GOLD)
     preview_text.add_child(name_label)
     var count_label := Label.new()
     count_label.text = "%d / %d unlocked" % [ProfileRules.owned_count(owned_avatar_frames, ids), AVATAR_FRAMES.size()]
-    count_label.add_theme_font_size_override("font_size", 16)
+    count_label.add_theme_font_size_override("font_size", TextSize.px(16))
     preview_text.add_child(count_label)
     preview_text.add_child(_earn_reward_row_coins(coins))
     if frame_notice != "":
@@ -2148,7 +2150,7 @@ func _earn_reward_row_coins(amount: int) -> HBoxContainer:
     row.add_child(icon)
     var label := Label.new()
     label.text = str(amount)
-    label.add_theme_font_size_override("font_size", 18)
+    label.add_theme_font_size_override("font_size", TextSize.px(18))
     label.add_theme_color_override("font_color", Color("#ffe39c"))
     row.add_child(label)
     return row
@@ -2179,14 +2181,14 @@ func _profile_frame_card(frame: Dictionary) -> PanelContainer:
     name_label.text = str(frame["name"])
     name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     name_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-    name_label.add_theme_font_size_override("font_size", 18)
+    name_label.add_theme_font_size_override("font_size", TextSize.px(18))
     name_label.add_theme_color_override("font_color", FantasyTheme.CYAN if state == "equipped" else FantasyTheme.GOLD)
     col.add_child(name_label)
     var desc := Label.new()
     desc.text = str(frame["description"])
     desc.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-    desc.add_theme_font_size_override("font_size", 13)
+    desc.add_theme_font_size_override("font_size", TextSize.px(13))
     desc.add_theme_color_override("font_color", MUTED)
     col.add_child(desc)
     if state == "locked":
@@ -2195,7 +2197,7 @@ func _profile_frame_card(frame: Dictionary) -> PanelContainer:
         col.add_child(price_row)
     var chosen: String = frame_id
     var button := _button(ProfileRules.action_text(state, price, coins), func(): _frame_select(chosen), Color(str(frame["color"])) if state != "equipped" else PANEL2, 48)
-    button.add_theme_font_size_override("font_size", 15)
+    button.add_theme_font_size_override("font_size", TextSize.px(15))
     button.disabled = state == "equipped"
     col.add_child(button)
     return card
@@ -2283,7 +2285,7 @@ func _fantasy_section_ribbon(caption: String) -> void:
     label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     label.add_theme_color_override("font_color", FantasyTheme.GOLD)
-    label.add_theme_font_size_override("font_size", 18)
+    label.add_theme_font_size_override("font_size", TextSize.px(18))
     line.add_child(label)
     var star_right := Label.new()
     star_right.text = "✦"
@@ -2369,7 +2371,7 @@ func shop() -> void:
         note_label.text = shop_message
         note_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
         note_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-        note_label.add_theme_font_size_override("font_size", 19)
+        note_label.add_theme_font_size_override("font_size", TextSize.px(19))
         note_label.add_theme_color_override("font_color", Color("#e4eaff"))
         note.add_child(note_label)
         content.add_child(note)
@@ -2399,7 +2401,7 @@ func _shop_wallet() -> void:
     var coin_label := Label.new()
     coin_label.text = "%d COINS" % coins
     coin_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-    coin_label.add_theme_font_size_override("font_size", 24)
+    coin_label.add_theme_font_size_override("font_size", TextSize.px(24))
     coin_label.add_theme_color_override("font_color", Color("#ffe39c"))
     row.add_child(coin_label)
     var owned_total: int = 0
@@ -2409,7 +2411,7 @@ func _shop_wallet() -> void:
         item_total += _shop_items(category).size()
     var owned_label := Label.new()
     owned_label.text = "OWNED %d / %d" % [owned_total, item_total]
-    owned_label.add_theme_font_size_override("font_size", 17)
+    owned_label.add_theme_font_size_override("font_size", TextSize.px(17))
     owned_label.add_theme_color_override("font_color", Color("#a8e6d0"))
     row.add_child(owned_label)
 
@@ -2454,14 +2456,14 @@ func _shop_landing() -> void:
         else:
             caption.text = "%d / %d OWNED" % [ShopRules.owned_count(_shop_items(key), _shop_owned(key)), _shop_items(key).size()]
         caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-        caption.add_theme_font_size_override("font_size", 15)
+        caption.add_theme_font_size_override("font_size", TextSize.px(15))
         caption.add_theme_color_override("font_color", MUTED)
         column.add_child(caption)
     content.add_child(_button("COIN STORE", func(): _open_shop_category("store"), Color("#b8860b"), 56))
     var note := Label.new()
     note.text = "Cosmetics never affect gameplay."
     note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    note.add_theme_font_size_override("font_size", 16)
+    note.add_theme_font_size_override("font_size", TextSize.px(16))
     note.add_theme_color_override("font_color", MUTED)
     content.add_child(note)
 
@@ -2483,13 +2485,13 @@ func _store_page() -> void:
         row.add_child(box)
         var title := Label.new()
         title.text = "%s: %d COINS" % [str(product["name"]).to_upper(), int(product["coins"])]
-        title.add_theme_font_size_override("font_size", 21)
+        title.add_theme_font_size_override("font_size", TextSize.px(21))
         title.add_theme_color_override("font_color", Color("#ffe39c"))
         title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
         box.add_child(title)
         var blurb := Label.new()
         blurb.text = str(product["blurb"])
-        blurb.add_theme_font_size_override("font_size", 16)
+        blurb.add_theme_font_size_override("font_size", TextSize.px(16))
         blurb.add_theme_color_override("font_color", MUTED)
         blurb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
         box.add_child(blurb)
@@ -2504,7 +2506,7 @@ func _store_page() -> void:
     content.add_child(ad_button)
     var ad_note := Label.new()
     ad_note.text = "Optional. %d bonus ads left today. %s" % [left, billing.ads.name()]
-    ad_note.add_theme_font_size_override("font_size", 15)
+    ad_note.add_theme_font_size_override("font_size", TextSize.px(15))
     ad_note.add_theme_color_override("font_color", MUTED)
     ad_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     ad_note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -2514,7 +2516,7 @@ func _store_page() -> void:
     content.add_child(restore)
     var legal := Label.new()
     legal.text = "Coins only buy cosmetics. They never change gameplay or difficulty."
-    legal.add_theme_font_size_override("font_size", 15)
+    legal.add_theme_font_size_override("font_size", TextSize.px(15))
     legal.add_theme_color_override("font_color", MUTED)
     legal.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     legal.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -2665,7 +2667,7 @@ func _shop_category_page() -> void:
         var key: String = str(category)
         var tab := _button(key.to_upper(), func(): _open_shop_category(key), _theme_color() if shop_category == key else Color("#344a76"), 50)
         tab.custom_minimum_size = Vector2(0, 52)
-        tab.add_theme_font_size_override("font_size", 17)
+        tab.add_theme_font_size_override("font_size", TextSize.px(17))
         tabs.add_child(tab)
     # filters
     var filters := HBoxContainer.new()
@@ -2678,7 +2680,7 @@ func _shop_category_page() -> void:
             shop()
         , Color("#fbbf24") if shop_filter == chosen else Color("#344a76"), 44)
         chip.custom_minimum_size = Vector2(0, 46)
-        chip.add_theme_font_size_override("font_size", 15)
+        chip.add_theme_font_size_override("font_size", TextSize.px(15))
         filters.add_child(chip)
     var items: Array = ShopRules.filter_items(_shop_items(shop_category), shop_filter, _shop_owned(shop_category))
     if items.is_empty():
@@ -2736,7 +2738,7 @@ func _shop_item_card(category: String, item: Dictionary) -> PanelContainer:
         ribbon.text = " EQUIPPED "
         ribbon.position = Vector2(6, 4)
         ribbon.mouse_filter = Control.MOUSE_FILTER_IGNORE
-        ribbon.add_theme_font_size_override("font_size", 13)
+        ribbon.add_theme_font_size_override("font_size", TextSize.px(13))
         ribbon.add_theme_color_override("font_color", Color("#161029"))
         var ribbon_style := StyleBoxFlat.new()
         ribbon_style.bg_color = FantasyTheme.GOLD
@@ -2747,13 +2749,13 @@ func _shop_item_card(category: String, item: Dictionary) -> PanelContainer:
     var name_label := Label.new()
     name_label.text = str(item["name"])
     name_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-    name_label.add_theme_font_size_override("font_size", 19)
+    name_label.add_theme_font_size_override("font_size", TextSize.px(19))
     name_label.add_theme_color_override("font_color", FantasyTheme.GOLD)
     col.add_child(name_label)
     var detail := Label.new()
     detail.text = str(item.get("description", ""))
     detail.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-    detail.add_theme_font_size_override("font_size", 14)
+    detail.add_theme_font_size_override("font_size", TextSize.px(14))
     detail.add_theme_color_override("font_color", Color("#e4eaff"))
     detail.visible = detail.text != ""
     col.add_child(detail)
@@ -2771,12 +2773,12 @@ func _shop_item_card(category: String, item: Dictionary) -> PanelContainer:
         price_row.add_child(coin_icon)
     var price_label := Label.new()
     price_label.text = ShopRules.price_text(item, state)
-    price_label.add_theme_font_size_override("font_size", 17)
+    price_label.add_theme_font_size_override("font_size", TextSize.px(17))
     price_label.add_theme_color_override("font_color", Color("#ff9a9a") if state == "poor" else (Color("#a8e6d0") if state == "owned" or state == "equipped" else Color("#ffe29e")))
     price_row.add_child(price_label)
 
     var action := _button(ShopRules.button_text(item, state), func(): _shop_buy(category, id), accent, 56)
-    action.add_theme_font_size_override("font_size", 16)
+    action.add_theme_font_size_override("font_size", TextSize.px(16))
     action.disabled = state == "equipped" or state == "locked"
     col.add_child(action)
     return card
@@ -2801,7 +2803,7 @@ func _heading(title: String, subtitle := ""):
     content.add_child(box)
     var t := Label.new()
     t.text = title
-    t.add_theme_font_size_override("font_size", 30)
+    t.add_theme_font_size_override("font_size", TextSize.px(30))
     t.add_theme_color_override("font_color", Color("#ffe39c"))
     t.add_theme_color_override("font_shadow_color", Color("#09062b"))
     t.add_theme_constant_override("shadow_offset_x", 1)
@@ -2811,7 +2813,7 @@ func _heading(title: String, subtitle := ""):
         var s := Label.new()
         s.text = subtitle
         s.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-        s.add_theme_font_size_override("font_size", 19)
+        s.add_theme_font_size_override("font_size", TextSize.px(19))
         s.add_theme_color_override("font_color", MUTED)
         box.add_child(s)
 
@@ -2825,13 +2827,13 @@ func _card(title: String, body: String) -> PanelContainer:
     var t := Label.new()
     t.text = title
     t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-    t.add_theme_font_size_override("font_size", 22)
+    t.add_theme_font_size_override("font_size", TextSize.px(22))
     t.add_theme_color_override("font_color", _menu_accent_text(_theme_color()))
     v.add_child(t)
     var d := Label.new()
     d.text = body
     d.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-    d.add_theme_font_size_override("font_size", 19)
+    d.add_theme_font_size_override("font_size", TextSize.px(19))
     d.add_theme_color_override("font_color", Color("#e4eaff"))
     v.add_child(d)
     return p
@@ -2893,7 +2895,7 @@ func _profile_progress(label_text: String, current: int, target: int, accent: Co
     var caption := Label.new()
     caption.text = "%s  (%d / %d)" % [label_text, mini(current, target), target]
     caption.add_theme_color_override("font_color", TEXT)
-    caption.add_theme_font_size_override("font_size", 18)
+    caption.add_theme_font_size_override("font_size", TextSize.px(18))
     wrapper.add_child(caption)
     var bar := ProgressBar.new()
     bar.min_value = 0.0
@@ -3009,14 +3011,14 @@ func _profile_progress_panel() -> void:
 
     var title_label := Label.new()
     title_label.text = "LEVEL PROGRESSION"
-    title_label.add_theme_font_size_override("font_size", 23)
+    title_label.add_theme_font_size_override("font_size", TextSize.px(23))
     title_label.add_theme_color_override("font_color", _menu_accent_text(_theme_color()))
     stack.add_child(title_label)
 
     var current_xp: int = _level_xp_progress()
     var progress_label := Label.new()
     progress_label.text = "LEVEL %d  |  %d / %d XP to level %d" % [level, current_xp, _xp_to_next_level(level), level + 1]
-    progress_label.add_theme_font_size_override("font_size", 19)
+    progress_label.add_theme_font_size_override("font_size", TextSize.px(19))
     progress_label.add_theme_color_override("font_color", Color("#e4eaff"))
     progress_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     stack.add_child(progress_label)
@@ -3032,7 +3034,7 @@ func _profile_progress_panel() -> void:
     var rank_index: int = _player_rank_index(level)
     var rank_label := Label.new()
     rank_label.text = "CURRENT RANK: " + _player_rank_name(level).to_upper()
-    rank_label.add_theme_font_size_override("font_size", 20)
+    rank_label.add_theme_font_size_override("font_size", TextSize.px(20))
     rank_label.add_theme_color_override("font_color", Color("#ffe29e"))
     rank_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     stack.add_child(rank_label)
@@ -3048,14 +3050,14 @@ func _profile_progress_panel() -> void:
         stack.add_child(rank_bar)
         var next_rank_label := Label.new()
         next_rank_label.text = "NEXT RANK: %s AT LEVEL %d" % [str(PLAYER_RANK_NAMES[rank_index + 1]).to_upper(), next_rank_level]
-        next_rank_label.add_theme_font_size_override("font_size", 18)
+        next_rank_label.add_theme_font_size_override("font_size", TextSize.px(18))
         next_rank_label.add_theme_color_override("font_color", Color("#e4eaff"))
         next_rank_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
         stack.add_child(next_rank_label)
     else:
         var top_label := Label.new()
         top_label.text = "You've reached the highest player rank!"
-        top_label.add_theme_font_size_override("font_size", 18)
+        top_label.add_theme_font_size_override("font_size", TextSize.px(18))
         stack.add_child(top_label)
 
     var upcoming_level: int = 0
@@ -3070,7 +3072,7 @@ func _profile_progress_panel() -> void:
         reward_label.text = "NEXT EXCLUSIVE THEME: %s (LEVEL %d)" % [upcoming_theme.to_upper(), upcoming_level]
     else:
         reward_label.text = "ALL EXCLUSIVE LEVEL THEMES UNLOCKED!"
-    reward_label.add_theme_font_size_override("font_size", 18)
+    reward_label.add_theme_font_size_override("font_size", TextSize.px(18))
     reward_label.add_theme_color_override("font_color", _menu_accent_text(_theme_color()))
     reward_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     stack.add_child(reward_label)
@@ -3096,7 +3098,7 @@ func _badge_data(badge_id: String) -> Dictionary:
 
 func _showcase_game_label() -> Label:
     var display := Label.new()
-    display.add_theme_font_size_override("font_size", 16)
+    display.add_theme_font_size_override("font_size", TextSize.px(16))
     display.add_theme_color_override("font_color", Color("#e4eaff"))
     display.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     display.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -3136,7 +3138,7 @@ func _showcase_label() -> Label:
         var badge: Dictionary = _badge_data(showcased_badge)
         display.text = "SHOWCASE  •  %s  %s" % [str(badge["symbol"]), str(badge["name"])]
         display.add_theme_color_override("font_color", Color(str(badge["color"])))
-    display.add_theme_font_size_override("font_size", 16)
+    display.add_theme_font_size_override("font_size", TextSize.px(16))
     display.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     return display
 
@@ -3155,7 +3157,7 @@ func _badge_label() -> Label:
     var badge: Dictionary = _badge_data(equipped_profile_badge)
     var label_node := Label.new()
     label_node.text = "%s  %s" % [str(badge["symbol"]), str(badge["name"])]
-    label_node.add_theme_font_size_override("font_size", 20)
+    label_node.add_theme_font_size_override("font_size", TextSize.px(20))
     label_node.add_theme_color_override("font_color", Color(str(badge["color"])))
     label_node.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     return label_node
@@ -3350,16 +3352,16 @@ func player_profile() -> void:
         equipped_title = "explorer"
     profile_title.text = _title_display_name(equipped_title).to_upper()
     profile_title.add_theme_color_override("font_color", _menu_accent_text(_theme_color()))
-    profile_title.add_theme_font_size_override("font_size", 19)
+    profile_title.add_theme_font_size_override("font_size", TextSize.px(19))
     var profile_name := Label.new()
     profile_name.text = _styled_player_name()
-    profile_name.add_theme_font_size_override("font_size", 24)
+    profile_name.add_theme_font_size_override("font_size", TextSize.px(24))
     profile_name.add_theme_color_override("font_color", Color(str(_name_style_data()["color"])))
     profile_name.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     profile_details.add_child(profile_name)
     var profile_motto := Label.new()
     profile_motto.text = custom_player_motto
-    profile_motto.add_theme_font_size_override("font_size", 16)
+    profile_motto.add_theme_font_size_override("font_size", TextSize.px(16))
     profile_motto.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     profile_motto.add_theme_color_override("font_color", Color("#e4eaff"))
     profile_details.add_child(profile_motto)
@@ -3372,7 +3374,7 @@ func player_profile() -> void:
     var rank_label := Label.new()
     rank_label.text = "RANK: " + _player_rank_name(level).to_upper()
     rank_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-    rank_label.add_theme_font_size_override("font_size", 21)
+    rank_label.add_theme_font_size_override("font_size", TextSize.px(21))
     rank_label.add_theme_color_override("font_color", Color("#ffe29e"))
     profile_details.add_child(rank_label)
     var xp_bar := ProgressBar.new()
@@ -3462,7 +3464,7 @@ func _profile_tabs() -> void:
             _open_profile_section(key)
         , _theme_color() if key == active else PANEL2, 52)
         tab_button.custom_minimum_size = Vector2(0, 54)
-        tab_button.add_theme_font_size_override("font_size", 17)
+        tab_button.add_theme_font_size_override("font_size", TextSize.px(17))
         row.add_child(tab_button)
 
 
@@ -3527,7 +3529,7 @@ func _profile_customize_grid() -> void:
         caption.text = _profile_tile_caption(key)
         caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
         caption.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-        caption.add_theme_font_size_override("font_size", 13)
+        caption.add_theme_font_size_override("font_size", TextSize.px(13))
         caption.add_theme_color_override("font_color", MUTED)
         column.add_child(caption)
 
@@ -3560,13 +3562,13 @@ func _profile_stat_grid() -> void:
         value.text = str(entry[1])
         value.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
         value.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-        value.add_theme_font_size_override("font_size", 21)
+        value.add_theme_font_size_override("font_size", TextSize.px(21))
         value.add_theme_color_override("font_color", FantasyTheme.GOLD)
         box.add_child(value)
         var caption := Label.new()
         caption.text = str(entry[0])
         caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-        caption.add_theme_font_size_override("font_size", 12)
+        caption.add_theme_font_size_override("font_size", TextSize.px(12))
         caption.add_theme_color_override("font_color", MUTED)
         box.add_child(caption)
 
@@ -3621,13 +3623,13 @@ func _profile_game_row(g: Dictionary, ctx: Dictionary) -> PanelContainer:
     row.add_child(col)
     var name_label := Label.new()
     name_label.text = str(g.title)
-    name_label.add_theme_font_size_override("font_size", 19)
+    name_label.add_theme_font_size_override("font_size", TextSize.px(19))
     name_label.add_theme_color_override("font_color", FantasyTheme.GOLD)
     col.add_child(name_label)
     var tier: int = _mastery_tier(wins)
     var rank_label := Label.new()
     rank_label.text = "%s  •  %d WINS" % [str(MASTERY_NAMES[tier]).to_upper(), wins]
-    rank_label.add_theme_font_size_override("font_size", 14)
+    rank_label.add_theme_font_size_override("font_size", TextSize.px(14))
     rank_label.add_theme_color_override("font_color", Color("#a8e6d0"))
     col.add_child(rank_label)
     var progress: Array = ProfileRules.mastery_progress(wins, MASTERY_TARGETS)
@@ -3649,7 +3651,7 @@ func _profile_game_row(g: Dictionary, ctx: Dictionary) -> PanelContainer:
     var detail := Label.new()
     detail.text = "Played %d  •  Win rate %s  •  Best %s%s  •  Levels %d" % [played, _stat_rate(wins, played), "★".repeat(stars), "☆".repeat(3 - stars), cleared]
     detail.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-    detail.add_theme_font_size_override("font_size", 13)
+    detail.add_theme_font_size_override("font_size", TextSize.px(13))
     detail.add_theme_color_override("font_color", MUTED)
     col.add_child(detail)
     return card
@@ -3658,7 +3660,7 @@ func _profile_game_row(g: Dictionary, ctx: Dictionary) -> PanelContainer:
 func _home_shortcut(label_text: String, action: Callable, accent: Color) -> Button:
     var button := _button(label_text, action, accent, 58)
     button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-    button.add_theme_font_size_override("font_size", 19)
+    button.add_theme_font_size_override("font_size", TextSize.px(19))
     return button
 
 
@@ -3710,7 +3712,7 @@ func _home_section_title(text: String) -> void:
     var label := Label.new()
     label.text = "✦  " + text + "  ✦"
     label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    label.add_theme_font_size_override("font_size", 21)
+    label.add_theme_font_size_override("font_size", TextSize.px(21))
     label.add_theme_color_override("font_color", Color("#ffe39c"))
     label.add_theme_color_override("font_shadow_color", Color("#09062b"))
     label.add_theme_constant_override("shadow_offset_y", 2)
@@ -3758,7 +3760,7 @@ func _home_daily_card() -> void:
     var title := Label.new()
     title.text = "✦  DAILY CHALLENGE  ✦"
     title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    title.add_theme_font_size_override("font_size", 22)
+    title.add_theme_font_size_override("font_size", TextSize.px(22))
     title.add_theme_color_override("font_color", FantasyTheme.GOLD)
     box.add_child(title)
     var art := TextureRect.new()
@@ -3773,13 +3775,13 @@ func _home_daily_card() -> void:
     objective.text = "Today's objective: %s." % condition
     objective.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     objective.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-    objective.add_theme_font_size_override("font_size", 17)
+    objective.add_theme_font_size_override("font_size", TextSize.px(17))
     objective.add_theme_color_override("font_color", Color("#e4eaff"))
     box.add_child(objective)
     var bonus := Label.new()
     bonus.text = "BONUS CLAIMED TODAY  •  NEW GAME TOMORROW" if claimed else "FIRST WIN: +%d COINS  +%d XP" % [DAILY_FEATURE_COINS, DAILY_FEATURE_XP]
     bonus.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    bonus.add_theme_font_size_override("font_size", 15)
+    bonus.add_theme_font_size_override("font_size", TextSize.px(15))
     bonus.add_theme_color_override("font_color", Color("#9fb0e8") if claimed else Color("#ffd86b"))
     box.add_child(bonus)
     box.add_child(_menu_button("PLAY DAILY CHALLENGE", _daily_challenge, Color("#fbbf24"), "daily", 58))
@@ -3814,7 +3816,7 @@ func _home_player_card() -> void:
     var banner_heading := Label.new()
     banner_heading.text = _decorated_banner_title()
     banner_heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    banner_heading.add_theme_font_size_override("font_size", 20)
+    banner_heading.add_theme_font_size_override("font_size", TextSize.px(20))
     banner_heading.add_theme_color_override("font_color", Color.WHITE)
     identity_stack.add_child(banner_heading)
     # Compact showcase: badge and favorite game share one subtle row.
@@ -3838,7 +3840,7 @@ func _home_player_card() -> void:
         showcase_text.text = "  •  ".join(showcase_parts)
         showcase_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
         showcase_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-        showcase_text.add_theme_font_size_override("font_size", 14)
+        showcase_text.add_theme_font_size_override("font_size", TextSize.px(14))
         showcase_text.add_theme_color_override("font_color", Color("#f2f5ff"))
         showcase_strip.add_child(showcase_text)
     if banner_animation_enabled and not reduce_motion:
@@ -3856,19 +3858,19 @@ func _home_player_card() -> void:
     identity_row.add_child(identity_text)
     var identity_name := Label.new()
     identity_name.text = _styled_player_name()
-    identity_name.add_theme_font_size_override("font_size", 21)
+    identity_name.add_theme_font_size_override("font_size", TextSize.px(21))
     identity_name.add_theme_color_override("font_color", Color(str(_name_style_data()["color"])))
     identity_name.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     identity_text.add_child(identity_name)
     var player_rank := Label.new()
     player_rank.text = "%s  •  LEVEL %d" % [_player_rank_name(level).to_upper(), level]
-    player_rank.add_theme_font_size_override("font_size", 20)
+    player_rank.add_theme_font_size_override("font_size", TextSize.px(20))
     player_rank.add_theme_color_override("font_color", Color("#ffe29e"))
     identity_text.add_child(player_rank)
     var identity_motto := Label.new()
     identity_motto.text = custom_player_motto
     identity_motto.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-    identity_motto.add_theme_font_size_override("font_size", 15)
+    identity_motto.add_theme_font_size_override("font_size", TextSize.px(15))
     identity_motto.add_theme_color_override("font_color", Color("#e4eaff"))
     identity_text.add_child(identity_motto)
     identity_text.add_child(_badge_label())
@@ -3887,12 +3889,12 @@ func _home_player_card() -> void:
     var change_banner := _button("Edit banner", func(): _open_profile_section("banners"), _banner_color().darkened(0.25), 36)
     change_banner.size_flags_horizontal = Control.SIZE_SHRINK_END
     change_banner.custom_minimum_size = Vector2(112, 38)
-    change_banner.add_theme_font_size_override("font_size", 14)
+    change_banner.add_theme_font_size_override("font_size", TextSize.px(14))
     banner_actions.add_child(change_banner)
     var decorate_banner := _button("Decor", func(): _open_profile_section("decorations"), _banner_color().darkened(0.28), 36)
     decorate_banner.size_flags_horizontal = Control.SIZE_SHRINK_END
     decorate_banner.custom_minimum_size = Vector2(74, 38)
-    decorate_banner.add_theme_font_size_override("font_size", 14)
+    decorate_banner.add_theme_font_size_override("font_size", TextSize.px(14))
     banner_actions.add_child(decorate_banner)
 
 # Up to three recently played games as small picture tiles (assets/lobby/tile_<game>.png); tap one to play it.
@@ -3934,13 +3936,13 @@ func _home_recent_tile(g: Dictionary) -> VBoxContainer:
     name_label.text = str(g.title)
     name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     name_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-    name_label.add_theme_font_size_override("font_size", 15)
+    name_label.add_theme_font_size_override("font_size", TextSize.px(15))
     name_label.add_theme_color_override("font_color", FantasyTheme.GOLD)
     column.add_child(name_label)
     var level_label := Label.new()
     level_label.text = "LEVEL %d" % Difficulty.level(id)
     level_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    level_label.add_theme_font_size_override("font_size", 13)
+    level_label.add_theme_font_size_override("font_size", TextSize.px(13))
     level_label.add_theme_color_override("font_color", MUTED)
     column.add_child(level_label)
     return column
@@ -3996,21 +3998,21 @@ func _compact_game_card(g: Dictionary) -> PanelContainer:
     info.add_child(text_col)
     var title_label := Label.new()
     title_label.text = str(g.title)
-    title_label.add_theme_font_size_override("font_size", 21)
+    title_label.add_theme_font_size_override("font_size", TextSize.px(21))
     title_label.add_theme_color_override("font_color", FantasyTheme.GOLD)
     text_col.add_child(title_label)
     var sub := Label.new()
     var current_level: int = Difficulty.level(game_id)
     var current_best: int = int(_level_stat(level_records, game_id, str(current_level)))
     sub.text = "%s  •  LV %d BEST %d  •  ALL-TIME %d" % [str(g.genre), current_level, current_best, int(best_scores.get(game_id, 0))]
-    sub.add_theme_font_size_override("font_size", 14)
+    sub.add_theme_font_size_override("font_size", TextSize.px(14))
     sub.add_theme_color_override("font_color", Color("#ffe29e"))
     sub.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     text_col.add_child(sub)
     var star_label := Label.new()
     var earned: int = clampi(int(best_stars.get(game_id, 0)), 0, 3)
     star_label.text = "★".repeat(earned) + "☆".repeat(3 - earned)
-    star_label.add_theme_font_size_override("font_size", 21)
+    star_label.add_theme_font_size_override("font_size", TextSize.px(21))
     star_label.add_theme_color_override("font_color", Color("#ffd66f"))
     info.add_child(star_label)
 
@@ -4021,11 +4023,11 @@ func _compact_game_card(g: Dictionary) -> PanelContainer:
     var favorite_button := _button("♥ SAVED" if favorite_on else "♡ FAVORITE",
         func(): _toggle_game_favorite(game_id), FantasyTheme.PURPLE, 46)
     favorite_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-    favorite_button.add_theme_font_size_override("font_size", 15)
+    favorite_button.add_theme_font_size_override("font_size", TextSize.px(15))
     actions.add_child(favorite_button)
     var play_button := _button("▶ PLAY", func(): launch(game_id), FantasyTheme.BLUE, 48)
     play_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-    play_button.add_theme_font_size_override("font_size", 18)
+    play_button.add_theme_font_size_override("font_size", TextSize.px(18))
     actions.add_child(play_button)
     return card
 
@@ -4068,24 +4070,24 @@ func _game_card(g: Dictionary) -> PanelContainer:
     var name := Label.new()
     name.text = str(g.title)
     name.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-    name.add_theme_font_size_override("font_size", 21)
+    name.add_theme_font_size_override("font_size", TextSize.px(21))
     name.add_theme_color_override("font_color", FantasyTheme.GOLD)
     details.add_child(name)
     var genre := Label.new()
     genre.text = str(g.genre)
-    genre.add_theme_font_size_override("font_size", 17)
+    genre.add_theme_font_size_override("font_size", TextSize.px(17))
     genre.add_theme_color_override("font_color", _menu_accent_text(g.color))
     details.add_child(genre)
     var level_info := Label.new()
     level_info.text = "LEVEL %d  |  BEST %d" % [Difficulty.level(str(g.id)), int(best_scores.get(g.id, 0))]
     level_info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-    level_info.add_theme_font_size_override("font_size", 17)
+    level_info.add_theme_font_size_override("font_size", TextSize.px(17))
     level_info.add_theme_color_override("font_color", Color("#ffe29e"))
     details.add_child(level_info)
     var mastery_label := Label.new()
     mastery_label.text = "MASTERY: %s  •  %d WINS" % [_mastery_tier_name(str(g.id)).to_upper(), int(game_win_counts.get(str(g.id), 0))]
     mastery_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-    mastery_label.add_theme_font_size_override("font_size", 15)
+    mastery_label.add_theme_font_size_override("font_size", TextSize.px(15))
     mastery_label.add_theme_color_override("font_color", Color("#a8e6d0"))
     details.add_child(mastery_label)
     var stars := HBoxContainer.new()
@@ -4102,7 +4104,7 @@ func _game_card(g: Dictionary) -> PanelContainer:
     var description := Label.new()
     description.text = str(g.desc)
     description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-    description.add_theme_font_size_override("font_size", 17)
+    description.add_theme_font_size_override("font_size", TextSize.px(17))
     description.add_theme_color_override("font_color", Color("#e4eaff"))
     column.add_child(description)
     var favorite_id: String = str(g.id)
@@ -4113,11 +4115,11 @@ func _game_card(g: Dictionary) -> PanelContainer:
     actions.add_theme_constant_override("separation", 7)
     column.add_child(actions)
     favorite_button.text = "♥ FAVORITE" if not is_favorite else "♥ UNFAVORITE"
-    favorite_button.add_theme_font_size_override("font_size", 16)
+    favorite_button.add_theme_font_size_override("font_size", TextSize.px(16))
     favorite_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     actions.add_child(favorite_button)
     var play := _button("▶ PLAY", func(): launch(str(g.id)), FantasyTheme.BLUE, 60)
-    play.add_theme_font_size_override("font_size", 19)
+    play.add_theme_font_size_override("font_size", TextSize.px(19))
     play.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     actions.add_child(play)
     return card
@@ -4396,7 +4398,7 @@ func game_achievements_page() -> void:
         var selected_status: String = status
         var chip := _button(status, func(): _set_achievement_status_filter(selected_status), _theme_color() if achievement_status_filter == status else PANEL2, 42)
         chip.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-        chip.add_theme_font_size_override("font_size", 15)
+        chip.add_theme_font_size_override("font_size", TextSize.px(15))
         filters.add_child(chip)
     var shown: int = 0
     for achievement in GAME_ACHIEVEMENT_TIERS:
@@ -4459,7 +4461,7 @@ func game_mastery_page() -> void:
             var selected_rank: String = rank
             var chip := _button(rank, func(): _set_mastery_rank_filter(selected_rank), _theme_color() if mastery_rank_filter == selected_rank else PANEL2, 44)
             chip.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-            chip.add_theme_font_size_override("font_size", 16)
+            chip.add_theme_font_size_override("font_size", TextSize.px(16))
             chips.add_child(chip)
         var shown: int = 0
         for game in GAMES:
@@ -4553,7 +4555,7 @@ func _replay_progress_widget(id: String, rounds: int) -> void:
     var hint := Label.new()
     hint.text = "%d more completed round%s to unlock" % [next_target - rounds, "" if next_target - rounds == 1 else "s"]
     hint.add_theme_color_override("font_color", Color("#d9c5ff"))
-    hint.add_theme_font_size_override("font_size", 15)
+    hint.add_theme_font_size_override("font_size", TextSize.px(15))
     content.add_child(hint)
 
 
@@ -4616,7 +4618,7 @@ func library(restore_scroll: int = -1):
     search.text = library_query
     search.clear_button_enabled = true
     search.custom_minimum_size = Vector2(0, 58)
-    search.add_theme_font_size_override("font_size", 21)
+    search.add_theme_font_size_override("font_size", TextSize.px(21))
     var search_style := StyleBoxFlat.new()
     search_style.bg_color = FantasyTheme.NAVY
     search_style.border_color = FantasyTheme.GOLD
@@ -4659,7 +4661,7 @@ func _library_summary() -> void:
     var line := Label.new()
     line.text = "%d OF %d GAMES RELEASED  •  %d DISCOVERED  •  %d LEVELS CLEARED" % [GAMES.size(), LibraryRules.TARGET_GAMES, discovered, cleared]
     line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-    line.add_theme_font_size_override("font_size", 16)
+    line.add_theme_font_size_override("font_size", TextSize.px(16))
     line.add_theme_color_override("font_color", Color("#ffe29e"))
     box.add_child(line)
     var bar := ProgressBar.new()
@@ -4711,7 +4713,7 @@ func _library_refresh() -> void:
         , _theme_color() if library_filter == chosen else Color("#344a76"), 48)
         chip.custom_minimum_size = Vector2(0, 50)
         chip.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-        chip.add_theme_font_size_override("font_size", 16)
+        chip.add_theme_font_size_override("font_size", TextSize.px(16))
         chips.add_child(chip)
 
     var results: Array = LibraryRules.browse(GAMES, library_filter, library_query, library_sort, ctx)
@@ -4721,7 +4723,7 @@ func _library_refresh() -> void:
     var count_label := Label.new()
     count_label.text = "%d GAME%s" % [results.size(), "" if results.size() == 1 else "S"]
     count_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-    count_label.add_theme_font_size_override("font_size", 20)
+    count_label.add_theme_font_size_override("font_size", TextSize.px(20))
     count_label.add_theme_color_override("font_color", Color("#ffe39c"))
     bar.add_child(count_label)
     var sort_button := _button("SORT: %s" % library_sort, func():
@@ -4731,7 +4733,7 @@ func _library_refresh() -> void:
     , Color("#344a76"), 48)
     sort_button.custom_minimum_size = Vector2(0, 50)
     sort_button.size_flags_horizontal = Control.SIZE_SHRINK_END
-    sort_button.add_theme_font_size_override("font_size", 16)
+    sort_button.add_theme_font_size_override("font_size", TextSize.px(16))
     bar.add_child(sort_button)
 
     if results.is_empty():
@@ -4794,7 +4796,7 @@ func _library_tile(g: Dictionary, ctx: Dictionary) -> PanelContainer:
         badge.text = " NEW "
         badge.position = Vector2(8, 6)
         badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
-        badge.add_theme_font_size_override("font_size", 13)
+        badge.add_theme_font_size_override("font_size", TextSize.px(13))
         badge.add_theme_color_override("font_color", Color("#ffffff"))
         var badge_style := StyleBoxFlat.new()
         badge_style.bg_color = Color("#ff4f9a")
@@ -4807,19 +4809,19 @@ func _library_tile(g: Dictionary, ctx: Dictionary) -> PanelContainer:
     var name_label := Label.new()
     name_label.text = str(g.title)
     name_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-    name_label.add_theme_font_size_override("font_size", 19)
+    name_label.add_theme_font_size_override("font_size", TextSize.px(19))
     name_label.add_theme_color_override("font_color", FantasyTheme.GOLD)
     col.add_child(name_label)
     var genre := Label.new()
     genre.text = str(g.genre)
     genre.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-    genre.add_theme_font_size_override("font_size", 13)
+    genre.add_theme_font_size_override("font_size", TextSize.px(13))
     genre.add_theme_color_override("font_color", _menu_accent_text(g.color))
     col.add_child(genre)
     var earned: int = clampi(int(best_stars.get(id, 0)), 0, 3)
     var level_label := Label.new()
     level_label.text = "LEVEL %d / %d   %s%s" % [current_level, max_level, "★".repeat(earned), "☆".repeat(3 - earned)]
-    level_label.add_theme_font_size_override("font_size", 14)
+    level_label.add_theme_font_size_override("font_size", TextSize.px(14))
     level_label.add_theme_color_override("font_color", Color("#ffe29e"))
     col.add_child(level_label)
     var bar := ProgressBar.new()
@@ -4845,11 +4847,11 @@ func _library_tile(g: Dictionary, ctx: Dictionary) -> PanelContainer:
     var heart := _button("♥" if is_favorite else "♡", func(): _toggle_game_favorite(id), FantasyTheme.PURPLE, 56)
     heart.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
     heart.custom_minimum_size = Vector2(60, 56)
-    heart.add_theme_font_size_override("font_size", 24)
+    heart.add_theme_font_size_override("font_size", TextSize.px(24))
     actions.add_child(heart)
     var play := _button("▶ PLAY", func(): launch(id), FantasyTheme.BLUE, 56)
     play.custom_minimum_size = Vector2(0, 56)
-    play.add_theme_font_size_override("font_size", 18)
+    play.add_theme_font_size_override("font_size", TextSize.px(18))
     actions.add_child(play)
     return card
 
@@ -4871,7 +4873,7 @@ func _library_soon_card() -> PanelContainer:
     text.text = "%d MORE GAMES ARE COMING TO MINIVERSE!\nNew adventures arrive in updates." % LibraryRules.coming_soon(GAMES.size())
     text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-    text.add_theme_font_size_override("font_size", 16)
+    text.add_theme_font_size_override("font_size", TextSize.px(16))
     text.add_theme_color_override("font_color", Color("#e4eaff"))
     row.add_child(text)
     return card
@@ -4911,7 +4913,7 @@ func _library_collection_section() -> void:
     ]
     for entry in entries:
         var b := _button(str(entry[0]), entry[1], entry[2], 56)
-        b.add_theme_font_size_override("font_size", 16)
+        b.add_theme_font_size_override("font_size", TextSize.px(16))
         grid.add_child(b)
 
 
@@ -4932,7 +4934,7 @@ func _earn_soon_card(title: String, body: String) -> PanelContainer:
     text.text = "%s\n%s" % [title, body]
     text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-    text.add_theme_font_size_override("font_size", 16)
+    text.add_theme_font_size_override("font_size", TextSize.px(16))
     text.add_theme_color_override("font_color", Color("#e4eaff"))
     row.add_child(text)
     content.add_child(card)
@@ -4954,7 +4956,7 @@ func events():
     dash.add_child(col)
     var dash_title := Label.new()
     dash_title.text = "DAILY DASH"
-    dash_title.add_theme_font_size_override("font_size", 22)
+    dash_title.add_theme_font_size_override("font_size", TextSize.px(22))
     dash_title.add_theme_color_override("font_color", FantasyTheme.GOLD)
     col.add_child(dash_title)
     var art := TextureRect.new()
@@ -4967,7 +4969,7 @@ func events():
     var info := Label.new()
     info.text = _daily_feature_description()
     info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-    info.add_theme_font_size_override("font_size", 17)
+    info.add_theme_font_size_override("font_size", TextSize.px(17))
     info.add_theme_color_override("font_color", Color("#e4eaff"))
     col.add_child(info)
     content.add_child(_button("PLAY TODAY'S FEATURED GAME", _daily_challenge, Color("#fbbf24"), 56))
@@ -5059,13 +5061,13 @@ func _earn_achievement_row(item: Dictionary, unlocked: bool) -> PanelContainer:
     row.add_child(col)
     var title := Label.new()
     title.text = str(item["title"])
-    title.add_theme_font_size_override("font_size", 20)
+    title.add_theme_font_size_override("font_size", TextSize.px(20))
     title.add_theme_color_override("font_color", FantasyTheme.CYAN if unlocked else FantasyTheme.GOLD)
     col.add_child(title)
     var desc := Label.new()
     desc.text = str(item["desc"])
     desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-    desc.add_theme_font_size_override("font_size", 15)
+    desc.add_theme_font_size_override("font_size", TextSize.px(15))
     desc.add_theme_color_override("font_color", Color("#e4eaff"))
     col.add_child(desc)
     col.add_child(_earn_reward_row(int(item["coins"]), int(item["xp"])))
@@ -5088,7 +5090,7 @@ func achievements() -> void:
         var chosen: String = str(filter_name)
         var chip := _button(EarnRules.filter_label(chosen, earned, total), func(): _earn_set_achievement_filter(chosen), Color("#fbbf24") if earn_achievement_filter == chosen else Color("#344a76"), 44)
         chip.custom_minimum_size = Vector2(0, 46)
-        chip.add_theme_font_size_override("font_size", 14)
+        chip.add_theme_font_size_override("font_size", TextSize.px(14))
         filters.add_child(chip)
     var shown_items: Array[Dictionary] = []
     for item in ACHIEVEMENT_INFO:
@@ -5177,7 +5179,7 @@ func settings():
         note_label.text = settings_notice
         note_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
         note_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-        note_label.add_theme_font_size_override("font_size", 19)
+        note_label.add_theme_font_size_override("font_size", TextSize.px(19))
         note_label.add_theme_color_override("font_color", Color("#e4eaff"))
         note.add_child(note_label)
         content.add_child(note)
@@ -5227,7 +5229,7 @@ func _settings_tabs() -> void:
         var key: String = str(tab)
         var tab_button := _button(SettingsRules.tab_label(key), func(): _settings_page(key), _theme_color() if key == active else PANEL2, 52)
         tab_button.custom_minimum_size = Vector2(0, 54)
-        tab_button.add_theme_font_size_override("font_size", 17)
+        tab_button.add_theme_font_size_override("font_size", TextSize.px(17))
         row.add_child(tab_button)
 
 
@@ -5251,14 +5253,14 @@ func _settings_row_text(row: HBoxContainer, title: String, description: String) 
     row.add_child(text)
     var title_label := Label.new()
     title_label.text = title
-    title_label.add_theme_font_size_override("font_size", 19)
+    title_label.add_theme_font_size_override("font_size", TextSize.px(19))
     title_label.add_theme_color_override("font_color", FantasyTheme.GOLD)
     text.add_child(title_label)
     if description != "":
         var detail := Label.new()
         detail.text = description
         detail.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-        detail.add_theme_font_size_override("font_size", 14)
+        detail.add_theme_font_size_override("font_size", TextSize.px(14))
         detail.add_theme_color_override("font_color", Color("#e4eaff"))
         text.add_child(detail)
 
@@ -5270,7 +5272,7 @@ func _settings_toggle_row(title: String, description: String, value: bool, optio
     switch_button.custom_minimum_size = Vector2(96, 56)
     switch_button.size_flags_horizontal = Control.SIZE_SHRINK_END
     switch_button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-    switch_button.add_theme_font_size_override("font_size", 18)
+    switch_button.add_theme_font_size_override("font_size", TextSize.px(18))
     row.add_child(switch_button)
 
 
@@ -5281,7 +5283,7 @@ func _settings_action_row(title: String, description: String, button_text: Strin
     action_button.custom_minimum_size = Vector2(150, 56)
     action_button.size_flags_horizontal = Control.SIZE_SHRINK_END
     action_button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-    action_button.add_theme_font_size_override("font_size", 16)
+    action_button.add_theme_font_size_override("font_size", TextSize.px(16))
     row.add_child(action_button)
 
 
@@ -5299,7 +5301,7 @@ func _settings_general_tab() -> void:
     volume_label.custom_minimum_size = Vector2(64, 0)
     volume_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     volume_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-    volume_label.add_theme_font_size_override("font_size", 19)
+    volume_label.add_theme_font_size_override("font_size", TextSize.px(19))
     volume_label.add_theme_color_override("font_color", Color("#ffe29e"))
     volume_row.add_child(volume_label)
     var plus := _button("+", func(): _settings_change_volume(SettingsRules.VOLUME_STEP), Color("#344a76"), 56)
@@ -5324,10 +5326,10 @@ func _settings_look_tab() -> void:
     shortcuts.add_theme_constant_override("separation", 8)
     content.add_child(shortcuts)
     var shop_button := _button("COSMETIC SHOP", func(): _open_shop_category("home"), Color("#344a9b"), 56)
-    shop_button.add_theme_font_size_override("font_size", 17)
+    shop_button.add_theme_font_size_override("font_size", TextSize.px(17))
     shortcuts.add_child(shop_button)
     var profile_button := _button("MY PROFILE", func(): _open_profile_section("customize"), Color("#344a9b"), 56)
-    profile_button.add_theme_font_size_override("font_size", 17)
+    profile_button.add_theme_font_size_override("font_size", TextSize.px(17))
     shortcuts.add_child(profile_button)
 
 
@@ -5367,7 +5369,7 @@ func _settings_about_tab() -> void:
     about.text = "Version %s\n%d games, made by NLan Mobile Studios" % [version, GAMES.size()]
     about.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     about.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-    about.add_theme_font_size_override("font_size", 18)
+    about.add_theme_font_size_override("font_size", TextSize.px(18))
     about.add_theme_color_override("font_color", Color("#ffe29e"))
     content.add_child(about)
     _home_section_title("PURCHASES")
@@ -5426,13 +5428,13 @@ func _settings_game_picker(caption_for: Callable, pick: Callable) -> void:
         name_label.text = str(g.title)
         name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
         name_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-        name_label.add_theme_font_size_override("font_size", 17)
+        name_label.add_theme_font_size_override("font_size", TextSize.px(17))
         name_label.add_theme_color_override("font_color", FantasyTheme.GOLD)
         col.add_child(name_label)
         var caption := Label.new()
         caption.text = str(caption_for.call(id))
         caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-        caption.add_theme_font_size_override("font_size", 13)
+        caption.add_theme_font_size_override("font_size", TextSize.px(13))
         caption.add_theme_color_override("font_color", MUTED)
         col.add_child(caption)
     if shown < ordered.size():
@@ -5657,6 +5659,9 @@ func _gameplay_sound(kind: String) -> void:
         "connect": _play_sound(SFX_CONNECT)
         "oops": _play_sound(SFX_OOPS)
 
+# Extra height for bigger text (Phase 59.9), so these games keep the play area they were balanced for.
+const TEXT_ROOM := {"fast": 31, "stack": 32, "rhythm": 18, "dodge": 13, "fruit": 13, "runner": 23}
+
 func _mount_game(g: Control):
     if g.has_signal("gameplay_sound"):
         g.connect("gameplay_sound", _gameplay_sound)
@@ -5668,7 +5673,7 @@ func _mount_game(g: Control):
     _game_hud(g)
     # ScrollContainer content must have a real minimum height; otherwise nested
     # game controls can collapse to almost zero height on mobile-sized viewports.
-    g.custom_minimum_size = Vector2(0, 820)
+    g.custom_minimum_size = Vector2(0, 820 + int(TEXT_ROOM.get(game_id, 0)))
     content.add_child(g)
     # Each game inherits its own banner's colors and fantasy border.
     # This decorative layer is behind the gameplay UI and ignores touches.
@@ -5711,7 +5716,7 @@ func _game_hud(g: Control) -> void:
     back.name = "HudBack"
     back.custom_minimum_size = Vector2(60, 60)
     back.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-    back.add_theme_font_size_override("font_size", 30)
+    back.add_theme_font_size_override("font_size", TextSize.px(30))
     row.add_child(back)
     var tile_path: String = "res://assets/lobby/tile_%s.png" % game_id
     if ResourceLoader.exists(tile_path):
@@ -5741,7 +5746,7 @@ func _game_hud(g: Control) -> void:
     pause.name = "HudPause"
     pause.custom_minimum_size = Vector2(60, 60)
     pause.size_flags_horizontal = Control.SIZE_SHRINK_END
-    pause.add_theme_font_size_override("font_size", 22)
+    pause.add_theme_font_size_override("font_size", TextSize.px(22))
     row.add_child(pause)
     var stats := preload("res://ui/game_hud_bar.gd").new()
     stats.setup(g, game_id)
@@ -5771,7 +5776,7 @@ func _pause_game() -> void:
     center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
     layer.add_child(center)
     var panel := PanelContainer.new()
-    panel.custom_minimum_size = Vector2(290, 0)
+    panel.custom_minimum_size = Vector2(480, 0)
     panel.add_theme_stylebox_override("panel", _lobby_card_style(Color("#ffcf67")))
     center.add_child(panel)
     var margins := MarginContainer.new()
@@ -5782,24 +5787,28 @@ func _pause_game() -> void:
     body.add_theme_constant_override("separation", 12)
     margins.add_child(body)
     body.add_child(_pf_text("✦  PAUSED  ✦", 28, Color("#ffe39c"), true))
-    body.add_child(_pf_text("%s  •  LEVEL %d" % [_game_name(game_id), Difficulty.level(game_id)], 16, Color("#c8bee8"), true))
+    body.add_child(_pf_text("%s  •  LEVEL %d" % [_game_name(game_id), Difficulty.level(game_id)], 24, Color("#c8bee8"), true))
     for action in HudRules.pause_actions():
         match action:
             "resume":
                 var resume := _button("RESUME", _resume_game, ACCENT, 60)
                 resume.name = "PauseResume"
+                resume.add_theme_font_size_override("font_size", TextSize.px(28))
                 body.add_child(resume)
             "help":
                 var help := _button("HOW TO PLAY", _pause_help, PANEL2, 54)
                 help.name = "PauseHelp"
+                help.add_theme_font_size_override("font_size", TextSize.px(28))
                 body.add_child(help)
             "restart":
                 var restart := _button("RESTART LEVEL", _pause_restart, PANEL2, 54)
                 restart.name = "PauseRestart"
+                restart.add_theme_font_size_override("font_size", TextSize.px(28))
                 body.add_child(restart)
             "quit":
                 var quit_button := _button("QUIT TO LOBBY", home, PANEL2, 54)
                 quit_button.name = "PauseQuit"
+                quit_button.add_theme_font_size_override("font_size", TextSize.px(28))
                 body.add_child(quit_button)
 
 
@@ -6107,7 +6116,7 @@ func weekly_challenges() -> void:
         _earn_task_card(str(challenge["title"]), str(challenge["detail"]), int(weekly_progress.get(key, 0)), int(challenge["target"]), int(challenge["coins"]), int(challenge["xp"]), weekly_claimed.has(key), claim_cb)
     var note := Label.new()
     note.text = "Week started Monday %s (device local time)." % weekly_key
-    note.add_theme_font_size_override("font_size", 14)
+    note.add_theme_font_size_override("font_size", TextSize.px(14))
     note.add_theme_color_override("font_color", MUTED)
     content.add_child(note)
     _earn_back_button()
@@ -6546,7 +6555,7 @@ func _results_page(id: String, score: int, reward: int, record: bool, earned_xp:
     headline.name = "ResultHeadline"
     headline.text = "✦  %s  ✦" % ResultsRules.headline(passed)
     headline.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    headline.add_theme_font_size_override("font_size", 30)
+    headline.add_theme_font_size_override("font_size", TextSize.px(30))
     headline.add_theme_color_override("font_color", Color("#ffe69b") if passed else Color("#c5d8ff"))
     headline.add_theme_color_override("font_shadow_color", Color("#09062b"))
     headline.add_theme_constant_override("shadow_offset_y", 2)
@@ -6557,7 +6566,7 @@ func _results_page(id: String, score: int, reward: int, record: bool, earned_xp:
         best_row.alignment = BoxContainer.ALIGNMENT_CENTER
         var best_chip: Label = _pf_chip("NEW PERSONAL BEST!", "equipped")
         best_chip.name = "BestChip"
-        best_chip.add_theme_font_size_override("font_size", 16)
+        best_chip.add_theme_font_size_override("font_size", TextSize.px(16))
         best_row.add_child(best_chip)
         column.add_child(best_row)
     var stars_row := HBoxContainer.new()

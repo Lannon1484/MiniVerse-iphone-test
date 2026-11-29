@@ -54,7 +54,7 @@ func start_game() -> void:
         b.text = str(v)
         b.custom_minimum_size = Vector2(0, 60)
         b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-        b.add_theme_font_size_override("font_size", 26)
+        b.add_theme_font_size_override("font_size", TextSize.px(26))
         var normal := StyleBoxFlat.new()
         normal.bg_color = PALETTE[v - 1]
         normal.set_corner_radius_all(12)
@@ -192,4 +192,4 @@ func _draw_field(f: Control) -> void:
             f.draw_rect(rect, Color("#fef08a"), false, 4.0)
         if v > 0:
             _text(rect.get_center() + Vector2(0.0, cell * 0.14), str(v), int(cell * 0.5), Color("#fff6e0") if given else Color("#1a1040"), cell)
-    _text(Vector2(f.size.x * 0.5, f.size.y - 6.0), "FILLS %d     BLANKS %d" % [moves, par], 18, Color("#e8ecff"), 400.0)
+    _status(Vector2(f.size.x * 0.5, f.size.y - 6.0), "FILLS %d     BLANKS %d" % [moves, par], 18, Color("#e8ecff"), 400.0)

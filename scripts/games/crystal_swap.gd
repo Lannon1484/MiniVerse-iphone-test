@@ -135,4 +135,4 @@ func _draw_field(f: Control) -> void:
         f.draw_circle(c + Vector2(-r * 0.15, -r * 0.25), r * 0.18, base.lightened(0.6))
         if i == selected:
             f.draw_rect(rect, Color("#fef08a"), false, 4.0)
-    _text(Vector2(f.size.x * 0.5, f.size.y - 8.0), "SWAPS %d     PAR %d" % [moves, par], 20, Color("#e8ecff"), 400.0)
+    _status(Vector2(f.size.x * 0.5, f.size.y - 8.0), "SWAPS %d     PAR %d" % [moves, par], 20, Color("#e8ecff"), 400.0)

@@ -148,4 +148,4 @@ func _draw_field(f: Control) -> void:
         f.draw_line(mc + a, mc + b, Color.WHITE, 6.0)
     var sc: Vector2 = _center(source, lay)
     f.draw_circle(sc, cell * 0.2, Color("#ff9a3d"))
-    _text(Vector2(f.size.x * 0.5, f.size.y - 8.0), "TURNS %d     PAR %d" % [moves, par], 20, Color("#e8ecff"), 400.0)
+    _status(Vector2(f.size.x * 0.5, f.size.y - 8.0), "TURNS %d     PAR %d" % [moves, par], 20, Color("#e8ecff"), 400.0)

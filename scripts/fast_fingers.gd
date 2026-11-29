@@ -1,5 +1,6 @@
 extends Control
 class_name FastFingers
+const TextSize = preload("res://scripts/text_size.gd")
 const ArcadeField = preload("res://scripts/arcade_field.gd")
 const TARGET_PICTURE = preload("res://assets/lobby/fantasy_fast_target.png")
 signal finished(game_id: String, score: int, extra: Dictionary)
@@ -43,7 +44,7 @@ func start_game():
     title.text = "FAST FINGERS"
     title.add_theme_color_override("font_color", Color("#fda4af"))
     title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    title.add_theme_font_size_override("font_size", 25)
+    title.add_theme_font_size_override("font_size", TextSize.px(25))
     root.add_child(title)
     var desc := Label.new()
     desc.text = "Level %d: Hit the targets! %d seconds to score." % [difficulty_level, ceili(time_left)]
@@ -54,7 +55,7 @@ func start_game():
     if move_speed > 0.0:
         desc.text += " Targets drift."
     desc.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    desc.add_theme_color_override("font_color", Color("#aeb8df"))
+    desc.add_theme_color_override("font_color", Color("#e2e8ff"))
     desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     root.add_child(desc)
     var stats := HBoxContainer.new()
@@ -73,7 +74,7 @@ func start_game():
     var hint := Label.new()
     hint.text = "Consecutive hits increase your combo."
     hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    hint.add_theme_color_override("font_color", Color("#aeb8df"))
+    hint.add_theme_color_override("font_color", Color("#e2e8ff"))
     root.add_child(hint)
     running = true
     _spawn()
@@ -102,7 +103,7 @@ func _stat(t: String) -> Label:
     l.text = t
     l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    l.add_theme_font_size_override("font_size", 15)
+    l.add_theme_font_size_override("font_size", TextSize.px(15))
     l.add_theme_color_override("font_color", Color("#e8ecff"))
     return l
 
@@ -148,7 +149,7 @@ func _spawn_decoy() -> void:
     decoy = Button.new()
     decoy.text = "X"
     decoy.custom_minimum_size = Vector2(base_target_size, base_target_size)
-    decoy.add_theme_font_size_override("font_size", 32)
+    decoy.add_theme_font_size_override("font_size", TextSize.px(32))
     decoy.add_theme_color_override("font_color", Color("#ffffff"))
     decoy.add_theme_stylebox_override("normal", _round(Color("#9b1c4b")))
     decoy.add_theme_stylebox_override("hover", _round(Color("#c2255f")))
@@ -182,7 +183,7 @@ func _floating_text(at: Vector2, text: String, color: Color) -> void:
     var popup := Label.new()
     popup.text = text
     popup.position = at - Vector2(22, 24)
-    popup.add_theme_font_size_override("font_size", 22)
+    popup.add_theme_font_size_override("font_size", TextSize.px(22))
     popup.add_theme_color_override("font_color", color)
     popup.mouse_filter = Control.MOUSE_FILTER_IGNORE
     area.add_child(popup)
@@ -204,7 +205,7 @@ func _spawn():
     target.expand_icon = true
     var target_size: float = base_target_size
     target.custom_minimum_size = Vector2(target_size, target_size)
-    target.add_theme_font_size_override("font_size",32)
+    target.add_theme_font_size_override("font_size", TextSize.px(32))
     target.add_theme_color_override("font_color", Color("#17172b"))
     target.add_theme_stylebox_override("hover", _round(Color("#ffffff")))
     target.add_theme_stylebox_override("pressed", _round(Color("#e0e7ff")))
@@ -273,7 +274,7 @@ func _floating_score(at: Vector2, points: int) -> void:
     var popup := Label.new()
     popup.text = "+%d" % points
     popup.position = at - Vector2(22, 24)
-    popup.add_theme_font_size_override("font_size", 22)
+    popup.add_theme_font_size_override("font_size", TextSize.px(22))
     popup.add_theme_color_override("font_color", Color("#fef08a"))
     popup.add_theme_color_override("font_shadow_color", Color("#0e1024", 0.8))
     popup.add_theme_constant_override("shadow_offset_x", 2)
@@ -290,7 +291,7 @@ func _floating_combo(at: Vector2, streak: int) -> void:
     var popup := Label.new()
     popup.text = "COMBO x%d!" % streak
     popup.position = at + Vector2(-55, -65)
-    popup.add_theme_font_size_override("font_size", 26)
+    popup.add_theme_font_size_override("font_size", TextSize.px(26))
     popup.add_theme_color_override("font_color", Color("#67e8f9"))
     popup.mouse_filter = Control.MOUSE_FILTER_IGNORE
     area.add_child(popup)

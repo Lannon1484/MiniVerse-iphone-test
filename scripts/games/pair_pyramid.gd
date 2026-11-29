@@ -157,4 +157,4 @@ func _draw_field(f: Control) -> void:
         var tint := Color("#b3203a") if int(cards[i]) == 13 else Color("#2a1a4a")
         _text(Vector2(r.position.x + r.size.x * 0.5, r.position.y + r.size.y * 0.62), label, int(clampf(r.size.x * 0.5, 14.0, 30.0)), tint, r.size.x)
     var note := "NO MOVES LEFT - UNDO OR RESTART" if not Rules.has_move(rows, cards, removed) and running else "REMOVALS %d     BEST %d     CARDS %d" % [moves, par, cards_left()]
-    _text(Vector2(f.size.x * 0.5, f.size.y - 10.0), note, 17, Color("#e8ecff"), 480.0)
+    _status(Vector2(f.size.x * 0.5, f.size.y - 10.0), note, 17, Color("#e8ecff"), 480.0)

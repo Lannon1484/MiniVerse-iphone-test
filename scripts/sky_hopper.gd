@@ -1,4 +1,5 @@
 extends Control
+const TextSize = preload("res://scripts/text_size.gd")
 const FantasyObjects = preload("res://scripts/fantasy_arcade_objects.gd")
 const GameplayPop = preload("res://scripts/gameplay_pop.gd")
 signal finished(game_id: String, score: int, extra: Dictionary)
@@ -61,13 +62,14 @@ func start_game() -> void:
     add_child(layout)
     var title := Label.new()
     title.text = "SKY HOPPER"
+    title.visible = false    # the bar above the game already shows it
     title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    title.add_theme_font_size_override("font_size", 26)
+    title.add_theme_font_size_override("font_size", TextSize.px(26))
     title.add_theme_color_override("font_color", GOLD)
     layout.add_child(title)
     score_label = Label.new()
     score_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    score_label.add_theme_font_size_override("font_size", 19)
+    score_label.add_theme_font_size_override("font_size", TextSize.px(19))
     layout.add_child(score_label)
     arena = HopperArena.new()
     arena.clip_contents = true
@@ -91,7 +93,7 @@ func start_game() -> void:
         button.text = "LEFT" if sign == -1 else "RIGHT"
         button.custom_minimum_size.y = 82
         button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-        button.add_theme_font_size_override("font_size", 24)
+        button.add_theme_font_size_override("font_size", TextSize.px(24))
         controls.add_child(button)
         button.button_down.connect(_set_button.bind(sign, true))
         button.button_up.connect(_set_button.bind(sign, false))

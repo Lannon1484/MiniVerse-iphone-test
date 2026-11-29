@@ -191,4 +191,4 @@ func _draw_field(f: Control) -> void:
         for i in range(2, 70, 4):
             var pos: Vector2 = Rules.ball_after(aim.x, aim.y, i * 3)
             f.draw_circle(o + pos * k, 2.5 * k + 0.5, Color(1, 1, 1, 0.65))
-    _text(Vector2(f.size.x * 0.5, f.size.y - 8.0), "SHOTS %d     TIME %d s" % [shots_left, int(ceil(time_left))], 20, Color("#e8ecff"), 420.0)
+    _status(Vector2(f.size.x * 0.5, f.size.y - 8.0), "SHOTS %d     TIME %d s" % [shots_left, int(ceil(time_left))], 20, Color("#e8ecff"), 420.0)

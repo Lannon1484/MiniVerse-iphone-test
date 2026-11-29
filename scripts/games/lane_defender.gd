@@ -144,4 +144,4 @@ func _draw_field(f: Control) -> void:
     f.draw_rect(Rect2(o + Vector2(20, 22) * k, Vector2(bar_w, 14.0) * k), Color(0, 0, 0, 0.4))
     f.draw_rect(Rect2(o + Vector2(20, 22) * k, Vector2(bar_w * minf(1.0, energy / Rules.ENERGY_MAX), 14.0) * k), Color("#7ee08a") if energy >= cost else Color("#ffb54d"))
     f.draw_line(o + Vector2(20.0 + bar_w * cost / Rules.ENERGY_MAX, 18) * k, o + Vector2(20.0 + bar_w * cost / Rules.ENERGY_MAX, 40) * k, Color("#ffffff"), 2.0)
-    _text(Vector2(f.size.x * 0.5, f.size.y - 8.0), "BASE %d     ENERGY %d" % [lives, int(energy)], 20, Color("#e8ecff"), 420.0)
+    _status(Vector2(f.size.x * 0.5, f.size.y - 8.0), "BASE %d     ENERGY %d" % [lives, int(energy)], 20, Color("#e8ecff"), 420.0)

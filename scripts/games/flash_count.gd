@@ -56,7 +56,7 @@ func start_game() -> void:
         b.add_theme_color_override("font_disabled_color", Color("#c3bde6"))
         b.custom_minimum_size = Vector2(0, 72)
         b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-        b.add_theme_font_size_override("font_size", 30)
+        b.add_theme_font_size_override("font_size", TextSize.px(30))
         b.pressed.connect(_on_choice.bind(i))
         bar.add_child(b)
         buttons.append(b)
@@ -159,14 +159,14 @@ func _draw_field(f: Control) -> void:
     # A plain background: the specks in the picture look like dots to count.
     f.draw_rect(Rect2(Vector2.ZERO, s), Color("#1b1740"))
     f.draw_rect(Rect2(Vector2.ZERO, s).grow(-2.0), PANEL_EDGE, false, 3.0)
-    _text(Vector2(s.x * 0.5, 34.0), "ROUND %d / %d     LIVES %d" % [round_now, rounds, maxi(lives, 0)], 20, Color("#e8ecff"), 420.0)
+    _status(Vector2(s.x * 0.5, 34.0), "ROUND %d / %d     LIVES %d" % [round_now, rounds, maxi(lives, 0)], 20, Color("#e8ecff"), 420.0)
     if phase == "ready":
-        _text(Vector2(s.x * 0.5, s.y * 0.5), "GET READY", 34, Color("#fef08a"), 360.0)
+        _status(Vector2(s.x * 0.5, s.y * 0.5), "GET READY", 34, Color("#fef08a"), 360.0)
     elif phase == "show":
         for d in dots:
             f.draw_circle(d, 17.0, Color("#ffd166"))
             f.draw_circle((d as Vector2) + Vector2(-5, -5), 5.0, Color("#fff6c0"))
     elif phase == "ask":
-        _text(Vector2(s.x * 0.5, s.y * 0.5), "HOW MANY?", 36, Color("#fef08a"), 360.0)
+        _status(Vector2(s.x * 0.5, s.y * 0.5), "HOW MANY?", 36, Color("#fef08a"), 360.0)
     else:
-        _text(Vector2(s.x * 0.5, s.y * 0.5), verdict, 34, Color("#e8ecff"), 400.0)
+        _status(Vector2(s.x * 0.5, s.y * 0.5), verdict, 34, Color("#e8ecff"), 400.0)

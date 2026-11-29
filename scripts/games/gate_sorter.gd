@@ -156,4 +156,4 @@ func _draw_field(f: Control) -> void:
     if flash > 0.0:
         var tint: Color = Color(0.4, 1.0, 0.5, flash) if flash_good else Color(1.0, 0.3, 0.4, flash)
         f.draw_rect(Rect2(Vector2.ZERO, s), Color(tint.r, tint.g, tint.b, flash * 0.4))
-    _text(Vector2(s.x * 0.5, s.y - 4.0), "STRIKES LEFT %d     STREAK %d" % [maxi(lives, 0), streak], 18, Color("#e8ecff"), 420.0)
+    _status(Vector2(s.x * 0.5, s.y - 4.0), "STRIKES LEFT %d     STREAK %d" % [maxi(lives, 0), streak], 18, Color("#e8ecff"), 420.0)

@@ -122,4 +122,4 @@ func _draw_field(f: Control) -> void:
     f.draw_circle(bp, Rules.BALL_R * k, Color("#ffffff"))
     for sp in sparks:
         f.draw_arc(o + Vector2(float(sp["x"]), float(sp["y"])) * k, (1.0 - float(sp["life"]) / 0.35) * 22.0 * k + 5.0, 0.0, TAU, 16, Color(1, 1, 0.7, float(sp["life"]) / 0.35), 2.5)
-    _text(Vector2(f.size.x * 0.5, f.size.y - 8.0), "BALLS %d     TIME %d s" % [lives, int(ceil(time_left))], 20, Color("#e8ecff"), 420.0)
+    _status(Vector2(f.size.x * 0.5, f.size.y - 8.0), "BALLS %d     TIME %d s" % [lives, int(ceil(time_left))], 20, Color("#e8ecff"), 420.0)

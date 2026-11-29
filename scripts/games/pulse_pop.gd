@@ -225,7 +225,7 @@ func _draw_field(f: Control) -> void:
             c2.a = 1.0 - t * t
             _text(e["pos"] + Vector2(0.0, -radius - 18.0 * t * 2.0), str(e["text"]), 24, c2, 160.0)
     if combo >= 2:
-        _text(Vector2(size_now.x * 0.5, 30.0), "COMBO x%d" % combo, 22, Color("#fef08a"), 220.0)
+        _status(Vector2(size_now.x * 0.5, 30.0), "COMBO x%d" % combo, 22, Color("#fef08a"), 220.0)
     var frac: float = clampf(time_left / maxf(round_seconds, 0.1), 0.0, 1.0)
     f.draw_rect(Rect2(10.0, size_now.y - 14.0, size_now.x - 20.0, 6.0), Color(1, 1, 1, 0.12))
     f.draw_rect(Rect2(10.0, size_now.y - 14.0, (size_now.x - 20.0) * frac, 6.0), Color("#6ee7ff"))

@@ -1,5 +1,6 @@
 extends Control
 class_name NumberMerge
+const TextSize = preload("res://scripts/text_size.gd")
 # Number Merge, sliding version (Phase 25).
 # Swipe (or use the arrow keys / the four buttons): every tile slides as far as it can in that direction, equal
 # neighbours merge once per move, and a new 2 (sometimes a 4) appears after every move that changed the board.
@@ -67,15 +68,16 @@ func _new_board():
     add_child(root)
     var title := Label.new()
     title.text = "NUMBER MERGE"
+    title.visible = false    # the bar above the game already shows it
     title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    title.add_theme_font_size_override("font_size", 25)
+    title.add_theme_font_size_override("font_size", TextSize.px(25))
     title.add_theme_color_override("font_color", Color("#ffe19a"))
     root.add_child(title)
     var desc := Label.new()
     desc.text = "Level %d: swipe to slide the tiles. Equal numbers merge. Reach %d points." % [difficulty_level, target_score]
     desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     desc.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    desc.add_theme_color_override("font_color", Color("#aeb8df"))
+    desc.add_theme_color_override("font_color", Color("#e2e8ff"))
     root.add_child(desc)
     var stats := HBoxContainer.new()
     root.add_child(stats)
@@ -102,7 +104,7 @@ func _new_board():
     status.text = "Swipe anywhere on the board."
     status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    status.add_theme_color_override("font_color", Color("#aeb8df"))
+    status.add_theme_color_override("font_color", Color("#e2e8ff"))
     root.add_child(status)
     # Four plain buttons as an alternative to swiping (also handy with a mouse).
     var pad := HBoxContainer.new()
@@ -264,7 +266,7 @@ func _slide(dir: Vector2i) -> bool:
         _merge_sparkles()
         status.add_theme_color_override("font_color", Color("#fef08a"))
     else:
-        status.add_theme_color_override("font_color", Color("#aeb8df"))
+        status.add_theme_color_override("font_color", Color("#e2e8ff"))
     _refresh()
     _after_move_checks()
     return true
@@ -317,7 +319,7 @@ func _undo() -> void:
     spawned_cell = Vector2i(-1, -1)
     merged_cells.clear()
     status.text = "Move undone. %d undo%s left." % [undos_left, "" if undos_left == 1 else "s"]
-    status.add_theme_color_override("font_color", Color("#aeb8df"))
+    status.add_theme_color_override("font_color", Color("#e2e8ff"))
     _refresh()
 
 func _unhandled_key_input(event: InputEvent) -> void:
@@ -364,7 +366,7 @@ func _refresh():
             b.custom_minimum_size = Vector2(50, 70)
             b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
             b.size_flags_vertical = Control.SIZE_EXPAND_FILL
-            b.add_theme_font_size_override("font_size", 34 if v < 1000 else 26)
+            b.add_theme_font_size_override("font_size", TextSize.px(34 if v < 1000 else 26))
             b.add_theme_color_override("font_color", Color("#ffffff"))
             b.add_theme_color_override("font_hover_color", Color("#ffffff"))
             b.add_theme_color_override("font_disabled_color", Color("#ffffff"))

@@ -1,4 +1,5 @@
 extends Control
+const TextSize = preload("res://scripts/text_size.gd")
 
 const FantasyObjects = preload("res://scripts/fantasy_arcade_objects.gd")
 const Difficulty = preload("res://scripts/difficulty.gd")
@@ -57,12 +58,12 @@ func start_game() -> void:
     var title := Label.new()
     title.text = "FRUIT CATCH"
     title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    title.add_theme_font_size_override("font_size", 29)
+    title.add_theme_font_size_override("font_size", TextSize.px(29))
     title.add_theme_color_override("font_color", Color("#ffcd79"))
     root.add_child(title)
     hud = Label.new()
     hud.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    hud.add_theme_font_size_override("font_size", 20)
+    hud.add_theme_font_size_override("font_size", TextSize.px(20))
     hud.add_theme_color_override("font_color", Color("#f6f1e8"))
     root.add_child(hud)
     arena = Control.new()
@@ -78,7 +79,7 @@ func start_game() -> void:
     tip.text = "DRAG THE BASKET  •  CATCH FRUIT  •  AVOID BOMBS"
     tip.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     tip.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-    tip.add_theme_font_size_override("font_size", 17)
+    tip.add_theme_font_size_override("font_size", TextSize.px(17))
     root.add_child(tip)
     var restart := Button.new()
     restart.text = "RESTART ROUND"

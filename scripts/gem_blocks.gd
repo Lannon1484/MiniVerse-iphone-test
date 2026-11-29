@@ -1,4 +1,5 @@
 extends Control
+const TextSize = preload("res://scripts/text_size.gd")
 # Gem Blocks: touch-first, 8x8 block placement puzzle.
 signal finished(game_id: String, score: int, extra: Dictionary)
 signal gameplay_sound(kind: String)
@@ -96,14 +97,14 @@ func _build_ui() -> void:
     add_child(root)
     score_label = Label.new()
     score_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    score_label.add_theme_font_size_override("font_size", 19)
+    score_label.add_theme_font_size_override("font_size", TextSize.px(19))
     score_label.add_theme_color_override("font_color", Color("#ffe3a1"))
     root.add_child(score_label)
     help_label = Label.new()
     help_label.text = "Choose a shape, then tap the board to place it."
     help_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     help_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-    help_label.add_theme_font_size_override("font_size", 14)
+    help_label.add_theme_font_size_override("font_size", TextSize.px(14))
     help_label.add_theme_color_override("font_color", Color("#e4d5ff"))
     root.add_child(help_label)
 
@@ -134,7 +135,7 @@ func _build_ui() -> void:
     var title := Label.new()
     title.text = "CHOOSE A GEM SHAPE"
     title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    title.add_theme_font_size_override("font_size", 17)
+    title.add_theme_font_size_override("font_size", TextSize.px(17))
     title.add_theme_color_override("font_color", Color("#ffde94"))
     # The title sits on the crystal picture.
     title.add_theme_color_override("font_outline_color", Color("#170b38"))
@@ -148,7 +149,7 @@ func _build_ui() -> void:
         var offer := Button.new()
         offer.custom_minimum_size = Vector2(128, 96)
         offer.focus_mode = Control.FOCUS_NONE
-        offer.add_theme_font_size_override("font_size", 26)
+        offer.add_theme_font_size_override("font_size", TextSize.px(26))
         offer.pressed.connect(_select.bind(i))
         offer_row.add_child(offer)
         offer_buttons.append(offer)

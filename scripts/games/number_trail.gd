@@ -45,8 +45,8 @@ func _layout() -> Dictionary:
     var s: Vector2 = field.size if is_instance_valid(field) else Vector2.ZERO
     if s.x < 60.0 or s.y < 60.0:
         s = Vector2(520.0, 460.0)
-    var cell: float = minf(minf((s.x - 24.0) / float(cols), (s.y - 44.0) / float(rows)), 84.0)
-    return {"cell": cell, "origin": Vector2((s.x - cell * float(cols)) * 0.5, (s.y - 28.0 - cell * float(rows)) * 0.5 + 4.0)}
+    var cell: float = minf(minf((s.x - 24.0) / float(cols), (s.y - 56.0) / float(rows)), 84.0)
+    return {"cell": cell, "origin": Vector2((s.x - cell * float(cols)) * 0.5, (s.y - 40.0 - cell * float(rows)) * 0.5 + 4.0)}
 
 func _center(i: int, lay: Dictionary) -> Vector2:
     var cell: float = lay["cell"]
@@ -133,4 +133,4 @@ func _draw_field(f: Control) -> void:
         var c: Vector2 = _center(int(numbers[k]), lay)
         f.draw_circle(c, cell * 0.3, Color("#ffd166") if k < hit else Color("#d6409f"))
         _text(c + Vector2(0.0, cell * 0.12), str(k + 1), int(cell * 0.36), Color("#1a1040") if k < hit else Color.WHITE, cell)
-    _text(Vector2(f.size.x * 0.5, f.size.y - 8.0), "STEPS %d     PAR %d     CELLS %d / %d" % [moves, par, path.size(), cols * rows], 18, Color("#e8ecff"), 480.0)
+    _status(Vector2(f.size.x * 0.5, f.size.y - 8.0), "STEPS %d     PAR %d     CELLS %d / %d" % [moves, par, path.size(), cols * rows], 18, Color("#e8ecff"), 480.0)

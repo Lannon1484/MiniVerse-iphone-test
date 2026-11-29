@@ -159,4 +159,4 @@ func _draw_field(f: Control) -> void:
     for fl in flashes:
         var life: float = float(fl["life"]) / 0.3
         f.draw_arc(o + Vector2(float(fl["x"]), float(fl["y"])) * k, (1.0 - life) * 24.0 * k + 6.0, 0.0, TAU, 16, Color(1, 1, 0.7, life), 3.0)
-    _text(Vector2(f.size.x * 0.5, f.size.y - 8.0), "BALLS %d     SCORE %d / %d" % [balls_left, score, goal], 20, Color("#e8ecff"), 420.0)
+    _status(Vector2(f.size.x * 0.5, f.size.y - 8.0), "BALLS %d     SCORE %d / %d" % [balls_left, score, goal], 20, Color("#e8ecff"), 420.0)

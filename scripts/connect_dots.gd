@@ -1,5 +1,6 @@
 extends Control
 class_name ConnectDots
+const TextSize = preload("res://scripts/text_size.gd")
 const GameplayPop = preload("res://scripts/gameplay_pop.gd")
 
 signal finished(game_id: String, score: int, extra: Dictionary)
@@ -39,18 +40,18 @@ func start_game() -> void:
     var title := Label.new()
     title.text = "CONNECT THE DOTS"
     title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    title.add_theme_font_size_override("font_size", 27)
+    title.add_theme_font_size_override("font_size", TextSize.px(27))
     title.add_theme_color_override("font_color", Color("#ffe89a"))
     layout.add_child(title)
     var instructions := Label.new()
     instructions.text = "Drag between matching colored dots. Paths cannot cross!"
     instructions.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     instructions.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    instructions.add_theme_font_size_override("font_size", 17)
+    instructions.add_theme_font_size_override("font_size", TextSize.px(17))
     layout.add_child(instructions)
     score_label = Label.new()
     score_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    score_label.add_theme_font_size_override("font_size", 19)
+    score_label.add_theme_font_size_override("font_size", TextSize.px(19))
     layout.add_child(score_label)
     board = DotBoard.new()
     board.custom_minimum_size = Vector2(0, 490)
@@ -62,7 +63,7 @@ func start_game() -> void:
     message = Label.new()
     message.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     message.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-    message.add_theme_font_size_override("font_size", 17)
+    message.add_theme_font_size_override("font_size", TextSize.px(17))
     message.add_theme_color_override("font_color", Color("#8df4cf"))
     layout.add_child(message)
     var actions := HBoxContainer.new()

@@ -1,4 +1,5 @@
 extends Control
+const TextSize = preload("res://scripts/text_size.gd")
 # Phase 52.2: the HOW TO PLAY card. A short paged card: picture, a page title, a few words, page dots, BACK / NEXT / SKIP.
 # It owns no game state. The app listens to `finished` and decides what to do (unfreeze the game, remember it was seen).
 const Rules = preload("res://scripts/tutorial_rules.gd")
@@ -55,25 +56,25 @@ func _build(opts: Dictionary) -> void:
     center.mouse_filter = Control.MOUSE_FILTER_IGNORE
     add_child(center)
     var panel := PanelContainer.new()
-    panel.custom_minimum_size = Vector2(290, 0)
+    panel.custom_minimum_size = Vector2(620, 0)
     var style: StyleBox = opts.get("card_style") as StyleBox
     panel.add_theme_stylebox_override("panel", style if style != null else _default_style())
     center.add_child(panel)
     var margins := MarginContainer.new()
     for side in ["left", "right", "top", "bottom"]:
-        margins.add_theme_constant_override("margin_" + side, 18)
+        margins.add_theme_constant_override("margin_" + side, 28)
     panel.add_child(margins)
     var body := VBoxContainer.new()
-    body.add_theme_constant_override("separation", 12)
+    body.add_theme_constant_override("separation", 18)
     margins.add_child(body)
-    body.add_child(_label("HOW TO PLAY", 22, CYAN))
-    body.add_child(_label(game_name, 25, TEXT))
+    body.add_child(_label("HOW TO PLAY", 30, CYAN))
+    body.add_child(_label(game_name, 38, TEXT))
     body.add_child(_picture(opts.get("art") as Texture2D))
-    _title_label = _label("", 19, GOLD)
+    _title_label = _label("", 30, GOLD)
     body.add_child(_title_label)
-    _text_label = _label("", 17, TEXT)
+    _text_label = _label("", 30, TEXT)
     _text_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-    _text_label.custom_minimum_size = Vector2(250, 96)
+    _text_label.custom_minimum_size = Vector2(560, 180)
     _text_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
     body.add_child(_text_label)
     _dots = HBoxContainer.new()
@@ -93,7 +94,7 @@ func _build(opts: Dictionary) -> void:
     row.add_child(_next_button)
     _skip_button = _button("SKIP", skip)
     _skip_button.name = "TutorialSkip"
-    _skip_button.custom_minimum_size.y = 48
+    _skip_button.custom_minimum_size.y = 64
     body.add_child(_skip_button)
 
 func _default_style() -> StyleBoxFlat:
@@ -108,14 +109,14 @@ func _label(text: String, size_px: int, color: Color) -> Label:
     var l := Label.new()
     l.text = text
     l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    l.add_theme_font_size_override("font_size", size_px)
+    l.add_theme_font_size_override("font_size", TextSize.px(size_px))
     l.add_theme_color_override("font_color", color)
     l.mouse_filter = Control.MOUSE_FILTER_IGNORE
     return l
 
 func _picture(texture: Texture2D) -> Control:
     var frame := PanelContainer.new()
-    frame.custom_minimum_size = Vector2(250, 120)
+    frame.custom_minimum_size = Vector2(560, 150)
     var s := StyleBoxFlat.new()
     s.bg_color = ART_BG
     s.set_corner_radius_all(14)
@@ -127,7 +128,7 @@ func _picture(texture: Texture2D) -> Control:
         rect.texture = texture
         rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
         rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-        rect.custom_minimum_size = Vector2(250, 120)
+        rect.custom_minimum_size = Vector2(560, 150)
         rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
         frame.add_child(rect)
     return frame
@@ -142,7 +143,7 @@ func _button(text: String, callback: Callable) -> Button:
     b.text = text
     b.custom_minimum_size.y = 56
     b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-    b.add_theme_font_size_override("font_size", 20)
+    b.add_theme_font_size_override("font_size", TextSize.px(20))
     b.pressed.connect(callback)
     return b
 
@@ -160,7 +161,7 @@ func _show_page(index: int) -> void:
         child.queue_free()
     for i in range(page_total):
         var dot := ColorRect.new()
-        dot.custom_minimum_size = Vector2(10, 10)
+        dot.custom_minimum_size = Vector2(16, 16)
         dot.color = GOLD if i == page else Color(MUTED, 0.35)
         dot.mouse_filter = Control.MOUSE_FILTER_IGNORE
         _dots.add_child(dot)

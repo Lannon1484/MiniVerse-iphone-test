@@ -163,4 +163,4 @@ func _draw_field(f: Control) -> void:
     f.draw_rect(Rect2(pc + Vector2(-cell * 0.3, -cell * 0.36), Vector2(cell * 0.6, cell * 0.12)), Color("#c9824a"))
     f.draw_circle(pc + Vector2(-cell * 0.08, -cell * 0.02), cell * 0.04, Color("#1a1040"))
     f.draw_circle(pc + Vector2(cell * 0.08, -cell * 0.02), cell * 0.04, Color("#1a1040"))
-    _text(Vector2(f.size.x * 0.5, f.size.y - 10.0), "STEPS %d     HOME %d / %d     BEST %d" % [moves, sheep_home(), sheep.size(), par], 18, Color("#e8ecff"), 480.0)
+    _status(Vector2(f.size.x * 0.5, f.size.y - 10.0), "STEPS %d     HOME %d / %d     BEST %d" % [moves, sheep_home(), sheep.size(), par], 18, Color("#e8ecff"), 480.0)

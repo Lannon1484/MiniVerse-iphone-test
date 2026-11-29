@@ -159,4 +159,4 @@ func _draw_field(f: Control) -> void:
         f.draw_rect(r, Color(part[1]))
         f.draw_rect(r, Color("#2a1a4a"), false, 3.0)
         _text(r.get_center() + Vector2(0.0, float(part[4]) * 0.36), part[3], part[4], Color(part[2]), r.size.x)
-    _text(Vector2(f.size.x * 0.5, f.size.y - 10.0), "ROLLS %d     BEST %d     RED = TOP   BLUE = NORTH   GREEN = EAST" % [moves, par], 17, Color("#e8ecff"), 640.0)
+    _status(Vector2(f.size.x * 0.5, f.size.y - 10.0), "ROLLS %d     BEST %d     RED = TOP   BLUE = NORTH   GREEN = EAST" % [moves, par], 17, Color("#e8ecff"), 640.0)

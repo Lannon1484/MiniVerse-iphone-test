@@ -1,4 +1,5 @@
 extends Control
+const TextSize = preload("res://scripts/text_size.gd")
 
 const FantasyObjects = preload("res://scripts/fantasy_arcade_objects.gd")
 # Bubble Burst: compact, touch-first column shooter. No external dependencies.
@@ -74,7 +75,7 @@ func _build_ui() -> void:
 
     status = Label.new()
     status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    status.add_theme_font_size_override("font_size", 20)
+    status.add_theme_font_size_override("font_size", TextSize.px(20))
     status.add_theme_color_override("font_color", Color("#fff1ba"))
     outer.add_child(status)
 
@@ -119,7 +120,7 @@ func _build_ui() -> void:
     game_column.add_child(preview_row)
     next_label = Label.new()
     next_label.text = "NEXT BUBBLE"
-    next_label.add_theme_font_size_override("font_size", 17)
+    next_label.add_theme_font_size_override("font_size", TextSize.px(17))
     next_label.add_theme_color_override("font_color", Color("#ffe1a0"))
     preview_row.add_child(next_label)
     next_preview = TextureRect.new()
@@ -140,7 +141,7 @@ func _build_ui() -> void:
         button.custom_minimum_size = Vector2(0, 68)
         button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
         button.size_flags_stretch_ratio = 1.0
-        button.add_theme_font_size_override("font_size", 28)
+        button.add_theme_font_size_override("font_size", TextSize.px(28))
         button.add_theme_color_override("font_color", Color("#fff4c6"))
         button.add_theme_stylebox_override("normal", FantasyObjects.action_button(false))
         button.add_theme_stylebox_override("hover", FantasyObjects.surface(Color("#8855c5")))

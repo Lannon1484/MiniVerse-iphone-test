@@ -127,4 +127,4 @@ func _draw_field(f: Control) -> void:
         f.draw_circle(c, cell * 0.36, col)
         f.draw_arc(c, cell * 0.36, 0.0, TAU, 24, Color("#ffffff") if selected == i else Color(0, 0, 0, 0.4), 3.0)
         _text(c + Vector2(0, cell * 0.14), str(need), int(clampf(cell * 0.42, 14.0, 30.0)), Color("#ffffff"), cell)
-    _text(Vector2(f.size.x * 0.5, f.size.y - 10.0), "BRIDGE TAPS %d     BEST %d     ISLANDS DONE %d / %d" % [moves, par, islands_done(), islands.size()], 16, Color("#e8ecff"), 500.0)
+    _status(Vector2(f.size.x * 0.5, f.size.y - 10.0), "BRIDGE TAPS %d     BEST %d     ISLANDS DONE %d / %d" % [moves, par, islands_done(), islands.size()], 16, Color("#e8ecff"), 500.0)

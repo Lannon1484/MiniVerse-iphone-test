@@ -1,4 +1,5 @@
 extends HBoxContainer
+const TextSize = preload("res://scripts/text_size.gd")
 ## Read-only shared HUD for the first three Fantasy Arcade conversions.
 ## Phase 8 adds a consistent third LEVEL counter.
 ## Reads gameplay values but never changes scoring, saves, or input.
@@ -32,13 +33,13 @@ func _counter(title: String, accent: Color) -> Label:
     var heading := Label.new()
     heading.text = title
     heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    heading.add_theme_font_size_override("font_size", 13)
+    heading.add_theme_font_size_override("font_size", TextSize.px(13))
     heading.add_theme_color_override("font_color", Color("#c8bee8"))
     column.add_child(heading)
     var value := Label.new()
     value.text = "0"
     value.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    value.add_theme_font_size_override("font_size", 22)
+    value.add_theme_font_size_override("font_size", TextSize.px(22))
     value.add_theme_color_override("font_color", accent)
     column.add_child(value)
     return value

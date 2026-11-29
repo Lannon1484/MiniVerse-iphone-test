@@ -1,4 +1,5 @@
 extends Control
+const TextSize = preload("res://scripts/text_size.gd")
 const FantasyObjects = preload("res://scripts/fantasy_arcade_objects.gd")
 const Difficulty = preload("res://scripts/difficulty.gd")
 const LevelData = preload("res://scripts/level_data.gd")
@@ -51,12 +52,12 @@ func start_game() -> void:
     var title := Label.new()
     title.text = "NEON DODGE"
     title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    title.add_theme_font_size_override("font_size", 27)
+    title.add_theme_font_size_override("font_size", TextSize.px(27))
     title.add_theme_color_override("font_color", CYAN)
     root.add_child(title)
     hud = Label.new()
     hud.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    hud.add_theme_font_size_override("font_size", 22)
+    hud.add_theme_font_size_override("font_size", TextSize.px(22))
     hud.add_theme_color_override("font_color", GOLD)
     root.add_child(hud)
     arena = Control.new()
@@ -72,7 +73,7 @@ func start_game() -> void:
     tip.text = "DRAG TO MOVE  •  AVOID PINK BLOCKS"
     tip.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     tip.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-    tip.add_theme_font_size_override("font_size", 17)
+    tip.add_theme_font_size_override("font_size", TextSize.px(17))
     tip.add_theme_color_override("font_color", Color("#c9d9ff"))
     root.add_child(tip)
     var restart := Button.new()

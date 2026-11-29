@@ -139,4 +139,4 @@ func _draw_field(f: Control) -> void:
     var mark := Rect2(o + Vector2(6, 6), Vector2(cell * 0.3, cell * 0.3))
     f.draw_rect(mark, Color(1, 1, 1, 0.8))
     f.draw_rect(Rect2(o, Vector2(cell * float(cols), cell * float(rows))), Color(1, 1, 1, 0.35), false, 3.0)
-    _text(Vector2(f.size.x * 0.5, f.size.y - 8.0), "MOVES %d / %d     PAINTED %d / %d" % [moves, move_limit, painted.size(), cols * rows], 20, Color("#e8ecff"), 480.0)
+    _status(Vector2(f.size.x * 0.5, f.size.y - 8.0), "MOVES %d / %d     PAINTED %d / %d" % [moves, move_limit, painted.size(), cols * rows], 20, Color("#e8ecff"), 480.0)

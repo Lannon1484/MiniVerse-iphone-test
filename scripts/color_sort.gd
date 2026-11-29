@@ -1,5 +1,6 @@
 extends Control
 class_name ColorSort
+const TextSize = preload("res://scripts/text_size.gd")
 const GameplayPop = preload("res://scripts/gameplay_pop.gd")
 const GameWait = preload("res://scripts/game_wait.gd")
 
@@ -44,7 +45,7 @@ func _build_ui() -> void:
     var title := Label.new()
     title.text = "COLOR SORT"
     title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    title.add_theme_font_size_override("font_size", 29)
+    title.add_theme_font_size_override("font_size", TextSize.px(29))
     title.add_theme_color_override("font_color", Color("#fff1a8"))
     layout.add_child(title)
 
@@ -52,13 +53,13 @@ func _build_ui() -> void:
     instructions.text = "Tap a tube, then another. Stack matching colors until every tube is sorted!"
     instructions.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     instructions.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-    instructions.add_theme_font_size_override("font_size", 16)
+    instructions.add_theme_font_size_override("font_size", TextSize.px(16))
     instructions.add_theme_color_override("font_color", Color("#dce9ff"))
     layout.add_child(instructions)
 
     move_label = Label.new()
     move_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    move_label.add_theme_font_size_override("font_size", 19)
+    move_label.add_theme_font_size_override("font_size", TextSize.px(19))
     move_label.add_theme_color_override("font_color", Color("#ffe08a"))
     layout.add_child(move_label)
 
@@ -73,7 +74,7 @@ func _build_ui() -> void:
     status = Label.new()
     status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-    status.add_theme_font_size_override("font_size", 17)
+    status.add_theme_font_size_override("font_size", TextSize.px(17))
     status.add_theme_color_override("font_color", Color("#9df5d2"))
     layout.add_child(status)
 

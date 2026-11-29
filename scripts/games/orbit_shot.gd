@@ -148,4 +148,4 @@ func _draw_field(f: Control) -> void:
     var fwd := Vector2.from_angle(sa)
     var side := Vector2(-fwd.y, fwd.x)
     f.draw_colored_polygon(PackedVector2Array([sp + fwd * 14.0 * k, sp - fwd * 8.0 * k + side * 9.0 * k, sp - fwd * 8.0 * k - side * 9.0 * k]), Color("#ffffff"))
-    _text(Vector2(s.x * 0.5, s.y - 8.0), "SHOTS %d     TIME %d s" % [shots_left, int(ceil(time_left))], 20, Color("#e8ecff"), 420.0)
+    _status(Vector2(s.x * 0.5, s.y - 8.0), "SHOTS %d     TIME %d s" % [shots_left, int(ceil(time_left))], 20, Color("#e8ecff"), 420.0)

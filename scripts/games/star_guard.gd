@@ -135,4 +135,4 @@ func _draw_field(f: Control) -> void:
             col = Color(1, 0.4, 0.4, life)
         f.draw_arc(o + Vector2(float(z["x"]), float(z["y"])) * k, (1.0 - life) * 26.0 * k + 6.0, 0.0, TAU, 18, col, 3.0)
     var armed: bool = float(st["cooldown"]) <= 0.0
-    _text(Vector2(f.size.x * 0.5, f.size.y - 8.0), "BASE %d     %s" % [lives, "READY" if armed else "..."], 20, Color("#e8ecff"), 420.0)
+    _status(Vector2(f.size.x * 0.5, f.size.y - 8.0), "BASE %d     %s" % [lives, "READY" if armed else "..."], 20, Color("#e8ecff"), 420.0)

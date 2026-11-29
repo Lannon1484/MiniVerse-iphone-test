@@ -1,4 +1,5 @@
 extends Control
+const TextSize = preload("res://scripts/text_size.gd")
 
 signal finished(game_id: String, score: int, extra: Dictionary)
 
@@ -31,12 +32,12 @@ func start_game() -> void:
     var title := Label.new()
     title.text = "TILE SLIDE"
     title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    title.add_theme_font_size_override("font_size", 29)
+    title.add_theme_font_size_override("font_size", TextSize.px(29))
     title.add_theme_color_override("font_color", Color("#ffe1a0"))
     root.add_child(title)
     status = Label.new()
     status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    status.add_theme_font_size_override("font_size", 20)
+    status.add_theme_font_size_override("font_size", TextSize.px(20))
     root.add_child(status)
     grid = GridContainer.new()
     grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -45,7 +46,7 @@ func start_game() -> void:
     hint.text = "TAP A TILE BESIDE THE EMPTY SPACE"
     hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-    hint.add_theme_font_size_override("font_size", 17)
+    hint.add_theme_font_size_override("font_size", TextSize.px(17))
     root.add_child(hint)
     reshuffle = Button.new()
     reshuffle.text = "NEW PUZZLE"
@@ -64,7 +65,7 @@ func _build_grid() -> void:
         var cell := Button.new()
         cell.custom_minimum_size = Vector2(80, 130)
         cell.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-        cell.add_theme_font_size_override("font_size", 31)
+        cell.add_theme_font_size_override("font_size", TextSize.px(31))
         var target: int = index
         cell.pressed.connect(func(): _tap(target))
         grid.add_child(cell)

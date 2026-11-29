@@ -211,4 +211,4 @@ func _draw_field(f: Control) -> void:
         if i == selected:
             f.draw_rect(rect.grow(7.0), Color("#fef08a"), false, 3.0)
         _draw_piece(f, piece_cells(i), rect.position, tray_size, PALETTE[int((pieces[i] as Dictionary)["color"]) % PALETTE.size()])
-    _text(Vector2(f.size.x * 0.5, f.size.y - 8.0), "MOVES %d     PAR %d" % [moves, par], 20, Color("#e8ecff"), 400.0)
+    _status(Vector2(f.size.x * 0.5, f.size.y - 8.0), "MOVES %d     PAR %d" % [moves, par], 20, Color("#e8ecff"), 400.0)

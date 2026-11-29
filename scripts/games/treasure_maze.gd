@@ -186,4 +186,4 @@ func _draw_field(f: Control) -> void:
     f.draw_circle(pc, cell * 0.3, Color("#6ee7ff"))
     f.draw_circle(pc + Vector2(-cell * 0.08, -cell * 0.05), cell * 0.05, Color("#1a1040"))
     f.draw_circle(pc + Vector2(cell * 0.08, -cell * 0.05), cell * 0.05, Color("#1a1040"))
-    _text(Vector2(f.size.x * 0.5, f.size.y - 10.0), "STEPS %d     TREASURE LEFT %d     BEST %d" % [moves, treasures_left(), par], 18, Color("#e8ecff"), 480.0)
+    _status(Vector2(f.size.x * 0.5, f.size.y - 10.0), "STEPS %d     TREASURE LEFT %d     BEST %d" % [moves, treasures_left(), par], 18, Color("#e8ecff"), 480.0)

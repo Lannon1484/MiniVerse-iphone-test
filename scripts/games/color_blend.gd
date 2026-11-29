@@ -129,14 +129,14 @@ func _draw_swatch(f: Control, r: Rect2, mask: int, lit: bool) -> void:
             f.draw_circle(r.position + Vector2(r.size.x * (0.25 + 0.25 * float(idx)), r.size.y - dot * 2.0), dot, Color(str(PAINT[int(k)])).darkened(0.2))
 
 func _draw_field(f: Control) -> void:
-    _text(Vector2(f.size.x * 0.5, TARGET_TOP - 24.0), "TARGET", 22, Color("#ffe9a8"), 240.0)
+    _status(Vector2(f.size.x * 0.5, TARGET_TOP - 24.0), "TARGET", 22, Color("#ffe9a8"), 240.0)
     if not target.is_empty():
         _board_panel(_swatch_rect(0, target.size(), TARGET_TOP, f.size.x, true).merge(_swatch_rect(target.size() - 1, target.size(), TARGET_TOP, f.size.x, true)), 10.0)
     for i in range(target.size()):
         _draw_swatch(f, _swatch_rect(i, target.size(), TARGET_TOP, f.size.x, true), int(target[i]), false)
-    _text(Vector2(f.size.x * 0.5, ROW_TOP - 24.0), "YOUR ROW", 22, Color("#ffe9a8"), 240.0)
+    _status(Vector2(f.size.x * 0.5, ROW_TOP - 24.0), "YOUR ROW", 22, Color("#ffe9a8"), 240.0)
     if not row.is_empty():
         _board_panel(_swatch_rect(0, row.size(), ROW_TOP, f.size.x, false).merge(_swatch_rect(row.size() - 1, row.size(), ROW_TOP, f.size.x, false)), 10.0)
     for i in range(row.size()):
         _draw_swatch(f, _swatch_rect(i, row.size(), ROW_TOP, f.size.x, false), int(row[i]), selected == i)
-    _text(Vector2(f.size.x * 0.5, f.size.y - 10.0), "BLENDS %d     BEST %d" % [moves, par], 18, Color("#e8ecff"), 400.0)
+    _status(Vector2(f.size.x * 0.5, f.size.y - 10.0), "BLENDS %d     BEST %d" % [moves, par], 18, Color("#e8ecff"), 400.0)

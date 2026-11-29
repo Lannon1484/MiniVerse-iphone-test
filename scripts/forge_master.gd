@@ -1,5 +1,6 @@
 extends Control
 class_name ForgeMaster
+const TextSize = preload("res://scripts/text_size.gd")
 
 signal finished(game_id: String, score: int, extra: Dictionary)
 signal gameplay_sound(kind: String)
@@ -175,7 +176,7 @@ func start_game() -> void:
     hammer_button = Button.new()
     hammer_button.text = "⚒  STRIKE!"
     hammer_button.custom_minimum_size.y = 78
-    hammer_button.add_theme_font_size_override("font_size", 27)
+    hammer_button.add_theme_font_size_override("font_size", TextSize.px(27))
     hammer_button.add_theme_color_override("font_color", Color.WHITE)
     hammer_button.add_theme_color_override("font_hover_color", Color.WHITE)
     hammer_button.add_theme_color_override("font_pressed_color", Color.WHITE)
@@ -216,7 +217,7 @@ func _label(value: String, font_size: int, tint: Color) -> Label:
     label.text = value
     label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-    label.add_theme_font_size_override("font_size", font_size)
+    label.add_theme_font_size_override("font_size", TextSize.px(font_size))
     label.add_theme_color_override("font_color", tint)
     return label
 

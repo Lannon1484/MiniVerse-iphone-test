@@ -145,7 +145,7 @@ func _draw_field(f: Control) -> void:
     var lay: Dictionary = _layout()
     var cell: float = lay["cell"]
     var o: Vector2 = lay["origin"]
-    _text(Vector2(f.size.x * 0.5, 34.0), status_text, 26, Color("#fef08a"), 360.0)
+    _status(Vector2(f.size.x * 0.5, 34.0), status_text, 26, Color("#fef08a"), 360.0)
     for i in range(tile_count):
         var x: int = i % cols
         var y: int = floori(float(i) / float(cols))
@@ -155,4 +155,4 @@ func _draw_field(f: Control) -> void:
         f.draw_rect(rect.grow(6.0 if on else 0.0), Color(base.r, base.g, base.b, 0.35) if on else Color(0, 0, 0, 0))
         f.draw_rect(rect, base if on else base.darkened(0.62))
         f.draw_rect(rect, base.lightened(0.3) if on else base.darkened(0.3), false, 4.0)
-    _text(Vector2(f.size.x * 0.5, f.size.y - 14.0), "ROUND %d / %d     LIVES %d" % [round_now, rounds, lives], 20, Color("#e8ecff"), 400.0)
+    _status(Vector2(f.size.x * 0.5, f.size.y - 14.0), "ROUND %d / %d     LIVES %d" % [round_now, rounds, lives], 20, Color("#e8ecff"), 400.0)

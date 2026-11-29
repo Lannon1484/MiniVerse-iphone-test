@@ -1,5 +1,6 @@
 extends Control
 class_name WhackAMole
+const TextSize = preload("res://scripts/text_size.gd")
 
 signal finished(game_id: String, score: int, extra: Dictionary)
 signal gameplay_sound(kind: String)
@@ -58,14 +59,14 @@ func _build() -> void:
     var heading := Label.new()
     heading.text = "WHACK-A-MOLE"
     heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    heading.add_theme_font_size_override("font_size", 29)
+    heading.add_theme_font_size_override("font_size", TextSize.px(29))
     heading.add_theme_color_override("font_color", Color("#fff2b0"))
     root.add_child(heading)
     var instruction := Label.new()
     instruction.text = "Whack the moles! Do NOT tap the snakes."
     instruction.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     instruction.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-    instruction.add_theme_font_size_override("font_size", 17)
+    instruction.add_theme_font_size_override("font_size", TextSize.px(17))
     root.add_child(instruction)
     var stats := HBoxContainer.new()
     root.add_child(stats)
@@ -88,7 +89,7 @@ func _build() -> void:
         b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
         b.expand_icon = true
         b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-        b.add_theme_font_size_override("font_size", 36)
+        b.add_theme_font_size_override("font_size", TextSize.px(36))
         b.add_theme_stylebox_override("normal", _style(BASE))
         b.add_theme_stylebox_override("hover", _style(BASE.lightened(0.1)))
         b.add_theme_stylebox_override("pressed", _style(Color("#7c3d9d")))
@@ -101,7 +102,7 @@ func _build() -> void:
     var restart := Button.new()
     restart.text = "RESTART ROUND"
     restart.custom_minimum_size.y = 56
-    restart.add_theme_font_size_override("font_size", 18)
+    restart.add_theme_font_size_override("font_size", TextSize.px(18))
     restart.pressed.connect(_restart)
     root.add_child(restart)
 func _label(value: String, font_size: int) -> Label:
@@ -109,7 +110,7 @@ func _label(value: String, font_size: int) -> Label:
     l.text = value
     l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    l.add_theme_font_size_override("font_size", font_size)
+    l.add_theme_font_size_override("font_size", TextSize.px(font_size))
     l.add_theme_color_override("font_color", Color("#f8fafc"))
     return l
 

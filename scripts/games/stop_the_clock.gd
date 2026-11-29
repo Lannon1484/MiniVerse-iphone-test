@@ -163,4 +163,4 @@ func _draw_field(f: Control) -> void:
         col.a = clampf(flash_time / 0.4, 0.0, 1.0)
         _text(centre + Vector2(0.0, radius + 56.0), flash_text, 26, col, 320.0)
     if streak >= 2:
-        _text(Vector2(size_now.x * 0.5, 28.0), "STREAK x%d" % streak, 22, Color("#fef08a"), 220.0)
+        _status(Vector2(size_now.x * 0.5, 28.0), "STREAK x%d" % streak, 22, Color("#fef08a"), 220.0)

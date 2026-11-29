@@ -182,4 +182,4 @@ func _draw_field(f: Control) -> void:
                 var reach: float = (28.0 + float(shot["power"]) * 1.6) * k
                 for i in range(1, 7):
                     f.draw_circle(bp + dir * reach * float(i) / 6.0, 3.0 * k + 1.0, Color("#fef08a"))
-    _text(Vector2(f.size.x * 0.5, f.size.y - 10.0), "STROKES %d     PAR %d" % [moves, par], 20, Color("#e8ecff"), 400.0)
+    _status(Vector2(f.size.x * 0.5, f.size.y - 10.0), "STROKES %d     PAR %d" % [moves, par], 20, Color("#e8ecff"), 400.0)

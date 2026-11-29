@@ -64,6 +64,7 @@ call :run_test phase_59_5      phase_59_5_test.gd          phase_59_5_sandbox   
 call :run_test phase_59_6      phase_59_6_test.gd          phase_59_6_sandbox       ""
 call :run_test phase_59_7      phase_59_7_test.gd          phase_59_7_sandbox       ""
 call :run_test phase_59_8      phase_59_8_test.gd          phase_59_8_sandbox       ""
+call :run_test phase_59_9      phase_59_9_test.gd          phase_59_9_sandbox       ""
 call :run_test hud_screen       hud_screen_test.gd         phase_48_hud_sandbox       ""
 call :run_test tutorial_screen tutorial_screen_test.gd    phase_52_tutorial_sandbox  ""
 call :run_test pulse_game      newgame_test.gd           phase_49_pulse_sandbox   "--game=pulse"

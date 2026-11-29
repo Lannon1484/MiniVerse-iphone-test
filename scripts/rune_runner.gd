@@ -1,4 +1,5 @@
 extends Control
+const TextSize = preload("res://scripts/text_size.gd")
 const FantasyObjects = preload("res://scripts/fantasy_arcade_objects.gd")
 # Rune Runner: three-lane, mobile-friendly fantasy runner.
 signal finished(game_id: String, score: int, extra: Dictionary)
@@ -62,14 +63,14 @@ func start_game() -> void:
     inset.add_child(root)
     hud = Label.new()
     hud.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    hud.add_theme_font_size_override("font_size", 18)
+    hud.add_theme_font_size_override("font_size", TextSize.px(18))
     hud.add_theme_color_override("font_color", GOLD)
     root.add_child(hud)
     var hint := Label.new()
-    hint.text = "SWIPE OR TAP ARROWS  •  DODGE CRYSTALS  •  COLLECT RUNES"
+    hint.text = "SWIPE OR TAP • DODGE CRYSTALS • GRAB RUNES"
     hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-    hint.add_theme_font_size_override("font_size", 12)
+    hint.add_theme_font_size_override("font_size", TextSize.px(12))
     hint.add_theme_color_override("font_color", Color("#e5d7ff"))
     root.add_child(hint)
     arena = Control.new()
@@ -120,7 +121,7 @@ func _arrow_button(caption: String, parent: HBoxContainer) -> Button:
     button.text = caption
     button.custom_minimum_size.y = 58
     button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-    button.add_theme_font_size_override("font_size", 20)
+    button.add_theme_font_size_override("font_size", TextSize.px(20))
     var style := StyleBoxFlat.new()
     style.bg_color = Color("#6840a9")
     style.border_color = GOLD

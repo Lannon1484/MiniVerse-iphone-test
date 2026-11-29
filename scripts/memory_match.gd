@@ -1,5 +1,6 @@
 extends Control
 class_name MemoryMatch
+const TextSize = preload("res://scripts/text_size.gd")
 const GameplayPop = preload("res://scripts/gameplay_pop.gd")
 const GameWait = preload("res://scripts/game_wait.gd")
 const FantasyObjects = preload("res://scripts/fantasy_arcade_objects.gd")
@@ -68,8 +69,9 @@ func _build_ui() -> void:
     add_child(root)
     var title := Label.new()
     title.text = "MEMORY MATCH"
+    title.visible = false    # the bar above the game already shows it
     title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    title.add_theme_font_size_override("font_size", 34)
+    title.add_theme_font_size_override("font_size", TextSize.px(34))
     title.add_theme_color_override("font_color", Color("#ffd15a"))
     root.add_child(title)
     var subtitle := Label.new()
@@ -112,7 +114,7 @@ func _stat_label(value: String) -> Label:
     label.text = value
     label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    label.add_theme_font_size_override("font_size", 23)
+    label.add_theme_font_size_override("font_size", TextSize.px(23))
     label.add_theme_color_override("font_color", Color("#f8fafc"))
     return label
 
@@ -151,7 +153,7 @@ func _new_round() -> void:
         button.alignment = HORIZONTAL_ALIGNMENT_CENTER
         button.custom_minimum_size = Vector2(0, 125)
         button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-        button.add_theme_font_size_override("font_size", 54)
+        button.add_theme_font_size_override("font_size", TextSize.px(54))
         button.add_theme_color_override("font_color", Color("#ffffff"))
         button.add_theme_color_override("font_hover_color", Color("#ffffff"))
         button.add_theme_color_override("font_pressed_color", Color("#ffffff"))
@@ -185,7 +187,7 @@ func _style_restart(button: Button) -> void:
     button.add_theme_stylebox_override("pressed", FantasyObjects.surface(Color("#2259b5")))
     button.add_theme_color_override("font_color", Color.WHITE)
     button.add_theme_color_override("font_hover_color", Color.WHITE)
-    button.add_theme_font_size_override("font_size", 20)
+    button.add_theme_font_size_override("font_size", TextSize.px(20))
 
 func _card_style(color: Color) -> StyleBoxFlat:
     # One shared surface language for both covered and revealed cards.

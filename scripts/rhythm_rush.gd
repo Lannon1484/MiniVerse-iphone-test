@@ -1,4 +1,5 @@
 extends Control
+const TextSize = preload("res://scripts/text_size.gd")
 const FantasyObjects = preload("res://scripts/fantasy_arcade_objects.gd")
 const GameplayPop = preload("res://scripts/gameplay_pop.gd")
 const Difficulty = preload("res://scripts/difficulty.gd")
@@ -69,7 +70,7 @@ func start_game() -> void:
     var title := Label.new()
     title.text = "RHYTHM RUSH"
     title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    title.add_theme_font_size_override("font_size", 27)
+    title.add_theme_font_size_override("font_size", TextSize.px(27))
     title.add_theme_color_override("font_color", Color("#ffe29e"))
     layout.add_child(title)
     stats = Label.new()
@@ -100,7 +101,7 @@ func start_game() -> void:
         b.add_theme_stylebox_override("hover", FantasyObjects.surface(COLORS[i].lightened(0.2), true))
         b.add_theme_stylebox_override("pressed", FantasyObjects.surface(COLORS[i].lightened(0.4), true))
         b.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
-        b.add_theme_font_size_override("font_size", 22)
+        b.add_theme_font_size_override("font_size", TextSize.px(22))
         FantasyObjects.set_text_color(b, Color("#1d0a3f"))
         b.pressed.connect(_hit.bind(i))
         controls.add_child(b)

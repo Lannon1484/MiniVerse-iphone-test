@@ -187,4 +187,4 @@ func _draw_field(f: Control) -> void:
     for b in bursts:
         var life: float = float(b["life"]) / 0.4
         f.draw_arc(o + Vector2(float(b["x"]), float(b["y"])) * k, (1.0 - life) * 28.0 * k + 6.0, 0.0, TAU, 18, Color(1, 1, 0.7, life), 3.0)
-    _text(Vector2(f.size.x * 0.5, f.size.y - 10.0), "SHOTS %d / %d     GEMS %d     PAR %d" % [moves, max_shots, gems_left(), par], 18, Color("#e8ecff"), 480.0)
+    _status(Vector2(f.size.x * 0.5, f.size.y - 10.0), "SHOTS %d / %d     GEMS %d     PAR %d" % [moves, max_shots, gems_left(), par], 18, Color("#e8ecff"), 480.0)

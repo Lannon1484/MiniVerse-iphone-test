@@ -147,4 +147,4 @@ func _draw_field(f: Control) -> void:
         var col: Color = e["color"]
         col.a = 1.0 - t * t
         _text((e["pos"] as Vector2) + Vector2(0.0, -30.0 * t - 10.0), str(e["text"]), 24, col, 200.0)
-    _text(Vector2(s.x * 0.5, s.y - 10.0), "SHIELDS %d" % maxi(lives, 0), 20, Color("#e8ecff"), 300.0)
+    _status(Vector2(s.x * 0.5, s.y - 10.0), "SHIELDS %d" % maxi(lives, 0), 20, Color("#e8ecff"), 300.0)

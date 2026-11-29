@@ -150,4 +150,4 @@ func _draw_field(f: Control) -> void:
     f.draw_circle(pc + Vector2(-cell * 0.1, -cell * 0.1), cell * 0.06, Color.WHITE)
     f.draw_circle(pc + Vector2(cell * 0.1, -cell * 0.1), cell * 0.06, Color.WHITE)
     f.draw_circle(pc + Vector2(0, -cell * 0.02), cell * 0.05, Color("#ffb347"))
-    _text(Vector2(f.size.x * 0.5, f.size.y - 8.0), "SLIDES %d     PAR %d" % [moves, par], 20, Color("#e8ecff"), 400.0)
+    _status(Vector2(f.size.x * 0.5, f.size.y - 8.0), "SLIDES %d     PAR %d" % [moves, par], 20, Color("#e8ecff"), 400.0)

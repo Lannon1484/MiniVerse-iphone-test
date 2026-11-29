@@ -1,4 +1,5 @@
 extends HBoxContainer
+const TextSize = preload("res://scripts/text_size.gd")
 ## Phase 48: the shared live-stat row of the in-game HUD. Read-only: it only reads values from the game
 ## (score, goal, moves, time...) and never changes scoring, saves or input.
 const FantasyTheme = preload("res://ui/fantasy_theme.gd")
@@ -34,14 +35,14 @@ func _pill(title: String, accent: Color) -> Label:
     var heading := Label.new()
     heading.text = title
     heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    heading.add_theme_font_size_override("font_size", 12)
+    heading.add_theme_font_size_override("font_size", TextSize.px(12))
     heading.add_theme_color_override("font_color", Color("#c8bee8"))
     column.add_child(heading)
     var value := Label.new()
     value.name = "Value_" + title
     value.text = "0"
     value.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    value.add_theme_font_size_override("font_size", 21)
+    value.add_theme_font_size_override("font_size", TextSize.px(21))
     value.add_theme_color_override("font_color", accent)
     column.add_child(value)
     return value

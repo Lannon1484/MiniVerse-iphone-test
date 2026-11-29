@@ -193,4 +193,4 @@ func _draw_field(f: Control) -> void:
         var life: float = float(b["life"]) / 0.4
         f.draw_arc(o + Vector2(float(b["x"]), float(b["y"])) * k, (1.0 - life) * 26.0 * k + 6.0, 0.0, TAU, 18, Color(1, 1, 0.7, life), 3.0)
     var left_b: int = bounce_limit - int(ball["bounces"]) if in_flight() else bounce_limit
-    _text(Vector2(f.size.x * 0.5, f.size.y - 10.0), "SHOTS %d / %d     GEMS %d     BOUNCES %d" % [moves, max_shots, gems_left(), maxi(0, left_b)], 18, Color("#e8ecff"), 480.0)
+    _status(Vector2(f.size.x * 0.5, f.size.y - 10.0), "SHOTS %d / %d     GEMS %d     BOUNCES %d" % [moves, max_shots, gems_left(), maxi(0, left_b)], 18, Color("#e8ecff"), 480.0)

@@ -1,4 +1,5 @@
 extends RefCounted
+const TextSize = preload("res://scripts/text_size.gd")
 ## Shared Fantasy Arcade design tokens and styles. Does not alter game state.
 const PURPLE := Color("#30216c")
 const NAVY := Color("#17152f")
@@ -54,7 +55,7 @@ static func apply_button(b: Button, primary: bool = true) -> void:
     b.add_theme_color_override("font_focus_color", WHITE)
     b.add_theme_color_override("font_outline_color", Color("#21183e"))
     b.add_theme_constant_override("outline_size", 1)
-    b.add_theme_font_size_override("font_size", 23)
+    b.add_theme_font_size_override("font_size", TextSize.px(23))
     b.custom_minimum_size = Vector2(0, 64)
 
 # Phase 6: reusable presentation for navigation, HUD counters and modal panels.
