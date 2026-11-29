@@ -147,7 +147,7 @@ func _run() -> void:
     var coins_before: int = main.coins
     _button(main, "CLAIM TODAY'S REWARD").pressed.emit()
     await _frames(3)
-    if not _check(main.coins == coins_before + 20 and main.login_streak == 1, "claiming day 1 gives 20 coins and starts the streak"):
+    if not _check(main.coins == coins_before + 3 and main.login_streak == 1, "claiming day 1 gives 3 coins and starts the streak"):
         return
     if not _check(_has(main, "COME BACK TOMORROW") and _button(main, "CLAIM TODAY'S REWARD") == null and _has(main, "Day 1 reward claimed"), "after claiming the login page says to come back"):
         return
@@ -173,7 +173,7 @@ func _run() -> void:
     coins_before = main.coins
     _button(main, "CLAIM").pressed.emit()
     await _frames(3)
-    if not _check(main.coins == coins_before + 40 and main.mission_claimed.has("play_three"), "claiming the warm-up pays 40 coins"):
+    if not _check(main.coins == coins_before + 5 and main.mission_claimed.has("play_three"), "claiming the warm-up pays 5 coins"):
         return
     if not _check(_has(main, "CLAIMED") and _button(main, "CLAIM") == null and _has(main, "REWARD CLAIMED"), "the claimed mission is marked and the notice shows"):
         return

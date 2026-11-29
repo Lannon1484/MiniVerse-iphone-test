@@ -10,6 +10,7 @@ const ACCENT := Color("#287bff")
 const CYAN := Color("#43e9ff")
 const SAVE_PATH := "user://miniverse_save.json"
 const FantasyTheme = preload("res://ui/fantasy_theme.gd")
+const Economy = preload("res://scripts/economy.gd")
 const GamePreview = preload("res://scripts/game_preview.gd")
 const TutorialPanel = preload("res://scripts/tutorial_panel.gd")
 const TutorialRules = preload("res://scripts/tutorial_rules.gd")
@@ -132,6 +133,7 @@ var level_wins: Dictionary = {}
 var level_stars: Dictionary = {}
 var replay_milestones_claimed: Dictionary = {}
 var replay_notice := ""
+var replay_reward_note := ""
 var best_stars: Dictionary = {}
 var recent_games: Array[String] = []
 var game_id := ""
@@ -159,62 +161,19 @@ var custom_player_motto := "Small games. Big fun."
 var equipped_name_style := "classic"
 var owned_name_styles: Dictionary = {}
 var name_style_notice := ""
-const NAME_STYLES = [
-    {"id":"classic","name":"Classic","color":"#ffffff","symbol":"","description":"Simple white name"},
-    {"id":"sky","name":"Sky Blue","color":"#8ad8ff","symbol":"✦","description":"Bright blue name with a star"},
-    {"id":"rose","name":"Rose","color":"#ffb5d1","symbol":"♥","description":"Soft pink name with a heart"},
-    {"id":"mint","name":"Mint","color":"#a3f7c5","symbol":"❖","description":"Fresh green name with a flourish","price":120},
-    {"id":"gold","name":"Golden","color":"#ffe08a","symbol":"★","description":"Golden champion nameplate","price":200},
-    {"id":"royal","name":"Royal","color":"#d5b5ff","symbol":"♛","description":"Regal violet nameplate","level_required":5},
-    {"id":"legend","name":"Legend","color":"#ffca92","symbol":"◆","description":"Exclusive level-ten nameplate","level_required":10}
-]
+const NAME_STYLES = Economy.NAME_STYLES
 
 var identity_edit_notice := ""
 var owned_banner_decorations: Dictionary = {}
 var banner_decoration_notice := ""
-const BANNER_DECORATIONS = [
-    {"id":"none","name":"None","symbol":"","description":"A clean, minimal banner"},
-    {"id":"sparkles","name":"Sparkles","symbol":"✦","description":"Classic shimmering stars"},
-    {"id":"hearts","name":"Hearts","symbol":"♥","description":"A cheerful heart accent"},
-    {"id":"crown","name":"Royal Crown","symbol":"♛","description":"A regal banner accent","price":180},
-    {"id":"diamonds","name":"Diamonds","symbol":"◆","description":"Sharp crystal decorations","price":240},
-    {"id":"stars","name":"Champion Stars","symbol":"★","description":"Earned at player level 5","level_required":5},
-    {"id":"laurel","name":"Victory Laurel","symbol":"❖","description":"Earned at player level 10","level_required":10},
-    {"id":"master_flame","name":"Master Flame","symbol":"✹","description":"Earn 40 total wins across MiniVerse","mastery_wins_required":40},
-    {"id":"master_gem","name":"Master Gem","symbol":"✧","description":"Earn 150 total wins across MiniVerse","mastery_wins_required":150},
-    {"id":"achievement_star","name":"Achievement Star","symbol":"✪","description":"Claim 25 game achievements","achievement_claims_required":25},
-    {"id":"achievement_crown","name":"Achievement Crown","symbol":"♕","description":"Claim all 200 game achievements","achievement_claims_required":200}
-]
+const BANNER_DECORATIONS = Economy.BANNER_DECORATIONS
 
 var owned_backgrounds: Dictionary = {}
 var owned_banners: Dictionary = {}
 var cosmetic_unlock_message := ""
 var banner_animation_enabled := true
-const MENU_BACKGROUNDS = [
-    {"id":"midnight","name":"Midnight","color":"#0b1026","description":"Classic deep-space navy"},
-    {"id":"nebula","name":"Nebula","color":"#241239","description":"Violet cosmic haze"},
-    {"id":"ocean","name":"Deep Ocean","color":"#082a36","description":"Calm underwater blue"},
-    {"id":"forest","name":"Enchanted Forest","color":"#112b25","description":"Rich emerald shadows"},
-    {"id":"sunset","name":"Sunset Arcade","color":"#38202e","description":"Warm pink twilight"},
-    {"id":"galaxy","name":"Galaxy","color":"#27174b","description":"Unlock with 150 coins","price":150},
-    {"id":"lava","name":"Lava","color":"#442019","description":"Unlock with 250 coins","price":250},
-    {"id":"ice","name":"Frost","color":"#133c53","description":"Earn at player level 5","level_required":5},
-    {"id":"gold","name":"Golden Hour","color":"#443719","description":"Earn at player level 10","level_required":10}
-]
-const PROFILE_BANNERS = [
-    {"id":"starlight","name":"Starlight","color":"#3450a2","description":"A bright blue welcome"},
-    {"id":"aurora","name":"Aurora","color":"#286f73","description":"Cool northern lights"},
-    {"id":"royal","name":"Royal Purple","color":"#6d3e9b","description":"A bold purple banner"},
-    {"id":"ember","name":"Ember","color":"#a14c42","description":"Warm sunset energy"},
-    {"id":"prism","name":"Prism","color":"#5c448f","description":"Unlock with 120 coins","price":120},
-    {"id":"champion","name":"Champion","color":"#8d6333","description":"Unlock with 220 coins","price":220},
-    {"id":"explorer","name":"Explorer","color":"#29745c","description":"Earn at player level 5","level_required":5},
-    {"id":"legend","name":"Legend","color":"#873d73","description":"Earn at player level 10","level_required":10},
-    {"id":"bronze_master","name":"Bronze Master","color":"#77503d","description":"Earn 15 total wins across MiniVerse","mastery_wins_required":15},
-    {"id":"diamond_master","name":"Diamond Master","color":"#236e91","description":"Earn 80 total wins across MiniVerse","mastery_wins_required":80},
-    {"id":"achievement_hunter","name":"Achievement Hunter","color":"#5b3581","description":"Claim 10 game achievements","achievement_claims_required":10},
-    {"id":"achievement_legend","name":"Achievement Legend","color":"#805329","description":"Claim 75 game achievements","achievement_claims_required":75}
-]
+const MENU_BACKGROUNDS = Economy.MENU_BACKGROUNDS
+const PROFILE_BANNERS = Economy.PROFILE_BANNERS
 
 var sound_player: AudioStreamPlayer
 var library_filter := "ALL"
@@ -226,15 +185,10 @@ var library_dynamic: VBoxContainer
 var favorite_games: Dictionary = {}
 var discovery_rewards_claimed: Dictionary = {}
 var discovery_notice := ""
-const DISCOVERY_COIN_REWARD := 35
+const DISCOVERY_COIN_REWARD = Economy.DISCOVERY_COIN_REWARD
 var collection_milestones_claimed: Dictionary = {}
 var collection_reward_notice := ""
-const COLLECTION_MILESTONES := [
-    {"count": 3, "title": "Curious Explorer", "coins": 75},
-    {"count": 5, "title": "Game Collector", "coins": 125},
-    {"count": 8, "title": "Arcade Adventurer", "coins": 200},
-    {"count": 10, "title": "MiniVerse Completionist", "coins": 350}
-]
+const COLLECTION_MILESTONES = Economy.COLLECTION_MILESTONES
 var seen_tutorials: Dictionary = {}
 var achievement_claimed: Dictionary = {}
 var total_games_played := 0
@@ -246,25 +200,14 @@ var game_achievement_claimed: Dictionary = {}
 var game_achievement_notice := ""
 var achievement_selected_game := ""
 var achievement_status_filter := "ALL"
-const GAME_ACHIEVEMENT_TIERS = [
-    {"id":"first_steps","name":"First Steps","type":"plays","target":1,"coins":20,"desc":"Play this game once"},
-    {"id":"regular","name":"Regular","type":"plays","target":10,"coins":60,"desc":"Play this game 10 times"},
-    {"id":"first_win","name":"First Victory","type":"wins","target":1,"coins":35,"desc":"Win a round in this game"},
-    {"id":"dedicated","name":"Dedicated","type":"wins","target":15,"coins":110,"desc":"Win 15 rounds in this game"}
-]
+const GAME_ACHIEVEMENT_TIERS = Economy.GAME_ACHIEVEMENT_TIERS
 
-# Collection milestones for claimed game achievements. The last one is "all of them": GAMES.size() * GAME_ACHIEVEMENT_TIERS.size() = 50 * 4.
-const ACHIEVEMENT_MILESTONES := [10, 25, 75, 200]
+const ACHIEVEMENT_MILESTONES = Economy.ACHIEVEMENT_MILESTONES
 
 var mastery_selected_game := ""
 var mastery_rank_filter := "ALL"
 var mastery_notice := ""
-const MASTERY_TIERS = [
-    {"wins":3,"name":"Bronze","coins":40},
-    {"wins":10,"name":"Silver","coins":90},
-    {"wins":25,"name":"Gold","coins":175},
-    {"wins":50,"name":"Diamond","coins":300}
-]
+const MASTERY_TIERS = Economy.MASTERY_TIERS
 
 var achievement_new: Array[String] = []
 # Cosmetic purchases are local, permanent and do not change game difficulty.
@@ -275,29 +218,16 @@ var settings_message := ""
 # Phase 59: purchases and rewarded ads. Mock providers only (see scripts/monetization.gd); a real SDK replaces `billing` later.
 var billing = Monetization.new()
 var purchase_ledger: Array = []
+var page_serial := 0   # goes up whenever a new screen opens (see _store_finish)
+var cosmetic_earned_notice := ""
 var ad_state: Dictionary = {}
-const SHOP_THEMES := [
-    {"id":"classic", "name":"Classic Portal", "price":0, "color":"#a78bfa", "description":"The original MiniVerse purple."},
-    {"id":"sunset", "name":"Sunset Glow", "price":150, "color":"#fb923c", "description":"Warm orange highlights."},
-    {"id":"ocean", "name":"Ocean Breeze", "price":250, "color":"#22d3ee", "description":"Cool turquoise highlights."},
-    {"id":"emerald", "name":"Emerald Magic", "price":350, "color":"#34d399", "description":"Fresh green highlights."},
-    {"id":"rose", "name":"Rose Sparkle", "price":500, "color":"#fb7185", "description":"Bright pink highlights."},
-    {"id":"challenger", "name":"Challenger Flame", "price":0, "level_required":10, "color":"#f97316", "description":"Exclusive level 10 reward. Fiery orange accents."},
-    {"id":"champion", "name":"Champion Gold", "price":0, "level_required":20, "color":"#facc15", "description":"Exclusive level 20 reward. Golden highlights."},
-    {"id":"master", "name":"Arcade Master Neon", "price":0, "level_required":35, "color":"#38bdf8", "description":"Exclusive level 35 reward. Brilliant neon blue."},
-    {"id":"legend", "name":"Arcade Legend", "price":0, "level_required":50, "color":"#e879f9", "description":"Exclusive level 50 reward. Legendary violet glow."}
-]
+const SHOP_THEMES = Economy.SHOP_THEMES
 var owned_avatars: Dictionary = {"star": true}
 var equipped_avatar := "star"
 var owned_avatar_frames: Dictionary = {"classic": true}
 var cosmetic_rewards_claimed: Dictionary = {}
 var cosmetic_reward_notice := ""
-const COSMETIC_REWARD_MILESTONES := [
-    {"count": 4, "coins": 60},
-    {"count": 8, "coins": 120},
-    {"count": 12, "coins": 200},
-    {"count": 16, "coins": 300}
-]
+const COSMETIC_REWARD_MILESTONES = Economy.COSMETIC_REWARD_MILESTONES
 var equipped_profile_badge := "rookie"
 var badge_notice := ""
 const PROFILE_BADGES := [
@@ -310,28 +240,11 @@ const PROFILE_BADGES := [
 ]
 var equipped_avatar_frame := "classic"
 var frame_notice := ""
-const AVATAR_FRAMES := [
-    {"id":"classic", "name":"Classic", "price":0, "color":"#a78bfa", "description":"Your original purple outline."},
-    {"id":"bronze", "name":"Bronze Explorer", "price":120, "color":"#d49a65", "description":"A warm bronze border."},
-    {"id":"ocean", "name":"Ocean Glow", "price":220, "color":"#22d3ee", "description":"Bright aqua highlights."},
-    {"id":"royal", "name":"Royal Gold", "price":350, "color":"#facc15", "description":"A golden collector frame."},
-    {"id":"legend", "name":"Legendary Rose", "price":500, "color":"#fb7185", "description":"A bold rose-colored frame."}
-]
-const SHOP_AVATARS := [
-    {"id":"star","name":"Star Sprite","price":0,"color":"#facc15"},
-    {"id":"fox","name":"Forest Fox","price":180,"color":"#fb923c"},
-    {"id":"cat","name":"Moon Cat","price":260,"color":"#a78bfa"},
-    {"id":"slime","name":"Happy Slime","price":320,"color":"#34d399"},
-    {"id":"robot","name":"Pocket Robot","price":450,"color":"#67e8f9"}
-]
+const AVATAR_FRAMES = Economy.AVATAR_FRAMES
+const SHOP_AVATARS = Economy.SHOP_AVATARS
 var owned_effects: Dictionary = {"classic": true}
 var equipped_effect := "classic"
-const SHOP_EFFECTS := [
-    {"id":"classic","name":"Classic Confetti","price":0,"description":"The original rainbow celebration.","color":"#a78bfa"},
-    {"id":"starlight","name":"Starlight Shower","price":220,"description":"Glowing golden stars after a victory.","color":"#facc15"},
-    {"id":"ocean","name":"Ocean Bubbles","price":320,"description":"Floating aqua circles after a victory.","color":"#22d3ee"},
-    {"id":"hearts","name":"Heart Burst","price":420,"description":"Pink heart-shaped victory particles.","color":"#fb7185"}
-]
+const SHOP_EFFECTS = Economy.SHOP_EFFECTS
 # Daily missions are generated from the device's local calendar date.
 # Only rounds finished today count toward today's missions.
 var daily_feature_active := false
@@ -342,8 +255,8 @@ var daily_feature_notice := ""
 var daily_feature_reward_day := ""
 # Up to 30 calendar days of featured-game participation, stored locally.
 var daily_feature_history: Dictionary = {}
-const DAILY_FEATURE_COINS := 60
-const DAILY_FEATURE_XP := 15
+const DAILY_FEATURE_COINS = Economy.DAILY_FEATURE_COINS
+const DAILY_FEATURE_XP = Economy.DAILY_FEATURE_XP
 var mission_day := ""
 var mission_progress: Dictionary = {}
 var mission_claimed: Dictionary = {}
@@ -978,6 +891,7 @@ func _fantasy_section_art() -> void:
 # keep_level: the game and its results keep the level chosen with Retry or the level picker. Every menu goes back
 # to the player's current level, so Play never starts an old one.
 func _shell(keep_level: bool = false):
+    page_serial += 1
     if not keep_level:
         Difficulty.clear_retry_level(game_id)
     tutorial_overlay = null
@@ -1362,34 +1276,11 @@ func _styled_player_name() -> String:
 
 
 func _name_style_owned(item: Dictionary) -> bool:
-    var item_id: String = str(item["id"])
-    var required_level: int = int(item.get("level_required", 0))
-    var price: int = int(item.get("price", 0))
-    return (price == 0 and required_level == 0) or (required_level > 0 and level >= required_level) or owned_name_styles.has(item_id)
+    return _item_owned("name_style", item)
 
 
 func _choose_name_style(item_id: String) -> void:
-    for item in NAME_STYLES:
-        if str(item["id"]) != item_id:
-            continue
-        var style_name: String = str(item["name"])
-        var price: int = int(item.get("price", 0))
-        var required_level: int = int(item.get("level_required", 0))
-        if _name_style_owned(item):
-            equipped_name_style = item_id
-            name_style_notice = "Equipped " + style_name + "."
-        elif required_level > level:
-            name_style_notice = "Reach level %d to unlock %s." % [required_level, style_name]
-        elif coins < price:
-            name_style_notice = "You need %d more coins for %s." % [price - coins, style_name]
-        else:
-            coins -= price
-            owned_name_styles[item_id] = true
-            equipped_name_style = item_id
-            name_style_notice = "Unlocked %s for %d coins!" % [style_name, price]
-        _save()
-        _open_profile_section("name_styles")
-        return
+    _choose_cosmetic("name_style", item_id)
 
 
 func _banner_decoration_symbol() -> String:
@@ -1412,69 +1303,187 @@ func _total_mastery_wins() -> int:
     return total
 
 
-func _cosmetic_unlock_status(item: Dictionary) -> String:
-    if int(item.get("achievement_claims_required", 0)) > 0:
-        return _achievement_cosmetic_progress(item)
-    if int(item.get("mastery_wins_required", 0)) > 0:
-        return _mastery_cosmetic_progress(item)
-    if int(item.get("level_required", 0)) > 0:
-        return "LEVEL %d" % int(item["level_required"])
-    return "%d COINS" % int(item.get("price", 0))
+# ---- Phase 61: the unlock rules for all eight kinds of cosmetic. Types and prices are in scripts/economy.gd. ----
+
+func _owned_items(kind: String) -> Dictionary:
+    match kind:
+        "theme": return owned_themes
+        "avatar": return owned_avatars
+        "effect": return owned_effects
+        "frame": return owned_avatar_frames
+        "name_style": return owned_name_styles
+        "decoration": return owned_banner_decorations
+        "banner": return owned_banners
+        "background": return owned_backgrounds
+    return {}
+
+
+# Something the player already has stays theirs, even if it is unlocked in a different way now.
+func _item_owned(kind: String, item: Dictionary) -> bool:
+    if _owned_items(kind).has(str(item["id"])):
+        return true
+    match Economy.unlock_type(item):
+        "free":
+            return true
+        "earned":
+            return _item_goal_met(item)
+    return false
+
+
+func _item_goal_met(item: Dictionary) -> bool:
+    return level >= int(item.get("level_required", 0)) and _total_mastery_wins() >= int(item.get("mastery_wins_required", 0)) and game_achievement_claimed.size() >= int(item.get("achievement_claims_required", 0))
+
+
+# Short text on a locked item: its price, its goal, or the pack it comes in.
+func _item_lock_text(item: Dictionary) -> String:
+    match Economy.unlock_type(item):
+        "money":
+            return "IN THE SUPPORTER PACK" if _in_bundle(item) else "PREMIUM  •  " + _item_money_price(item)
+        "earned":
+            if int(item.get("achievement_claims_required", 0)) > 0:
+                return _achievement_cosmetic_progress(item)
+            if int(item.get("mastery_wins_required", 0)) > 0:
+                return _mastery_cosmetic_progress(item)
+            return "LEVEL %d" % int(item["level_required"])
+    return "%d coins" % int(item.get("price", 0))
+
+
+func _item_money_price(item: Dictionary) -> String:
+    return str(billing.store.price_text(MonetizationRules.find(str(item.get("product", "")))))
+
+
+# A pack with coins or more than one look is sold on the store page, where everything in it is listed.
+func _in_bundle(item: Dictionary) -> bool:
+    var product: Dictionary = MonetizationRules.find(str(item.get("product", "")))
+    return int(product.get("coins", 0)) > 0 or (product.get("unlocks", []) as Array).size() > 1
+
+
+func _item_button_text(item: Dictionary, state: String) -> String:
+    if state == "locked":
+        match Economy.unlock_type(item):
+            "money":
+                return "SEE SUPPORTER PACK" if _in_bundle(item) else "BUY  " + _item_money_price(item)
+            "earned":
+                if int(item.get("level_required", 0)) == 0:
+                    return "LOCKED"
+    return ProfileRules.button_for(state, int(item.get("price", 0)), int(item.get("level_required", 0)), coins, level)
+
+
+# The unlock part of a _pf_cosmetic_card() spec.
+func _item_unlock_spec(item: Dictionary, state: String) -> Dictionary:
+    var wins_goal: int = int(item.get("mastery_wins_required", 0))
+    var claims_goal: int = int(item.get("achievement_claims_required", 0))
+    var goal: int = maxi(wins_goal, claims_goal)
+    return {"state": state, "lock_text": _item_lock_text(item), "button": _item_button_text(item, state), "goal": goal,
+        "current": _total_mastery_wins() if wins_goal > 0 else game_achievement_claimed.size(), "disabled": goal > 0 and state == "locked"}
+
+
+# Equips an item, or unlocks it. This is the only place where coins are spent.
+func _choose_cosmetic(kind: String, id: String) -> void:
+    var item: Dictionary = Economy.find_item(kind, id)
+    if item.is_empty():
+        return
+    var item_name: String = str(item["name"])
+    var price: int = int(item.get("price", 0))
+    if _item_owned(kind, item):
+        _equip_cosmetic(kind, id)
+        _cosmetic_notice(kind, "Equipped %s!" % item_name)
+    else:
+        match Economy.unlock_type(item):
+            "money":
+                if _in_bundle(item):
+                    _open_shop_category("store")
+                else:
+                    _store_buy(str(item["product"]), kind)
+                return
+            "earned":
+                if int(item.get("achievement_claims_required", 0)) > 0:
+                    _cosmetic_notice(kind, "Claim more game achievements! " + _achievement_cosmetic_progress(item))
+                elif int(item.get("mastery_wins_required", 0)) > 0:
+                    _cosmetic_notice(kind, "Keep winning games! " + _mastery_cosmetic_progress(item))
+                else:
+                    _cosmetic_notice(kind, "Reach level %d to unlock %s." % [int(item["level_required"]), item_name])
+            "coins":
+                if coins >= price:
+                    coins -= price
+                    _owned_items(kind)[id] = true
+                    _equip_cosmetic(kind, id)
+                    _cosmetic_notice(kind, "Unlocked and equipped %s for %d coins!" % [item_name, price])
+                    _play_sound(SFX_COLLECT)
+                else:
+                    _cosmetic_notice(kind, "You need %d more coins to unlock %s." % [price - coins, item_name])
+    _save()
+    _show_cosmetic_page(kind)
+
+
+func _equip_cosmetic(kind: String, id: String) -> void:
+    match kind:
+        "theme": equipped_theme = id
+        "avatar": equipped_avatar = id
+        "effect": equipped_effect = id
+        "frame": equipped_avatar_frame = id
+        "name_style": equipped_name_style = id
+        "decoration": equipped_banner_decoration = id
+        "banner": equipped_banner = id
+        "background": equipped_background = id
+
+
+func _cosmetic_notice(kind: String, text: String) -> void:
+    match kind:
+        "frame": frame_notice = text
+        "name_style": name_style_notice = text
+        "decoration": banner_decoration_notice = text
+        "banner", "background": cosmetic_unlock_message = text
+        _: shop_message = text
+
+
+func _show_cosmetic_page(kind: String) -> void:
+    match kind:
+        "frame": _open_profile_section("frames")
+        "name_style": _open_profile_section("name_styles")
+        "decoration": _open_profile_section("decorations")
+        "banner": _open_profile_section("banners")
+        "background": _settings_page("backgrounds")
+        _: shop()
+
+
+# Adds everything bought with real money. Safe to call at any time.
+func _grant_purchased_looks() -> void:
+    for look in MonetizationRules.purchased_looks(purchase_ledger):
+        _owned_items(str(look["kind"]))[str(look["id"])] = true
+
+
+# A one-time product the player has bought, or one that would only sell looks they already have.
+func _product_owned(product: Dictionary) -> bool:
+    if str(product["kind"]) == "consumable":
+        return false
+    if MonetizationRules.has_purchase(purchase_ledger, str(product["id"])):
+        return true
+    var looks: Array = product.get("unlocks", [])
+    if looks.is_empty() or int(product["coins"]) > 0:
+        return false
+    for look in looks:
+        if not _owned_items(str(look["kind"])).has(str(look["id"])):
+            return false
+    return true
 
 
 func _achievement_cosmetic_progress(item: Dictionary) -> String:
     var goal: int = int(item.get("achievement_claims_required", 0))
-    if goal <= 0:
-        return ""
-    return "%d / %d ACHIEVEMENTS CLAIMED" % [min(game_achievement_claimed.size(), goal), goal]
+    return "%d / %d ACHIEVEMENTS CLAIMED" % [mini(game_achievement_claimed.size(), goal), goal]
 
 
 func _mastery_cosmetic_progress(item: Dictionary) -> String:
     var goal: int = int(item.get("mastery_wins_required", 0))
-    if goal <= 0:
-        return ""
-    return "%d / %d TOTAL WINS" % [min(_total_mastery_wins(), goal), goal]
+    return "%d / %d TOTAL WINS" % [mini(_total_mastery_wins(), goal), goal]
 
 
 func _banner_decoration_owned(item: Dictionary) -> bool:
-    var decoration_id: String = str(item["id"])
-    var required_level: int = int(item.get("level_required", 0))
-    var price: int = int(item.get("price", 0))
-    var mastery_goal: int = int(item.get("mastery_wins_required", 0))
-    var achievement_goal: int = int(item.get("achievement_claims_required", 0))
-    if achievement_goal > 0:
-        return game_achievement_claimed.size() >= achievement_goal
-    if mastery_goal > 0:
-        return _total_mastery_wins() >= mastery_goal
-    return (required_level == 0 and price == 0) or (required_level > 0 and level >= required_level) or owned_banner_decorations.has(decoration_id)
+    return _item_owned("decoration", item)
 
 
 func _choose_banner_decoration(decoration_id: String) -> void:
-    for item in BANNER_DECORATIONS:
-        if str(item["id"]) != decoration_id:
-            continue
-        var name: String = str(item["name"])
-        var price: int = int(item.get("price", 0))
-        var required_level: int = int(item.get("level_required", 0))
-        if int(item.get("achievement_claims_required", 0)) > 0 and not _banner_decoration_owned(item):
-            banner_decoration_notice = "Claim more game achievements! " + _achievement_cosmetic_progress(item)
-        elif int(item.get("mastery_wins_required", 0)) > 0 and not _banner_decoration_owned(item):
-            banner_decoration_notice = "Keep winning games! " + _mastery_cosmetic_progress(item)
-        elif _banner_decoration_owned(item):
-            equipped_banner_decoration = decoration_id
-            banner_decoration_notice = "Equipped " + name + "."
-        elif required_level > level:
-            banner_decoration_notice = "Reach level %d to unlock %s." % [required_level, name]
-        elif price > coins:
-            banner_decoration_notice = "You need %d more coins for %s." % [price - coins, name]
-        else:
-            coins -= price
-            owned_banner_decorations[decoration_id] = true
-            equipped_banner_decoration = decoration_id
-            banner_decoration_notice = "Unlocked and equipped %s for %d coins!" % [name, price]
-        _save()
-        _open_profile_section("decorations")
-        return
+    _choose_cosmetic("decoration", decoration_id)
 
 
 func _banner_color() -> Color:
@@ -1492,66 +1501,15 @@ func _banner_name() -> String:
 
 
 func _equip_background(id: String) -> void:
-    _unlock_cosmetic_choice("background", id)
+    _choose_cosmetic("background", id)
 
 
 func _equip_banner(id: String) -> void:
-    _unlock_cosmetic_choice("banner", id)
+    _choose_cosmetic("banner", id)
 
 
 func _cosmetic_owned(kind: String, item: Dictionary) -> bool:
-    var cosmetic_id: String = str(item["id"])
-    var mastery_goal: int = int(item.get("mastery_wins_required", 0))
-    var achievement_goal: int = int(item.get("achievement_claims_required", 0))
-    if achievement_goal > 0:
-        return game_achievement_claimed.size() >= achievement_goal
-    if mastery_goal > 0:
-        return _total_mastery_wins() >= mastery_goal
-    if int(item.get("price", 0)) == 0 and int(item.get("level_required", 0)) == 0:
-        return true
-    if int(item.get("level_required", 0)) > 0 and level >= int(item["level_required"]):
-        return true
-    return owned_backgrounds.has(cosmetic_id) if kind == "background" else owned_banners.has(cosmetic_id)
-
-
-func _unlock_cosmetic_choice(kind: String, cosmetic_id: String) -> void:
-    var items: Array = MENU_BACKGROUNDS if kind == "background" else PROFILE_BANNERS
-    for item in items:
-        if str(item["id"]) != cosmetic_id:
-            continue
-        var item_name: String = str(item["name"])
-        var required_level: int = int(item.get("level_required", 0))
-        var price: int = int(item.get("price", 0))
-        if int(item.get("achievement_claims_required", 0)) > 0 and not _cosmetic_owned(kind, item):
-            cosmetic_unlock_message = "Claim more game achievements! " + _achievement_cosmetic_progress(item)
-        elif int(item.get("mastery_wins_required", 0)) > 0 and not _cosmetic_owned(kind, item):
-            cosmetic_unlock_message = "Keep winning games! " + _mastery_cosmetic_progress(item)
-        elif _cosmetic_owned(kind, item):
-            if kind == "background":
-                equipped_background = cosmetic_id
-            else:
-                equipped_banner = cosmetic_id
-            cosmetic_unlock_message = "Equipped %s!" % item_name
-        elif required_level > level:
-            cosmetic_unlock_message = "Reach player level %d to unlock %s." % [required_level, item_name]
-        elif coins >= price and price > 0:
-            coins -= price
-            if kind == "background":
-                owned_backgrounds[cosmetic_id] = true
-                equipped_background = cosmetic_id
-            else:
-                owned_banners[cosmetic_id] = true
-                equipped_banner = cosmetic_id
-            cosmetic_unlock_message = "Unlocked and equipped %s for %d coins!" % [item_name, price]
-            _play_sound(SFX_COLLECT)
-        else:
-            cosmetic_unlock_message = "You need %d more coins for %s." % [price - coins, item_name]
-        _save()
-        if kind == "background":
-            _settings_page("backgrounds")
-        else:
-            _open_profile_section("banners")
-        return
+    return _item_owned(kind, item)
 
 
 func _theme_color() -> Color:
@@ -1571,46 +1529,11 @@ func _theme_button_color(base: Color) -> Color:
 
 
 func _shop_purchase(theme_id: String) -> void:
-    for item in SHOP_THEMES:
-        if str(item["id"]) != theme_id:
-            continue
-        var cost: int = int(item["price"])
-        if owned_themes.has(theme_id):
-            equipped_theme = theme_id
-            shop_message = "Equipped %s!" % str(item["name"])
-        elif int(item.get("level_required", 0)) > level:
-            shop_message = "Reach player level %d to unlock %s." % [int(item["level_required"]), str(item["name"])]
-        elif coins >= cost:
-            coins -= cost
-            owned_themes[theme_id] = true
-            equipped_theme = theme_id
-            shop_message = "Unlocked and equipped %s!" % str(item["name"])
-            _play_sound(SFX_COLLECT)
-        else:
-            shop_message = "You need %d more coins to unlock %s." % [cost - coins, str(item["name"])]
-        _save()
-        shop()
-        return
+    _choose_cosmetic("theme", theme_id)
+
 
 func _avatar_purchase(avatar_id: String) -> void:
-    for item in SHOP_AVATARS:
-        if str(item["id"]) != avatar_id:
-            continue
-        var cost: int = int(item["price"])
-        if owned_avatars.has(avatar_id):
-            equipped_avatar = avatar_id
-            shop_message = "Equipped %s!" % str(item["name"])
-        elif coins >= cost:
-            coins -= cost
-            owned_avatars[avatar_id] = true
-            equipped_avatar = avatar_id
-            shop_message = "Unlocked and equipped %s!" % str(item["name"])
-            _play_sound(SFX_COLLECT)
-        else:
-            shop_message = "You need %d more coins for %s." % [cost - coins, str(item["name"])]
-        _save()
-        shop()
-        return
+    _choose_cosmetic("avatar", avatar_id)
 
 
 func _avatar_image(avatar_id: String, dimension: int = 64) -> TextureRect:
@@ -1791,17 +1714,15 @@ func _profile_name_styles_page() -> void:
     var grid := _pf_grid()
     for item in NAME_STYLES:
         var id: String = str(item["id"])
-        var level_required: int = int(item.get("level_required", 0))
-        var price: int = int(item.get("price", 0))
         var state: String = ProfileRules.cosmetic_state(_name_style_owned(item), equipped_name_style == id)
         var color: Color = Color(str(item["color"]))
         var chosen: String = id
         var press_cb: Callable = func(): _choose_name_style(chosen)
-        grid.add_child(_pf_cosmetic_card({"id": id, "title": str(item["name"]), "desc": str(item["description"]), "state": state,
-            "preview": _pf_text((str(item["symbol"]) + " " + custom_player_name).strip_edges(), 17, color, true),
-            "lock_text": "LEVEL %d" % level_required if level_required > 0 else "%d coins" % price,
-            "button": ProfileRules.button_for(state, price, level_required, coins, level),
-            "on_press": press_cb, "color": color.darkened(0.3)}))
+        var name_preview := _pf_text((str(item["symbol"]) + " " + custom_player_name).strip_edges(), 17, color, true)
+        name_preview.custom_minimum_size.x = 260   # a wrapping label has no width of its own
+        grid.add_child(_pf_cosmetic_card({"id": id, "title": str(item["name"]), "desc": str(item["description"]),
+            "preview": name_preview,
+            "on_press": press_cb, "color": color.darkened(0.3)}.merged(_item_unlock_spec(item, state))))
     _pf_view_home()
 
 
@@ -1858,20 +1779,11 @@ func _profile_decorations_page() -> void:
         var id: String = str(item["id"])
         var owned: bool = _banner_decoration_owned(item)
         var state: String = ProfileRules.cosmetic_state(owned, equipped_banner_decoration == id)
-        var mastery_goal: int = int(item.get("mastery_wins_required", 0))
-        var achievement_goal: int = int(item.get("achievement_claims_required", 0))
-        var goal: int = mastery_goal if mastery_goal > 0 else achievement_goal
-        var current: int = _total_mastery_wins() if mastery_goal > 0 else game_achievement_claimed.size()
-        var level_required: int = int(item.get("level_required", 0))
-        var price: int = int(item.get("price", 0))
         var chosen: String = id
         var press_cb: Callable = func(): _choose_banner_decoration(chosen)
-        var button_text: String = "LOCKED" if goal > 0 and state == "locked" else ProfileRules.button_for(state, price, level_required, coins, level)
-        grid.add_child(_pf_cosmetic_card({"id": id, "title": str(item["name"]), "desc": str(item["description"]), "state": state,
+        grid.add_child(_pf_cosmetic_card({"id": id, "title": str(item["name"]), "desc": str(item["description"]),
             "preview": _pf_symbol(str(item.get("symbol", "")), FantasyTheme.GOLD),
-            "lock_text": _cosmetic_unlock_status(item) if goal > 0 else ("LEVEL %d" % level_required if level_required > 0 else "%d coins" % price),
-            "goal": goal, "current": current, "button": button_text, "disabled": goal > 0 and state == "locked",
-            "on_press": press_cb, "color": _theme_color()}))
+            "on_press": press_cb, "color": _theme_color()}.merged(_item_unlock_spec(item, state))))
     _pf_view_home()
 
 
@@ -1885,20 +1797,11 @@ func _profile_banners_page() -> void:
         var id: String = str(item["id"])
         var owned: bool = _cosmetic_owned("banner", item)
         var state: String = ProfileRules.cosmetic_state(owned, equipped_banner == id)
-        var mastery_goal: int = int(item.get("mastery_wins_required", 0))
-        var achievement_goal: int = int(item.get("achievement_claims_required", 0))
-        var goal: int = mastery_goal if mastery_goal > 0 else achievement_goal
-        var current: int = _total_mastery_wins() if mastery_goal > 0 else game_achievement_claimed.size()
-        var level_required: int = int(item.get("level_required", 0))
-        var price: int = int(item.get("price", 0))
         var chosen: String = id
         var press_cb: Callable = func(): _equip_banner(chosen)
-        var button_text: String = "LOCKED" if goal > 0 and state == "locked" else ProfileRules.button_for(state, price, level_required, coins, level)
-        content.add_child(_pf_cosmetic_card({"id": id, "title": str(item["name"]), "desc": str(item["description"]), "state": state,
+        content.add_child(_pf_cosmetic_card({"id": id, "title": str(item["name"]), "desc": str(item["description"]),
             "preview": _profile_banner_preview(id, false), "wide": true,
-            "lock_text": _cosmetic_unlock_status(item) if goal > 0 else ("LEVEL %d" % level_required if level_required > 0 else "%d coins" % price),
-            "goal": goal, "current": current, "button": button_text, "disabled": goal > 0 and state == "locked",
-            "on_press": press_cb, "color": Color(str(item["color"]))}))
+            "on_press": press_cb, "color": Color(str(item["color"]))}.merged(_item_unlock_spec(item, state))))
     _pf_view_home()
 
 
@@ -2062,7 +1965,7 @@ func _profile_collection_page() -> void:
         content.add_child(claim_button)
     if cosmetic_reward_notice != "":
         _fantasy_reward_card("LATEST COLLECTION REWARD", cosmetic_reward_notice, "ready")
-    _fantasy_reward_card("KEEP COLLECTING", "Visit the Shop for themes, avatars, frames and victory effects, and earn badges through gameplay.")
+    _fantasy_reward_card("KEEP COLLECTING", "Some looks cost coins, some are earned by playing, and premium looks are sold for real money. You can get every reward above without paying.")
 
 
 func _profile_milestones_page(unlocked_achievements: int, total_stars: int) -> void:
@@ -2162,8 +2065,8 @@ func _earn_reward_row_coins(amount: int) -> HBoxContainer:
 
 func _profile_frame_card(frame: Dictionary) -> PanelContainer:
     var frame_id: String = str(frame["id"])
-    var price: int = int(frame["price"])
-    var state: String = ProfileRules.cosmetic_state(owned_avatar_frames.has(frame_id), equipped_avatar_frame == frame_id)
+    var state: String = ProfileRules.cosmetic_state(_item_owned("frame", frame), equipped_avatar_frame == frame_id)
+    var unlock: Dictionary = _item_unlock_spec(frame, state)
     var card := PanelContainer.new()
     card.name = "FrameCard_%s" % frame_id
     card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -2195,58 +2098,28 @@ func _profile_frame_card(frame: Dictionary) -> PanelContainer:
     desc.add_theme_font_size_override("font_size", TextSize.px(13))
     desc.add_theme_color_override("font_color", MUTED)
     col.add_child(desc)
-    if state == "locked":
-        var price_row := _earn_reward_row_coins(price)
+    if state == "locked" and Economy.unlock_type(frame) == "coins":
+        var price_row := _earn_reward_row_coins(int(frame["price"]))
         price_row.alignment = BoxContainer.ALIGNMENT_CENTER
         col.add_child(price_row)
+    elif state == "locked":
+        col.add_child(_pf_text(str(unlock["lock_text"]), 14, Color("#ffe39c"), true))
+        if int(unlock["goal"]) > 0:
+            col.add_child(_pf_progress(int(unlock["current"]), int(unlock["goal"]), Color("#fbbf24")))
     var chosen: String = frame_id
-    var button := _button(ProfileRules.action_text(state, price, coins), func(): _frame_select(chosen), Color(str(frame["color"])) if state != "equipped" else PANEL2, 48)
+    var button := _button(str(unlock["button"]), func(): _frame_select(chosen), Color(str(frame["color"])) if state != "equipped" else PANEL2, 48)
     button.add_theme_font_size_override("font_size", TextSize.px(15))
-    button.disabled = state == "equipped"
+    button.disabled = state == "equipped" or bool(unlock["disabled"])
     col.add_child(button)
     return card
 
 
 func _frame_select(frame_id: String) -> void:
-    for frame in AVATAR_FRAMES:
-        if str(frame["id"]) != frame_id:
-            continue
-        var cost: int = int(frame["price"])
-        if owned_avatar_frames.has(frame_id):
-            equipped_avatar_frame = frame_id
-            frame_notice = "Equipped %s frame!" % str(frame["name"])
-        elif coins >= cost:
-            coins -= cost
-            owned_avatar_frames[frame_id] = true
-            equipped_avatar_frame = frame_id
-            frame_notice = "Unlocked and equipped %s frame!" % str(frame["name"])
-            _play_sound(SFX_COLLECT)
-        else:
-            frame_notice = "You need %d more coins for this frame." % (cost - coins)
-        _save()
-        player_profile()
-        return
+    _choose_cosmetic("frame", frame_id)
 
 
 func _effect_purchase(effect_id: String) -> void:
-    for item in SHOP_EFFECTS:
-        if str(item["id"]) != effect_id:
-            continue
-        var cost: int = int(item["price"])
-        if owned_effects.has(effect_id):
-            equipped_effect = effect_id
-            shop_message = "Equipped %s!" % str(item["name"])
-        elif coins >= cost:
-            coins -= cost
-            owned_effects[effect_id] = true
-            equipped_effect = effect_id
-            shop_message = "Unlocked and equipped %s!" % str(item["name"])
-            _play_sound(SFX_COLLECT)
-        else:
-            shop_message = "You need %d more coins for %s." % [cost - coins, str(item["name"])]
-        _save()
-        shop()
-        return
+    _choose_cosmetic("effect", effect_id)
 
 
 func _open_shop_category(category: String) -> void:
@@ -2463,7 +2336,7 @@ func _shop_landing() -> void:
         caption.add_theme_font_size_override("font_size", TextSize.px(15))
         caption.add_theme_color_override("font_color", MUTED)
         column.add_child(caption)
-    content.add_child(_button("COIN STORE", func(): _open_shop_category("store"), Color("#b8860b"), 56))
+    content.add_child(_button("STORE: PREMIUM LOOKS & COINS", func(): _open_shop_category("store"), Color("#b8860b"), 56))
     var note := Label.new()
     note.text = "Cosmetics never affect gameplay."
     note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -2476,93 +2349,168 @@ func _shop_landing() -> void:
 
 func _store_page() -> void:
     _card("TEST MODE", billing.store.name() + ". Nothing here costs real money yet.")
-    _home_section_title("COIN PACKS")
+    _home_section_title("PREMIUM LOOKS")
+    _store_note("One-time purchases for real money. Coins can't buy these.")
     for product in MonetizationRules.PRODUCTS:
-        var id: String = str(product["id"])
-        var owned: bool = not MonetizationRules.can_buy(id, purchase_ledger)
-        var row := PanelContainer.new()
-        row.name = "Product_" + id
-        row.add_theme_stylebox_override("panel", _fantasy_game_card_style())
-        content.add_child(row)
-        var box := VBoxContainer.new()
-        box.add_theme_constant_override("separation", 6)
-        row.add_child(box)
-        var title := Label.new()
-        title.text = "%s: %d COINS" % [str(product["name"]).to_upper(), int(product["coins"])]
-        title.add_theme_font_size_override("font_size", TextSize.px(21))
-        title.add_theme_color_override("font_color", Color("#ffe39c"))
-        title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-        box.add_child(title)
-        var blurb := Label.new()
-        blurb.text = str(product["blurb"])
-        blurb.add_theme_font_size_override("font_size", TextSize.px(16))
-        blurb.add_theme_color_override("font_color", MUTED)
-        blurb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-        box.add_child(blurb)
-        var buy := _button("OWNED" if owned else "BUY  " + str(billing.store.price_text(product)), func(): _store_buy(id), Color("#2f7d4f") if not owned else Color("#344a76"), 54)
-        buy.name = "Buy_" + id
-        buy.disabled = owned
-        box.add_child(buy)
+        if int(product["coins"]) == 0:
+            _store_product_card(product)
+    _home_section_title("SUPPORTER PACK")
+    _store_product_card(MonetizationRules.find("supporter"))
+    _home_section_title("COIN PACKS")
+    var still_to_buy: int = _coin_items_cost()
+    _store_note("The coin looks you don't own cost %d coins in total. You have %d." % [still_to_buy, coins] if still_to_buy > 0 else "You own every look that is sold for coins.")
+    for product in MonetizationRules.PRODUCTS:
+        if str(product["kind"]) == "consumable":
+            _store_product_card(product)
     _home_section_title("FREE COINS")
     var left: int = MonetizationRules.ads_left(ad_state, Time.get_date_string_from_system())
     var ad_button := _button("WATCH AN AD: +%d COINS" % MonetizationRules.FREE_COINS_AD, func(): _store_watch_ad(), Color("#344a9b"), 54)
     ad_button.name = "FreeCoinsAd"
     content.add_child(ad_button)
-    var ad_note := Label.new()
-    ad_note.text = "Optional. %d bonus ads left today. %s" % [left, billing.ads.name()]
-    ad_note.add_theme_font_size_override("font_size", TextSize.px(15))
-    ad_note.add_theme_color_override("font_color", MUTED)
-    ad_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-    ad_note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    content.add_child(ad_note)
+    _store_note("Optional. %d bonus ads left today. %s" % [left, billing.ads.name()])
     var restore := _button("RESTORE PURCHASES", func(): _restore_purchases(), Color("#344a76"), 52)
     restore.name = "RestorePurchases"
     content.add_child(restore)
-    var legal := Label.new()
-    legal.text = "Coins only buy cosmetics. They never change gameplay or difficulty."
-    legal.add_theme_font_size_override("font_size", TextSize.px(15))
-    legal.add_theme_color_override("font_color", MUTED)
-    legal.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-    legal.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    content.add_child(legal)
+    _store_note("Coins and purchases only change how things look. They never change gameplay or difficulty.")
     content.add_child(_menu_button("BACK TO SHOP", func(): _open_shop_category("home"), PANEL2, "back"))
 
 
-func _store_buy(product_id: String) -> void:
-    if not MonetizationRules.can_buy(product_id, purchase_ledger):
-        shop_message = "You already own that."
-        shop()
+func _store_note(text: String) -> void:
+    var note := Label.new()
+    note.text = text
+    note.add_theme_font_size_override("font_size", TextSize.px(15))
+    note.add_theme_color_override("font_color", MUTED)
+    note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    content.add_child(note)
+
+
+func _store_product_card(product: Dictionary) -> void:
+    var id: String = str(product["id"])
+    var owned: bool = _product_owned(product)
+    var row := PanelContainer.new()
+    row.name = "Product_" + id
+    row.add_theme_stylebox_override("panel", _fantasy_game_card_style())
+    content.add_child(row)
+    var box := VBoxContainer.new()
+    box.add_theme_constant_override("separation", 6)
+    row.add_child(box)
+    var header := HBoxContainer.new()
+    header.add_theme_constant_override("separation", 12)
+    box.add_child(header)
+    if int(product["coins"]) == 0:
+        for look in product["unlocks"]:
+            header.add_child(_store_look_preview(str(look["kind"]), Economy.find_item(str(look["kind"]), str(look["id"]))))
+    var words := VBoxContainer.new()
+    words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    words.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+    header.add_child(words)
+    var title := Label.new()
+    title.text = str(product["name"]).to_upper()
+    if str(product["kind"]) == "consumable":
+        title.text += ": %d COINS" % int(product["coins"])
+    title.add_theme_font_size_override("font_size", TextSize.px(21))
+    title.add_theme_color_override("font_color", Color("#ffe39c"))
+    title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    words.add_child(title)
+    var blurb := Label.new()
+    blurb.text = str(product["blurb"])
+    blurb.add_theme_font_size_override("font_size", TextSize.px(16))
+    blurb.add_theme_color_override("font_color", MUTED)
+    blurb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    words.add_child(blurb)
+    var buy := _button("OWNED" if owned else "BUY  " + str(billing.store.price_text(product)), func(): _store_buy(id), Color("#2f7d4f") if not owned else Color("#344a76"), 54)
+    buy.name = "Buy_" + id
+    buy.disabled = owned
+    box.add_child(buy)
+
+
+func _store_look_preview(kind: String, item: Dictionary) -> Control:
+    var preview: Control
+    var picture: Texture2D = _shop_preview_texture(kind + "s", str(item["id"])) if kind in ["theme", "avatar", "effect"] else null
+    if picture != null:
+        var image := TextureRect.new()
+        image.texture = picture
+        image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+        image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+        preview = image
+    elif kind == "frame":
+        preview = _framed_avatar(equipped_avatar, 72, str(item["id"]))
+    elif item.has("symbol"):
+        preview = _pf_symbol(str(item["symbol"]), FantasyTheme.GOLD)
+    else:
+        var swatch := Panel.new()
+        var style := _style(Color(str(item["color"])), 14)
+        style.set_border_width_all(2)
+        style.border_color = Color(str(item["color"])).lightened(0.4)
+        swatch.add_theme_stylebox_override("panel", style)
+        preview = swatch
+    preview.custom_minimum_size = Vector2(96, 96)
+    preview.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+    preview.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+    preview.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    return preview
+
+
+# What every coin item the player doesn't own yet would cost, so nobody buys more coins than they can use.
+func _coin_items_cost() -> int:
+    var total: int = 0
+    for kind in Economy.CATALOGS:
+        for item in Economy.CATALOGS[kind]:
+            if Economy.unlock_type(item) == "coins" and not _item_owned(str(kind), item):
+                total += int(item["price"])
+    return total
+
+
+# origin: the kind of cosmetic whose page the purchase started from, or "store".
+func _store_buy(product_id: String, origin: String = "store") -> void:
+    var product: Dictionary = MonetizationRules.find(product_id)
+    if product.is_empty() or _product_owned(product):
+        _cosmetic_notice(origin, "You already own that.")
+        _show_cosmetic_page(origin)
         return
-    billing.store.purchase(product_id, func(result: Dictionary): _store_finish(product_id, result))
+    var page: int = page_serial
+    billing.store.purchase(product_id, func(result: Dictionary): _store_finish(product_id, result, origin, page))
 
 
-func _store_finish(product_id: String, result: Dictionary) -> void:
+# A real store can answer much later, so always save what was bought first. Then show the page again only if the
+# player is still there: never close a game or pull them off another page.
+func _store_finish(product_id: String, result: Dictionary, origin: String = "store", page: int = -1) -> void:
+    var message := ""
     if not bool(result.get("ok", false)):
         match str(result.get("error", "")):
             "cancelled":
-                shop_message = "Purchase cancelled. You were not charged."
+                message = "Purchase cancelled. You were not charged."
             "pending":
-                shop_message = "Your purchase is pending. Coins arrive when it is approved."
+                message = "Your purchase is pending. It will be added when it is approved."
             _:
-                shop_message = "Something went wrong. You were not charged."
-    else:
+                message = "Something went wrong. You were not charged."
+    elif MonetizationRules.record(purchase_ledger, product_id, str(result.get("transaction_id", "")), int(Time.get_unix_time_from_system())):
         var product: Dictionary = MonetizationRules.find(product_id)
-        var added: bool = MonetizationRules.record(purchase_ledger, product_id, str(result.get("transaction_id", "")), int(Time.get_unix_time_from_system()))
-        if added:
-            coins += int(product["coins"])
-            _save()
-            shop_message = "Thank you! +%d coins added." % int(product["coins"])
-        else:
-            shop_message = "That purchase was already counted."
-    if current_tab == "shop":
-        shop()
+        coins += int(product["coins"])
+        _grant_purchased_looks()
+        _save()
+        message = "Thank you!"
+        if int(product["coins"]) > 0:
+            message += " +%d coins added." % int(product["coins"])
+        var names: Array = []
+        for look in product.get("unlocks", []):
+            names.append(str(Economy.find_item(str(look["kind"]), str(look["id"]))["name"]))
+        if not names.is_empty():
+            message += " Unlocked: %s. Equip %s whenever you like." % [" and ".join(names), "it" if names.size() == 1 else "them"]
+    else:
+        message = "That purchase was already counted."
+    _cosmetic_notice(origin, message)
+    if page == page_serial:
+        _show_cosmetic_page(origin)
 
 
 func _restore_purchases(origin: String = "shop") -> void:
-    billing.store.restore(func(result: Dictionary): _restore_finish(result, origin))
+    var page: int = page_serial
+    billing.store.restore(func(result: Dictionary): _restore_finish(result, origin, page))
 
 
-func _restore_finish(result: Dictionary, origin: String) -> void:
+func _restore_finish(result: Dictionary, origin: String, page: int) -> void:
     var message := ""
     if not bool(result.get("ok", false)):
         message = "Could not reach the store. Please try again later."
@@ -2576,10 +2524,13 @@ func _restore_finish(result: Dictionary, origin: String) -> void:
         if names.is_empty():
             message = "Nothing to restore. Your purchases are up to date."
         else:
+            _grant_purchased_looks()
             _save()
             message = "Restored: " + ", ".join(names) + "."
     shop_message = message
     settings_message = message
+    if page != page_serial:
+        return
     if origin == "settings":
         settings()
     elif current_tab == "shop":
@@ -2776,12 +2727,15 @@ func _shop_item_card(category: String, item: Dictionary) -> PanelContainer:
         coin_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
         price_row.add_child(coin_icon)
     var price_label := Label.new()
-    price_label.text = ShopRules.price_text(item, state)
+    var special: bool = state == "premium" or (state == "locked" and int(item.get("level_required", 0)) == 0)
+    price_label.text = _item_lock_text(item) if special else ShopRules.price_text(item, state)
+    price_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    price_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     price_label.add_theme_font_size_override("font_size", TextSize.px(17))
     price_label.add_theme_color_override("font_color", Color("#ff9a9a") if state == "poor" else (Color("#a8e6d0") if state == "owned" or state == "equipped" else Color("#ffe29e")))
     price_row.add_child(price_label)
 
-    var action := _button(ShopRules.button_text(item, state), func(): _shop_buy(category, id), accent, 56)
+    var action := _button(_item_button_text(item, "locked") if special else ShopRules.button_text(item, state), func(): _shop_buy(category, id), accent, 56)
     action.add_theme_font_size_override("font_size", TextSize.px(16))
     action.disabled = state == "equipped" or state == "locked"
     col.add_child(action)
@@ -3231,7 +3185,7 @@ func _progression_milestone_highlights() -> void:
         else:
             upcoming.append({"label":"Claim %d game achievements" % target, "current":claimed, "target":int(target), "remaining":int(target) - claimed, "group":"achievements"})
     var total_wins: int = _total_mastery_wins()
-    for target in [15, 40, 80, 150]:
+    for target in Economy.WIN_MILESTONES:
         if total_wins >= target:
             completed.append("Mastery: %d combined wins" % target)
         else:
@@ -4318,6 +4272,7 @@ func _game_achievements_ready() -> int:
 func _claim_all_game_achievements() -> void:
     var count: int = 0
     var earned: int = 0
+    var claimed_before: int = game_achievement_claimed.size()
     for game in GAMES:
         var game_id: String = str(game["id"])
         for achievement in GAME_ACHIEVEMENT_TIERS:
@@ -4329,7 +4284,7 @@ func _claim_all_game_achievements() -> void:
     if count > 0:
         coins += earned
         game_achievement_notice = "Claimed %d achievements and earned %d coins!" % [count, earned]
-        if ACHIEVEMENT_MILESTONES.has(game_achievement_claimed.size()):
+        if ACHIEVEMENT_MILESTONES.any(func(goal): return claimed_before < goal and game_achievement_claimed.size() >= goal):
             game_achievement_notice += " A new showcase cosmetic is unlocked!"
     else:
         game_achievement_notice = "No unclaimed achievements yet."
@@ -4453,7 +4408,7 @@ func game_mastery_page() -> void:
         content.add_child(_button("CLAIM ALL MASTERY REWARDS (%d)" % ready, _claim_all_mastery_rewards, Color("#fbbf24"), 56))
     if mastery_selected_game == "":
         content.add_child(_button("GAME ACHIEVEMENTS (%d READY)" % _game_achievements_ready(), game_achievements_page, PANEL2, 48))
-        _card("MASTERY COSMETICS", "%d total wins  •  Cosmetic milestones at 15, 40, 80 and 150 wins" % _total_mastery_wins())
+        _card("MASTERY COSMETICS", "%d total wins  •  New looks at %s wins" % [_total_mastery_wins(), ", ".join(Economy.WIN_MILESTONES.map(func(wins): return str(wins)))])
         content.add_child(_button("VIEW MASTERY BANNERS", func(): _open_profile_section("banners"), PANEL2, 48))
         content.add_child(_button("VIEW MASTERY DECORATIONS", func(): _open_profile_section("decorations"), PANEL2, 48))
         _heading("Filter by Rank", "Find games at a particular mastery level.")
@@ -4545,7 +4500,7 @@ func _milestone_celebration(message: String) -> void:
 func _replay_progress_widget(id: String, rounds: int) -> void:
     var next_target: int = 0
     var previous_target: int = 0
-    for milestone in [5, 15, 30, 60]:
+    for milestone in Economy.REPLAY_MILESTONES:
         if rounds < milestone:
             next_target = milestone
             break
@@ -4555,7 +4510,7 @@ func _replay_progress_widget(id: String, rounds: int) -> void:
         return
     var progress: int = maxi(0, rounds - previous_target)
     var needed: int = next_target - previous_target
-    _profile_progress("%s • NEXT BONUS: +%d COINS" % [_game_name(id), next_target * 3], progress, needed, Color("#f6c765"))
+    _profile_progress("%s • NEXT BONUS: +%d COINS" % [_game_name(id), int(Economy.REPLAY_MILESTONES[next_target])], progress, needed, Color("#f6c765"))
     var hint := Label.new()
     hint.text = "%d more completed round%s to unlock" % [next_target - rounds, "" if next_target - rounds == 1 else "s"]
     hint.add_theme_color_override("font_color", Color("#d9c5ff"))
@@ -4567,12 +4522,12 @@ func level_records_page() -> void:
     current_tab = "games"
     _shell()
     _heading("Level Records", "Your best score and clears on every level you have played.")
-    _card("REPLAY REWARDS", "Every game grants one-time coin bonuses at 5, 15, 30, and 60 completed rounds. Keep playing your favorites!")
+    _card("REPLAY REWARDS", "Replays of cleared levels pay fewer coins and less XP. Each game also gives one-time coin bonuses at 5, 15, 30 and 60 rounds.")
     for g in GAMES:
         var id: String = str(g["id"])
         var rounds: int = int(game_play_counts.get(id, 0))
         var next_goal: int = 0
-        for threshold in [5, 15, 30, 60]:
+        for threshold in Economy.REPLAY_MILESTONES:
             if rounds < threshold:
                 next_goal = threshold
                 break
@@ -5050,26 +5005,7 @@ func events():
     _earn_soon_card("MINIVERSE FESTIVAL", "Seasonal themes, cosmetic rewards and special games.")
     _earn_back_button()
 
-const ACHIEVEMENT_INFO := [
-    {"id":"first_play", "title":"First Steps", "desc":"Play your first mini-game.", "coins":25, "xp":30},
-    {"id":"first_win", "title":"First Victory", "desc":"Complete your first level successfully.", "coins":40, "xp":50},
-    {"id":"five_plays", "title":"Getting Started", "desc":"Play five rounds across MiniVerse.", "coins":50, "xp":60},
-    {"id":"twenty_plays", "title":"Arcade Regular", "desc":"Play twenty rounds.", "coins":120, "xp":150},
-    {"id":"five_wins", "title":"Rising Star", "desc":"Win five rounds.", "coins":80, "xp":100},
-    {"id":"twenty_wins", "title":"Champion", "desc":"Win twenty rounds.", "coins":200, "xp":250},
-    {"id":"explorer", "title":"World Explorer", "desc":"Try all ten mini-games.", "coins":150, "xp":180},
-    {"id":"score_500", "title":"High Scorer", "desc":"Score 500 or more in a single round.", "coins":100, "xp":125},
-    {"id":"game_fast", "title":"Quick Reflexes", "desc":"Win 3 Fast Fingers rounds.", "coins":75, "xp":90},
-    {"id":"game_merge", "title":"Merge Master", "desc":"Win 3 Number Merge rounds.", "coins":75, "xp":90},
-    {"id":"game_stack", "title":"Tower Builder", "desc":"Win 3 Perfect Stack rounds.", "coins":75, "xp":90},
-    {"id":"game_memory", "title":"Memory Keeper", "desc":"Complete 3 Memory Match boards.", "coins":75, "xp":90},
-    {"id":"game_whack", "title":"Mole Hunter", "desc":"Win 3 Whack-a-Mole rounds.", "coins":75, "xp":90},
-    {"id":"game_sort", "title":"Color Expert", "desc":"Complete 3 Color Sort puzzles.", "coins":75, "xp":90},
-    {"id":"game_snake", "title":"Snake Charmer", "desc":"Win 3 Neon Snake rounds.", "coins":75, "xp":90},
-    {"id":"game_dots", "title":"Pathfinder", "desc":"Complete 3 Connect the Dots puzzles.", "coins":75, "xp":90},
-    {"id":"game_hopper", "title":"Sky Explorer", "desc":"Win 3 Sky Hopper rounds.", "coins":75, "xp":90},
-    {"id":"game_rhythm", "title":"Rhythm Star", "desc":"Win 3 Rhythm Rush songs.", "coins":75, "xp":90}
-]
+const ACHIEVEMENT_INFO = Economy.ACHIEVEMENT_INFO
 
 func _achievement_unlocked(id: String) -> bool:
     match id:
@@ -5405,17 +5341,18 @@ func _settings_look_tab() -> void:
 
 
 func _settings_backgrounds_page() -> void:
-    _heading("Menu Backgrounds", "Free choices plus rewards for coins and player levels.")
+    _heading("Menu Backgrounds", "Free, bought with coins, earned or premium.")
     if cosmetic_unlock_message != "":
         _card("CUSTOMIZATION", cosmetic_unlock_message)
     for background_item in MENU_BACKGROUNDS:
         var bg_id: String = str(background_item["id"])
         var bg_name: String = str(background_item["name"])
         var owned: bool = _cosmetic_owned("background", background_item)
-        var status: String = "EQUIPPED" if equipped_background == bg_id else ("OWNED" if owned else ("LEVEL %d" % int(background_item["level_required"]) if int(background_item.get("level_required", 0)) > 0 else "%d COINS" % int(background_item.get("price", 0))))
+        var state: String = ProfileRules.cosmetic_state(owned, equipped_background == bg_id)
+        var status: String = _item_lock_text(background_item).to_upper() if state == "locked" else state.to_upper()
         _card(bg_name.to_upper() + "  •  " + status, str(background_item["description"]))
         if equipped_background != bg_id:
-            content.add_child(_button(("USE " if owned else "UNLOCK ") + bg_name.to_upper(), func(): _equip_background(bg_id), Color(str(background_item["color"])).lightened(0.24), 54))
+            content.add_child(_button("USE " + bg_name.to_upper() if owned else _item_button_text(background_item, state), func(): _equip_background(bg_id), Color(str(background_item["color"])).lightened(0.24), 54))
 
 
 func _settings_data_tab() -> void:
@@ -5567,7 +5504,7 @@ func _reset_all_levels() -> void:
 
 func _confirm_reset_progress() -> void:
     _shell()
-    _heading("Erase Everything?", "This clears coins, XP, scores, stars, game levels, cosmetics, favorites and rewards on this device. It cannot be undone.")
+    _heading("Erase Everything?", "This clears coins, XP, scores, stars, game levels, cosmetics, favorites and rewards on this device. Looks bought with real money stay, but coins from packs are erased. It cannot be undone.")
     content.add_child(_button("YES, ERASE EVERYTHING", reset_progress, Color("#f9738f")))
     content.add_child(_button("CANCEL", settings, PANEL2))
 
@@ -5642,6 +5579,10 @@ func reset_progress():
     weekly_games = {}
     challenge_streak = 0
     challenge_streak_last_day = ""
+    cosmetic_earned_notice = ""
+    replay_reward_note = ""
+    # Looks bought with real money are never erased.
+    _grant_purchased_looks()
     Difficulty.reset_all()
     _save()
     # A deliberate full reset must not leave recoverable copies of the erased progress.
@@ -6058,10 +5999,8 @@ func _login_claim() -> void:
         login_streak = 1
     login_streak = mini(login_streak, 7)
     var day_index: int = login_streak - 1
-    var coin_rewards := [20, 30, 40, 50, 65, 80, 150]
-    var xp_rewards := [20, 25, 35, 45, 55, 70, 125]
-    var coins_earned: int = coin_rewards[day_index]
-    var xp_earned: int = xp_rewards[day_index]
+    var coins_earned: int = int(Economy.LOGIN_COINS[day_index])
+    var xp_earned: int = int(Economy.LOGIN_XP[day_index])
     coins += coins_earned
     xp += xp_earned
     level = _level_from_xp(xp)
@@ -6115,17 +6054,17 @@ func _weekly_bonus_definition() -> Dictionary:
     var monday_unix: float = Time.get_unix_time_from_datetime_string(weekly_key + "T12:00:00")
     var rotation: int = posmod(int(monday_unix / 86400.0 / 7.0), 3)
     if rotation == 0:
-        return {"id":"bonus_rounds", "title":"Bonus: Round Runner", "detail":"Finish 10 additional rounds this week.", "target":10, "coins":125, "xp":140}
+        return {"id":"bonus_rounds", "title":"Bonus: Round Runner", "detail":"Finish 10 additional rounds this week.", "target":10, "coins":Economy.WEEKLY_COINS["bonus_rounds"], "xp":140}
     if rotation == 1:
-        return {"id":"bonus_wins", "title":"Bonus: Winning Spirit", "detail":"Win 5 rounds this week.", "target":5, "coins":150, "xp":160}
-    return {"id":"bonus_variety", "title":"Bonus: Game Sampler", "detail":"Try 3 different mini-games this week.", "target":3, "coins":135, "xp":150}
+        return {"id":"bonus_wins", "title":"Bonus: Winning Spirit", "detail":"Win 5 rounds this week.", "target":5, "coins":Economy.WEEKLY_COINS["bonus_wins"], "xp":160}
+    return {"id":"bonus_variety", "title":"Bonus: Game Sampler", "detail":"Try 3 different mini-games this week.", "target":3, "coins":Economy.WEEKLY_COINS["bonus_variety"], "xp":150}
 
 
 func _weekly_definitions() -> Array[Dictionary]:
     var challenges: Array[Dictionary] = [
-        {"id":"rounds", "title":"Arcade Explorer", "detail":"Finish 15 mini-game rounds this week.", "target":15, "coins":180, "xp":200},
-        {"id":"wins", "title":"Victory Marathon", "detail":"Successfully clear 8 levels this week.", "target":8, "coins":240, "xp":250},
-        {"id":"variety", "title":"World Tour", "detail":"Finish a round in 5 different mini-games.", "target":5, "coins":300, "xp":300}
+        {"id":"rounds", "title":"Arcade Explorer", "detail":"Finish 15 mini-game rounds this week.", "target":15, "coins":Economy.WEEKLY_COINS["rounds"], "xp":200},
+        {"id":"wins", "title":"Victory Marathon", "detail":"Successfully clear 8 levels this week.", "target":8, "coins":Economy.WEEKLY_COINS["wins"], "xp":250},
+        {"id":"variety", "title":"World Tour", "detail":"Finish a round in 5 different mini-games.", "target":5, "coins":Economy.WEEKLY_COINS["variety"], "xp":300}
     ]
     challenges.append(_weekly_bonus_definition())
     return challenges
@@ -6216,9 +6155,9 @@ func _mission_definitions() -> Array[Dictionary]:
     var focus_game: String = MISSION_GAMES[day_number % MISSION_GAMES.size()]
     var other_game: String = MISSION_GAMES[(day_number + 4) % MISSION_GAMES.size()]
     return [
-        {"id":"play_three", "title":"Daily Warm-Up", "detail":"Finish any 3 mini-game rounds.", "target":3, "coins":40, "xp":45},
-        {"id":"focus", "title":"Spotlight: %s" % _game_name(focus_game), "detail":"Finish 2 rounds of %s." % _game_name(focus_game), "target":2, "coins":65, "xp":70, "game":focus_game},
-        {"id":"win", "title":"Victory Quest: %s" % _game_name(other_game), "detail":"Successfully clear 1 level of %s." % _game_name(other_game), "target":1, "coins":85, "xp":90, "game":other_game}
+        {"id":"play_three", "title":"Daily Warm-Up", "detail":"Finish any 3 mini-game rounds.", "target":3, "coins":Economy.MISSION_COINS["play_three"], "xp":45},
+        {"id":"focus", "title":"Spotlight: %s" % _game_name(focus_game), "detail":"Finish 2 rounds of %s." % _game_name(focus_game), "target":2, "coins":Economy.MISSION_COINS["focus"], "xp":70, "game":focus_game},
+        {"id":"win", "title":"Victory Quest: %s" % _game_name(other_game), "detail":"Successfully clear 1 level of %s." % _game_name(other_game), "target":1, "coins":Economy.MISSION_COINS["win"], "xp":90, "game":other_game}
     ]
 
 
@@ -6227,11 +6166,11 @@ func _daily_bonus_definition() -> Dictionary:
     var day_number: int = int(day_info.get("year", 2026)) * 372 + int(day_info.get("month", 1)) * 31 + int(day_info.get("day", 1))
     match day_number % 3:
         0:
-            return {"title":"Bonus: Play More", "detail":"Finish 5 rounds in any mini-games.", "target":5, "type":"plays", "coins":70, "xp":65}
+            return {"title":"Bonus: Play More", "detail":"Finish 5 rounds in any mini-games.", "target":5, "type":"plays", "coins":Economy.DAILY_BONUS_COINS["plays"], "xp":65}
         1:
-            return {"title":"Bonus: Winning Day", "detail":"Win 2 rounds in any mini-games.", "target":2, "type":"wins", "coins":85, "xp":80}
+            return {"title":"Bonus: Winning Day", "detail":"Win 2 rounds in any mini-games.", "target":2, "type":"wins", "coins":Economy.DAILY_BONUS_COINS["wins"], "xp":80}
         _:
-            return {"title":"Bonus: Game Explorer", "detail":"Finish 3 rounds in the featured bonus game.", "target":3, "type":"focus", "game":MISSION_GAMES[(day_number + 7) % MISSION_GAMES.size()], "coins":75, "xp":70}
+            return {"title":"Bonus: Game Explorer", "detail":"Finish 3 rounds in the featured bonus game.", "target":3, "type":"focus", "game":MISSION_GAMES[(day_number + 7) % MISSION_GAMES.size()], "coins":Economy.DAILY_BONUS_COINS["focus"], "xp":70}
 
 
 func _daily_bonus_record(id: String, passed: bool) -> void:
@@ -6285,7 +6224,7 @@ func _challenge_streak_reward() -> void:
     var yesterday: String = Time.get_date_string_from_unix_time(Time.get_unix_time_from_datetime_string(today + "T12:00:00") - 86400.0)
     challenge_streak = challenge_streak + 1 if challenge_streak_last_day == yesterday else 1
     challenge_streak_last_day = today
-    var coins_earned: int = mini(25 * challenge_streak, 175)
+    var coins_earned: int = mini(Economy.STREAK_COINS_PER_DAY * challenge_streak, Economy.STREAK_COINS_MAX)
     var xp_earned: int = mini(30 * challenge_streak, 210)
     coins += coins_earned
     xp += xp_earned
@@ -6510,11 +6449,11 @@ func _finished(id: String, score: int, extra: Dictionary = {}):
         _increase_level_stat(level_wins, id, record_key)
     replay_notice = ""
     var plays: int = int(game_play_counts.get(id, 0)) + 1
-    for milestone in [5, 15, 30, 60]:
+    for milestone in Economy.REPLAY_MILESTONES:
         var milestone_key: String = id + ":" + str(milestone)
         if plays >= milestone and not bool(replay_milestones_claimed.get(milestone_key, false)):
             replay_milestones_claimed[milestone_key] = true
-            var bonus: int = milestone * 3
+            var bonus: int = int(Economy.REPLAY_MILESTONES[milestone])
             coins += bonus
             replay_notice = "REPLAY MILESTONE! %d rounds of %s • +%d coins" % [milestone, _game_name(id), bonus]
     if passed:
@@ -6528,8 +6467,9 @@ func _finished(id: String, score: int, extra: Dictionary = {}):
     best_stars[id] = maxi(int(best_stars.get(id, 0)), stars_earned)
     if record:
         best_scores[id] = score
-    var reward: int = clampi(5 + int(sqrt(float(maxi(score, 0))) * 1.8), 5, 75)
-    var earned_xp: int = clampi(10 + int(sqrt(float(maxi(score, 0))) * 2.5), 10, 110)
+    var reward: int = Economy.round_coins(score, passed, already_cleared)
+    var earned_xp: int = Economy.round_xp(score, passed, already_cleared)
+    replay_reward_note = "This level was cleared before, so it pays fewer coins and less XP. Clear new levels to earn more." if already_cleared else ""
     coins += reward
     xp += earned_xp
     total_games_played += 1
@@ -6745,6 +6685,12 @@ func _result_notices(id: String, passed: bool) -> void:
             break
     if replay_notice != "":
         _milestone_celebration(replay_notice)
+    if replay_reward_note != "":
+        _fantasy_reward_card("REPLAY", replay_reward_note)
+        replay_reward_note = ""
+    if cosmetic_earned_notice != "":
+        _fantasy_reward_card("NEW LOOK UNLOCKED!", cosmetic_earned_notice, "ready")
+        cosmetic_earned_notice = ""
     if discovery_notice != "":
         _fantasy_reward_card("FIRST PLAY BONUS!", discovery_notice, "ready")
         discovery_notice = ""
@@ -6824,6 +6770,12 @@ func _grant_milestone_cosmetics(show_notice: bool = false) -> void:
         if required > 0 and level >= required and not owned_themes.has(cosmetic_id):
             owned_themes[cosmetic_id] = true
             newly_unlocked.append(str(item["name"]))
+    # Avatars, effects and frames earned through wins or achievements. Other kinds are checked when they are shown.
+    for kind in ["avatar", "effect", "frame"]:
+        for item in Economy.CATALOGS[kind]:
+            if Economy.unlock_type(item) == "earned" and _item_goal_met(item) and not _owned_items(kind).has(str(item["id"])):
+                _owned_items(kind)[str(item["id"])] = true
+                cosmetic_earned_notice += ("" if cosmetic_earned_notice == "" else "\n") + "%s is yours. Find it in %s." % [str(item["name"]), "Profile > Customize" if kind == "frame" else "the Shop"]
     if show_notice and not newly_unlocked.is_empty():
         var names: String = ", ".join(newly_unlocked)
         level_up_notice += "\nExclusive theme unlocked: " + names + "! Find it in Shop > Themes."
@@ -6859,7 +6811,7 @@ func _apply_level_rewards() -> void:
     var total_bonus: int = 0
     var gained: int = actual_level - last_rewarded_level
     for earned_level in range(last_rewarded_level + 1, actual_level + 1):
-        total_bonus += 20 + 5 * earned_level
+        total_bonus += Economy.level_up_coins(earned_level)
     coins += total_bonus
     last_rewarded_level = actual_level
     level_up_notice = "LEVEL UP! Reached level %d (+%d levels). Bonus: +%d coins!" % [actual_level, gained, total_bonus]
@@ -7001,12 +6953,12 @@ func _load_save():
         owned_name_styles = data.get("owned_name_styles", {})
         if typeof(owned_name_styles) != TYPE_DICTIONARY:
             owned_name_styles = {}
-        if not ["classic", "sky", "rose", "mint", "gold", "royal", "legend"].has(equipped_name_style):
+        if Economy.find_item("name_style", equipped_name_style).is_empty():
             equipped_name_style = "classic".strip_edges().substr(0, 48)
         owned_banner_decorations = data.get("owned_banner_decorations", {})
         if typeof(owned_banner_decorations) != TYPE_DICTIONARY:
             owned_banner_decorations = {}
-        if not ["none", "sparkles", "hearts", "crown", "diamonds", "stars", "laurel", "master_flame", "master_gem"].has(equipped_banner_decoration):
+        if Economy.find_item("decoration", equipped_banner_decoration).is_empty():
             equipped_banner_decoration = "sparkles"
         banner_animation_enabled = bool(data.get("banner_animation_enabled", true))
         owned_backgrounds = data.get("owned_backgrounds", {})
@@ -7015,9 +6967,9 @@ func _load_save():
             owned_backgrounds = {}
         if typeof(owned_banners) != TYPE_DICTIONARY:
             owned_banners = {}
-        if not ["midnight", "nebula", "ocean", "forest", "sunset", "galaxy", "lava", "ice", "gold"].has(equipped_background):
+        if Economy.find_item("background", equipped_background).is_empty():
             equipped_background = "midnight"
-        if not ["starlight", "aurora", "royal", "ember", "prism", "champion", "explorer", "legend", "bronze_master", "diamond_master"].has(equipped_banner):
+        if Economy.find_item("banner", equipped_banner).is_empty():
             equipped_banner = "starlight"
         coins = int(data.get("coins",0))
         xp = int(data.get("xp",0))
@@ -7058,19 +7010,21 @@ func _load_save():
                 discovery_rewards_claimed[str(played_id)] = true
         owned_themes = data.get("owned_themes", {"classic": true})
         owned_themes["classic"] = true
-        _grant_milestone_cosmetics()
         owned_avatars = data.get("owned_avatars", {"star": true})
         owned_avatars["star"] = true
         owned_effects = data.get("owned_effects", {"classic": true})
         owned_effects["classic"] = true
-        equipped_effect = str(data.get("equipped_effect", "classic"))
-        if not owned_effects.has(equipped_effect):
-            equipped_effect = "classic"
-        equipped_avatar = str(data.get("equipped_avatar", "star"))
         owned_avatar_frames = data.get("owned_avatar_frames", {"classic": true})
         if typeof(owned_avatar_frames) != TYPE_DICTIONARY:
             owned_avatar_frames = {"classic": true}
         owned_avatar_frames["classic"] = true
+        # After every owned_* list has loaded, and before the equipped items are checked.
+        _grant_milestone_cosmetics()
+        _grant_purchased_looks()
+        equipped_effect = str(data.get("equipped_effect", "classic"))
+        if not owned_effects.has(equipped_effect):
+            equipped_effect = "classic"
+        equipped_avatar = str(data.get("equipped_avatar", "star"))
         cosmetic_rewards_claimed = data.get("cosmetic_rewards_claimed", {})
         if typeof(cosmetic_rewards_claimed) != TYPE_DICTIONARY:
             cosmetic_rewards_claimed = {}

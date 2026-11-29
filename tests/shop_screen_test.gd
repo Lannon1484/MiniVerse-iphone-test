@@ -107,7 +107,7 @@ func _run() -> void:
     var grid_buttons: Array = []
     _collect(main.content, grid_buttons, "Button")
     var themes: Array = _texts(main.content)
-    if not _check(themes.has("EQUIPPED") and themes.has("BUY FOR 150 COINS") and themes.has("UNLOCK AT LEVEL 10") and themes.has("THEMES"), "themes: the equipped theme, a buyable theme and a locked theme are shown"):
+    if not _check(themes.has("EQUIPPED") and themes.has("BUY FOR 300 COINS") and themes.has("BUY  TEST $1.99") and themes.has("UNLOCK AT LEVEL 10") and themes.has("THEMES"), "themes: the equipped theme, a coin theme, a real-money theme and a locked theme are shown"):
         return
     if not _check(_button(main.content, "UNLOCK AT LEVEL 10").disabled and _button(main.content, "EQUIPPED").disabled, "locked and equipped buttons are disabled"):
         return
@@ -115,17 +115,17 @@ func _run() -> void:
     main.coins = 10
     main.shop()
     await _frames(3)
-    _button(main.content, "BUY FOR 150 COINS").pressed.emit()
+    _button(main.content, "BUY FOR 300 COINS").pressed.emit()
     await _frames(3)
-    if not _check(not main.owned_themes.has("sunset") and main.coins == 10 and _texts(main.content).has("You need 140 more coins to unlock Sunset Glow."), "not enough coins: nothing is bought and a message explains why"):
+    if not _check(not main.owned_themes.has("sunset") and main.coins == 10 and _texts(main.content).has("You need 290 more coins to unlock Sunset Glow."), "not enough coins: nothing is bought and a message explains why"):
         return
     # buying
-    main.coins = 1000
+    main.coins = 1200
     main.shop()
     await _frames(3)
-    _button(main.content, "BUY FOR 150 COINS").pressed.emit()
+    _button(main.content, "BUY FOR 300 COINS").pressed.emit()
     await _frames(3)
-    if not _check(main.owned_themes.has("sunset") and main.equipped_theme == "sunset" and main.coins == 850 and main.shop_category == "themes", "buying a theme spends the coins, equips it and stays in the category"):
+    if not _check(main.owned_themes.has("sunset") and main.equipped_theme == "sunset" and main.coins == 900 and main.shop_category == "themes", "buying a theme spends the coins, equips it and stays in the category"):
         return
     # filters
     main.shop_filter = "OWNED"
@@ -145,15 +145,15 @@ func _run() -> void:
     # avatars and effects use the same screen
     main._open_shop_category("avatars")
     await _frames(3)
-    if not _check(main.shop_filter == "ALL" and _texts(main.content).has("EQUIPPED") and _texts(main.content).has("BUY FOR 180 COINS"), "switching category resets the filter; avatars are listed"):
+    if not _check(main.shop_filter == "ALL" and _texts(main.content).has("EQUIPPED") and _texts(main.content).has("BUY FOR 350 COINS"), "switching category resets the filter; avatars are listed"):
         return
-    _button(main.content, "BUY FOR 180 COINS").pressed.emit()
+    _button(main.content, "BUY FOR 350 COINS").pressed.emit()
     await _frames(3)
     if not _check(main.owned_avatars.has("fox") and main.equipped_avatar == "fox", "buying an avatar works"):
         return
     main._open_shop_category("effects")
     await _frames(3)
-    _button(main.content, "BUY FOR 220 COINS").pressed.emit()
+    _button(main.content, "BUY FOR 450 COINS").pressed.emit()
     await _frames(3)
     if not _check(main.owned_effects.has("starlight") and main.equipped_effect == "starlight", "buying a victory effect works"):
         return

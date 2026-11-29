@@ -4,8 +4,9 @@ extends RefCounted
 const SECTIONS := ["login", "missions", "weekly", "achievements", "mastery", "events"]
 const ACHIEVEMENT_FILTERS := ["ALL", "UNLOCKED", "LOCKED"]
 const ACHIEVEMENT_PAGE_SIZE := 10
-const LOGIN_COINS := [20, 30, 40, 50, 65, 80, 150]
-const LOGIN_XP := [20, 25, 35, 45, 55, 70, 125]
+const Economy = preload("res://scripts/economy.gd")
+const LOGIN_COINS = Economy.LOGIN_COINS
+const LOGIN_XP = Economy.LOGIN_XP
 
 
 # "claimed", "ready" (done, waiting to be claimed) or "progress".

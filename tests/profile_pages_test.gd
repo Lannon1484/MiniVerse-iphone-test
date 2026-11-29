@@ -103,16 +103,16 @@ func _run() -> void:
 
     # ---- name styles ----
     main.level = 1
-    main.coins = 130
+    main.coins = 260
     main.equipped_name_style = "classic"
     await _open(main, "name_styles")
     if not _check(_has(main, "CURRENT NAMEPLATE") and main.find_child("Cosmetic_mint", true, false) != null, "name styles page shows the nameplate and style cards"):
         return
-    if not _check(_cb(main, "Cosmetic_classic").text == "EQUIPPED" and _cb(main, "Cosmetic_classic").disabled and _cb(main, "Cosmetic_mint").text == "UNLOCK  120" and _cb(main, "Cosmetic_gold").text == "NEED 70 MORE" and _cb(main, "Cosmetic_royal").text == "REACH LEVEL 5", "name style buttons: equipped, unlock, need more, reach level"):
+    if not _check(_cb(main, "Cosmetic_classic").text == "EQUIPPED" and _cb(main, "Cosmetic_classic").disabled and _cb(main, "Cosmetic_mint").text == "UNLOCK  250" and _cb(main, "Cosmetic_gold").text == "SEE SUPPORTER PACK" and _cb(main, "Cosmetic_royal").text == "REACH LEVEL 5", "name style buttons: equipped, unlock, supporter pack, reach level"):
         return
     _cb(main, "Cosmetic_mint").pressed.emit()
     await _frames(3)
-    if not _check(main.coins == 10 and main.equipped_name_style == "mint" and main.owned_name_styles.has("mint"), "unlocking Mint costs 120 and equips it"):
+    if not _check(main.coins == 10 and main.equipped_name_style == "mint" and main.owned_name_styles.has("mint"), "unlocking Mint costs 250 and equips it"):
         return
     _cb(main, "Cosmetic_rose").pressed.emit()
     await _frames(3)
@@ -148,7 +148,7 @@ func _run() -> void:
         asc = asc and int(main.ACHIEVEMENT_MILESTONES[i]) > int(main.ACHIEVEMENT_MILESTONES[i - 1])
     var crown_goal := 0
     var all_goals: Array = []
-    for list in [main.BANNER_DECORATIONS, main.PROFILE_BANNERS]:
+    for list in [main.BANNER_DECORATIONS, main.PROFILE_BANNERS, main.AVATAR_FRAMES]:
         for item in list:
             if int(item.get("achievement_claims_required", 0)) > 0:
                 all_goals.append(int(item["achievement_claims_required"]))
@@ -173,7 +173,7 @@ func _run() -> void:
     var flame: Button = _cb(main, "Cosmetic_master_flame")
     var bars: Array = []
     _collect(main.find_child("Cosmetic_master_flame", true, false), bars, "ProgressBar")
-    if not _check(flame.text == "LOCKED" and flame.disabled and bars.size() == 1 and _cb(main, "Cosmetic_crown").text == "NEED 180 MORE", "mastery decorations are locked with a progress bar; paid ones show what is missing"):
+    if not _check(flame.text == "LOCKED" and flame.disabled and bars.size() == 1 and _cb(main, "Cosmetic_crown").text == "NEED 350 MORE", "mastery decorations are locked with a progress bar; paid ones show what is missing"):
         return
     _cb(main, "Cosmetic_hearts").pressed.emit()
     await _frames(3)
@@ -186,7 +186,7 @@ func _run() -> void:
     await _open(main, "banners")
     if not _check(_has(main, "CURRENTLY EQUIPPED") and main.find_child("Cosmetic_prism", true, false) != null and main.find_child("Cosmetic_achievement_legend", true, false) != null, "banner page lists all banners with previews"):
         return
-    if not _check(_cb(main, "Cosmetic_starlight").disabled and _cb(main, "Cosmetic_prism").text == "NEED 120 MORE" and _cb(main, "Cosmetic_bronze_master").text == "LOCKED", "banner buttons"):
+    if not _check(_cb(main, "Cosmetic_starlight").disabled and _cb(main, "Cosmetic_prism").text == "NEED 250 MORE" and _cb(main, "Cosmetic_bronze_master").text == "LOCKED", "banner buttons"):
         return
     _cb(main, "Cosmetic_aurora").pressed.emit()
     await _frames(3)
@@ -194,7 +194,7 @@ func _run() -> void:
         return
     _cb(main, "Cosmetic_prism").pressed.emit()
     await _frames(3)
-    if not _check(main.equipped_banner == "aurora" and _has(main, "You need 120 more coins"), "an unaffordable banner explains why"):
+    if not _check(main.equipped_banner == "aurora" and _has(main, "You need 250 more coins"), "an unaffordable banner explains why"):
         return
 
     # ---- badges ----
@@ -261,7 +261,7 @@ func _run() -> void:
         return
     claim.pressed.emit()
     await _frames(2)
-    if not _check(main.coins >= 60 and main.cosmetic_rewards_claimed.has("4"), "claiming pays the collection reward"):
+    if not _check(main.coins >= 10 and main.cosmetic_rewards_claimed.has("4"), "claiming pays the collection reward"):
         return
 
     # ---- milestones ----

@@ -1,20 +1,15 @@
 extends RefCounted
 # Phase 59: pure monetization rules (no UI, no SDK) so they can be tested. Used with the mock providers in monetization.gd.
-# Principles: nothing here changes gameplay or difficulty; coins only buy cosmetics; every ad is optional and rewarded; a purchase can
+# Principles: nothing here changes gameplay or difficulty; coins and money only buy cosmetics, and every price is shown; every ad is optional and rewarded; a purchase can
 # never be granted twice (transaction ids are remembered); one-time products can be restored but never re-pay their coins.
 
-const PRODUCTS := [
-    {"id": "coins_small", "name": "Pocket of Coins", "kind": "consumable", "coins": 500, "mock_price": "$0.99", "blurb": "A handful of coins for a new look."},
-    {"id": "coins_medium", "name": "Bag of Coins", "kind": "consumable", "coins": 1400, "mock_price": "$2.99", "blurb": "Our most popular pack. 40% more than the pocket."},
-    {"id": "coins_large", "name": "Chest of Coins", "kind": "consumable", "coins": 3200, "mock_price": "$5.99", "blurb": "Best value. Plenty for a whole new collection."},
-    {"id": "supporter", "name": "Supporter Pack", "kind": "non_consumable", "coins": 1500, "mock_price": "$4.99", "blurb": "One time only. 1,500 coins and a thank-you from the studio. Restorable."}
-]
-
-const AD_DAILY_CAP := 8
-const AD_COOLDOWN_S := 30
-const FREE_COINS_AD := 50
-const BONUS_MIN := 5
-const BONUS_MAX := 200
+const Economy = preload("res://scripts/economy.gd")
+const PRODUCTS = Economy.PRODUCTS
+const AD_DAILY_CAP = Economy.AD_DAILY_CAP
+const AD_COOLDOWN_S = Economy.AD_COOLDOWN_S
+const FREE_COINS_AD = Economy.FREE_COINS_AD
+const BONUS_MIN = Economy.AD_BONUS_MIN
+const BONUS_MAX = Economy.AD_BONUS_MAX
 
 
 static func find(product_id: String) -> Dictionary:
@@ -63,6 +58,15 @@ static func restore_plan(store_owned: Array, ledger: Array) -> Array:
             continue
         plan.append(str(id))
     return plan
+
+
+# The cosmetics that the recorded one-time purchases unlock: [{"kind": ..., "id": ...}, ...].
+static func purchased_looks(ledger: Array) -> Array:
+    var looks: Array = []
+    for p in PRODUCTS:
+        if has_purchase(ledger, str(p["id"])):
+            looks.append_array(p.get("unlocks", []))
+    return looks
 
 
 static func is_supporter(ledger: Array) -> bool:

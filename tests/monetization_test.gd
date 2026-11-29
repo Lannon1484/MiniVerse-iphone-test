@@ -52,7 +52,7 @@ func _run() -> void:
         return
 
     # ---- rules: products ----
-    if not _check(Rules.PRODUCTS.size() == 4 and not Rules.find("coins_small").is_empty() and Rules.find("nope").is_empty(), "product catalogue"):
+    if not _check(Rules.PRODUCTS.size() == 10 and not Rules.find("coins_small").is_empty() and Rules.find("nope").is_empty(), "product catalogue"):
         return
     var ledger: Array = []
     if not _check(Rules.can_buy("coins_small", ledger) and Rules.can_buy("supporter", ledger) and not Rules.can_buy("nope", ledger), "can buy anything that exists"):
@@ -162,27 +162,27 @@ func _run() -> void:
     # free-coins ad
     main.find_child("FreeCoinsAd", true, false).pressed.emit()
     await _frames(3)
-    if not _check(main.coins == 2150 and Rules.ads_today(main.ad_state, Time.get_date_string_from_system()) == 1, "free-coins ad pays and is counted"):
+    if not _check(main.coins == 2110 and Rules.ads_today(main.ad_state, Time.get_date_string_from_system()) == 1, "free-coins ad pays and is counted"):
         return
     main.find_child("FreeCoinsAd", true, false).pressed.emit()
     await _frames(3)
-    if not _check(main.coins == 2150 and _has(main, "wait a moment"), "the cooldown blocks an immediate second ad"):
+    if not _check(main.coins == 2110 and _has(main, "wait a moment"), "the cooldown blocks an immediate second ad"):
         return
     main.ad_state = {"day": Time.get_date_string_from_system(), "count": Rules.AD_DAILY_CAP, "last": 0}
     main.find_child("FreeCoinsAd", true, false).pressed.emit()
     await _frames(3)
-    if not _check(main.coins == 2150 and _has(main, "all %d bonus ads" % Rules.AD_DAILY_CAP), "the daily cap blocks ads"):
+    if not _check(main.coins == 2110 and _has(main, "all %d bonus ads" % Rules.AD_DAILY_CAP), "the daily cap blocks ads"):
         return
     main.ad_state = {}
     main.billing.ads.mode = "cancel"
     main.find_child("FreeCoinsAd", true, false).pressed.emit()
     await _frames(3)
-    if not _check(main.coins == 2150 and _has(main, "closed early") and Rules.ads_today(main.ad_state, Time.get_date_string_from_system()) == 0, "closing an ad early pays nothing and uses no allowance"):
+    if not _check(main.coins == 2110 and _has(main, "closed early") and Rules.ads_today(main.ad_state, Time.get_date_string_from_system()) == 0, "closing an ad early pays nothing and uses no allowance"):
         return
     main.billing.ads.mode = "no_fill"
     main.find_child("FreeCoinsAd", true, false).pressed.emit()
     await _frames(3)
-    if not _check(main.coins == 2150 and _has(main, "No ad is available"), "no ad available pays nothing"):
+    if not _check(main.coins == 2110 and _has(main, "No ad is available"), "no ad available pays nothing"):
         return
     main.billing.ads.mode = "ok"
 

@@ -76,7 +76,7 @@ func _run() -> void:
     main.sound_enabled = false
     root.add_child(main)
     await _frames(4)
-    main.coins = 130
+    main.coins = 260
     main.profile_section = "frames"
     main.player_profile()
     await _frames(3)
@@ -87,17 +87,17 @@ func _run() -> void:
             return
     if not _check(_button(main, "EQUIPPED") != null and _button(main, "EQUIPPED").disabled, "the worn frame shows a disabled EQUIPPED button"):
         return
-    if not _check(_button(main, "UNLOCK  120") != null and _button(main, "NEED 90 MORE") != null and _button(main, "NEED 220 MORE") != null and _button(main, "NEED 370 MORE") != null, "locked frames show UNLOCK or how many coins are missing"):
+    if not _check(_button(main, "UNLOCK  250") != null and _button(main, "NEED 190 MORE") != null and _button(main, "LOCKED") != null and _button(main, "LOCKED").disabled and _has(main, "0 / 50 ACHIEVEMENTS CLAIMED") and _button(main, "BUY  TEST $1.99") != null, "locked frames show UNLOCK, how many coins are missing, what to earn or the real price"):
         return
     # too poor: pressing tells you, buys nothing
-    _button(main, "NEED 90 MORE").pressed.emit()
+    _button(main, "NEED 190 MORE").pressed.emit()
     await _frames(3)
-    if not _check(main.coins == 130 and not main.owned_avatar_frames.has("ocean") and _has(main, "You need 90 more coins"), "a frame you cannot afford is not bought and the page explains"):
+    if not _check(main.coins == 260 and not main.owned_avatar_frames.has("ocean") and _has(main, "You need 190 more coins"), "a frame you cannot afford is not bought and the page explains"):
         return
     # buy bronze
-    _button(main, "UNLOCK  120").pressed.emit()
+    _button(main, "UNLOCK  250").pressed.emit()
     await _frames(3)
-    if not _check(main.coins == 10 and main.owned_avatar_frames.has("bronze") and main.equipped_avatar_frame == "bronze", "unlocking bronze costs 120 coins and equips it"):
+    if not _check(main.coins == 10 and main.owned_avatar_frames.has("bronze") and main.equipped_avatar_frame == "bronze", "unlocking bronze costs 250 coins and equips it"):
         return
     if not _check(_has(main, "Bronze Explorer") and _has(main, "2 / 5 unlocked") and _has(main, "Unlocked and equipped"), "the page updates after buying"):
         return

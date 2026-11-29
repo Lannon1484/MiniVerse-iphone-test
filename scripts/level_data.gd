@@ -1,4 +1,5 @@
 extends RefCounted
+const Economy = preload("res://scripts/economy.gd")
 # Data-driven level definitions (Phase 22).
 #
 # A game with a file at res://data/levels/<game_id>.json is "converted": it gets one
@@ -78,7 +79,7 @@ static func get_level(game_id: String, level: int) -> Dictionary:
 
 static func first_clear_coins(game_id: String, level: int) -> int:
     var rewards: Dictionary = get_level(game_id, level).get("rewards", {})
-    return maxi(0, int(rewards.get("first_clear_coins", 0)))
+    return Economy.first_clear_coins(int(rewards.get("first_clear_coins", 0)))
 
 # Score the player must reach to clear the level, or 0 when the level does not define one.
 static func goal_score(game_id: String, level: int) -> int:

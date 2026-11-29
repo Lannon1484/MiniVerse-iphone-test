@@ -1,18 +1,21 @@
 extends RefCounted
 # Phase 41: pure Shop rules (no UI) so the cosmetic catalogue can grow and be tested.
-# An item is a Dictionary with id, name, price and optionally level_required (SHOP_THEMES / SHOP_AVATARS / SHOP_EFFECTS).
+# An item is a Dictionary from the catalogs in economy.gd, which also explains the unlock types.
+const Economy = preload("res://scripts/economy.gd")
 
 const CATEGORIES := ["themes", "avatars", "effects"]
 const FILTERS := ["ALL", "OWNED", "AVAILABLE"]
 
 
-# "equipped", "owned", "locked" (player level too low), "buy" (can pay) or "poor" (cannot pay yet)
+# "equipped", "owned", "premium" (real money), "locked" (still to be earned), "buy" (can pay) or "poor" (cannot pay yet)
 static func item_state(item: Dictionary, owned: bool, equipped: bool, coins: int, player_level: int) -> String:
     if equipped:
         return "equipped"
     if owned:
         return "owned"
-    if int(item.get("level_required", 0)) > player_level:
+    if Economy.unlock_type(item) == "money":
+        return "premium"
+    if int(item.get("level_required", 0)) > player_level or int(item.get("mastery_wins_required", 0)) > 0 or int(item.get("achievement_claims_required", 0)) > 0:
         return "locked"
     return "buy" if coins >= int(item.get("price", 0)) else "poor"
 
