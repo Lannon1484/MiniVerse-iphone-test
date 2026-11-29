@@ -5364,7 +5364,7 @@ func _settings_about_tab() -> void:
     content.add_child(logo)
     var version: String = str(ProjectSettings.get_setting("application/config/version", "dev"))
     var about := Label.new()
-    about.text = "Version %s\n%d games, made by NLandragon Studios" % [version, GAMES.size()]
+    about.text = "Version %s\n%d games, made by NLan Mobile Studios" % [version, GAMES.size()]
     about.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     about.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     about.add_theme_font_size_override("font_size", 18)
@@ -5375,7 +5375,7 @@ func _settings_about_tab() -> void:
     _home_section_title("LEGAL")
     _settings_action_row("PRIVACY POLICY", "How your data is handled.", "OPEN", func(): _open_legal(PRIVACY_URL, "Privacy Policy"), Color("#344a9b"))
     _settings_action_row("TERMS OF SERVICE", "The rules for using MiniVerse.", "OPEN", func(): _open_legal(TERMS_URL, "Terms of Service"), Color("#344a9b"))
-    _card("CREDITS", "MiniVerse is made by NLandragon Studios. Built with the Godot Engine.")
+    _card("CREDITS", "MiniVerse is made by NLan Mobile Studios. Built with the Godot Engine.")
 
 
 func _open_legal(url: String, document: String) -> void:

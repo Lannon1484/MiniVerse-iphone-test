@@ -12,10 +12,12 @@ config_version=5
 
 config/name="MiniVerse"
 config/description="A growing universe of bite-sized mini-games."
-config/version="0.59.4"
-run/main_scene="res://scenes/NLandragonIntro.tscn"
+config/version="0.59.6"
+run/main_scene="res://scenes/NLanIntro.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
-config/icon="res://assets/branding/Dragon_Emblem.png"
+config/icon="res://assets/branding/nlan_icon.png"
+boot_splash/bg_color=Color(0.0862745, 0.0509804, 0.211765, 1)
+boot_splash/image="res://assets/branding/nlan_boot.png"
 
 [display]
 
