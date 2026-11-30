@@ -42,6 +42,9 @@ const SkyHopper = preload("res://scripts/sky_hopper.gd")
 const RhythmRush = preload("res://scripts/rhythm_rush.gd")
 const RhythmSongs = preload("res://scripts/rhythm_songs.gd")
 const PhoneTyping = preload("res://scripts/phone_typing.gd")
+const ThemeLooks = preload("res://scripts/theme_looks.gd")
+const ThemeScene = preload("res://scripts/theme_scene.gd")
+const ThemeMarks = preload("res://scripts/theme_marks.gd")
 const RewardConfetti = preload("res://scripts/reward_confetti.gd")
 const GameplaySparkles = preload("res://scripts/gameplay_sparkles.gd")
 const SFX_TAP = preload("res://assets/sfx/tap.wav")
@@ -225,6 +228,9 @@ var achievement_new: Array[String] = []
 var owned_themes: Dictionary = {"classic": true}
 var equipped_theme := "classic"
 var shop_message := ""
+# The theme being tried out on its preview page. Opening any other page ends the preview.
+var previewing_theme := ""
+var next_preview := ""
 var settings_message := ""
 # Phase 59: purchases and rewarded ads. Mock providers only (see scripts/monetization.gd); a real SDK replaces `billing` later.
 var billing = Monetization.new()
@@ -662,10 +668,10 @@ func _earn_task_card(title: String, detail: String, progress: int, target: int, 
     var style: StyleBoxFlat = FantasyTheme.panel_style()
     if state == "ready":
         style.border_color = FantasyTheme.CYAN
-        style.bg_color = Color("#293260")
+        style.bg_color = FantasyTheme.READY
     elif state == "claimed":
-        style.border_color = Color("#8b77b2")
-        style.bg_color = Color("#292145")
+        style.border_color = FantasyTheme.DIM
+        style.bg_color = FantasyTheme.DONE
     card.add_theme_stylebox_override("panel", style)
     content.add_child(card)
     var col := VBoxContainer.new()
@@ -749,10 +755,10 @@ func _login_day_tile(day: int, state: String) -> PanelContainer:
     style.set_content_margin_all(6)
     if state == "next":
         style.border_color = FantasyTheme.CYAN
-        style.bg_color = Color("#293260")
+        style.bg_color = FantasyTheme.READY
     elif state == "claimed":
-        style.border_color = Color("#8b77b2")
-        style.bg_color = Color("#292145")
+        style.border_color = FantasyTheme.DIM
+        style.bg_color = FantasyTheme.DONE
     tile.add_theme_stylebox_override("panel", style)
     var col := VBoxContainer.new()
     col.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -791,7 +797,7 @@ func _fantasy_nav_style(selected: bool) -> StyleBoxFlat:
 
 func _bottom_navigation(root: VBoxContainer) -> void:
     var separator := ColorRect.new()
-    separator.color = Color("#ffd36e")
+    separator.color = FantasyTheme.GOLD
     separator.custom_minimum_size.y = 2
     root.add_child(separator)
     var bar := HBoxContainer.new()
@@ -819,10 +825,9 @@ func _bottom_navigation(root: VBoxContainer) -> void:
         button.expand_icon = true
         button.add_theme_constant_override("icon_max_width", 30)
         button.add_theme_font_size_override("font_size", TextSize.px(20))
-        var nav_bg: Color = _theme_color().darkened(0.32) if selected else PANEL2
-        button.add_theme_color_override("font_color", _button_text_color(nav_bg))
-        button.add_theme_color_override("font_hover_color", _button_text_color(_theme_color().darkened(0.18)))
-        button.add_theme_color_override("font_pressed_color", _button_text_color(_theme_color().darkened(0.42)))
+        button.add_theme_color_override("font_color", _button_text_color(FantasyTheme.NAV_ON if selected else FantasyTheme.NAV_OFF))
+        button.add_theme_color_override("font_hover_color", _button_text_color(FantasyTheme.NAV_ON))
+        button.add_theme_color_override("font_pressed_color", _button_text_color(FantasyTheme.NAV_ON))
         button.add_theme_stylebox_override("normal", _fantasy_nav_style(selected))
         button.add_theme_stylebox_override("hover", _fantasy_nav_style(true))
         button.add_theme_stylebox_override("pressed", _fantasy_nav_style(true))
@@ -855,7 +860,6 @@ func _section_chips(options: Array[String], selected: String, callback: Callable
 
 # Phase 30.1: user-supplied fantasy banner visual language.
 const FANTASY_BRAND_BANNER = preload("res://assets/lobby/fantasy_brand_banner.png")
-const FANTASY_MENU_BACKDROP = preload("res://assets/lobby/fantasy_menu_backdrop.png")
 const HOME_HERO = preload("res://assets/lobby/home_hero.png")
 const LOGO_WORDMARK = preload("res://assets/ui/logo_wordmark.png")
 const LIBRARY_BANNER = preload("res://assets/lobby/library_banner.png")
@@ -892,6 +896,9 @@ func _fantasy_section_art() -> void:
 # to the player's current level, so Play never starts an old one.
 func _shell(keep_level: bool = false):
     page_serial += 1
+    previewing_theme = next_preview
+    next_preview = ""
+    FantasyTheme.apply(_theme_id(), ThemeLooks.find(_theme_id()))
     if not keep_level:
         Difficulty.clear_retry_level(game_id)
     tutorial_overlay = null
@@ -900,31 +907,32 @@ func _shell(keep_level: bool = false):
     for c in get_children():
         if c != sound_player:
             c.queue_free()
-    var bg := ColorRect.new()
-    bg.color = FantasyTheme.NAVY.lerp(_background_color(), 0.18)
-    bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-    add_child(bg)
-    # Fantasy environment behind translucent, high-contrast menu panels.
-    var fantasy_backdrop := TextureRect.new()
-    fantasy_backdrop.texture = FANTASY_MENU_BACKDROP
-    fantasy_backdrop.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-    fantasy_backdrop.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-    fantasy_backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-    fantasy_backdrop.mouse_filter = Control.MOUSE_FILTER_IGNORE
-    add_child(fantasy_backdrop)
-    var backdrop_tint := ColorRect.new()
-    backdrop_tint.color = Color("#17103d", 0.35)
-    backdrop_tint.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-    backdrop_tint.mouse_filter = Control.MOUSE_FILTER_IGNORE
-    add_child(backdrop_tint)
-    # Subtle arcade-style corner lights behind the interface.
-    for deco in [{"pos": Vector2(-90, 150), "size": Vector2(250, 250), "color": Color(_theme_color(), 0.12)}, {"pos": Vector2(500, 540), "size": Vector2(280, 280), "color": Color("#22d3ee", 0.05)}]:
-        var glow := ColorRect.new()
-        glow.position = deco.pos
-        glow.size = deco.size
-        glow.color = deco.color
-        glow.mouse_filter = Control.MOUSE_FILTER_IGNORE
-        if show_background_glow:
+    # The theme's scene, behind the menus. It stays still in games.
+    var scene: Control = ThemeScene.make(_theme_id(), not keep_level and not reduce_motion)
+    scene.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    add_child(scene)
+    # Darker, so text outside the cards stays easy to read. 0.76 is enough for the brightest part of every scene.
+    _screen_tint(Color("#17103d", 0.35) if _theme_id() == "classic" else Color(FantasyTheme.NAVY, 0.76))
+    # The Menu Background tints the scene.
+    if equipped_background != "midnight":
+        _screen_tint(_background_tint())
+    # Soft lights behind the interface.
+    if show_background_glow:
+        for light in [[Rect2(-190, 60, 460, 460), Color(_theme_color(), 0.20)], [Rect2(440, 460, 500, 500), Color(FantasyTheme.CYAN, 0.10)]]:
+            var fade := Gradient.new()
+            fade.set_color(0, light[1])
+            fade.set_color(1, Color(light[1], 0.0))
+            var texture := GradientTexture2D.new()
+            texture.gradient = fade
+            texture.fill = GradientTexture2D.FILL_RADIAL
+            texture.fill_from = Vector2(0.5, 0.5)
+            texture.fill_to = Vector2(1.0, 0.5)
+            var glow := TextureRect.new()
+            glow.texture = texture
+            glow.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+            glow.position = light[0].position
+            glow.size = light[0].size
+            glow.mouse_filter = Control.MOUSE_FILTER_IGNORE
             add_child(glow)
     # Keep the interface comfortably inset from the screen edges on phones.
     # This is a visual safety margin; browser safe-area behavior is also tested
@@ -960,14 +968,7 @@ func _shell(keep_level: bool = false):
     subtitle.add_theme_color_override("font_color", MUTED)
     if show_header_tagline:
         brand.add_child(subtitle)
-    # Phase 20: decorative header artwork, no input or state changes.
-    var header_crystal := TextureRect.new()
-    header_crystal.texture = preload("res://assets/fantasy_arcade/royal_crystal_header.png")
-    header_crystal.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-    header_crystal.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-    header_crystal.custom_minimum_size = Vector2(0, 16)
-    header_crystal.mouse_filter = Control.MOUSE_FILTER_IGNORE
-    brand.add_child(header_crystal)
+    brand.add_child(_divider(preload("res://assets/fantasy_arcade/royal_crystal_header.png"), 16))
     var wallet_group := HBoxContainer.new()
     wallet_group.alignment = BoxContainer.ALIGNMENT_END
     wallet_group.add_theme_constant_override("separation", 12)
@@ -1030,6 +1031,28 @@ func _shell(keep_level: bool = false):
     scroll.add_child(content)
     _bottom_navigation(root)
 
+func _screen_tint(color: Color) -> void:
+    var tint := ColorRect.new()
+    tint.color = color
+    tint.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    tint.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    add_child(tint)
+
+
+# Classic uses its original picture. Other themes draw a line with their own shape in the middle.
+func _divider(classic_picture: Texture2D, height: float) -> Control:
+    if _theme_id() != "classic":
+        return ThemeMarks.divider(str(ThemeLooks.find(_theme_id())["mark"]), FantasyTheme.GOLD, height)
+    var art := TextureRect.new()
+    art.texture = classic_picture
+    art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+    art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+    art.custom_minimum_size = Vector2(0, height)
+    art.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    art.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    return art
+
+
 func _style(color: Color, radius := 14) -> StyleBoxFlat:
     var s := StyleBoxFlat.new()
     s.bg_color = color
@@ -1043,13 +1066,17 @@ func _style(color: Color, radius := 14) -> StyleBoxFlat:
     s.content_margin_bottom = 10
     return s
 
+# The color a button really has. Text colors are chosen to be readable on it.
+func _button_fill(color: Color) -> Color:
+    return color.lerp(FantasyTheme.BLUE, 0.18)
+
 func _lobby_button_style(color: Color) -> StyleBoxFlat:
-    var style := _style(color.lerp(FantasyTheme.BLUE, 0.18), 18)
+    var style := _style(_button_fill(color), FantasyTheme.RADIUS)
     style.border_width_left = 2
     style.border_width_right = 2
     style.border_width_top = 2
     style.border_width_bottom = 3
-    style.border_color = Color("#ffd36e").lerp(color.lightened(0.30), 0.22)
+    style.border_color = FantasyTheme.GOLD.lerp(color.lightened(0.30), 0.22)
     style.shadow_color = Color("#0a0639", 0.72)
     style.shadow_size = 5
     style.shadow_offset = Vector2(0, 4)
@@ -1057,15 +1084,15 @@ func _lobby_button_style(color: Color) -> StyleBoxFlat:
 
 # The same size as a normal button, but flat and without the gold border, so it does not look tappable.
 func _disabled_button_style() -> StyleBoxFlat:
-    var style := _lobby_button_style(Color("#2b2558"))
-    style.bg_color = Color("#2b2558")
-    style.border_color = Color("#5f558f")
+    var style := _lobby_button_style(FantasyTheme.OFF)
+    style.bg_color = FantasyTheme.OFF
+    style.border_color = FantasyTheme.OFF_LINE
     style.shadow_size = 0
     style.shadow_offset = Vector2.ZERO
     return style
 
 func _lobby_card_style(accent: Color) -> StyleBoxFlat:
-    var style := _style(FantasyTheme.PANEL.lerp(_theme_color(), 0.07), 18)
+    var style := _style(FantasyTheme.PANEL.lerp(_theme_color(), 0.07 if _theme_id() == "classic" else 0.0), FantasyTheme.RADIUS)
     style.content_margin_left = 16
     style.content_margin_right = 16
     style.content_margin_top = 15
@@ -1098,7 +1125,7 @@ func _fantasy_card_art_frame(art: TextureRect) -> PanelContainer:
     frame_style.bg_color = FantasyTheme.NAVY
     frame_style.border_color = FantasyTheme.GOLD
     frame_style.set_border_width_all(3)
-    frame_style.set_corner_radius_all(12)
+    frame_style.set_corner_radius_all(mini(FantasyTheme.RADIUS, 12))
     frame_style.shadow_color = Color("#08041c", 0.7)
     frame_style.shadow_size = 4
     frame_style.set_content_margin_all(4)
@@ -1116,14 +1143,7 @@ func _fantasy_card_ornament() -> HBoxContainer:
     var ornament := HBoxContainer.new()
     ornament.mouse_filter = Control.MOUSE_FILTER_IGNORE
     ornament.alignment = BoxContainer.ALIGNMENT_CENTER
-    var art := TextureRect.new()
-    art.texture = preload("res://assets/fantasy_arcade/gold_crystal_divider.png")
-    art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-    art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-    art.custom_minimum_size = Vector2(0, 25)
-    art.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-    art.mouse_filter = Control.MOUSE_FILTER_IGNORE
-    ornament.add_child(art)
+    ornament.add_child(_divider(preload("res://assets/fantasy_arcade/gold_crystal_divider.png"), 25))
     return ornament
 
 
@@ -1202,6 +1222,12 @@ func _play_sound(stream: AudioStream) -> void:
     if sound_enabled and is_instance_valid(sound_player):
         sound_player.stream = stream
         sound_player.play()
+
+# A Menu Background's color over the scene, brighter so it is easy to see. Midnight adds no tint.
+func _background_tint() -> Color:
+    var color := _background_color()
+    return Color.from_hsv(color.h, color.s, minf(color.v * 1.4, 1.0), 0.75)
+
 
 func _background_color() -> Color:
     for item in MENU_BACKGROUNDS:
@@ -1693,9 +1719,13 @@ func _cosmetic_owned(kind: String, item: Dictionary) -> bool:
     return _item_owned(kind, item)
 
 
+func _theme_id() -> String:
+    return previewing_theme if previewing_theme != "" else equipped_theme
+
+
 func _theme_color() -> Color:
     for item in SHOP_THEMES:
-        if str(item["id"]) == equipped_theme:
+        if str(item["id"]) == _theme_id():
             return Color(str(item["color"]))
     return ACCENT
 
@@ -1703,7 +1733,7 @@ func _theme_button_color(base: Color) -> Color:
     # Recolor standard navigation and secondary buttons while keeping
     # gameplay-specific bright colors (green play, gold daily, etc.) intact.
     if base == Color("#344a9b") or base == PANEL2 or base == Color("#344a76"):
-        return base.lerp(_theme_color(), 0.55)
+        return base.lerp(_theme_color(), 0.48) if FantasyTheme.BUTTON.a == 0.0 else FantasyTheme.BUTTON
     if base == ACCENT:
         return _theme_color()
     return base
@@ -1766,7 +1796,7 @@ func _pf_state_style(state: String, margin: int = 10) -> StyleBoxFlat:
     if state == "equipped":
         style.border_color = FantasyTheme.CYAN
     elif state == "locked":
-        style.border_color = Color("#8b77b2")
+        style.border_color = FantasyTheme.DIM
     return style
 
 
@@ -2175,6 +2205,9 @@ func _profile_milestones_page() -> void:
         if unlock_level > 0:
             var is_unlocked: bool = owned_themes.has(str(cosmetic["id"]))
             _pf_row("✹", FantasyTheme.GOLD if is_unlocked else MUTED, str(cosmetic["name"]), "Level %d milestone. %s" % [unlock_level, "Available in Shop > Themes." if is_unlocked else "Keep leveling to earn this theme."], "owned" if is_unlocked else "locked", "UNLOCKED" if is_unlocked else "LEVEL %d" % unlock_level)
+        elif Economy.unlock_type(cosmetic) == "earned":
+            var has_theme: bool = owned_themes.has(str(cosmetic["id"]))
+            _pf_row("✹", FantasyTheme.GOLD if has_theme else MUTED, str(cosmetic["name"]), "Available in Shop > Themes." if has_theme else _item_lock_text(cosmetic).capitalize(), "owned" if has_theme else "locked", "UNLOCKED" if has_theme else "LOCKED")
     _home_section_title("TITLES TO EARN")
     for title_item in PROFILE_TITLES:
         if title_item.has("stat"):
@@ -2401,15 +2434,97 @@ func _shop_buy(category: String, id: String) -> void:
             _effect_purchase(id)
 
 
+# Themes are drawn by _theme_thumb().
 func _shop_preview_texture(category: String, id: String) -> Texture2D:
-    var path: String = "res://assets/lobby/shop_theme_%s.png" % id
-    if category == "avatars":
-        path = "res://assets/ui/avatar_%s.png" % id
-    elif category == "effects":
-        path = "res://assets/lobby/shop_effect_%s.png" % id
+    var path: String = "res://assets/ui/avatar_%s.png" % id if category == "avatars" else "res://assets/lobby/shop_effect_%s.png" % id
     if ResourceLoader.exists(path):
         return load(path)
     return null
+
+
+# A small picture of a theme: its scene, with one of its cards and buttons.
+func _theme_thumb(id: String) -> Control:
+    var look: Dictionary = ThemeLooks.find(id)
+    var scene: Control = ThemeScene.make(id, not reduce_motion)
+    scene.name = "ThemeThumb_" + id
+    var classic: bool = id == "classic"
+    var radius: int = int(look["radius"])
+    var card := Panel.new()
+    var card_style := _style(Color(str(look["panel"])), mini(radius, 12))
+    card_style.set_border_width_all(2)
+    card_style.border_color = Color(str(look["trim"]))
+    card.add_theme_stylebox_override("panel", card_style)
+    card.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    card.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
+    card.offset_left = 8
+    card.offset_right = -8
+    card.offset_top = -32
+    card.offset_bottom = -6
+    scene.add_child(card)
+    var button := Panel.new()
+    button.add_theme_stylebox_override("panel", _style(Color("#a78bfa") if classic else Color(str(Economy.find_item("theme", id)["color"])), mini(radius, 7)))
+    button.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    button.set_anchors_preset(Control.PRESET_FULL_RECT)
+    button.anchor_left = 0.58
+    button.offset_top = 6
+    button.offset_right = -8
+    button.offset_bottom = -6
+    card.add_child(button)
+    return scene
+
+
+# A full-size preview. The whole page uses the theme, whether or not the player owns it. Nothing is saved.
+# "from" is the shop page to go back to, and "scroll" is how far down it was.
+func theme_preview_page(id: String, from: String = "themes", scroll: int = 0) -> void:
+    var item: Dictionary = Economy.find_item("theme", id)
+    if item.is_empty():
+        return
+    current_tab = "shop"
+    next_preview = id
+    _shell()
+    _home_section_title("THEME PREVIEW")
+    _home_hero()
+    _card(str(item["name"]), str(item["description"]))
+    var state: String = ShopRules.item_state(item, owned_themes.has(id), equipped_theme == id, coins, level)
+    var special: bool = state == "premium" or (state == "locked" and int(item.get("level_required", 0)) == 0)
+    if state != "owned" and state != "equipped":
+        _store_note(_item_lock_text(item) if Economy.unlock_type(item) != "coins" else "%d coins. You have %d." % [int(item["price"]), coins])
+    var action := _button(_item_button_text(item, "locked") if special else ShopRules.button_text(item, state), func(): _shop_buy("themes", id), _theme_color(), 72)
+    action.name = "PreviewAction"
+    action.disabled = state == "equipped" or state == "locked"
+    content.add_child(action)
+    var sample: PanelContainer = _fantasy_reward_card("SAMPLE REWARD", "Cards, buttons, dividers and the menu bar all change to match.", "ready")
+    sample.get_child(0).add_child(_pf_progress(7, 10, _theme_color()))
+    var samples := HBoxContainer.new()
+    samples.add_theme_constant_override("separation", 8)
+    content.add_child(samples)
+    for pair in [["▶ PLAY", FantasyTheme.BLUE], ["SELECTED", _theme_color()], ["BUTTON", PANEL2]]:
+        # These only show the colors, so they can't be tapped.
+        var example := _button(str(pair[0]), func(): pass, pair[1])
+        example.mouse_filter = Control.MOUSE_FILTER_IGNORE
+        example.focus_mode = Control.FOCUS_NONE
+        samples.add_child(example)
+    var back := _menu_button("BACK", func():
+        _open_shop_category(from)
+        _scroll_back(scroll)
+    , PANEL2, "back", 72)
+    back.name = "PreviewBack"
+    content.add_child(back)
+
+
+# Waits until the page has its full height, then goes back to where the player was.
+func _scroll_back(scroll: int) -> void:
+    var page: int = page_serial
+    for i in range(3):
+        await get_tree().process_frame
+    if page == page_serial and is_instance_valid(lobby_scroll):
+        lobby_scroll.scroll_vertical = scroll
+
+
+func _preview_button(id: String, from: String) -> Button:
+    var button := _button("PREVIEW", func(): theme_preview_page(id, from, lobby_scroll.scroll_vertical), Color("#344a76"), 62)
+    button.name = "Preview_" + id
+    return button
 
 
 func shop() -> void:
@@ -2533,10 +2648,16 @@ func _shop_landing() -> void:
 
 func _store_page() -> void:
     _card("TEST MODE", billing.store.name() + ". Nothing here costs real money yet.")
-    _home_section_title("PREMIUM LOOKS")
-    _store_note("One-time purchases for real money. Coins can't buy these.")
-    for product in MonetizationRules.PRODUCTS:
-        if int(product["coins"]) == 0:
+    var looks: Array = MonetizationRules.PRODUCTS.filter(func(product): return int(product["coins"]) == 0)
+    _home_section_title("PREMIUM THEMES")
+    _store_note("Every premium theme has a moving scene. These are one-time purchases for real money. Coins can't buy them.")
+    for product in looks:
+        if str(product["unlocks"][0]["kind"]) == "theme":
+            _store_product_card(product)
+    _home_section_title("MORE PREMIUM LOOKS")
+    _store_note("These are one-time purchases for real money. Coins can't buy them.")
+    for product in looks:
+        if str(product["unlocks"][0]["kind"]) != "theme":
             _store_product_card(product)
     _home_section_title("SUPPORTER PACK")
     _store_product_card(MonetizationRules.find("supporter"))
@@ -2606,13 +2727,18 @@ func _store_product_card(product: Dictionary) -> void:
     var buy := _button("OWNED" if owned else "BUY  " + str(billing.store.price_text(product)), func(): _store_buy(id), Color("#2f7d4f") if not owned else Color("#344a76"), 54)
     buy.name = "Buy_" + id
     buy.disabled = owned
+    for look in product.get("unlocks", []):
+        if str(look["kind"]) == "theme":
+            box.add_child(_preview_button(str(look["id"]), "store"))
     box.add_child(buy)
 
 
 func _store_look_preview(kind: String, item: Dictionary) -> Control:
     var preview: Control
-    var picture: Texture2D = _shop_preview_texture(kind + "s", str(item["id"])) if kind in ["theme", "avatar", "effect"] else null
-    if picture != null:
+    var picture: Texture2D = _shop_preview_texture(kind + "s", str(item["id"])) if kind in ["avatar", "effect"] else null
+    if kind == "theme":
+        preview = _theme_thumb(str(item["id"]))
+    elif picture != null:
         var image := TextureRect.new()
         image.texture = picture
         image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -2629,7 +2755,7 @@ func _store_look_preview(kind: String, item: Dictionary) -> Control:
         style.border_color = Color(str(item["color"])).lightened(0.4)
         swatch.add_theme_stylebox_override("panel", style)
         preview = swatch
-    preview.custom_minimum_size = Vector2(96, 96)
+    preview.custom_minimum_size = Vector2(200, 130) if kind == "theme" else Vector2(96, 96)
     preview.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
     preview.size_flags_vertical = Control.SIZE_SHRINK_CENTER
     preview.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -2825,15 +2951,27 @@ func _shop_category_page() -> void:
     if items.is_empty():
         var hint: String = "You own everything here. Nice collection!" if shop_filter == "AVAILABLE" else "Nothing owned in this category yet."
         _card("NOTHING TO SHOW", hint)   # _card() adds itself to the page
+    elif shop_category == "themes":
+        for group in [["money", "PREMIUM THEMES", "Every premium theme has a moving scene."], ["coins", "COIN THEMES", ""], ["earned", "THEMES TO EARN", ""], ["free", "ORIGINAL", ""]]:
+            var members: Array = items.filter(func(item): return Economy.unlock_type(item) == group[0])
+            if not members.is_empty():
+                _home_section_title(group[1])
+                if group[2] != "":
+                    _store_note(group[2])
+                _shop_grid(members)
     else:
-        var grid := GridContainer.new()
-        grid.columns = 2
-        grid.add_theme_constant_override("h_separation", 10)
-        grid.add_theme_constant_override("v_separation", 10)
-        content.add_child(grid)
-        for item in items:
-            grid.add_child(_shop_item_card(shop_category, item))
+        _shop_grid(items)
     content.add_child(_menu_button("BACK TO SHOP", func(): _open_shop_category("home"), PANEL2, "back"))
+
+
+func _shop_grid(items: Array) -> void:
+    var grid := GridContainer.new()
+    grid.columns = 2
+    grid.add_theme_constant_override("h_separation", 10)
+    grid.add_theme_constant_override("v_separation", 10)
+    content.add_child(grid)
+    for item in items:
+        grid.add_child(_shop_item_card(shop_category, item))
 
 
 func _shop_item_card(category: String, item: Dictionary) -> PanelContainer:
@@ -2864,10 +3002,16 @@ func _shop_item_card(category: String, item: Dictionary) -> PanelContainer:
     box.add_theme_stylebox_override("panel", box_style)
     box.custom_minimum_size = Vector2(0, 118)
     col.add_child(box)
-    var picture := TextureRect.new()
-    picture.texture = _shop_preview_texture(category, id)
-    picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-    picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+    var picture: Control
+    if category == "themes":
+        picture = _theme_thumb(id)
+        box.custom_minimum_size.y = 170
+    else:
+        var image := TextureRect.new()
+        image.texture = _shop_preview_texture(category, id)
+        image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+        image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+        picture = image
     picture.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     picture.size_flags_vertical = Control.SIZE_EXPAND_FILL
     picture.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -2922,6 +3066,10 @@ func _shop_item_card(category: String, item: Dictionary) -> PanelContainer:
     var action := _button(_item_button_text(item, "locked") if special else ShopRules.button_text(item, state), func(): _shop_buy(category, id), accent, 56)
     action.add_theme_font_size_override("font_size", TextSize.px(16))
     action.disabled = state == "equipped" or state == "locked"
+    # Cards in a row are the same height, so this lines their buttons up.
+    price_row.size_flags_vertical = Control.SIZE_EXPAND | Control.SIZE_SHRINK_END
+    if category == "themes" and not equipped:
+        col.add_child(_preview_button(id, "themes"))
     col.add_child(action)
     return card
 
@@ -2946,7 +3094,7 @@ func _heading(title: String, subtitle := ""):
     var t := Label.new()
     t.text = title
     t.add_theme_font_size_override("font_size", TextSize.px(30))
-    t.add_theme_color_override("font_color", Color("#ffe39c"))
+    t.add_theme_color_override("font_color", FantasyTheme.TITLE)
     t.add_theme_color_override("font_shadow_color", Color("#09062b"))
     t.add_theme_constant_override("shadow_offset_x", 1)
     t.add_theme_constant_override("shadow_offset_y", 2)
@@ -2987,10 +3135,10 @@ func _fantasy_reward_card(title: String, body: String, status: String = "normal"
     var style: StyleBoxFlat = FantasyTheme.panel_style()
     if status == "ready":
         style.border_color = FantasyTheme.CYAN
-        style.bg_color = Color("#293260")
+        style.bg_color = FantasyTheme.READY
     elif status == "claimed":
-        style.border_color = Color("#8b77b2")
-        style.bg_color = Color("#292145")
+        style.border_color = FantasyTheme.DIM
+        style.bg_color = FantasyTheme.DONE
     panel.add_theme_stylebox_override("panel", style)
     var inner: VBoxContainer = panel.get_child(0) as VBoxContainer
     if inner != null and inner.get_child_count() > 0:
@@ -3827,7 +3975,7 @@ func _home_section_title(text: String) -> void:
     label.text = "✦  " + text + "  ✦"
     label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     label.add_theme_font_size_override("font_size", TextSize.px(21))
-    label.add_theme_color_override("font_color", Color("#ffe39c"))
+    label.add_theme_color_override("font_color", FantasyTheme.TITLE)
     label.add_theme_color_override("font_shadow_color", Color("#09062b"))
     label.add_theme_constant_override("shadow_offset_y", 2)
     content.add_child(label)
@@ -3840,13 +3988,16 @@ func _home_hero() -> void:
     style.bg_color = FantasyTheme.NAVY
     style.set_border_width_all(3)
     style.border_color = FantasyTheme.GOLD
-    style.set_corner_radius_all(20)
+    style.set_corner_radius_all(mini(FantasyTheme.RADIUS + 2, 20))
     style.set_content_margin_all(4)
     style.shadow_color = Color("#08041c", 0.7)
     style.shadow_size = 6
     style.shadow_offset = Vector2(0, 4)
     hero.add_theme_stylebox_override("panel", style)
     content.add_child(hero)
+    if _theme_id() != "classic":
+        hero.add_child(_theme_hero())
+        return
     var art := TextureRect.new()
     art.texture = HOME_HERO
     art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -3855,6 +4006,22 @@ func _home_hero() -> void:
     art.custom_minimum_size.y = (get_viewport_rect().size.x - 48.0) * 540.0 / 960.0
     art.mouse_filter = Control.MOUSE_FILTER_IGNORE
     hero.add_child(art)
+
+# The theme's scene with the MiniVerse logo, the same size as Classic's picture.
+func _theme_hero() -> Control:
+    var scene: Control = ThemeScene.make(_theme_id(), not reduce_motion)
+    scene.name = "ThemeHero"
+    scene.custom_minimum_size.y = (get_viewport_rect().size.x - 48.0) * 540.0 / 960.0
+    var logo := TextureRect.new()
+    logo.texture = LOGO_WORDMARK
+    logo.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+    logo.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+    logo.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    logo.set_anchors_preset(Control.PRESET_TOP_WIDE)
+    logo.offset_top = 14
+    logo.offset_bottom = 104
+    scene.add_child(logo)
+    return scene
 
 # Today's featured game: its card picture, today's objective, the bonus, and the play button.
 func _home_daily_card() -> void:
@@ -4022,6 +4189,7 @@ func _home_recent_row() -> void:
             row.add_child(_home_recent_tile(recent_game))
             shown += 1
     if shown == 0:
+        row.free()
         _card("READY TO PLAY?", "Choose a game from the library to begin. Your recent games will appear here.")
     else:
         content.add_child(row)
@@ -4825,7 +4993,7 @@ func _library_refresh() -> void:
     count_label.text = "%d GAME%s" % [results.size(), "" if results.size() == 1 else "S"]
     count_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     count_label.add_theme_font_size_override("font_size", TextSize.px(20))
-    count_label.add_theme_color_override("font_color", Color("#ffe39c"))
+    count_label.add_theme_color_override("font_color", FantasyTheme.TITLE)
     bar.add_child(count_label)
     var sort_button := _button("SORT: %s" % library_sort, func():
         library_sort = LibraryRules.next_sort(library_sort)
@@ -5035,7 +5203,7 @@ func level_picker_page(id: String) -> void:
 
 func _level_button(id: String, n: int, current: int) -> Button:
     var stars: int = clampi(_level_stat(level_stars, id, str(n)), 0, 3)
-    var color: Color = Color("#2b2558") if n > current else (Color("#36e58a") if n == current else PANEL2)
+    var color: Color = FantasyTheme.OFF if n > current else (Color("#36e58a") if n == current else PANEL2)
     var button := _button(str(n), func(): _play_level(id, n), color, 100)
     button.name = "Level_%d" % n
     button.custom_minimum_size = Vector2(0, 124)
@@ -5178,10 +5346,10 @@ func _earn_achievement_row(item: Dictionary, unlocked: bool) -> PanelContainer:
     var style: StyleBoxFlat = FantasyTheme.panel_style()
     if unlocked:
         style.border_color = FantasyTheme.CYAN
-        style.bg_color = Color("#293260")
+        style.bg_color = FantasyTheme.READY
     else:
-        style.border_color = Color("#8b77b2")
-        style.bg_color = Color("#292145")
+        style.border_color = FantasyTheme.DIM
+        style.bg_color = FantasyTheme.DONE
     panel.add_theme_stylebox_override("panel", style)
     var row := HBoxContainer.new()
     row.add_theme_constant_override("separation", 12)
@@ -5482,7 +5650,7 @@ func _settings_general_tab() -> void:
     plus.size_flags_vertical = Control.SIZE_SHRINK_CENTER
     volume_row.add_child(plus)
     _settings_toggle_row("HAPTICS", "A short vibration on taps and wins (phones and tablets).", haptics_enabled, "haptics")
-    _settings_toggle_row("REDUCE MOTION", "No confetti or sparkles, and the avatar banner stays still.", reduce_motion, "reduce_motion")
+    _settings_toggle_row("REDUCE MOTION", "No confetti or sparkles. Theme scenes and the avatar banner stay still.", reduce_motion, "reduce_motion")
     _home_section_title("HELP")
     _settings_action_row("HOW TO PLAY", "Review the instructions for any game.", "OPEN", func(): _settings_page("tutorials"), Color("#344a9b"))
 
@@ -5507,7 +5675,7 @@ func _settings_look_tab() -> void:
 
 
 func _settings_backgrounds_page() -> void:
-    _heading("Menu Backgrounds", "Free, bought with coins, earned or premium.")
+    _heading("Menu Backgrounds", "Each one tints the scene behind your menus.")
     if cosmetic_unlock_message != "":
         _card("CUSTOMIZATION", cosmetic_unlock_message)
     for background_item in MENU_BACKGROUNDS:
@@ -5918,7 +6086,7 @@ func _game_hud(g: Control) -> void:
     names.size_flags_vertical = Control.SIZE_SHRINK_CENTER
     names.add_theme_constant_override("separation", 0)
     row.add_child(names)
-    var title := _pf_text(_game_name(game_id).to_upper(), 18, Color("#ffe39c"))
+    var title := _pf_text(_game_name(game_id).to_upper(), 18, FantasyTheme.TITLE)
     title.name = "HudTitle"
     title.autowrap_mode = TextServer.AUTOWRAP_OFF
     title.clip_text = true
@@ -5971,7 +6139,7 @@ func _pause_game() -> void:
     var body := VBoxContainer.new()
     body.add_theme_constant_override("separation", 12)
     margins.add_child(body)
-    body.add_child(_pf_text("✦  PAUSED  ✦", 28, Color("#ffe39c"), true))
+    body.add_child(_pf_text("✦  PAUSED  ✦", 28, FantasyTheme.TITLE, true))
     body.add_child(_pf_text("%s  •  LEVEL %d" % [_game_name(game_id), Difficulty.level(game_id)], 24, Color("#c8bee8"), true))
     for action in HudRules.pause_actions():
         match action:
@@ -6958,8 +7126,8 @@ func _grant_milestone_cosmetics(show_notice: bool = false) -> void:
         if required > 0 and level >= required and not owned_themes.has(cosmetic_id):
             owned_themes[cosmetic_id] = true
             newly_unlocked.append(str(item["name"]))
-    # Avatars, effects and frames earned through wins or achievements. Other kinds are checked when they are shown.
-    for kind in ["avatar", "effect", "frame"]:
+    # Looks earned by clearing levels or claiming achievements. Other kinds are checked when they are shown.
+    for kind in ["theme", "avatar", "effect", "frame"]:
         for item in Economy.CATALOGS[kind]:
             if not _owned_items(kind).has(str(item["id"])) and Economy.unlock_type(item) == "earned" and _item_goal_met(item):
                 _owned_items(kind)[str(item["id"])] = true

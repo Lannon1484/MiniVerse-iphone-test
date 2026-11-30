@@ -81,7 +81,8 @@ func _run() -> void:
     await _frames(4)
     var missing := 0
     for category in Rules.CATEGORIES:
-        for entry in main._shop_items(category):
+        # Themes are drawn instead (see phase_64_test.gd).
+        for entry in main._shop_items(category) if category != "themes" else []:
             if main._shop_preview_texture(category, str(entry["id"])) == null:
                 missing += 1
     if not _check(missing == 0, "every shop item has a preview picture"):
@@ -99,7 +100,7 @@ func _run() -> void:
     var landing: Array = _texts(main.content)
     if not _check(tiles.size() == 4 and landing.has("✦  CHOOSE A CATEGORY  ✦"), "the landing page shows four category tiles"):
         return
-    if not _check(landing.has("1 / 9 OWNED") and landing.has("1 / 5 OWNED") and landing.has("1 / 4 OWNED"), "category tiles show how many items are owned"):
+    if not _check(landing.has("1 / 20 OWNED") and landing.has("1 / 5 OWNED") and landing.has("1 / 4 OWNED"), "category tiles show how many items are owned"):
         return
     # themes
     main._open_shop_category("themes")
@@ -133,14 +134,20 @@ func _run() -> void:
     await _frames(3)
     var owned_cards: Array = []
     _collect(main.content, owned_cards, "GridContainer")
-    if not _check(owned_cards.size() == 1 and owned_cards[0].get_child_count() == 2, "OWNED filter shows the two owned themes"):
+    var shown := 0
+    for grid in owned_cards:
+        shown += grid.get_child_count()
+    if not _check(shown == 2, "OWNED filter shows the two owned themes"):
         return
     main.shop_filter = "AVAILABLE"
     main.shop()
     await _frames(3)
     owned_cards.clear()
     _collect(main.content, owned_cards, "GridContainer")
-    if not _check(owned_cards[0].get_child_count() == 7, "AVAILABLE filter shows the seven themes not owned yet"):
+    shown = 0
+    for grid in owned_cards:
+        shown += grid.get_child_count()
+    if not _check(shown == 18, "AVAILABLE filter shows the 18 themes not owned yet"):
         return
     # avatars and effects use the same screen
     main._open_shop_category("avatars")

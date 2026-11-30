@@ -143,8 +143,8 @@ const PROFILE_BADGES := [
 ]
 # Claimed game achievements and different levels cleared that unlock a cosmetic. The last achievement goal is all of them:
 # 50 games x 4.
-const ACHIEVEMENT_MILESTONES := [10, 25, 50, 75, 200]
-const LEVEL_MILESTONES := [15, 30, 40, 60, 80, 120, 150]
+const ACHIEVEMENT_MILESTONES := [10, 25, 50, 75, 100, 200]
+const LEVEL_MILESTONES := [15, 30, 40, 60, 80, 100, 120, 150]
 
 # The 61.1 rules, used once to give players everything they had earned. Frozen: never change these, even if the numbers
 # above change.
@@ -179,7 +179,13 @@ const PRODUCTS := [
     {"id": "coins_medium", "name": "Bag of Coins", "kind": "consumable", "coins": 1700, "mock_price": "$2.99", "blurb": "About 13% more coins per dollar than the Pocket."},
     {"id": "coins_large", "name": "Chest of Coins", "kind": "consumable", "coins": 3600, "mock_price": "$5.99", "blurb": "Best value: about 19% more coins per dollar than the Pocket."},
     {"id": "supporter", "name": "Supporter Pack", "kind": "non_consumable", "coins": 1500, "mock_price": "$4.99", "blurb": "1,500 coins, plus the Golden name style and Supporter banner, which are only in this pack. Restoring brings back the looks, not the coins.", "unlocks": [{"kind": "name_style", "id": "gold"}, {"kind": "banner", "id": "supporter"}]},
-    {"id": "look_rose_theme", "name": "Rose Sparkle Theme", "kind": "non_consumable", "coins": 0, "mock_price": "$1.99", "blurb": "Bright pink highlights for every menu.", "unlocks": [{"kind": "theme", "id": "rose"}]},
+    {"id": "look_dragonfire_theme", "name": "Dragonfire Peak Theme", "kind": "non_consumable", "coins": 0, "mock_price": "$3.99", "blurb": "A dragon flies past an erupting volcano. Embers rise behind every menu.", "unlocks": [{"kind": "theme", "id": "dragonfire"}]},
+    {"id": "look_cosmic_theme", "name": "Cosmic Voyage Theme", "kind": "non_consumable", "coins": 0, "mock_price": "$2.99", "blurb": "Shooting stars cross a sky of planets and glowing clouds.", "unlocks": [{"kind": "theme", "id": "cosmic"}]},
+    {"id": "look_neon_city_theme", "name": "Neon City Theme", "kind": "non_consumable", "coins": 0, "mock_price": "$2.99", "blurb": "Flying cars and falling rain above a bright city.", "unlocks": [{"kind": "theme", "id": "neon_city"}]},
+    {"id": "look_firefly_theme", "name": "Firefly Forest Theme", "kind": "non_consumable", "coins": 0, "mock_price": "$2.99", "blurb": "Fireflies drift between tall trees and glowing mushrooms.", "unlocks": [{"kind": "theme", "id": "firefly"}]},
+    {"id": "look_coral_theme", "name": "Coral Kingdom Theme", "kind": "non_consumable", "coins": 0, "mock_price": "$2.99", "blurb": "Fish swim and bubbles rise around an undersea castle.", "unlocks": [{"kind": "theme", "id": "coral"}]},
+    {"id": "look_sakura_theme", "name": "Sakura Dreams Theme", "kind": "non_consumable", "coins": 0, "mock_price": "$2.99", "blurb": "Cherry blossom petals fall past a moonlit pagoda.", "unlocks": [{"kind": "theme", "id": "sakura"}]},
+    {"id": "look_rose_theme", "name": "Rose Sparkle Theme", "kind": "non_consumable", "coins": 0, "mock_price": "$1.99", "blurb": "Hearts float through a moonlit rose garden.", "unlocks": [{"kind": "theme", "id": "rose"}]},
     {"id": "look_robot_avatar", "name": "Pocket Robot Avatar", "kind": "non_consumable", "coins": 0, "mock_price": "$1.99", "blurb": "A friendly robot for your profile.", "unlocks": [{"kind": "avatar", "id": "robot"}]},
     {"id": "look_hearts_effect", "name": "Heart Burst Effect", "kind": "non_consumable", "coins": 0, "mock_price": "$1.99", "blurb": "Pink hearts when you win.", "unlocks": [{"kind": "effect", "id": "hearts"}]},
     {"id": "look_legend_frame", "name": "Legendary Rose Frame", "kind": "non_consumable", "coins": 0, "mock_price": "$1.99", "blurb": "A bold rose border for your avatar.", "unlocks": [{"kind": "frame", "id": "legend"}]},
@@ -188,16 +194,28 @@ const PRODUCTS := [
 ]
 
 # ---- cosmetics ----
+# "color" is for selected tabs and main buttons. The rest of each theme's look is in theme_looks.gd.
 const SHOP_THEMES := [
-    {"id":"classic", "name":"Classic Portal", "price":0, "color":"#a78bfa", "description":"The original MiniVerse purple."},
-    {"id":"sunset", "name":"Sunset Glow", "price":300, "color":"#fb923c", "description":"Warm orange highlights."},
-    {"id":"ocean", "name":"Ocean Breeze", "price":500, "color":"#22d3ee", "description":"Cool turquoise highlights."},
-    {"id":"emerald", "name":"Emerald Magic", "price":700, "color":"#34d399", "description":"Fresh green highlights."},
-    {"id":"rose", "name":"Rose Sparkle", "price":0, "product":"look_rose_theme", "color":"#fb7185", "description":"Bright pink highlights."},
-    {"id":"challenger", "name":"Challenger Flame", "price":0, "level_required":10, "color":"#f97316", "description":"Exclusive level 10 reward. Fiery orange accents."},
-    {"id":"champion", "name":"Champion Gold", "price":0, "level_required":20, "color":"#facc15", "description":"Exclusive level 20 reward. Golden highlights."},
-    {"id":"master", "name":"Arcade Master Neon", "price":0, "level_required":35, "color":"#38bdf8", "description":"Exclusive level 35 reward. Brilliant neon blue."},
-    {"id":"legend", "name":"Arcade Legend", "price":0, "level_required":50, "color":"#e879f9", "description":"Exclusive level 50 reward. Legendary violet glow."}
+    {"id":"classic", "name":"Classic Portal", "price":0, "color":"#a78bfa", "description":"The original MiniVerse look."},
+    {"id":"sunset", "name":"Sunset Glow", "price":300, "color":"#fb923c", "description":"Palm trees and a huge setting sun."},
+    {"id":"ocean", "name":"Ocean Breeze", "price":500, "color":"#22d3ee", "description":"A lighthouse and a little boat at sea."},
+    {"id":"autumn", "name":"Autumn Grove", "price":600, "color":"#f59e3d", "description":"Red and gold trees on misty hills."},
+    {"id":"emerald", "name":"Emerald Magic", "price":700, "color":"#34d399", "description":"A hidden castle and giant green crystals."},
+    {"id":"frost", "name":"Frostfall", "price":900, "color":"#8fd3f7", "description":"Northern lights over a snowy cabin."},
+    {"id":"candy", "name":"Candy Carnival", "price":1200, "color":"#ff9fd2", "description":"Lollipops, sprinkles and a rainbow."},
+    {"id":"challenger", "name":"Challenger Flame", "price":0, "level_required":10, "color":"#fb8a3c", "description":"Level 10 reward. A torchlit arena."},
+    {"id":"champion", "name":"Champion Gold", "price":0, "level_required":20, "color":"#facc15", "description":"Level 20 reward. A trophy in a golden temple."},
+    {"id":"master", "name":"Arcade Master Neon", "price":0, "level_required":35, "color":"#38bdf8", "description":"Level 35 reward. A glowing retro horizon."},
+    {"id":"legend", "name":"Arcade Legend", "price":0, "level_required":50, "color":"#ee8ff5", "description":"Level 50 reward. Moving lights and stars around floating castles."},
+    {"id":"meadow", "name":"Moonlit Meadow", "price":0, "levels_cleared_required":100, "color":"#8fb4f5", "description":"A windmill and flowers under a full moon."},
+    {"id":"cavern", "name":"Crystal Cavern", "price":0, "achievement_claims_required":100, "color":"#b49bff", "description":"Glowing crystals around a hidden pool."},
+    {"id":"dragonfire", "name":"Dragonfire Peak", "price":0, "product":"look_dragonfire_theme", "color":"#ff8a4c", "description":"Moving scene: a dragon flies past an erupting volcano."},
+    {"id":"cosmic", "name":"Cosmic Voyage", "price":0, "product":"look_cosmic_theme", "color":"#a5b0ff", "description":"Moving scene: shooting stars cross a sky of planets."},
+    {"id":"neon_city", "name":"Neon City", "price":0, "product":"look_neon_city_theme", "color":"#ff7ad0", "description":"Moving scene: flying cars and rain above a bright city."},
+    {"id":"firefly", "name":"Firefly Forest", "price":0, "product":"look_firefly_theme", "color":"#b9e26b", "description":"Moving scene: fireflies among glowing mushrooms."},
+    {"id":"coral", "name":"Coral Kingdom", "price":0, "product":"look_coral_theme", "color":"#ff9c8f", "description":"Moving scene: fish swim around an undersea castle."},
+    {"id":"sakura", "name":"Sakura Dreams", "price":0, "product":"look_sakura_theme", "color":"#ff9fc4", "description":"Moving scene: petals fall past a moonlit pagoda."},
+    {"id":"rose", "name":"Rose Sparkle", "price":0, "product":"look_rose_theme", "color":"#fb8fa6", "description":"Moving scene: hearts float through a rose garden."}
 ]
 const SHOP_AVATARS := [
     {"id":"star","name":"Star Sprite","price":0,"color":"#facc15"},
@@ -242,7 +260,7 @@ const BANNER_DECORATIONS = [
     {"id":"achievement_crown","name":"Achievement Crown","symbol":"♕","description":"Claim all 200 game achievements","achievement_claims_required":200}
 ]
 const MENU_BACKGROUNDS = [
-    {"id":"midnight","name":"Midnight","color":"#0b1026","description":"Classic deep-space navy"},
+    {"id":"midnight","name":"Midnight","color":"#0b1026","description":"Your theme's own colors"},
     {"id":"nebula","name":"Nebula","color":"#241239","description":"Violet cosmic haze"},
     {"id":"ocean","name":"Deep Ocean","color":"#082a36","description":"Calm underwater blue"},
     {"id":"forest","name":"Enchanted Forest","color":"#112b25","description":"Rich emerald shadows"},

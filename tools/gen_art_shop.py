@@ -2,7 +2,6 @@
 """Draws the Shop artwork (Fantasy Arcade style), all in code:
   assets/lobby/shop_banner.png                    960 x 260   'TREASURE MARKET' header
   assets/lobby/shop_cat_<themes|avatars|effects|frames>.png   360 x 300   category tiles
-  assets/lobby/shop_theme_<id>.png                300 x 150   a mini menu in that theme's colour (one per SHOP_THEMES id)
   assets/lobby/shop_effect_<id>.png               128 x 128   victory-effect icons
 Run from the project folder:  python3 tools/gen_art_shop.py"""
 import os, sys, math, random
@@ -10,8 +9,6 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from art_kit import *
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets")
-THEMES = {"classic": "#a78bfa", "sunset": "#fb923c", "ocean": "#22d3ee", "emerald": "#34d399", "rose": "#fb7185",
-          "challenger": "#f97316", "champion": "#facc15", "master": "#38bdf8", "legend": "#e879f9"}
 
 def glow(img, cx, cy, rx, ry, color, blur=0.5):
     g = Image.new("RGBA", img.size, (0, 0, 0, 0)); ImageDraw.Draw(g).ellipse([cx - rx, cy - ry, cx + rx, cy + ry], fill=color)
@@ -84,18 +81,6 @@ def category(kind, top, bottom, label):
     t = title_text(340, 90, label, 50, fill_top=hexc("#fff3a8"), fill_bottom=hexc("#ffb43a"), stroke=8); base.alpha_composite(t, (10, 206))
     return card_frame(base, radius=34)
 
-def theme_preview(color):
-    W, H = 300, 150; c = hexc(color)
-    img = vgrad(W, H, hexc("#1c1366"), hexc("#0a0626")).convert("RGBA"); o = Ov(img)
-    rnd = random.Random(color)
-    for _ in range(20): x, y = rnd.uniform(0, W), rnd.uniform(0, H); o.ellipse([x - 1, y - 1, x + 1, y + 1], fill=(255, 246, 225, rnd.randint(90, 200)))
-    L = Layer(W, H, 4)
-    L.rrect((14, 12, 286, 40), 10, shade(c, -.35), light=.1, dark=-.1); L.rrect((22, 19, 100, 33), 6, c, light=.3, dark=-.1)
-    L.rrect((14, 52, 286, 90), 12, c, light=.3, dark=-.25)
-    L.rrect((14, 100, 138, 138), 12, shade(c, -.25), light=.2, dark=-.2); L.rrect((148, 100, 286, 138), 12, shade(c, -.25), light=.2, dark=-.2)
-    gem(L, 250, 71, 22, shade(c, .4))
-    img.alpha_composite(L.final()); return card_frame(img, radius=18)
-
 def effect_icon(kind):
     L = Layer(128, 128, 4); cx = cy = 64
     if kind == "classic":
@@ -121,7 +106,5 @@ if __name__ == "__main__":
     for kind, top, bot, label in [("themes", "#d94f9a", "#4a1670", "THEMES"), ("avatars", "#e08a1f", "#7a2a60", "AVATARS"), ("effects", "#1fa0b8", "#2a1a78", "EFFECTS"), ("frames", "#6a3fd8", "#2a1470", "FRAMES")]:
         category(kind, top, bot, label).save(os.path.join(out, "shop_cat_%s.png" % kind))
     print("categories")
-    for tid, col in THEMES.items(): theme_preview(col).save(os.path.join(out, "shop_theme_%s.png" % tid))
-    print("theme previews")
     for e in ("classic", "starlight", "ocean", "hearts"): effect_icon(e).save(os.path.join(out, "shop_effect_%s.png" % e))
     print("effect icons")
