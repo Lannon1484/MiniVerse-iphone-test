@@ -125,7 +125,7 @@ func _run() -> void:
             earn_tiles += 1
     if not _check(earn_tiles == 6, "the hub has six illustrated tiles (found %d)" % earn_tiles):
         return
-    if not _check(_has(main, "Day 1 is ready") and _has(main, "0 / 4 done today") and _has(main, "0 / 4 this week") and _has(main, "0 / 18 unlocked"), "tile captions show the real progress"):
+    if not _check(_has(main, "Day 1 is ready") and _has(main, "0 / 4 done today") and _has(main, "0 / 4 this week") and _has(main, "0 / 21 unlocked"), "tile captions show the real progress"):
         return
     var badge: Node = main.find_child("ReadyBadge", true, false)
     if not _check(badge != null and (badge as Label).text == "1", "the login tile has a red ready badge"):
@@ -211,13 +211,15 @@ func _run() -> void:
     main.earn_achievement_pages = 1
     main.achievements()
     await _frames(3)
-    if not _check(_has(main, "ALL (18)") and _has(main, "UNLOCKED (0)") and _has(main, "LOCKED (18)") and _has(main, "BACK TO EARN"), "achievements page shows the three filters with counts"):
+    if not _check(_has(main, "ALL (21)") and _has(main, "UNLOCKED (0)") and _has(main, "LOCKED (21)") and _has(main, "BACK TO EARN"), "achievements page shows the three filters with counts"):
         return
-    if not _check(_has(main, "First Steps") and _has(main, "Arcade Regular") and not _has(main, "Sky Explorer"), "the first page lists 10 achievements"):
+    if not _check(_has(main, "First Steps") and _has(main, "Arcade Regular") and not _has(main, "Peak Performer"), "the first page lists 10 achievements"):
         return
     _any_button_starting(main, "SHOW MORE").pressed.emit()
     await _frames(3)
-    if not _check(_has(main, "Sky Explorer") and _has(main, "Rhythm Star") and _any_button_starting(main, "SHOW MORE") == null, "SHOW MORE lists the rest and then goes away"):
+    _any_button_starting(main, "SHOW MORE").pressed.emit()
+    await _frames(3)
+    if not _check(_has(main, "Constellation") and _has(main, "Peak Performer") and _any_button_starting(main, "SHOW MORE") == null, "SHOW MORE lists the rest and then goes away"):
         return
     main.achievement_claimed["first_play"] = true
     main.achievements()
@@ -226,7 +228,7 @@ func _run() -> void:
     await _frames(3)
     if not _check(_has(main, "First Steps") and not _has(main, "First Victory"), "the UNLOCKED filter lists only unlocked badges"):
         return
-    _button(main, "LOCKED (17)").pressed.emit()
+    _button(main, "LOCKED (20)").pressed.emit()
     await _frames(3)
     if not _check(_has(main, "First Victory") and not _has(main, "First Steps"), "the LOCKED filter lists only locked badges"):
         return

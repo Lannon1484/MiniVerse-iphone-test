@@ -2,7 +2,8 @@ extends RefCounted
 # Phase 61: every reward amount, price and cosmetic unlock in one place. Change numbers here, then run RUN_TESTS.bat.
 # Each cosmetic has exactly one unlock type:
 #   real money - "product": a one-time product in PRODUCTS, whose "unlocks" lists the item. Never sold for coins.
-#   earned     - "level_required", "mastery_wins_required" (total wins) or "achievement_claims_required". Never sold.
+#   earned     - "level_required", "levels_cleared_required" (different levels cleared, in any game) or
+#                "achievement_claims_required" (claimed game achievements). Never sold.
 #   coins      - "price".
 #   free       - none of these.
 # Anything a player already owns stays theirs, even if its type changes here.
@@ -64,7 +65,7 @@ const COLLECTION_MILESTONES := [
     {"count": 3, "title": "Curious Explorer", "coins": 10},
     {"count": 5, "title": "Game Collector", "coins": 15},
     {"count": 8, "title": "Arcade Adventurer", "coins": 25},
-    {"count": 10, "title": "MiniVerse Completionist", "coins": 40}
+    {"count": 10, "title": "MiniVerse Traveler", "coins": 40}
 ]
 # Counts themes, avatars, frames, effects and badges. Every step can be reached without paying.
 const COSMETIC_REWARD_MILESTONES := [
@@ -73,41 +74,95 @@ const COSMETIC_REWARD_MILESTONES := [
     {"count": 12, "coins": 30},
     {"count": 16, "coins": 45}
 ]
+# Four goals in every game. "type" is "levels" (different levels cleared), "top_level" (highest level cleared) or
+# "three_star" (levels with 3 stars). Casual bots won level 15 at least 45% of the time in the 14 games most likely to be too
+# hard, but never won level 20 in Whack-a-Mole. Test the hard games again before raising it.
 const GAME_ACHIEVEMENT_TIERS = [
-    {"id":"first_steps","name":"First Steps","type":"plays","target":1,"coins":2,"desc":"Play this game once"},
-    {"id":"regular","name":"Regular","type":"plays","target":10,"coins":6,"desc":"Play this game 10 times"},
-    {"id":"first_win","name":"First Victory","type":"wins","target":1,"coins":4,"desc":"Win a round in this game"},
-    {"id":"dedicated","name":"Dedicated","type":"wins","target":15,"coins":10,"desc":"Win 15 rounds in this game"}
+    {"id":"first_win","name":"Off the Mark","type":"levels","target":1,"coins":3,"desc":"Clear your first level"},
+    {"id":"level_10","name":"Double Digits","type":"top_level","target":10,"coins":5,"desc":"Clear level 10"},
+    {"id":"level_15","name":"Skilled Player","type":"top_level","target":15,"coins":8,"desc":"Clear level 15"},
+    {"id":"stars_10","name":"Star Seeker","type":"three_star","target":10,"coins":6,"desc":"Get 3 stars on 10 different levels"}
 ]
+# "wins" is the number of different levels cleared in that game. It is part of the saved claim keys, so don't rename or change it.
 const MASTERY_TIERS = [
     {"wins":3,"name":"Bronze","coins":5},
     {"wins":10,"name":"Silver","coins":10},
     {"wins":25,"name":"Gold","coins":15},
     {"wins":50,"name":"Diamond","coins":25}
 ]
+# "stat" is measured by _goal_stat() in main.gd. Only the beginner goals count rounds or repeated wins.
 const ACHIEVEMENT_INFO := [
-    {"id":"first_play", "title":"First Steps", "desc":"Play your first mini-game.", "coins":5, "xp":30},
-    {"id":"first_win", "title":"First Victory", "desc":"Complete your first level successfully.", "coins":8, "xp":50},
-    {"id":"five_plays", "title":"Getting Started", "desc":"Play five rounds across MiniVerse.", "coins":10, "xp":60},
-    {"id":"twenty_plays", "title":"Arcade Regular", "desc":"Play twenty rounds.", "coins":20, "xp":150},
-    {"id":"five_wins", "title":"Rising Star", "desc":"Win five rounds.", "coins":15, "xp":100},
-    {"id":"twenty_wins", "title":"Champion", "desc":"Win twenty rounds.", "coins":35, "xp":250},
-    {"id":"explorer", "title":"World Explorer", "desc":"Try 10 different mini-games.", "coins":25, "xp":180},
-    {"id":"score_500", "title":"High Scorer", "desc":"Score 500 or more in a single round.", "coins":15, "xp":125},
-    {"id":"game_fast", "title":"Quick Reflexes", "desc":"Win 3 Fast Fingers rounds.", "coins":10, "xp":90},
-    {"id":"game_merge", "title":"Merge Master", "desc":"Win 3 Number Merge rounds.", "coins":10, "xp":90},
-    {"id":"game_stack", "title":"Tower Builder", "desc":"Win 3 Perfect Stack rounds.", "coins":10, "xp":90},
-    {"id":"game_memory", "title":"Memory Keeper", "desc":"Complete 3 Memory Match boards.", "coins":10, "xp":90},
-    {"id":"game_whack", "title":"Mole Hunter", "desc":"Win 3 Whack-a-Mole rounds.", "coins":10, "xp":90},
-    {"id":"game_sort", "title":"Color Expert", "desc":"Complete 3 Color Sort puzzles.", "coins":10, "xp":90},
-    {"id":"game_snake", "title":"Snake Charmer", "desc":"Win 3 Neon Snake rounds.", "coins":10, "xp":90},
-    {"id":"game_dots", "title":"Pathfinder", "desc":"Complete 3 Connect the Dots puzzles.", "coins":10, "xp":90},
-    {"id":"game_hopper", "title":"Sky Explorer", "desc":"Win 3 Sky Hopper rounds.", "coins":10, "xp":90},
-    {"id":"game_rhythm", "title":"Rhythm Star", "desc":"Win 3 Rhythm Rush songs.", "coins":10, "xp":90}
+    {"id":"first_play", "title":"First Steps", "desc":"Play your first mini-game.", "stat":"rounds", "goal":1, "coins":5, "xp":30},
+    {"id":"first_win", "title":"First Victory", "desc":"Win your first round.", "stat":"wins", "goal":1, "coins":8, "xp":50},
+    {"id":"five_plays", "title":"Getting Started", "desc":"Play 5 rounds.", "stat":"rounds", "goal":5, "coins":10, "xp":60},
+    {"id":"five_wins", "title":"Rising Star", "desc":"Win 5 rounds.", "stat":"wins", "goal":5, "coins":10, "xp":100},
+    {"id":"twenty_plays", "title":"Arcade Regular", "desc":"Play 20 rounds.", "stat":"rounds", "goal":20, "coins":10, "xp":150},
+    {"id":"twenty_wins", "title":"On a Roll", "desc":"Win 20 rounds.", "stat":"wins", "goal":20, "coins":15, "xp":250},
+    {"id":"explorer", "title":"World Explorer", "desc":"Try 10 different mini-games.", "stat":"games_played", "goal":10, "coins":15, "xp":180},
+    {"id":"levels_10", "title":"Climbing Up", "desc":"Clear 10 different levels.", "stat":"levels", "goal":10, "coins":5, "xp":30},
+    {"id":"levels_50", "title":"Level Hopper", "desc":"Clear 50 different levels.", "stat":"levels", "goal":50, "coins":8, "xp":60},
+    {"id":"levels_150", "title":"Unstoppable", "desc":"Clear 150 different levels.", "stat":"levels", "goal":150, "coins":12, "xp":90},
+    {"id":"levels_500", "title":"Powerhouse", "desc":"Clear 500 different levels.", "stat":"levels", "goal":500, "coins":20, "xp":130},
+    {"id":"levels_1000", "title":"Thousand Club", "desc":"Clear 1,000 different levels.", "stat":"levels", "goal":1000, "coins":30, "xp":180},
+    {"id":"stars_10", "title":"Bright Spark", "desc":"Get 3 stars on 10 different levels.", "stat":"three_star", "goal":10, "coins":4, "xp":35},
+    {"id":"stars_50", "title":"Star Student", "desc":"Get 3 stars on 50 different levels.", "stat":"three_star", "goal":50, "coins":10, "xp":75},
+    {"id":"stars_250", "title":"Constellation", "desc":"Get 3 stars on 250 different levels.", "stat":"three_star", "goal":250, "coins":20, "xp":130},
+    {"id":"games_10", "title":"All-Rounder", "desc":"Win in 10 different games.", "stat":"games_won", "goal":10, "coins":5, "xp":30},
+    {"id":"games_25", "title":"Multi-Talented", "desc":"Win in 25 different games.", "stat":"games_won", "goal":25, "coins":10, "xp":50},
+    {"id":"games_50", "title":"Grand Slam", "desc":"Win in all 50 games.", "stat":"games_won", "goal":50, "coins":15, "xp":80},
+    {"id":"level_10", "title":"Warming Up", "desc":"Clear level 10 in any game.", "stat":"top_level", "goal":10, "coins":3, "xp":25},
+    {"id":"level_25", "title":"Halfway There", "desc":"Clear level 25 in any game.", "stat":"top_level", "goal":25, "coins":6, "xp":45},
+    {"id":"level_50", "title":"Peak Performer", "desc":"Clear level 50 in any game.", "stat":"top_level", "goal":50, "coins":12, "xp":65}
 ]
-# Claimed game achievements and total wins that unlock a cosmetic. The last achievement goal is all of them: 50 games x 4.
+# Can't be earned any more. Players who earned them still see them.
+const RETIRED_ACHIEVEMENTS := {
+    "score_500":"High Scorer", "game_fast":"Quick Reflexes", "game_merge":"Merge Master", "game_stack":"Tower Builder", "game_memory":"Memory Keeper",
+    "game_whack":"Mole Hunter", "game_sort":"Color Expert", "game_snake":"Snake Charmer", "game_dots":"Pathfinder", "game_hopper":"Sky Explorer", "game_rhythm":"Rhythm Star"
+}
+# Titles and badges use the same goals. Once earned, they are saved and never lost. No "stat" means everyone has it.
+const PROFILE_TITLES := [
+    {"id":"explorer", "name":"MiniVerse Explorer", "requirement":"Available from the beginning."},
+    {"id":"regular", "name":"Arcade Fan", "requirement":"Clear 10 different levels.", "stat":"levels", "goal":10},
+    {"id":"champion", "name":"Victory Champion", "requirement":"Clear 25 different levels.", "stat":"levels", "goal":25},
+    {"id":"collector", "name":"Star Collector", "requirement":"Get 3 stars on 20 different levels.", "stat":"three_star", "goal":20},
+    {"id":"hunter", "name":"Goal Getter", "requirement":"Earn 10 MiniVerse achievements.", "stat":"achievements", "goal":10},
+    {"id":"veteran", "name":"Arcade Veteran", "requirement":"Clear 100 different levels.", "stat":"levels", "goal":100},
+    {"id":"summit", "name":"Summit Seeker", "requirement":"Clear level 50 in any game.", "stat":"top_level", "goal":50},
+    {"id":"tourist", "name":"Grand Tourist", "requirement":"Win in all 50 games.", "stat":"games_won", "goal":50},
+    {"id":"perfectionist", "name":"Perfectionist", "requirement":"Get 3 stars on 250 different levels.", "stat":"three_star", "goal":250},
+    {"id":"level_legend", "name":"Level Legend", "requirement":"Clear 1,000 different levels.", "stat":"levels", "goal":1000},
+    {"id":"master", "name":"Master of MiniVerse", "requirement":"Reach Gold mastery in all 50 games.", "stat":"gold_games", "goal":50}
+]
+const PROFILE_BADGES := [
+    {"id":"rookie","name":"Welcome","symbol":"★","color":"#a78bfa","requirement":"Available from the start"},
+    {"id":"explorer","name":"Scout","symbol":"✦","color":"#38bdf8","requirement":"Play 3 different games","stat":"games_played","goal":3},
+    {"id":"collector","name":"Collector","symbol":"◆","color":"#facc15","requirement":"Play 5 different games","stat":"games_played","goal":5},
+    {"id":"champion","name":"Victor","symbol":"✹","color":"#fb923c","requirement":"Clear 25 different levels","stat":"levels","goal":25},
+    {"id":"veteran","name":"Veteran","symbol":"✿","color":"#34d399","requirement":"Clear 100 different levels","stat":"levels","goal":100},
+    {"id":"legend","name":"Living Legend","symbol":"✧","color":"#fb7185","requirement":"Reach player level 50","stat":"player_level","goal":50}
+]
+# Claimed game achievements and different levels cleared that unlock a cosmetic. The last achievement goal is all of them:
+# 50 games x 4.
 const ACHIEVEMENT_MILESTONES := [10, 25, 50, 75, 200]
-const WIN_MILESTONES := [15, 30, 40, 60, 80, 120, 150]
+const LEVEL_MILESTONES := [15, 30, 40, 60, 80, 120, 150]
+
+# The 61.1 rules, used once to give players everything they had earned. Frozen: never change these, even if the numbers
+# above change.
+const OLD_RULES := {
+    "game_goals": [
+        {"id":"first_steps","type":"plays","target":1,"coins":2}, {"id":"regular","type":"plays","target":10,"coins":6},
+        {"id":"first_win","type":"wins","target":1,"coins":4}, {"id":"dedicated","type":"wins","target":15,"coins":10}
+    ],
+    "mastery": {3: 5, 10: 10, 25: 15, 50: 25},
+    "looks_by_wins": [
+        ["avatar", "slime", 30], ["effect", "ocean", 60], ["decoration", "master_flame", 40], ["decoration", "master_gem", 150],
+        ["banner", "bronze_master", 15], ["banner", "diamond_master", 80], ["banner", "champion", 120]
+    ],
+    "looks_by_claims": [
+        ["frame", "royal", 50], ["decoration", "achievement_star", 25], ["decoration", "achievement_crown", 200],
+        ["banner", "achievement_hunter", 10], ["banner", "achievement_legend", 75]
+    ]
+}
 
 # ---- rewarded ads ----
 const AD_DAILY_CAP := 5
@@ -148,13 +203,13 @@ const SHOP_AVATARS := [
     {"id":"star","name":"Star Sprite","price":0,"color":"#facc15"},
     {"id":"fox","name":"Forest Fox","price":350,"color":"#fb923c"},
     {"id":"cat","name":"Moon Cat","price":500,"color":"#a78bfa"},
-    {"id":"slime","name":"Happy Slime","price":0,"mastery_wins_required":30,"color":"#34d399"},
+    {"id":"slime","name":"Happy Slime","price":0,"levels_cleared_required":30,"color":"#34d399"},
     {"id":"robot","name":"Pocket Robot","price":0,"product":"look_robot_avatar","color":"#67e8f9"}
 ]
 const SHOP_EFFECTS := [
     {"id":"classic","name":"Classic Confetti","price":0,"description":"The original rainbow celebration.","color":"#a78bfa"},
     {"id":"starlight","name":"Starlight Shower","price":450,"description":"Glowing golden stars after a victory.","color":"#facc15"},
-    {"id":"ocean","name":"Ocean Bubbles","price":0,"mastery_wins_required":60,"description":"Floating aqua circles after a victory.","color":"#22d3ee"},
+    {"id":"ocean","name":"Ocean Bubbles","price":0,"levels_cleared_required":60,"description":"Floating aqua circles after a victory.","color":"#22d3ee"},
     {"id":"hearts","name":"Heart Burst","price":0,"product":"look_hearts_effect","description":"Pink heart-shaped victory particles.","color":"#fb7185"}
 ]
 const AVATAR_FRAMES := [
@@ -181,8 +236,8 @@ const BANNER_DECORATIONS = [
     {"id":"diamonds","name":"Diamonds","symbol":"◆","description":"Sharp crystal decorations","product":"look_diamonds_decoration"},
     {"id":"stars","name":"Champion Stars","symbol":"★","description":"Earned at player level 5","level_required":5},
     {"id":"laurel","name":"Victory Laurel","symbol":"❖","description":"Earned at player level 10","level_required":10},
-    {"id":"master_flame","name":"Master Flame","symbol":"✹","description":"Earn 40 total wins across MiniVerse","mastery_wins_required":40},
-    {"id":"master_gem","name":"Master Gem","symbol":"✧","description":"Earn 150 total wins across MiniVerse","mastery_wins_required":150},
+    {"id":"master_flame","name":"Master Flame","symbol":"✹","description":"Clear 40 different levels","levels_cleared_required":40},
+    {"id":"master_gem","name":"Master Gem","symbol":"✧","description":"Clear 150 different levels","levels_cleared_required":150},
     {"id":"achievement_star","name":"Achievement Star","symbol":"✪","description":"Claim 25 game achievements","achievement_claims_required":25},
     {"id":"achievement_crown","name":"Achievement Crown","symbol":"♕","description":"Claim all 200 game achievements","achievement_claims_required":200}
 ]
@@ -203,12 +258,12 @@ const PROFILE_BANNERS = [
     {"id":"royal","name":"Royal Purple","color":"#6d3e9b","description":"A bold purple banner"},
     {"id":"ember","name":"Ember","color":"#a14c42","description":"Warm sunset energy"},
     {"id":"prism","name":"Prism","color":"#5c448f","description":"A vivid violet banner","price":250},
-    {"id":"champion","name":"Champion","color":"#8d6333","description":"Earn 120 total wins across MiniVerse","mastery_wins_required":120},
+    {"id":"champion","name":"Grand Champion","color":"#8d6333","description":"Clear 120 different levels","levels_cleared_required":120},
     {"id":"supporter","name":"Supporter","color":"#a03d6b","description":"A thank-you from NLan Mobile Studios","product":"supporter"},
     {"id":"explorer","name":"Explorer","color":"#29745c","description":"Earn at player level 5","level_required":5},
     {"id":"legend","name":"Legend","color":"#873d73","description":"Earn at player level 10","level_required":10},
-    {"id":"bronze_master","name":"Bronze Master","color":"#77503d","description":"Earn 15 total wins across MiniVerse","mastery_wins_required":15},
-    {"id":"diamond_master","name":"Diamond Master","color":"#236e91","description":"Earn 80 total wins across MiniVerse","mastery_wins_required":80},
+    {"id":"bronze_master","name":"Bronze Master","color":"#77503d","description":"Clear 15 different levels","levels_cleared_required":15},
+    {"id":"diamond_master","name":"Diamond Master","color":"#236e91","description":"Clear 80 different levels","levels_cleared_required":80},
     {"id":"achievement_hunter","name":"Achievement Hunter","color":"#5b3581","description":"Claim 10 game achievements","achievement_claims_required":10},
     {"id":"achievement_legend","name":"Achievement Legend","color":"#805329","description":"Claim 75 game achievements","achievement_claims_required":75}
 ]
@@ -230,7 +285,7 @@ static func find_item(kind: String, id: String) -> Dictionary:
 static func unlock_type(item: Dictionary) -> String:
     if str(item.get("product", "")) != "":
         return "money"
-    for goal in ["level_required", "mastery_wins_required", "achievement_claims_required"]:
+    for goal in ["level_required", "levels_cleared_required", "achievement_claims_required"]:
         if int(item.get(goal, 0)) > 0:
             return "earned"
     return "coins" if int(item.get("price", 0)) > 0 else "free"

@@ -126,13 +126,13 @@ func _run() -> void:
 
     # ---- a miss on a puzzle game ----
     main.achievement_new.clear()
-    main._results_page("memory", 3, 5, false, 6, 1, 2, 10, false)
+    main._results_page("memory", 3, 5, false, 6, 0, 2, 10, false)
     await _frames(3)
     if not _check(_has(main, "KEEP GOING!") and main.find_child("BestChip", true, false) == null and main.find_child("GoalMeter", true, false) == null and main.find_child("NextButton", true, false) == null, "a miss: KEEP GOING!, no best chip, no meter (puzzle), no NEXT LEVEL"):
         return
     var first: TextureRect = main.find_child("ResultStar_0", true, false)
     var second: TextureRect = main.find_child("ResultStar_1", true, false)
-    if not _check(str(first.texture.resource_path).contains("star_filled") and str(second.texture.resource_path).contains("star_empty"), "one filled star and two empty ones"):
+    if not _check(str(first.texture.resource_path).contains("star_empty") and str(second.texture.resource_path).contains("star_empty"), "a miss shows no filled stars"):
         return
     if not _check(_has(main, "RETRY LEVEL 2") and main.find_child("HomeButton", true, false) != null, "retry and home are offered after a miss"):
         return

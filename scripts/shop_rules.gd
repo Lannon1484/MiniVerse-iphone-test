@@ -15,7 +15,7 @@ static func item_state(item: Dictionary, owned: bool, equipped: bool, coins: int
         return "owned"
     if Economy.unlock_type(item) == "money":
         return "premium"
-    if int(item.get("level_required", 0)) > player_level or int(item.get("mastery_wins_required", 0)) > 0 or int(item.get("achievement_claims_required", 0)) > 0:
+    if int(item.get("level_required", 0)) > player_level or int(item.get("levels_cleared_required", 0)) > 0 or int(item.get("achievement_claims_required", 0)) > 0:
         return "locked"
     return "buy" if coins >= int(item.get("price", 0)) else "poor"
 

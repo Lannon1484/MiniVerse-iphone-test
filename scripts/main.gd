@@ -198,8 +198,15 @@ var game_win_counts: Dictionary = {}
 var mastery_rewards_claimed: Dictionary = {}
 var game_achievement_claimed: Dictionary = {}
 var game_achievement_notice := ""
+# Titles and badges are saved once earned, so nothing can take them away.
+var earned_titles: Dictionary = {}
+var earned_badges: Dictionary = {}
+var game_stat_cache: Dictionary = {}
+var game_goal_notice := ""
+var mastery_rank_notice := ""
+var title_earned_notice := ""
+var achievement_update_notice := ""
 var achievement_selected_game := ""
-var achievement_status_filter := "ALL"
 const GAME_ACHIEVEMENT_TIERS = Economy.GAME_ACHIEVEMENT_TIERS
 
 const ACHIEVEMENT_MILESTONES = Economy.ACHIEVEMENT_MILESTONES
@@ -230,14 +237,7 @@ var cosmetic_reward_notice := ""
 const COSMETIC_REWARD_MILESTONES = Economy.COSMETIC_REWARD_MILESTONES
 var equipped_profile_badge := "rookie"
 var badge_notice := ""
-const PROFILE_BADGES := [
-    {"id":"rookie","name":"First Steps","symbol":"★","color":"#a78bfa","requirement":"Available from the start"},
-    {"id":"explorer","name":"Explorer","symbol":"✦","color":"#38bdf8","requirement":"Discover 3 games"},
-    {"id":"collector","name":"Collector","symbol":"◆","color":"#facc15","requirement":"Discover 5 games"},
-    {"id":"champion","name":"Champion","symbol":"✹","color":"#fb923c","requirement":"Win 25 rounds"},
-    {"id":"veteran","name":"Veteran","symbol":"✿","color":"#34d399","requirement":"Play 100 rounds"},
-    {"id":"legend","name":"Legend","symbol":"✧","color":"#fb7185","requirement":"Reach player level 50"}
-]
+const PROFILE_BADGES = Economy.PROFILE_BADGES
 var equipped_avatar_frame := "classic"
 var frame_notice := ""
 const AVATAR_FRAMES = Economy.AVATAR_FRAMES
@@ -290,15 +290,7 @@ var login_total_claims := 0
 # Titles are earned through existing stats, never purchased.
 var equipped_title := "explorer"
 var title_notice := ""
-const PROFILE_TITLES := [
-    {"id":"explorer", "name":"MiniVerse Explorer", "requirement":"Available from the beginning."},
-    {"id":"regular", "name":"Arcade Regular", "requirement":"Play 10 rounds."},
-    {"id":"champion", "name":"Victory Champion", "requirement":"Win 25 rounds."},
-    {"id":"collector", "name":"Star Collector", "requirement":"Earn 20 best-rating stars."},
-    {"id":"hunter", "name":"Achievement Hunter", "requirement":"Unlock 10 achievements."},
-    {"id":"veteran", "name":"Arcade Veteran", "requirement":"Play 100 rounds."},
-    {"id":"master", "name":"Master of MiniVerse", "requirement":"Master all 50 games."}
-]
+const PROFILE_TITLES = Economy.PROFILE_TITLES
 
 var tutorial_overlay: Control
 var pause_overlay: Control
@@ -351,7 +343,7 @@ func _weekly_rewards_ready() -> int:
 
 
 func _rewards_ready_count() -> int:
-    return _daily_rewards_ready() + _weekly_rewards_ready()
+    return _daily_rewards_ready() + _weekly_rewards_ready() + _game_achievements_ready() + _mastery_claimable_count()
 
 
 func _claim_all_challenge_rewards() -> void:
@@ -484,7 +476,8 @@ func _earn_tile_caption(key: String) -> String:
             var week: Array = _earn_week_counts()
             return "%d / %d this week" % [int(week[0]), int(week[1])]
         "achievements":
-            return "%d / %d unlocked" % [_earn_achievements_unlocked(), ACHIEVEMENT_INFO.size()]
+            var waiting: int = _game_achievements_ready()
+            return "%d ready" % waiting if waiting > 0 else "%d / %d unlocked" % [_earn_achievements_unlocked(), ACHIEVEMENT_INFO.size()]
         "mastery":
             var ready: int = _mastery_claimable_count()
             return "%d ready" % ready if ready > 0 else "Rank up your games"
@@ -500,6 +493,8 @@ func _earn_tile_badge_count(key: String) -> int:
             return maxi(0, _daily_rewards_ready() - (1 if _login_can_claim() else 0))
         "weekly":
             return _weekly_rewards_ready()
+        "achievements":
+            return _game_achievements_ready()
         "mastery":
             return _mastery_claimable_count()
     return 0
@@ -516,7 +511,8 @@ func _earn_open(key: String) -> void:
         "achievements":
             achievements()
         "mastery":
-            _open_profile_section("progress")
+            mastery_selected_game = ""
+            game_mastery_page()
         _:
             events()
 
@@ -1306,11 +1302,180 @@ func _decorated_banner_title() -> String:
     return symbol + "  " + _banner_name().to_upper() + "  " + symbol if symbol != "" else _banner_name().to_upper()
 
 
-func _total_mastery_wins() -> int:
-    var total: int = 0
+# ---- Phase 62: how goals are measured. Only different levels count, so replays and losses don't help. ----
+
+# The saved values for one game, or {} if they are damaged.
+func _level_stats_for(source: Dictionary, id: String) -> Dictionary:
+    var per_game: Variant = source.get(id, {})
+    return per_game if typeof(per_game) == TYPE_DICTIONARY else {}
+
+
+# Best stars for each cleared level of a game: {level: stars}. 0 stars means it was cleared before stars were saved.
+func _cleared_levels(id: String) -> Dictionary:
+    var result: Dictionary = {}
+    var wins: Dictionary = _level_stats_for(level_wins, id)
+    var stars: Dictionary = _level_stats_for(level_stars, id)
+    var last: int = LevelData.max_level(id)
+    for source in [wins, stars]:
+        for key in source:
+            var n: int = int(str(key))
+            if n >= 1 and n <= last and not result.has(n) and typeof(source[key]) in [TYPE_INT, TYPE_FLOAT] and int(source[key]) > 0:
+                result[n] = clampi(_level_stat(level_stars, id, str(n)), 0, 3)
+    return result
+
+
+func _levels_cleared(id: String) -> int:
+    return _game_stat(id, "levels")
+
+
+func _total_levels_cleared() -> int:
+    return _goal_stat("levels")
+
+
+# What one game has reached: "levels", "top_level" or "three_star".
+func _game_stat(id: String, stat: String) -> int:
+    # Menus ask for these often, so they are only counted again after the game's records change.
+    var stamp: int = hash([level_wins.get(id), level_stars.get(id)])
+    var saved: Dictionary = game_stat_cache.get(id, {})
+    if saved.is_empty() or int(saved["stamp"]) != stamp:
+        var cleared: Dictionary = _cleared_levels(id)
+        saved = {"stamp": stamp, "levels": cleared.size(), "top_level": 0, "three_star": 0}
+        for n in cleared:
+            saved["top_level"] = maxi(int(saved["top_level"]), int(n))
+            saved["three_star"] += 1 if int(cleared[n]) == 3 else 0
+        game_stat_cache[id] = saved
+    return int(saved.get(stat, 0))
+
+
+# What the player has reached across all games. Used by achievements, titles and badges.
+func _goal_stat(stat: String) -> int:
+    var value: int = 0
+    match stat:
+        "rounds": return total_games_played
+        "wins": return total_wins
+        "games_played": return _discovered_game_count()
+        "player_level": return level
+        "achievements": return _earn_achievements_unlocked()
+        "games_won":
+            for game in GAMES:
+                value += 1 if int(game_win_counts.get(str(game["id"]), 0)) > 0 or _levels_cleared(str(game["id"])) > 0 else 0
+        "gold_games":
+            for game in GAMES:
+                value += 1 if _mastery_rank(str(game["id"])) >= 3 else 0
+        "top_level":
+            for game in GAMES:
+                value = maxi(value, _game_stat(str(game["id"]), stat))
+        "levels", "three_star":
+            for game in GAMES:
+                value += _game_stat(str(game["id"]), stat)
+    return value
+
+
+func _goal_met(item: Dictionary) -> bool:
+    return not item.has("stat") or _goal_stat(str(item["stat"])) >= int(item["goal"])
+
+
+# 0 (Newcomer) to 4 (Diamond). A claimed rank is never lost, even if it was earned by replaying levels before 62.0.
+func _mastery_rank(id: String) -> int:
+    var cleared: int = _levels_cleared(id)
+    var rank: int = 0
+    for i in range(MASTERY_TIERS.size()):
+        var needed: int = int(MASTERY_TIERS[i]["wins"])
+        if cleared >= needed or bool(mastery_rewards_claimed.get("%s:%d" % [id, needed], false)):
+            rank = i + 1
+    return rank
+
+
+# Claimed game achievements, not counting the ones that were replaced in 62.0.
+func _achievement_claims() -> int:
+    var count: int = 0
     for game in GAMES:
-        total += int(game_win_counts.get(str(game["id"]), 0))
-    return total
+        count += _achievement_game_claimed(str(game["id"]))
+    return count
+
+
+# Game achievements in this game that are complete but not claimed.
+func _ready_game_goals(id: String) -> Array[String]:
+    var ready: Array[String] = []
+    for achievement in GAME_ACHIEVEMENT_TIERS:
+        if not bool(game_achievement_claimed.get(id + ":" + str(achievement["id"]), false)) and _game_achievement_progress(id, achievement) >= int(achievement["target"]):
+            ready.append(str(achievement["name"]))
+    return ready
+
+
+# Saves every title and badge whose goal is met. Returns the names of new titles.
+func _keep_titles_and_badges() -> Array[String]:
+    var new_titles: Array[String] = []
+    for item in PROFILE_TITLES:
+        if item.has("stat") and not earned_titles.has(str(item["id"])) and _goal_met(item):
+            earned_titles[str(item["id"])] = true
+            new_titles.append(str(item["name"]))
+    for badge in PROFILE_BADGES:
+        if badge.has("stat") and not earned_badges.has(str(badge["id"])) and _goal_met(badge):
+            earned_badges[str(badge["id"])] = true
+    return new_titles
+
+
+# Runs when a save from before 62.0 is loaded. Gives the player everything the old rules had given them, pays rewards that
+# were waiting to be claimed, then uses the new rules.
+func _upgrade_achievement_rules(old_data: Dictionary) -> void:
+    if not FileAccess.file_exists("user://miniverse_save.pre_62.json"):
+        var copy := FileAccess.open("user://miniverse_save.pre_62.json", FileAccess.WRITE)
+        if copy != null:
+            copy.store_string(JSON.stringify(old_data))
+            copy.close()
+    var coins_before: int = coins
+    var old_wins: int = 0
+    var all_diamond: bool = true
+    for game in GAMES:
+        var id: String = str(game["id"])
+        var wins: int = int(game_win_counts.get(id, 0))
+        old_wins += wins
+        all_diamond = all_diamond and wins >= 50
+        for goal in Economy.OLD_RULES["game_goals"]:
+            var key: String = id + ":" + str(goal["id"])
+            var reached: int = wins if str(goal["type"]) == "wins" else int(game_play_counts.get(id, 0))
+            if reached >= int(goal["target"]) and not bool(game_achievement_claimed.get(key, false)):
+                game_achievement_claimed[key] = true
+                coins += int(goal["coins"])
+        for needed in Economy.OLD_RULES["mastery"]:
+            var mastery_key: String = "%s:%d" % [id, needed]
+            if wins >= int(needed) and not bool(mastery_rewards_claimed.get(mastery_key, false)):
+                mastery_rewards_claimed[mastery_key] = true
+                coins += int(Economy.OLD_RULES["mastery"][needed])
+    var old_claims: int = game_achievement_claimed.size()
+    for look in Economy.OLD_RULES["looks_by_wins"]:
+        if old_wins >= int(look[2]):
+            _owned_items(str(look[0]))[str(look[1])] = true
+    for look in Economy.OLD_RULES["looks_by_claims"]:
+        if old_claims >= int(look[2]):
+            _owned_items(str(look[0]))[str(look[1])] = true
+    var old_achievements: int = 0
+    for id in achievement_claimed:
+        old_achievements += 1 if bool(achievement_claimed[id]) else 0
+    for entry in [["regular", total_games_played >= 10], ["champion", total_wins >= 25], ["collector", _profile_total_stars() >= 20],
+            ["hunter", old_achievements >= 10], ["veteran", total_games_played >= 100], ["master", all_diamond]]:
+        if entry[1]:
+            earned_titles[entry[0]] = true
+    for entry in [["champion", total_wins >= 25], ["veteran", total_games_played >= 100]]:
+        if entry[1]:
+            earned_badges[entry[0]] = true
+    # Before levels were recorded one by one, only the number cleared was saved. Levels are always cleared in order.
+    var completed: Dictionary = Difficulty.completed_map()
+    for game in GAMES:
+        var id: String = str(game["id"])
+        for n in range(1, mini(int(completed.get(id, 0)), LevelData.max_level(id)) + 1):
+            if _level_stat(level_wins, id, str(n)) == 0 and _level_stat(level_stars, id, str(n)) == 0:
+                _set_level_stat(level_wins, id, str(n), 1)
+    _award_achievements()
+    _keep_titles_and_badges()
+    if total_games_played > 0:
+        achievement_update_notice = "There are new goals for clearing new levels, earning stars and trying more games. You keep everything you unlocked."
+        if not achievement_new.is_empty():
+            achievement_update_notice += " Your progress has already earned %d of the new achievements." % achievement_new.size()
+        if coins > coins_before:
+            achievement_update_notice += " You got %d coins for these and any rewards you hadn't claimed." % (coins - coins_before)
+    achievement_new.clear()
 
 
 # ---- Phase 61: the unlock rules for all eight kinds of cosmetic. Types and prices are in scripts/economy.gd. ----
@@ -1341,7 +1506,9 @@ func _item_owned(kind: String, item: Dictionary) -> bool:
 
 
 func _item_goal_met(item: Dictionary) -> bool:
-    return level >= int(item.get("level_required", 0)) and _total_mastery_wins() >= int(item.get("mastery_wins_required", 0)) and game_achievement_claimed.size() >= int(item.get("achievement_claims_required", 0))
+    var levels_goal: int = int(item.get("levels_cleared_required", 0))
+    var claims_goal: int = int(item.get("achievement_claims_required", 0))
+    return level >= int(item.get("level_required", 0)) and (levels_goal == 0 or _total_levels_cleared() >= levels_goal) and (claims_goal == 0 or _achievement_claims() >= claims_goal)
 
 
 # Short text on a locked item: its price, its goal, or the pack it comes in.
@@ -1352,7 +1519,7 @@ func _item_lock_text(item: Dictionary) -> String:
         "earned":
             if int(item.get("achievement_claims_required", 0)) > 0:
                 return _achievement_cosmetic_progress(item)
-            if int(item.get("mastery_wins_required", 0)) > 0:
+            if int(item.get("levels_cleared_required", 0)) > 0:
                 return _mastery_cosmetic_progress(item)
             return "LEVEL %d" % int(item["level_required"])
     return "%d coins" % int(item.get("price", 0))
@@ -1381,11 +1548,11 @@ func _item_button_text(item: Dictionary, state: String) -> String:
 
 # The unlock part of a _pf_cosmetic_card() spec.
 func _item_unlock_spec(item: Dictionary, state: String) -> Dictionary:
-    var wins_goal: int = int(item.get("mastery_wins_required", 0))
+    var levels_goal: int = int(item.get("levels_cleared_required", 0))
     var claims_goal: int = int(item.get("achievement_claims_required", 0))
-    var goal: int = maxi(wins_goal, claims_goal)
+    var goal: int = maxi(levels_goal, claims_goal)
     return {"state": state, "lock_text": _item_lock_text(item), "button": _item_button_text(item, state), "goal": goal,
-        "current": _total_mastery_wins() if wins_goal > 0 else game_achievement_claimed.size(), "disabled": goal > 0 and state == "locked"}
+        "current": _total_levels_cleared() if levels_goal > 0 else _achievement_claims(), "disabled": goal > 0 and state == "locked"}
 
 
 # Equips an item, or unlocks it. This is the only place where coins are spent.
@@ -1409,8 +1576,8 @@ func _choose_cosmetic(kind: String, id: String) -> void:
             "earned":
                 if int(item.get("achievement_claims_required", 0)) > 0:
                     _cosmetic_notice(kind, "Claim more game achievements! " + _achievement_cosmetic_progress(item))
-                elif int(item.get("mastery_wins_required", 0)) > 0:
-                    _cosmetic_notice(kind, "Keep winning games! " + _mastery_cosmetic_progress(item))
+                elif int(item.get("levels_cleared_required", 0)) > 0:
+                    _cosmetic_notice(kind, "Clear more new levels! " + _mastery_cosmetic_progress(item))
                 else:
                     _cosmetic_notice(kind, "Reach level %d to unlock %s." % [int(item["level_required"]), item_name])
             "coins":
@@ -1480,12 +1647,12 @@ func _product_owned(product: Dictionary) -> bool:
 
 func _achievement_cosmetic_progress(item: Dictionary) -> String:
     var goal: int = int(item.get("achievement_claims_required", 0))
-    return "%d / %d ACHIEVEMENTS CLAIMED" % [mini(game_achievement_claimed.size(), goal), goal]
+    return "%d / %d ACHIEVEMENTS CLAIMED" % [mini(_achievement_claims(), goal), goal]
 
 
 func _mastery_cosmetic_progress(item: Dictionary) -> String:
-    var goal: int = int(item.get("mastery_wins_required", 0))
-    return "%d / %d TOTAL WINS" % [mini(_total_mastery_wins(), goal), goal]
+    var goal: int = int(item.get("levels_cleared_required", 0))
+    return "%d / %d LEVELS CLEARED" % [mini(_total_levels_cleared(), goal), goal]
 
 
 func _banner_decoration_owned(item: Dictionary) -> bool:
@@ -1836,6 +2003,7 @@ func _profile_badges_page() -> void:
         grid.add_child(_pf_cosmetic_card({"id": id, "title": str(badge["name"]), "desc": str(badge["requirement"]), "state": state,
             "preview": _pf_symbol(str(badge["symbol"]), color),
             "button": ProfileRules.button_for(state, 0, 0, 0, 0) if unlocked else "LOCKED", "disabled": not unlocked,
+            "goal": int(badge.get("goal", 0)), "current": 0 if unlocked else _goal_stat(str(badge["stat"])),
             "on_press": press_cb, "color": color.darkened(0.2)}))
 
 
@@ -1849,6 +2017,8 @@ func _profile_titles_page() -> void:
         var unlocked: bool = _title_unlocked(id)
         var state: String = ProfileRules.cosmetic_state(unlocked, equipped_title == id)
         var col: VBoxContainer = _pf_row("♛" if unlocked else "◆", FantasyTheme.GOLD if unlocked else MUTED, str(item["name"]), str(item["requirement"]), state, "EQUIPPED" if state == "equipped" else ("UNLOCKED" if unlocked else "LOCKED"), "Title_%s" % id)
+        if not unlocked:
+            _goal_progress(col, _goal_stat(str(item["stat"])), int(item["goal"]))
         if state == "owned":
             var chosen: String = id
             col.add_child(_button("EQUIP", func(): _equip_profile_title(chosen), Color("#344a9b"), 48))
@@ -1978,7 +2148,7 @@ func _profile_collection_page() -> void:
     _fantasy_reward_card("KEEP COLLECTING", "Some looks cost coins, some are earned by playing, and premium looks are sold for real money. You can get every reward above without paying.")
 
 
-func _profile_milestones_page(unlocked_achievements: int, total_stars: int) -> void:
+func _profile_milestones_page() -> void:
     var collected_count: int = _discovered_game_count()
     var claimed_count: int = 0
     for collection_milestone in COLLECTION_MILESTONES:
@@ -1999,12 +2169,10 @@ func _profile_milestones_page(unlocked_achievements: int, total_stars: int) -> v
         if unlock_level > 0:
             var is_unlocked: bool = owned_themes.has(str(cosmetic["id"]))
             _pf_row("✹", FantasyTheme.GOLD if is_unlocked else MUTED, str(cosmetic["name"]), "Level %d milestone. %s" % [unlock_level, "Available in Shop > Themes." if is_unlocked else "Keep leveling to earn this theme."], "owned" if is_unlocked else "locked", "UNLOCKED" if is_unlocked else "LEVEL %d" % unlock_level)
-    _home_section_title("PERSONAL MILESTONES")
-    _profile_milestone("First Steps", "Finish 10 mini-game rounds.", total_games_played >= 10)
-    _profile_milestone("Winning Habit", "Clear 25 levels across all games.", total_wins >= 25)
-    _profile_milestone("Star Collector", "Collect 20 best-rating stars.", total_stars >= 20)
-    _profile_milestone("Achievement Hunter", "Unlock 10 achievements.", unlocked_achievements >= 10)
-    _profile_milestone("Master of MiniVerse", "Reach Master rank in all %d mini-games." % GAMES.size(), _profile_master_count() >= GAMES.size())
+    _home_section_title("TITLES TO EARN")
+    for title_item in PROFILE_TITLES:
+        if title_item.has("stat"):
+            _profile_milestone(str(title_item["name"]), str(title_item["requirement"]), _title_unlocked(str(title_item["id"])))
 
 
 # Phase 45: Avatar Frames page - a big preview of your avatar in the equipped frame, then a 2-column grid of frame cards.
@@ -2846,14 +3014,9 @@ func _profile_favorite() -> String:
 
 # Mastery is calculated from existing wins, so old saves retain their progress.
 const MASTERY_TARGETS := [0, 3, 10, 25, 50]
-const MASTERY_NAMES := ["Newcomer", "Apprentice", "Specialist", "Expert", "Master"]
+const MASTERY_NAMES := ["Newcomer", "Bronze", "Silver", "Gold", "Diamond"]
 
-func _mastery_tier(wins: int) -> int:
-    var tier := 0
-    for i in range(MASTERY_TARGETS.size()):
-        if wins >= MASTERY_TARGETS[i]:
-            tier = i
-    return tier
+
 
 
 func _profile_progress(label_text: String, current: int, target: int, accent: Color) -> void:
@@ -2894,37 +3057,19 @@ func _profile_total_stars() -> int:
 
 
 func _profile_achievement_count() -> int:
-    var count := 0
-    for achievement_id in achievement_claimed.keys():
-        if bool(achievement_claimed[achievement_id]):
-            count += 1
-    return count
+    return _earn_achievements_unlocked()
 
 
 func _profile_master_count() -> int:
-    var count := 0
-    for game in GAMES:
-        if int(game_win_counts.get(str(game["id"]), 0)) >= 50:
-            count += 1
-    return count
+    return _goal_stat("gold_games")
 
 
 func _title_unlocked(title_id: String) -> bool:
-    match title_id:
-        "explorer":
-            return true
-        "regular":
-            return total_games_played >= 10
-        "champion":
-            return total_wins >= 25
-        "collector":
-            return _profile_total_stars() >= 20
-        "hunter":
-            return _profile_achievement_count() >= 10
-        "veteran":
-            return total_games_played >= 100
-        "master":
-            return _profile_master_count() >= GAMES.size()
+    if earned_titles.has(title_id):
+        return true
+    for item in PROFILE_TITLES:
+        if str(item["id"]) == title_id:
+            return _goal_met(item)
     return false
 
 
@@ -3047,13 +3192,11 @@ func _profile_progress_panel() -> void:
 
 
 func _badge_unlocked(badge_id: String) -> bool:
-    match badge_id:
-        "rookie": return true
-        "explorer": return _discovered_game_count() >= 3
-        "collector": return _discovered_game_count() >= 5
-        "champion": return total_wins >= 25
-        "veteran": return total_games_played >= 100
-        "legend": return level >= 50
+    if earned_badges.has(badge_id):
+        return true
+    for badge in PROFILE_BADGES:
+        if str(badge["id"]) == badge_id:
+            return _goal_met(badge)
     return false
 
 
@@ -3183,36 +3326,33 @@ func _progression_milestone_highlights() -> void:
     var completed: Array[String] = []
     var upcoming: Array[Dictionary] = []
     var discovered: int = _discovered_game_count()
-    for target in [3, 5, 8, 10, 13]:
+    for target in COLLECTION_MILESTONES.map(func(milestone): return int(milestone["count"])):
         if discovered >= target:
             completed.append("Explorer: %d games discovered" % target)
         else:
             upcoming.append({"label":"Discover %d games" % target, "current":discovered, "target":target, "remaining":target - discovered, "group":"exploration"})
-    var claimed: int = game_achievement_claimed.size()
+    var claimed: int = _achievement_claims()
     for target in ACHIEVEMENT_MILESTONES:
         if claimed >= int(target):
             completed.append("Achievement collector: %d rewards claimed" % target)
         else:
             upcoming.append({"label":"Claim %d game achievements" % target, "current":claimed, "target":int(target), "remaining":int(target) - claimed, "group":"achievements"})
-    var total_wins: int = _total_mastery_wins()
-    for target in Economy.WIN_MILESTONES:
-        if total_wins >= target:
-            completed.append("Mastery: %d combined wins" % target)
+    var levels_done: int = _total_levels_cleared()
+    for target in Economy.LEVEL_MILESTONES:
+        if levels_done >= target:
+            completed.append("%d different levels cleared" % target)
         else:
-            upcoming.append({"label":"Earn %d total wins" % target, "current":total_wins, "target":target, "remaining":target - total_wins, "group":"mastery"})
+            upcoming.append({"label":"Clear %d different levels" % target, "current":levels_done, "target":target, "remaining":target - levels_done, "group":"mastery"})
     var diamond_games: int = 0
     for game in GAMES:
         var game_id: String = str(game["id"])
-        var wins: int = int(game_win_counts.get(game_id, 0))
-        if wins >= 50:
+        var rank: int = _mastery_rank(game_id)
+        if rank >= MASTERY_TIERS.size():
             diamond_games += 1
         else:
-            var next_target: int = 3
-            for tier in MASTERY_TIERS:
-                if wins < int(tier["wins"]):
-                    next_target = int(tier["wins"])
-                    break
-            upcoming.append({"label":"%s: %s mastery" % [str(game["title"]), _next_mastery_rank_label(wins)], "current":wins, "target":next_target, "remaining":next_target - wins, "group":"mastery"})
+            var next_target: int = int(MASTERY_TIERS[rank]["wins"])
+            var cleared: int = _levels_cleared(game_id)
+            upcoming.append({"label":"%s: %s mastery" % [str(game["title"]), str(MASTERY_TIERS[rank]["name"])], "current":cleared, "target":next_target, "remaining":next_target - cleared, "group":"mastery"})
     if diamond_games > 0:
         completed.append("Diamond master in %d game(s)" % diamond_games)
     upcoming.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
@@ -3239,14 +3379,10 @@ func _progression_milestone_highlights() -> void:
             _card(str(goal["label"]).to_upper(), "%d / %d  •  %d remaining" % [int(goal["current"]), int(goal["target"]), int(goal["remaining"])])
             _profile_progress("Milestone progress", int(goal["current"]), int(goal["target"]), Color("#66cfd5"))
     content.add_child(_button("VIEW GAME MASTERY", game_mastery_page, PANEL2, 48))
-    content.add_child(_button("VIEW GAME ACHIEVEMENTS", game_achievements_page, PANEL2, 48))
+    content.add_child(_button("VIEW GAME ACHIEVEMENTS", func(): _select_achievement_game(""), PANEL2, 48))
 
 
-func _next_mastery_rank_label(wins: int) -> String:
-    for tier in MASTERY_TIERS:
-        if wins < int(tier["wins"]):
-            return str(tier["name"])
-    return "Diamond"
+
 
 
 func progression_overview() -> void:
@@ -3265,12 +3401,12 @@ func progression_overview() -> void:
     var mastery_count: int = 0
     var diamond_count: int = 0
     for game in GAMES:
-        var wins: int = int(game_win_counts.get(str(game["id"]), 0))
-        if wins >= 3:
+        var rank: int = _mastery_rank(str(game["id"]))
+        if rank >= 1:
             mastery_count += 1
-        if wins >= 50:
+        if rank >= 4:
             diamond_count += 1
-    _card("GAME MASTERY", "%d total wins  •  %d Bronze+ games  •  %d Diamond games  •  %d rewards ready" % [_total_mastery_wins(), mastery_count, diamond_count, _mastery_claimable_count()])
+    _card("GAME MASTERY", "%d levels cleared  •  %d Bronze+ games  •  %d Diamond games  •  %d rewards ready" % [_total_levels_cleared(), mastery_count, diamond_count, _mastery_claimable_count()])
     _profile_progress("Games with Bronze mastery", mastery_count, GAMES.size(), Color("#d29a65"))
     _profile_progress("Games with Diamond mastery", diamond_count, GAMES.size(), Color("#5dcdec"))
     content.add_child(_button("VIEW GAME MASTERY", game_mastery_page, PANEL2, 50))
@@ -3281,10 +3417,10 @@ func progression_overview() -> void:
             if _game_achievement_progress(game_id, achievement) >= int(achievement["target"]):
                 achieved += 1
     var achievement_total: int = GAMES.size() * GAME_ACHIEVEMENT_TIERS.size()
-    _card("GAME ACHIEVEMENTS", "%d / %d completed  •  %d claimed  •  %d rewards ready" % [achieved, achievement_total, game_achievement_claimed.size(), _game_achievements_ready()])
+    _card("GAME ACHIEVEMENTS", "%d / %d completed  •  %d claimed  •  %d rewards ready" % [achieved, achievement_total, _achievement_claims(), _game_achievements_ready()])
     _profile_progress("Challenges completed", achieved, achievement_total, Color("#f0c36b"))
-    _profile_progress("Rewards claimed", game_achievement_claimed.size(), achievement_total, Color("#7ce2aa"))
-    content.add_child(_button("VIEW GAME ACHIEVEMENTS", game_achievements_page, PANEL2, 50))
+    _profile_progress("Rewards claimed", _achievement_claims(), achievement_total, Color("#7ce2aa"))
+    content.add_child(_button("VIEW GAME ACHIEVEMENTS", func(): _select_achievement_game(""), PANEL2, 50))
     _progression_milestone_highlights()
     _card("PLAYER MILESTONES", "Track your player level, badges and other long-term goals.")
     content.add_child(_button("VIEW PLAYER MILESTONES", func(): _open_profile_section("milestones"), PANEL2, 50))
@@ -3401,7 +3537,7 @@ func player_profile() -> void:
     if profile_section == "titles":
         _profile_titles_page()
     if profile_section == "milestones":
-        _profile_milestones_page(unlocked_achievements, total_stars)
+        _profile_milestones_page()
     if profile_section == "games":
         _profile_games_list()
 
@@ -3558,12 +3694,12 @@ func _profile_games_list() -> void:
         , _theme_color(), 56))
 
 
-func _profile_game_row(g: Dictionary, ctx: Dictionary) -> PanelContainer:
+func _profile_game_row(g: Dictionary, _ctx: Dictionary) -> PanelContainer:
     var id: String = str(g.id)
     var wins: int = int(game_win_counts.get(id, 0))
     var played: int = int(game_play_counts.get(id, 0))
     var stars: int = clampi(int(best_stars.get(id, 0)), 0, 3)
-    var cleared: int = int((ctx["completed"] as Dictionary).get(id, 0))
+    var cleared: int = _levels_cleared(id)
     var card := PanelContainer.new()
     var style := _fantasy_game_card_style()
     style.set_content_margin_all(8)
@@ -3594,17 +3730,18 @@ func _profile_game_row(g: Dictionary, ctx: Dictionary) -> PanelContainer:
     name_label.add_theme_font_size_override("font_size", TextSize.px(19))
     name_label.add_theme_color_override("font_color", FantasyTheme.GOLD)
     col.add_child(name_label)
-    var tier: int = _mastery_tier(wins)
+    var tier: int = _mastery_rank(id)
+    var next_rank: int = int(MASTERY_TARGETS[mini(tier + 1, MASTERY_TARGETS.size() - 1)])
+    var top_rank: bool = tier == MASTERY_TARGETS.size() - 1
     var rank_label := Label.new()
-    rank_label.text = "%s  •  %d WINS" % [str(MASTERY_NAMES[tier]).to_upper(), wins]
+    rank_label.text = "%s  •  CLEARED %d" % [str(MASTERY_NAMES[tier]).to_upper(), cleared]
     rank_label.add_theme_font_size_override("font_size", TextSize.px(14))
     rank_label.add_theme_color_override("font_color", Color("#a8e6d0"))
     col.add_child(rank_label)
-    var progress: Array = ProfileRules.mastery_progress(wins, MASTERY_TARGETS)
     var bar := ProgressBar.new()
     bar.min_value = 0.0
-    bar.max_value = float(maxi(int(progress[1]), 1))
-    bar.value = float(mini(int(progress[0]), int(progress[1])))
+    bar.max_value = float(next_rank)
+    bar.value = float(next_rank if top_rank else mini(cleared, next_rank))
     bar.show_percentage = false
     bar.custom_minimum_size = Vector2(0, 9)
     var track := StyleBoxFlat.new()
@@ -3617,7 +3754,7 @@ func _profile_game_row(g: Dictionary, ctx: Dictionary) -> PanelContainer:
     bar.add_theme_stylebox_override("fill", fill)
     col.add_child(bar)
     var detail := Label.new()
-    detail.text = "Played %d  •  Win rate %s  •  Best %s%s  •  Levels %d" % [played, _stat_rate(wins, played), "★".repeat(stars), "☆".repeat(3 - stars), cleared]
+    detail.text = "Played %d  •  Win rate %s  •  Best %s%s" % [played, _stat_rate(wins, played), "★".repeat(stars), "☆".repeat(3 - stars)]
     detail.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     detail.add_theme_font_size_override("font_size", TextSize.px(13))
     detail.add_theme_color_override("font_color", MUTED)
@@ -3662,6 +3799,9 @@ func home():
     # Phase 39: the Home screen was redesigned: hero scene, one big play button, illustrated shortcuts,
     # a daily challenge card with the featured game, the player card, and a compact recent-games row.
     _home_hero()
+    if achievement_update_notice != "":
+        _fantasy_reward_card("ACHIEVEMENTS UPDATED", achievement_update_notice, "ready")
+        content.add_child(_button("SEE ACHIEVEMENTS", achievements, Color("#34d399"), 52))
     content.add_child(_menu_button("PLAY A RANDOM GAME", _random_game, Color("#36e58a"), "play", 60))
     var fantasy_actions := HBoxContainer.new()
     fantasy_actions.add_theme_constant_override("separation", 6)
@@ -4053,7 +4193,7 @@ func _game_card(g: Dictionary) -> PanelContainer:
     level_info.add_theme_color_override("font_color", Color("#ffe29e"))
     details.add_child(level_info)
     var mastery_label := Label.new()
-    mastery_label.text = "MASTERY: %s  •  %d WINS" % [_mastery_tier_name(str(g.id)).to_upper(), int(game_win_counts.get(str(g.id), 0))]
+    mastery_label.text = "MASTERY: %s  •  CLEARED %d" % [_mastery_tier_name(str(g.id)).to_upper(), _levels_cleared(str(g.id))]
     mastery_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     mastery_label.add_theme_font_size_override("font_size", TextSize.px(15))
     mastery_label.add_theme_color_override("font_color", Color("#a8e6d0"))
@@ -4221,23 +4361,13 @@ func _collection_milestone_cards() -> void:
 
 
 func _mastery_tier_name(game_id: String) -> String:
-    var wins: int = int(game_win_counts.get(game_id, 0))
-    var tier_name: String = "Newcomer"
-    for tier in MASTERY_TIERS:
-        if wins >= int(tier["wins"]):
-            tier_name = str(tier["name"])
-    return tier_name
+    return str(MASTERY_NAMES[_mastery_rank(game_id)])
 
 
 func _mastery_claimable_count() -> int:
     var count: int = 0
     for game in GAMES:
-        var game_id: String = str(game["id"])
-        var wins: int = int(game_win_counts.get(game_id, 0))
-        for tier in MASTERY_TIERS:
-            var key: String = game_id + ":" + str(tier["wins"])
-            if wins >= int(tier["wins"]) and not bool(mastery_rewards_claimed.get(key, false)):
-                count += 1
+        count += _mastery_game_ready(str(game["id"]))
     return count
 
 
@@ -4246,10 +4376,10 @@ func _claim_all_mastery_rewards() -> void:
     var count: int = 0
     for game in GAMES:
         var game_id: String = str(game["id"])
-        var wins: int = int(game_win_counts.get(game_id, 0))
+        var cleared: int = _levels_cleared(game_id)
         for tier in MASTERY_TIERS:
             var key: String = game_id + ":" + str(tier["wins"])
-            if wins >= int(tier["wins"]) and not bool(mastery_rewards_claimed.get(key, false)):
+            if cleared >= int(tier["wins"]) and not bool(mastery_rewards_claimed.get(key, false)):
                 mastery_rewards_claimed[key] = true
                 total += int(tier["coins"])
                 count += 1
@@ -4263,26 +4393,24 @@ func _claim_all_mastery_rewards() -> void:
 
 
 func _game_achievement_progress(game_id: String, achievement: Dictionary) -> int:
-    if str(achievement["type"]) == "plays":
-        return int(game_play_counts.get(game_id, 0))
-    return int(game_win_counts.get(game_id, 0))
+    var reached: int = _game_stat(game_id, str(achievement["type"]))
+    # A win from before levels were recorded still counts as the first one.
+    if str(achievement["type"]) == "levels" and reached == 0 and int(game_win_counts.get(game_id, 0)) > 0:
+        return 1
+    return reached
 
 
 func _game_achievements_ready() -> int:
     var ready: int = 0
     for game in GAMES:
-        var game_id: String = str(game["id"])
-        for achievement in GAME_ACHIEVEMENT_TIERS:
-            var claim_key: String = game_id + ":" + str(achievement["id"])
-            if _game_achievement_progress(game_id, achievement) >= int(achievement["target"]) and not bool(game_achievement_claimed.get(claim_key, false)):
-                ready += 1
+        ready += _ready_game_goals(str(game["id"])).size()
     return ready
 
 
 func _claim_all_game_achievements() -> void:
     var count: int = 0
     var earned: int = 0
-    var claimed_before: int = game_achievement_claimed.size()
+    var claimed_before: int = _achievement_claims()
     for game in GAMES:
         var game_id: String = str(game["id"])
         for achievement in GAME_ACHIEVEMENT_TIERS:
@@ -4294,7 +4422,7 @@ func _claim_all_game_achievements() -> void:
     if count > 0:
         coins += earned
         game_achievement_notice = "Claimed %d achievements and earned %d coins!" % [count, earned]
-        if ACHIEVEMENT_MILESTONES.any(func(goal): return claimed_before < goal and game_achievement_claimed.size() >= goal):
+        if ACHIEVEMENT_MILESTONES.any(func(goal): return claimed_before < goal and _achievement_claims() >= goal):
             game_achievement_notice += " A new showcase cosmetic is unlocked!"
     else:
         game_achievement_notice = "No unclaimed achievements yet."
@@ -4319,70 +4447,53 @@ func _achievement_game_claimed(game_id: String) -> int:
 
 func _select_achievement_game(game_id: String) -> void:
     achievement_selected_game = game_id
-    achievement_status_filter = "ALL"
-    game_achievements_page()
-
-
-func _set_achievement_status_filter(status: String) -> void:
-    achievement_status_filter = status
     game_achievements_page()
 
 
 func game_achievements_page() -> void:
-    current_tab = "games"
+    current_tab = "rewards"
+    achievement_update_notice = ""
     _shell()
-    _heading("Game Achievements", "Choose a game to see its four challenges.")
-    var ready: int = _game_achievements_ready()
+    _earn_back_button()
+    _heading("Game Achievements", "Every game has the same four goals. Replays only help if you earn more stars.")
+    _achievement_tabs(true)
     var total: int = GAMES.size() * GAME_ACHIEVEMENT_TIERS.size()
-    _card("ACHIEVEMENT COLLECTION", "%d / %d claimed  •  %d ready to collect" % [game_achievement_claimed.size(), total, ready])
+    var ready: int = _game_achievements_ready()
+    _earn_strip("CLAIMED", _achievement_claims(), total, Color("#fbbf24"))
     if game_achievement_notice != "":
-        _card("LATEST REWARD", game_achievement_notice)
+        _fantasy_reward_card("LATEST REWARD", game_achievement_notice, "ready")
+        game_achievement_notice = ""
     if ready > 0:
         content.add_child(_button("CLAIM ALL ACHIEVEMENT REWARDS (%d)" % ready, _claim_all_game_achievements, Color("#fbbf24"), 56))
     if achievement_selected_game == "":
-        _heading("Choose a Mini-Game", "See progress without scrolling through all %d achievements." % (GAMES.size() * GAME_ACHIEVEMENT_TIERS.size()))
+        # Games with a reward to claim come first.
+        var waiting: Array = []
+        var others: Array = []
         for game in GAMES:
-            var game_id: String = str(game["id"])
-            var claimed: int = _achievement_game_claimed(game_id)
-            var game_ready: int = 0
-            for achievement in GAME_ACHIEVEMENT_TIERS:
-                var claim_key: String = game_id + ":" + str(achievement["id"])
-                if _game_achievement_progress(game_id, achievement) >= int(achievement["target"]) and not bool(game_achievement_claimed.get(claim_key, false)):
-                    game_ready += 1
-            var suffix: String = "  •  %d READY" % game_ready if game_ready > 0 else ""
-            content.add_child(_button("%s  •  %d/%d%s" % [str(game["title"]), claimed, GAME_ACHIEVEMENT_TIERS.size(), suffix], func(): _select_achievement_game(game_id), _theme_color() if game_ready > 0 else PANEL2, 50))
-        _card("EXCLUSIVE COSMETICS", "Claim 10, 25, 75 and all 200 game achievements to earn special banner cosmetics.")
+            var game_ready: int = _ready_game_goals(str(game["id"])).size()
+            (waiting if game_ready > 0 else others).append([game, game_ready])
+        for entry in waiting + others:
+            var game_id: String = str(entry[0]["id"])
+            var suffix: String = "  •  %d READY" % int(entry[1]) if int(entry[1]) > 0 else ""
+            content.add_child(_button("%s  •  %d/%d%s" % [str(entry[0]["title"]), _achievement_game_claimed(game_id), GAME_ACHIEVEMENT_TIERS.size(), suffix], func(): _select_achievement_game(game_id), _theme_color() if int(entry[1]) > 0 else PANEL2, 50))
+        _fantasy_reward_card("LOOKS TO EARN", "Claim %s game achievements to unlock a new look each time. The last one needs all %d." % [", ".join(ACHIEVEMENT_MILESTONES.map(func(goal): return str(goal))), total])
         content.add_child(_button("VIEW ACHIEVEMENT BANNERS", func(): _open_profile_section("banners"), PANEL2, 48))
         content.add_child(_button("VIEW ACHIEVEMENT DECORATIONS", func(): _open_profile_section("decorations"), PANEL2, 48))
-        content.add_child(_button("BACK TO GAME LIBRARY", library, PANEL2, 52))
+        content.add_child(_button("VIEW ACHIEVEMENT FRAMES", func(): _open_profile_section("frames"), PANEL2, 48))
+        _earn_back_button()
         return
 
     content.add_child(_button("BACK TO ALL GAMES", func(): _select_achievement_game(""), PANEL2, 52))
-    _heading(_achievement_game_name(achievement_selected_game), "%d of 4 achievements claimed" % _achievement_game_claimed(achievement_selected_game))
-    var filters := HFlowContainer.new()
-    filters.add_theme_constant_override("h_separation", 8)
-    filters.add_theme_constant_override("v_separation", 8)
-    content.add_child(filters)
-    for status in ["ALL", "READY", "IN PROGRESS", "CLAIMED"]:
-        var selected_status: String = status
-        var chip := _button(status, func(): _set_achievement_status_filter(selected_status), _theme_color() if achievement_status_filter == status else PANEL2, 42)
-        chip.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-        chip.add_theme_font_size_override("font_size", TextSize.px(15))
-        filters.add_child(chip)
-    var shown: int = 0
+    _heading(_achievement_game_name(achievement_selected_game), "%d of %d achievements claimed" % [_achievement_game_claimed(achievement_selected_game), GAME_ACHIEVEMENT_TIERS.size()])
     for achievement in GAME_ACHIEVEMENT_TIERS:
-        var claim_key: String = achievement_selected_game + ":" + str(achievement["id"])
         var progress: int = _game_achievement_progress(achievement_selected_game, achievement)
         var target: int = int(achievement["target"])
-        var claimed: bool = bool(game_achievement_claimed.get(claim_key, false))
-        var unlocked: bool = progress >= target
-        var status: String = "CLAIMED" if claimed else ("READY" if unlocked else "IN PROGRESS")
-        if achievement_status_filter != "ALL" and achievement_status_filter != status:
-            continue
-        shown += 1
-        _card(str(achievement["name"]).to_upper() + "  •  " + status, "%s  •  %d / %d  •  +%d coins" % [str(achievement["desc"]), mini(progress, target), target, int(achievement["coins"])])
-    if shown == 0:
-        _card("NOTHING HERE YET", "No achievements match this filter. Try All to see every challenge.")
+        var claimed: bool = bool(game_achievement_claimed.get(achievement_selected_game + ":" + str(achievement["id"]), false))
+        var state: String = "owned" if claimed else ("equipped" if progress >= target else "locked")
+        var chip: String = "CLAIMED" if claimed else ("READY" if progress >= target else "+%d COINS" % int(achievement["coins"]))
+        var col: VBoxContainer = _pf_row("★" if claimed or progress >= target else "◆", FantasyTheme.GOLD if claimed or progress >= target else MUTED, str(achievement["name"]), str(achievement["desc"]), state, chip)
+        if not claimed:
+            _goal_progress(col, progress, target)
     content.add_child(_button("BACK TO ALL GAMES", func(): _select_achievement_game(""), PANEL2, 52))
 
 
@@ -4398,27 +4509,27 @@ func _set_mastery_rank_filter(rank: String) -> void:
 
 func _mastery_game_ready(game_id: String) -> int:
     var ready: int = 0
-    var wins: int = int(game_win_counts.get(game_id, 0))
+    var cleared: int = _levels_cleared(game_id)
     for tier in MASTERY_TIERS:
-        var key: String = game_id + ":" + str(tier["wins"])
-        if wins >= int(tier["wins"]) and not bool(mastery_rewards_claimed.get(key, false)):
+        if cleared >= int(tier["wins"]) and not bool(mastery_rewards_claimed.get(game_id + ":" + str(tier["wins"]), false)):
             ready += 1
     return ready
 
 
 func game_mastery_page() -> void:
-    current_tab = "games"
+    current_tab = "rewards"
     _shell()
-    _heading("Game Mastery", "Choose a mini-game to explore its mastery ranks.")
+    _earn_back_button()
+    _heading("Game Mastery", "Clear different levels in a game to raise its rank. Replays don't count.")
     var ready: int = _mastery_claimable_count()
-    _card("MASTERY OVERVIEW", "%d rewards ready  •  %d total wins across %d games" % [ready, _total_mastery_wins(), GAMES.size()])
+    _card("MASTERY OVERVIEW", "%d rewards ready  •  %d different levels cleared" % [ready, _total_levels_cleared()])
     if mastery_notice != "":
         _card("MASTERY UPDATE", mastery_notice)
     if ready > 0:
         content.add_child(_button("CLAIM ALL MASTERY REWARDS (%d)" % ready, _claim_all_mastery_rewards, Color("#fbbf24"), 56))
     if mastery_selected_game == "":
-        content.add_child(_button("GAME ACHIEVEMENTS (%d READY)" % _game_achievements_ready(), game_achievements_page, PANEL2, 48))
-        _card("MASTERY COSMETICS", "%d total wins  •  New looks at %s wins" % [_total_mastery_wins(), ", ".join(Economy.WIN_MILESTONES.map(func(wins): return str(wins)))])
+        content.add_child(_button("GAME ACHIEVEMENTS (%d READY)" % _game_achievements_ready(), func(): _select_achievement_game(""), PANEL2, 48))
+        _card("LOOKS TO EARN", "%d levels cleared  •  New looks at %s" % [_total_levels_cleared(), ", ".join(Economy.LEVEL_MILESTONES.map(func(goal): return str(goal)))])
         content.add_child(_button("VIEW MASTERY BANNERS", func(): _open_profile_section("banners"), PANEL2, 48))
         content.add_child(_button("VIEW MASTERY DECORATIONS", func(): _open_profile_section("decorations"), PANEL2, 48))
         _heading("Filter by Rank", "Find games at a particular mastery level.")
@@ -4439,13 +4550,13 @@ func game_mastery_page() -> void:
             if mastery_rank_filter != "ALL" and rank_name.to_upper() != mastery_rank_filter:
                 continue
             shown += 1
-            var wins: int = int(game_win_counts.get(game_id, 0))
+            var cleared: int = _levels_cleared(game_id)
             var game_ready: int = _mastery_game_ready(game_id)
             var suffix: String = "  •  %d READY" % game_ready if game_ready > 0 else ""
-            content.add_child(_button("%s  •  %s  •  %d WINS%s" % [str(game["title"]), rank_name, wins, suffix], func(): _select_mastery_game(game_id), _theme_color() if game_ready > 0 else PANEL2, 52))
+            content.add_child(_button("%s  •  %s  •  CLEARED %d%s" % [str(game["title"]), rank_name, cleared, suffix], func(): _select_mastery_game(game_id), _theme_color() if game_ready > 0 else PANEL2, 52))
         if shown == 0:
             _card("NO MATCHING GAMES", "Try another mastery rank filter.")
-        content.add_child(_button("BACK TO GAME LIBRARY", library, PANEL2, 52))
+        _earn_back_button()
         return
 
     var game_id: String = mastery_selected_game
@@ -4455,15 +4566,16 @@ func game_mastery_page() -> void:
         game_mastery_page()
         return
     content.add_child(_button("BACK TO ALL GAMES", func(): _select_mastery_game(""), PANEL2, 52))
-    var wins: int = int(game_win_counts.get(game_id, 0))
-    _heading(str(game_data["title"]), "%d wins  •  Current rank: %s" % [wins, _mastery_tier_name(game_id)])
+    var cleared: int = _levels_cleared(game_id)
+    _heading(str(game_data["title"]), "%d levels cleared  •  Current rank: %s" % [cleared, _mastery_tier_name(game_id)])
     for tier in MASTERY_TIERS:
         var goal: int = int(tier["wins"])
-        var key: String = game_id + ":" + str(goal)
-        var claimed: bool = bool(mastery_rewards_claimed.get(key, false))
-        var reached: bool = wins >= goal
-        var status: String = "CLAIMED" if claimed else ("READY TO CLAIM" if reached else "IN PROGRESS")
-        _card(str(tier["name"]).to_upper() + "  •  " + status, "%d / %d wins  •  +%d coins" % [mini(wins, goal), goal, int(tier["coins"])])
+        var claimed: bool = bool(mastery_rewards_claimed.get(game_id + ":" + str(goal), false))
+        var state: String = "owned" if claimed else ("equipped" if cleared >= goal else "locked")
+        var chip: String = "CLAIMED" if claimed else ("READY" if cleared >= goal else "+%d COINS" % int(tier["coins"]))
+        var col: VBoxContainer = _pf_row("★" if state != "locked" else "◆", FantasyTheme.GOLD if state != "locked" else MUTED, str(tier["name"]), "Clear %d different levels" % goal, state, chip)
+        if not claimed:
+            _goal_progress(col, cleared, goal)
     content.add_child(_button("BACK TO ALL GAMES", func(): _select_mastery_game(""), PANEL2, 52))
 
 
@@ -4478,12 +4590,12 @@ func game_collection_page() -> void:
 
 
 func _level_stat(source: Dictionary, id: String, level_key: String) -> int:
-    var per_game: Dictionary = source.get(id, {})
-    return int(per_game.get(level_key, 0))
+    var value: Variant = _level_stats_for(source, id).get(level_key, 0)
+    return int(value) if typeof(value) in [TYPE_INT, TYPE_FLOAT] else 0
 
 
 func _set_level_stat(source: Dictionary, id: String, level_key: String, value: int) -> void:
-    var per_game: Dictionary = source.get(id, {})
+    var per_game: Dictionary = _level_stats_for(source, id)
     per_game[level_key] = value
     source[id] = per_game
 
@@ -4945,7 +5057,7 @@ func _library_collection_section() -> void:
         ["LEVEL RECORDS", level_records_page, _theme_color()],
         ["COLLECTION  %d/%d" % [_discovered_game_count(), GAMES.size()], game_collection_page, _theme_color()],
         ["MASTERY  (%d)" % _mastery_claimable_count(), game_mastery_page, Color("#344a76")],
-        ["ACHIEVEMENTS  (%d)" % _game_achievements_ready(), game_achievements_page, Color("#344a76")],
+        ["ACHIEVEMENTS  (%d)" % _game_achievements_ready(), func(): _select_achievement_game(""), Color("#344a76")],
     ]
     for entry in entries:
         var b := _button(str(entry[0]), entry[1], entry[2], 56)
@@ -5018,22 +5130,11 @@ func events():
 const ACHIEVEMENT_INFO = Economy.ACHIEVEMENT_INFO
 
 func _achievement_unlocked(id: String) -> bool:
-    match id:
-        "first_play": return total_games_played >= 1
-        "first_win": return total_wins >= 1
-        "five_plays": return total_games_played >= 5
-        "twenty_plays": return total_games_played >= 20
-        "five_wins": return total_wins >= 5
-        "twenty_wins": return total_wins >= 20
-        "explorer": return game_play_counts.size() >= 10
-        "score_500":
-            for value in best_scores.values():
-                if int(value) >= 500:
-                    return true
-    if id.begins_with("game_"):
-        var game_key: String = id.trim_prefix("game_")
-        return int(game_win_counts.get(game_key, 0)) >= 3
+    for item in ACHIEVEMENT_INFO:
+        if str(item["id"]) == id:
+            return _goal_met(item)
     return false
+
 
 func _award_achievements() -> void:
     achievement_new.clear()
@@ -5087,18 +5188,46 @@ func _earn_achievement_row(item: Dictionary, unlocked: bool) -> PanelContainer:
     desc.add_theme_font_size_override("font_size", TextSize.px(15))
     desc.add_theme_color_override("font_color", Color("#e4eaff"))
     col.add_child(desc)
+    if not unlocked:
+        _goal_progress(col, _goal_stat(str(item["stat"])), int(item["goal"]))
     col.add_child(_earn_reward_row(int(item["coins"]), int(item["xp"])))
     return panel
 
 
+# "7 / 10" and a progress bar.
+func _goal_progress(column: VBoxContainer, current: int, goal: int) -> void:
+    column.add_child(_pf_text("%d / %d" % [mini(current, goal), goal], 15, Color("#ffe39c")))
+    var bar := _pf_progress(current, goal, Color("#fbbf24"))
+    bar.name = "AchievementProgress%d" % column.get_instance_id()
+    column.add_child(bar)
+
+
+# Switches between the MiniVerse achievements and each game's achievements.
+func _achievement_tabs(games_selected: bool) -> void:
+    var tabs := HBoxContainer.new()
+    tabs.add_theme_constant_override("separation", 8)
+    content.add_child(tabs)
+    var ready: int = _game_achievements_ready()
+    var main_tab := _button("MINIVERSE", achievements, Color("#344a76") if games_selected else Color("#fbbf24"), 52)
+    main_tab.name = "AchievementTabMain"
+    tabs.add_child(main_tab)
+    var games_tab := _button("BY GAME (%d READY)" % ready if ready > 0 else "BY GAME", func(): _select_achievement_game(""), Color("#fbbf24") if games_selected else Color("#344a76"), 52)
+    games_tab.name = "AchievementTabGames"
+    tabs.add_child(games_tab)
+    for tab in [main_tab, games_tab]:
+        tab.add_theme_font_size_override("font_size", TextSize.px(16))
+
+
 func achievements() -> void:
     current_tab = "rewards"
+    achievement_update_notice = ""
     _shell()
     _earn_back_button()
-    _heading("Achievements", "Earn badges, coins and XP by playing.")
+    _heading("Achievements", "Clear new levels, earn stars and try more games. These rewards are added for you.")
+    _achievement_tabs(false)
     var total: int = ACHIEVEMENT_INFO.size()
     var earned: int = _earn_achievements_unlocked()
-    _fantasy_reward_card("YOUR BADGES", "%d / %d unlocked  •  %d rounds played  •  %d victories" % [earned, total, total_games_played, total_wins])
+    _fantasy_reward_card("YOUR PROGRESS", "%d levels cleared  •  %d with 3 stars  •  Won in %d / %d games" % [_total_levels_cleared(), _goal_stat("three_star"), _goal_stat("games_won"), GAMES.size()])
     _earn_strip("UNLOCKED", earned, total, Color("#fbbf24"))
     var filters := HBoxContainer.new()
     filters.add_theme_constant_override("separation", 6)
@@ -5114,7 +5243,7 @@ func achievements() -> void:
         if EarnRules.filter_matches(achievement_claimed.has(str(item["id"])), earn_achievement_filter):
             shown_items.append(item)
     if shown_items.is_empty():
-        _fantasy_reward_card("NOTHING HERE YET", "Play a few rounds and your badges will show up here.")
+        _fantasy_reward_card("NOTHING HERE YET", "Play a few rounds and your achievements will show up here.")
     var shown_count: int = EarnRules.visible_count(shown_items.size(), earn_achievement_pages)
     for i in range(shown_count):
         content.add_child(_earn_achievement_row(shown_items[i], achievement_claimed.has(str(shown_items[i]["id"]))))
@@ -5123,6 +5252,13 @@ func achievements() -> void:
             earn_achievement_pages += 1
             achievements()
         , PANEL2, 52))
+    elif earn_achievement_filter != "LOCKED":
+        var earlier: Array[String] = []
+        for retired_id in Economy.RETIRED_ACHIEVEMENTS:
+            if bool(achievement_claimed.get(retired_id, false)):
+                earlier.append(str(Economy.RETIRED_ACHIEVEMENTS[retired_id]))
+        if not earlier.is_empty():
+            _fantasy_reward_card("EARLIER ACHIEVEMENTS", "You earned these before the goals changed: " + ", ".join(earlier) + ".")
     _earn_back_button()
 
 
@@ -5498,7 +5634,7 @@ func _reset_game_level(id: String) -> void:
 
 func _confirm_reset_levels() -> void:
     _shell()
-    _heading("Reset All Levels?", "Every game returns to Level 1. Coins, XP, cosmetics and high scores stay.")
+    _heading("Reset All Levels?", "Every game returns to Level 1, and each game's best star rating is cleared. Coins, XP, cosmetics, high scores, achievements, titles and badges stay. Levels you already cleared still count towards your goals.")
     content.add_child(_button("YES, RESET ALL LEVELS", _reset_all_levels, Color("#f9738f")))
     content.add_child(_button("CANCEL", settings, PANEL2))
 
@@ -5564,6 +5700,12 @@ func reset_progress():
     collection_milestones_claimed = {}
     mastery_rewards_claimed = {}
     game_achievement_claimed = {}
+    earned_titles = {}
+    earned_badges = {}
+    game_goal_notice = ""
+    mastery_rank_notice = ""
+    title_earned_notice = ""
+    achievement_update_notice = ""
     cosmetic_rewards_claimed = {}
     owned_avatar_frames = {"classic": true}
     equipped_avatar_frame = "classic"
@@ -6422,6 +6564,8 @@ func _finished(id: String, score: int, extra: Dictionary = {}):
     var previous_level_best: int = int(_level_stat(level_records, id, record_key))
     # Levels cleared before per-level stars existed count as already cleared (no repeat bonus).
     var already_cleared: bool = _level_stat(level_wins, id, record_key) > 0 or _level_stat(level_stars, id, record_key) > 0
+    var goals_before: Array[String] = _ready_game_goals(id)
+    var rank_before: int = _mastery_rank(id)
     _increase_level_stat(level_rounds, id, record_key)
     var goal: int = _level_goal(id, played_level)
     var puzzle_completion: bool = id in ["memory", "sort", "dots", "slide"] or GameRegistry.is_puzzle(id)
@@ -6429,7 +6573,7 @@ func _finished(id: String, score: int, extra: Dictionary = {}):
     # flag if one is supplied instead of treating every callback as a win.
     var puzzle_passed: bool = bool(extra.get("completed", extra.get("won", true)))
     var passed: bool = (puzzle_completion and puzzle_passed) or (not puzzle_completion and score >= goal)
-    var stars_earned: int = 1
+    var stars_earned: int = 0
     if passed:
         # Clear-to-complete puzzles and target-triggered games end as soon
         # as their goal is reached. A 160% requirement is unfair for them.
@@ -6474,7 +6618,8 @@ func _finished(id: String, score: int, extra: Dictionary = {}):
             coins += first_clear_bonus
             var first_clear_text: String = "FIRST CLEAR! Level %d • +%d coins" % [played_level, first_clear_bonus]
             replay_notice = first_clear_text if replay_notice == "" else replay_notice + "\n" + first_clear_text
-    best_stars[id] = maxi(int(best_stars.get(id, 0)), stars_earned)
+    if stars_earned > int(best_stars.get(id, 0)):
+        best_stars[id] = stars_earned
     if record:
         best_scores[id] = score
     var reward: int = Economy.round_coins(score, passed, already_cleared)
@@ -6493,6 +6638,11 @@ func _finished(id: String, score: int, extra: Dictionary = {}):
         total_wins += 1
         game_win_counts[id] = int(game_win_counts.get(id, 0)) + 1
     _award_achievements()
+    var new_goals: Array[String] = _ready_game_goals(id).filter(func(goal): return not goals_before.has(goal))
+    game_goal_notice = "" if new_goals.is_empty() else "%s: %s. Claim it in Earn > Achievements." % [_game_name(id), ", ".join(new_goals)]
+    mastery_rank_notice = "%s reached %s mastery! Claim your reward in Earn > Mastery." % [_game_name(id), _mastery_tier_name(id)] if _mastery_rank(id) > rank_before else ""
+    title_earned_notice = ", ".join(_keep_titles_and_badges())
+    achievement_update_notice = ""
     var ready_before: int = _daily_rewards_ready() + _weekly_rewards_ready() - (1 if _login_can_claim() else 0)
     _mission_record(id, passed)
     _daily_bonus_record(id, passed)
@@ -6688,11 +6838,18 @@ func _result_notices(id: String, passed: bool) -> void:
         level_up_notice = ""
     if not achievement_new.is_empty():
         _fantasy_reward_card("NEW ACHIEVEMENT!", " • ".join(achievement_new) + "\nBonus coins and XP added to your wallet.", "ready")
-    var mastery_wins: int = int(game_win_counts.get(id, 0))
-    for tier in MASTERY_TIERS:
-        if passed and mastery_wins == int(tier["wins"]):
-            _fantasy_reward_card("NEW MASTERY RANK!", "%s reached %s mastery! Claim your reward in Profile > Progress." % [_game_name(id), str(tier["name"])], "ready")
-            break
+    if title_earned_notice != "":
+        _fantasy_reward_card("NEW TITLE!", title_earned_notice + "\nChoose it in Profile > Customize > Titles.", "ready")
+        title_earned_notice = ""
+    if mastery_rank_notice != "":
+        _fantasy_reward_card("NEW MASTERY RANK!", mastery_rank_notice, "ready")
+        mastery_rank_notice = ""
+    if game_goal_notice != "":
+        _fantasy_reward_card("GAME ACHIEVEMENT READY!", game_goal_notice, "ready")
+        var goals_button := _button("VIEW ACHIEVEMENTS", func(): _select_achievement_game(id), Color("#34d399"), 52)
+        goals_button.name = "GameAchievementsButton"
+        content.add_child(goals_button)
+        game_goal_notice = ""
     if replay_notice != "":
         _milestone_celebration(replay_notice)
     if replay_reward_note != "":
@@ -6783,7 +6940,7 @@ func _grant_milestone_cosmetics(show_notice: bool = false) -> void:
     # Avatars, effects and frames earned through wins or achievements. Other kinds are checked when they are shown.
     for kind in ["avatar", "effect", "frame"]:
         for item in Economy.CATALOGS[kind]:
-            if Economy.unlock_type(item) == "earned" and _item_goal_met(item) and not _owned_items(kind).has(str(item["id"])):
+            if not _owned_items(kind).has(str(item["id"])) and Economy.unlock_type(item) == "earned" and _item_goal_met(item):
                 _owned_items(kind)[str(item["id"])] = true
                 cosmetic_earned_notice += ("" if cosmetic_earned_notice == "" else "\n") + "%s is yours. Find it in %s." % [str(item["name"]), "Profile > Customize" if kind == "frame" else "the Shop"]
     if show_notice and not newly_unlocked.is_empty():
@@ -6829,6 +6986,8 @@ func _apply_level_rewards() -> void:
 
 
 const SAVE_VERSION := 2
+# 2 = the 62.0 rules. Saves without it are upgraded by _upgrade_achievement_rules().
+const ACHIEVEMENT_RULES := 2
 
 # Crash-safe save: write a temp file, verify it parses, keep the previous save as a
 # backup, then swap it into place. A failed or interrupted write never destroys progress.
@@ -6879,8 +7038,9 @@ func _read_save_dictionary(sv_path: String):
 
 func _save():
     _apply_level_rewards()
+    _keep_titles_and_badges()
     _grant_milestone_cosmetics()
-    _write_save_safely(JSON.stringify({"save_version":SAVE_VERSION,"coins":coins,"xp":xp,"level":level,"xp_curve_version":2,"last_rewarded_level":last_rewarded_level,"best_scores":best_scores,"best_stars":best_stars,"level_records":level_records,"level_rounds":level_rounds,"level_wins":level_wins,"level_stars":level_stars,"replay_milestones_claimed":replay_milestones_claimed,"recent_games":recent_games,"favorite_games":favorite_games,"discovery_rewards_claimed":discovery_rewards_claimed,"collection_milestones_claimed":collection_milestones_claimed,"seen_tutorials":seen_tutorials,"sound_enabled":sound_enabled,"master_volume":master_volume,"haptics_enabled":haptics_enabled,"reduce_motion":reduce_motion,"show_background_glow":show_background_glow,"compact_menus":compact_menus,"show_header_tagline":show_header_tagline,"equipped_background":equipped_background,"equipped_banner":equipped_banner,"equipped_banner_decoration":equipped_banner_decoration,"custom_player_name":custom_player_name,"custom_player_motto":custom_player_motto,"equipped_name_style":equipped_name_style,"showcased_badge":showcased_badge,"showcased_game":showcased_game,"owned_name_styles":owned_name_styles,"owned_banner_decorations":owned_banner_decorations,"banner_animation_enabled":banner_animation_enabled,"owned_backgrounds":owned_backgrounds,"owned_banners":owned_banners,"achievement_claimed":achievement_claimed,"total_games_played":total_games_played,"total_wins":total_wins,"game_play_counts":game_play_counts,"game_win_counts":game_win_counts,"mastery_rewards_claimed":mastery_rewards_claimed,"game_achievement_claimed":game_achievement_claimed,"owned_themes":owned_themes,"equipped_theme":equipped_theme,"owned_avatars":owned_avatars,"equipped_avatar":equipped_avatar,"owned_avatar_frames":owned_avatar_frames,"equipped_avatar_frame":equipped_avatar_frame,"equipped_profile_badge":equipped_profile_badge,"cosmetic_rewards_claimed":cosmetic_rewards_claimed,"owned_effects":owned_effects,"equipped_effect":equipped_effect,"mission_day":mission_day,"mission_progress":mission_progress,"mission_claimed":mission_claimed,"daily_bonus_progress":daily_bonus_progress,"daily_bonus_claimed":daily_bonus_claimed,"login_last_claim":login_last_claim,"login_streak":login_streak,"login_total_claims":login_total_claims,"equipped_title":equipped_title,"weekly_key":weekly_key,"weekly_progress":weekly_progress,"weekly_claimed":weekly_claimed,"weekly_games":weekly_games,"challenge_streak":challenge_streak,"challenge_streak_last_day":challenge_streak_last_day,"daily_feature_reward_day":daily_feature_reward_day,"daily_feature_history":daily_feature_history,"purchase_ledger":purchase_ledger,"ad_state":ad_state}))
+    _write_save_safely(JSON.stringify({"save_version":SAVE_VERSION,"achievement_rules":ACHIEVEMENT_RULES,"earned_titles":earned_titles,"earned_badges":earned_badges,"coins":coins,"xp":xp,"level":level,"xp_curve_version":2,"last_rewarded_level":last_rewarded_level,"best_scores":best_scores,"best_stars":best_stars,"level_records":level_records,"level_rounds":level_rounds,"level_wins":level_wins,"level_stars":level_stars,"replay_milestones_claimed":replay_milestones_claimed,"recent_games":recent_games,"favorite_games":favorite_games,"discovery_rewards_claimed":discovery_rewards_claimed,"collection_milestones_claimed":collection_milestones_claimed,"seen_tutorials":seen_tutorials,"sound_enabled":sound_enabled,"master_volume":master_volume,"haptics_enabled":haptics_enabled,"reduce_motion":reduce_motion,"show_background_glow":show_background_glow,"compact_menus":compact_menus,"show_header_tagline":show_header_tagline,"equipped_background":equipped_background,"equipped_banner":equipped_banner,"equipped_banner_decoration":equipped_banner_decoration,"custom_player_name":custom_player_name,"custom_player_motto":custom_player_motto,"equipped_name_style":equipped_name_style,"showcased_badge":showcased_badge,"showcased_game":showcased_game,"owned_name_styles":owned_name_styles,"owned_banner_decorations":owned_banner_decorations,"banner_animation_enabled":banner_animation_enabled,"owned_backgrounds":owned_backgrounds,"owned_banners":owned_banners,"achievement_claimed":achievement_claimed,"total_games_played":total_games_played,"total_wins":total_wins,"game_play_counts":game_play_counts,"game_win_counts":game_win_counts,"mastery_rewards_claimed":mastery_rewards_claimed,"game_achievement_claimed":game_achievement_claimed,"owned_themes":owned_themes,"equipped_theme":equipped_theme,"owned_avatars":owned_avatars,"equipped_avatar":equipped_avatar,"owned_avatar_frames":owned_avatar_frames,"equipped_avatar_frame":equipped_avatar_frame,"equipped_profile_badge":equipped_profile_badge,"cosmetic_rewards_claimed":cosmetic_rewards_claimed,"owned_effects":owned_effects,"equipped_effect":equipped_effect,"mission_day":mission_day,"mission_progress":mission_progress,"mission_claimed":mission_claimed,"daily_bonus_progress":daily_bonus_progress,"daily_bonus_claimed":daily_bonus_claimed,"login_last_claim":login_last_claim,"login_streak":login_streak,"login_total_claims":login_total_claims,"equipped_title":equipped_title,"weekly_key":weekly_key,"weekly_progress":weekly_progress,"weekly_claimed":weekly_claimed,"weekly_games":weekly_games,"challenge_streak":challenge_streak,"challenge_streak_last_day":challenge_streak_last_day,"daily_feature_reward_day":daily_feature_reward_day,"daily_feature_history":daily_feature_history,"purchase_ledger":purchase_ledger,"ad_state":ad_state}))
 
 func _load_save():
     var data = _read_save_dictionary(SAVE_PATH)
@@ -6958,7 +7118,7 @@ func _load_save():
                     break
             if not valid_showcase_game:
                 showcased_game = "none"
-        if not ["none", "rookie", "explorer", "collector", "champion", "veteran", "legend"].has(showcased_badge):
+        if not (["none"] + PROFILE_BADGES.map(func(badge): return str(badge["id"]))).has(showcased_badge):
             showcased_badge = "none"
         owned_name_styles = data.get("owned_name_styles", {})
         if typeof(owned_name_styles) != TYPE_DICTIONARY:
@@ -7028,7 +7188,11 @@ func _load_save():
         if typeof(owned_avatar_frames) != TYPE_DICTIONARY:
             owned_avatar_frames = {"classic": true}
         owned_avatar_frames["classic"] = true
+        earned_titles = data.get("earned_titles", {}) if typeof(data.get("earned_titles", {})) == TYPE_DICTIONARY else {}
+        earned_badges = data.get("earned_badges", {}) if typeof(data.get("earned_badges", {})) == TYPE_DICTIONARY else {}
         # After every owned_* list has loaded, and before the equipped items are checked.
+        if int(data.get("achievement_rules", 1)) < ACHIEVEMENT_RULES:
+            _upgrade_achievement_rules(data)
         _grant_milestone_cosmetics()
         _grant_purchased_looks()
         equipped_effect = str(data.get("equipped_effect", "classic"))

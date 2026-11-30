@@ -198,7 +198,8 @@ func _run() -> void:
         return
 
     # ---- badges ----
-    main.total_wins = 25
+    for n in range(1, 26):
+        main._set_level_stat(main.level_wins, "dice", str(n), 1)
     main.equipped_profile_badge = "rookie"
     await _open(main, "badges")
     if not _check(_has(main, "EARNED") and _cb(main, "Cosmetic_rookie").text == "EQUIPPED" and _cb(main, "Cosmetic_legend").text == "LOCKED" and _cb(main, "Cosmetic_legend").disabled and _cb(main, "Cosmetic_champion").text == "EQUIP", "badges: equipped, locked and equippable"):
@@ -209,14 +210,16 @@ func _run() -> void:
         return
 
     # ---- titles ----
-    main.total_games_played = 0
+    main.level_wins = {}
+    main.earned_titles = {}
     main.equipped_title = "explorer"
     await _open(main, "titles")
     if not _check(main.find_child("Title_explorer", true, false) != null and _cb(main, "Title_regular") == null, "titles: a locked title has no button"):
         return
-    main.total_games_played = 10
+    for n in range(1, 11):
+        main._set_level_stat(main.level_wins, "dice", str(n), 1)
     await _open(main, "titles")
-    if not _check(_cb(main, "Title_regular") != null and _cb(main, "Title_regular").text == "EQUIP", "a title unlocks after 10 rounds"):
+    if not _check(_cb(main, "Title_regular") != null and _cb(main, "Title_regular").text == "EQUIP", "a title unlocks after clearing 10 levels"):
         return
     _cb(main, "Title_regular").pressed.emit()
     await _frames(3)
@@ -267,13 +270,13 @@ func _run() -> void:
     # ---- milestones ----
     main.level = 1
     await _open(main, "milestones")
-    if not _check(_has(main, "PLAYER RANKS") and _has(main, "PERSONAL MILESTONES") and _has(main, "EXCLUSIVE THEMES") and main.find_child("Rank_0", true, false) != null and main.find_child("Rank_5", true, false) != null, "milestones page has ranks, themes and personal milestones"):
+    if not _check(_has(main, "PLAYER RANKS") and _has(main, "TITLES TO EARN") and _has(main, "EXCLUSIVE THEMES") and main.find_child("Rank_0", true, false) != null and main.find_child("Rank_5", true, false) != null, "milestones page has ranks, themes and titles to earn"):
         return
     var rank0: Node = main.find_child("Rank_0", true, false)
     var rank_texts := _texts(rank0)
     if not _check(rank_texts.any(func(t): return str(t).contains("CURRENT")), "the current rank is marked"):
         return
-    if not _check(_has(main, "Winning Habit") and _has(main, "IN PROGRESS"), "personal milestones show their state"):
+    if not _check(_has(main, "Victory Champion") and _has(main, "IN PROGRESS"), "titles to earn show their state"):
         return
 
     # ---- every page still opens and has a back button ----

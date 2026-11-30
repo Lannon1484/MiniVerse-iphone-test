@@ -109,7 +109,7 @@ func _open_page(kind: String) -> void:
 func _type(item: Dictionary) -> String:
     if item.has("product"):
         return "money"
-    if int(item.get("level_required", 0)) + int(item.get("mastery_wins_required", 0)) + int(item.get("achievement_claims_required", 0)) > 0:
+    if int(item.get("level_required", 0)) + int(item.get("levels_cleared_required", 0)) + int(item.get("achievement_claims_required", 0)) > 0:
         return "earned"
     return "coins" if int(item.get("price", 0)) > 0 else "free"
 
@@ -430,6 +430,8 @@ func _keep_what_you_have() -> void:
     _wipe_owned()
     main.coins = 1656
     main.game_win_counts = {}
+    main.level_wins = {}
+    main.level_stars = {}
     main.game_achievement_claimed = {}
     main.xp = 0
     main.level = 1
@@ -472,6 +474,8 @@ func _earned_items() -> void:
     main.xp = 0
     main.level = 1
     main.game_win_counts = {}
+    main.level_wins = {}
+    main.level_stars = {}
     main.game_achievement_claimed = {}
     var with_coins: Array = []
     var unclear: Array = []
@@ -489,15 +493,14 @@ func _earned_items() -> void:
                 with_coins.append("%s %s" % [kind, item["id"]])
             _open_page(kind)
             await _frames(1)
-            var goal: int = maxi(int(item.get("mastery_wins_required", 0)), int(item.get("achievement_claims_required", 0)))
+            var goal: int = maxi(int(item.get("levels_cleared_required", 0)), int(item.get("achievement_claims_required", 0)))
             if not _text().to_upper().contains("/ %d " % goal if goal > 0 else "LEVEL %d" % int(item["level_required"])):
                 unclear.append("%s %s" % [kind, item["id"]])
     _check(kinds.size() == KINDS.size(), "every kind of cosmetic has something to earn by playing: %s" % [kinds.keys()])
     _check(with_coins.is_empty(), "coins can never buy an earned item: %s" % [with_coins])
     _check(unclear.is_empty(), "every page shows how to earn its items: %s" % [unclear])
-    main.game_win_counts = {"lights": 500}
-    for i in range(200):
-        main.game_achievement_claimed["test:%d" % i] = true
+    _clear_150_levels()
+    _claim_every_achievement()
     main.xp = main._xp_for_level(50)
     main.last_rewarded_level = 50
     main._save()
@@ -511,7 +514,19 @@ func _earned_items() -> void:
                 still_locked.append("%s %s" % [kind, item["id"]])
     _check(still_locked.is_empty(), "reaching the goals unlocks every earned item: %s" % [still_locked])
     main.game_win_counts = {}
+    main.level_wins = {}
+    main.level_stars = {}
     main.game_achievement_claimed = {}
+
+func _clear_150_levels() -> void:
+    for id in ["lights", "dice", "golf"]:
+        for n in range(1, 51):
+            main._set_level_stat(main.level_wins, id, str(n), 1)
+
+func _claim_every_achievement() -> void:
+    for game in main.GAMES:
+        for tier in main.GAME_ACHIEVEMENT_TIERS:
+            main.game_achievement_claimed[str(game.id) + ":" + str(tier["id"])] = true
 
 func _erase_keeps_purchases() -> void:
     _wipe_owned()
@@ -528,8 +543,7 @@ func _erase_keeps_purchases() -> void:
 func _achievement_looks_stay_equipped() -> void:
     var reset: Array = []
     for pair in [["banner", "achievement_hunter"], ["banner", "achievement_legend"], ["decoration", "achievement_star"], ["decoration", "achievement_crown"]]:
-        for i in range(200):
-            main.game_achievement_claimed["test:%d" % i] = true
+        _claim_every_achievement()
         _choose(pair[0], pair[1])
         await _frames(1)
         main._save()
