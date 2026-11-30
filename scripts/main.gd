@@ -41,6 +41,7 @@ const SettingsRules = preload("res://scripts/settings_rules.gd")
 const SkyHopper = preload("res://scripts/sky_hopper.gd")
 const RhythmRush = preload("res://scripts/rhythm_rush.gd")
 const RhythmSongs = preload("res://scripts/rhythm_songs.gd")
+const PhoneTyping = preload("res://scripts/phone_typing.gd")
 const RewardConfetti = preload("res://scripts/reward_confetti.gd")
 const GameplaySparkles = preload("res://scripts/gameplay_sparkles.gd")
 const SFX_TAP = preload("res://assets/sfx/tap.wav")
@@ -1936,15 +1937,17 @@ func _profile_identity_page() -> void:
     name_input.name = "NameInput"
     name_input.text = custom_player_name
     name_input.max_length = 18
-    name_input.custom_minimum_size.y = 52
+    name_input.custom_minimum_size.y = 88
     fields.add_child(name_input)
+    PhoneTyping.attach(name_input, "Player name", "words")
     fields.add_child(_pf_text("PROFILE MOTTO (MAX 48)", 15, FantasyTheme.GOLD))
     var motto_input := LineEdit.new()
     motto_input.name = "MottoInput"
     motto_input.text = custom_player_motto
     motto_input.max_length = 48
-    motto_input.custom_minimum_size.y = 52
+    motto_input.custom_minimum_size.y = 88
     fields.add_child(motto_input)
+    PhoneTyping.attach(motto_input, "Profile motto", "sentences")
     content.add_child(_button("SAVE NAME & MOTTO", func(): _save_player_identity(name_input.text, motto_input.text), _theme_color(), 56))
     _pf_view_home()
 
@@ -4700,8 +4703,7 @@ func library(restore_scroll: int = -1):
     var search := LineEdit.new()
     search.placeholder_text = "Search %d games..." % GAMES.size()
     search.text = library_query
-    search.clear_button_enabled = true
-    search.custom_minimum_size = Vector2(0, 58)
+    search.custom_minimum_size = Vector2(0, 88)
     search.add_theme_font_size_override("font_size", TextSize.px(21))
     var search_style := StyleBoxFlat.new()
     search_style.bg_color = FantasyTheme.NAVY
@@ -4709,15 +4711,30 @@ func library(restore_scroll: int = -1):
     search_style.set_border_width_all(2)
     search_style.set_corner_radius_all(14)
     search_style.content_margin_left = 16
-    search_style.content_margin_right = 12
+    search_style.content_margin_right = 138   # room for CLEAR
     search.add_theme_stylebox_override("normal", search_style)
     search.add_theme_stylebox_override("focus", search_style)
+    var clear := _button("CLEAR", func():
+        search.text = ""
+        search.text_changed.emit("")
+    , Color("#344a76"), 62)
+    clear.name = "ClearSearch"
+    clear.mouse_filter = Control.MOUSE_FILTER_STOP
+    clear.visible = library_query != ""
+    clear.set_anchors_preset(Control.PRESET_RIGHT_WIDE)
+    clear.offset_left = -132
+    clear.offset_right = -6
+    clear.offset_top = 6
+    clear.offset_bottom = -6
+    search.add_child(clear)
     search.text_changed.connect(func(value: String):
+        clear.visible = value != ""
         library_query = value
         library_pages = 1
         _library_refresh()
     )
     content.add_child(search)
+    PhoneTyping.attach(search, "Search games", "search", clear)
 
     library_dynamic = VBoxContainer.new()
     library_dynamic.add_theme_constant_override("separation", 10)
