@@ -285,13 +285,16 @@ func _emerald() -> void:
     _sky()
     glow(self, Vector2(w * 0.5, h - 118.0 * u), 160.0 * u, Color(_c("light"), 0.55))
     _land(86.0, 54.0, _c("far"), 2.2, 0.3, true)
-    _castle(w * 0.5, h - 88.0 * u, 66.0 * u, Color("#2fae86"), Color("#0f5a4b"), _c("light"))
+    _castle(w * 0.5, h - 88.0 * u, 66.0 * u, Color("#f0e6ff"), Color("#9a5ce0"), Color("#ffd86b"))
     _land(48.0, 40.0, _c("mid"), 1.5, 1.2)
     for tree in [[0.10, 74.0], [0.25, 54.0], [0.77, 56.0], [0.92, 80.0]]:
-        _round_tree(tree[0] * w, h - 38.0 * u, tree[1] * u, Color("#17433a"), Color("#3fae73"))
+        _round_tree(tree[0] * w, h - 38.0 * u, tree[1] * u, Color("#4a3358"), Color("#3fae73"))
     _land(6.0, 34.0, _c("near"), 1.3, 3.6)
+    var gems := [Color("#b07aff"), Color("#46e39a"), Color("#ff9fdc")]
+    var i := 0
     for gem in [[0.16, 46.0, -0.16], [0.21, 62.0, 0.04], [0.26, 38.0, 0.2], [0.72, 42.0, -0.18], [0.78, 66.0, -0.03], [0.84, 44.0, 0.18]]:
-        _crystal(gem[0] * w, h - 6.0 * u, gem[1] * u, Color("#46e39a"), gem[2])
+        _crystal(gem[0] * w, h - 6.0 * u, gem[1] * u, gems[i % 3], gem[2])
+        i += 1
 
 
 func _autumn() -> void:
@@ -433,9 +436,14 @@ func _champion() -> void:
     for x in [0.07, 0.21, 0.79, 0.93]:
         var tall: float = 138.0 if absf(x - 0.5) > 0.35 else 108.0
         var column := Rect2(x * w - 11.0 * u, h - tall * u, 22.0 * u, tall * u)
-        draw_rect(column, Color("#f6d98a"))
-        draw_rect(Rect2(column.position, Vector2(6.0 * u, column.size.y)), Color("#fff3c0"))
+        draw_rect(column, Color("#dcd6f5"))
+        draw_rect(Rect2(column.position, Vector2(6.0 * u, column.size.y)), Color("#ffffff"))
         draw_rect(Rect2(column.position + Vector2(-6.0, -8.0) * u, Vector2(34.0, 10.0) * u), Color("#c98f2c"))
+    # Red banners between the columns.
+    for x in [0.14, 0.86]:
+        var hook := Vector2(x * w, h - 112.0 * u)
+        _shape([hook + Vector2(-12, 0) * u, hook + Vector2(12, 0) * u, hook + Vector2(12, 60) * u, hook + Vector2(0, 48) * u, hook + Vector2(-12, 60) * u], Color("#d8324f"))
+        Marks.draw_mark(self, "crown", hook + Vector2(0, 22) * u, 8.0 * u, Color("#ffd86b"))
     # Steps and a trophy.
     for k in range(3):
         var half := (112.0 - k * 26.0) * u

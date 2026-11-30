@@ -203,25 +203,25 @@ const PRODUCTS := [
 # "color" is for selected tabs and main buttons. The rest of each theme's look is in theme_looks.gd.
 const SHOP_THEMES := [
     {"id":"classic", "name":"Classic Portal", "price":0, "color":"#a78bfa", "description":"The original MiniVerse look."},
-    {"id":"sunset", "name":"Sunset Glow", "price":300, "color":"#fb923c", "description":"Palm trees and a huge setting sun."},
-    {"id":"ocean", "name":"Ocean Breeze", "price":500, "color":"#22d3ee", "description":"A lighthouse and a little boat at sea."},
-    {"id":"autumn", "name":"Autumn Grove", "price":600, "color":"#f59e3d", "description":"Red and gold trees on misty hills."},
-    {"id":"emerald", "name":"Emerald Magic", "price":700, "color":"#34d399", "description":"A hidden castle and giant green crystals."},
-    {"id":"frost", "name":"Frostfall", "price":900, "color":"#8fd3f7", "description":"Northern lights over a snowy cabin."},
-    {"id":"candy", "name":"Candy Carnival", "price":1200, "color":"#ff9fd2", "description":"Lollipops, sprinkles and a rainbow."},
-    {"id":"challenger", "name":"Challenger Flame", "price":0, "level_required":10, "color":"#fb8a3c", "description":"Level 10 reward. A torchlit arena."},
-    {"id":"champion", "name":"Champion Gold", "price":0, "level_required":20, "color":"#facc15", "description":"Level 20 reward. A trophy in a golden temple."},
-    {"id":"master", "name":"Arcade Master Neon", "price":0, "level_required":35, "color":"#38bdf8", "description":"Level 35 reward. A glowing retro horizon."},
-    {"id":"legend", "name":"Arcade Legend", "price":0, "level_required":50, "color":"#ee8ff5", "description":"Level 50 reward. Moving lights and stars around floating castles."},
-    {"id":"meadow", "name":"Moonlit Meadow", "price":0, "levels_cleared_required":100, "color":"#8fb4f5", "description":"A windmill and flowers under a full moon."},
-    {"id":"cavern", "name":"Crystal Cavern", "price":0, "achievement_claims_required":100, "color":"#b49bff", "description":"Glowing crystals around a hidden pool."},
-    {"id":"dragonfire", "name":"Dragonfire Peak", "price":0, "product":"look_dragonfire_theme", "color":"#ff8a4c", "description":"Moving scene: a dragon flies past an erupting volcano."},
-    {"id":"cosmic", "name":"Cosmic Voyage", "price":0, "product":"look_cosmic_theme", "color":"#a5b0ff", "description":"Moving scene: shooting stars cross a sky of planets."},
-    {"id":"neon_city", "name":"Neon City", "price":0, "product":"look_neon_city_theme", "color":"#ff7ad0", "description":"Moving scene: flying cars and rain above a bright city."},
-    {"id":"firefly", "name":"Firefly Forest", "price":0, "product":"look_firefly_theme", "color":"#b9e26b", "description":"Moving scene: fireflies among glowing mushrooms."},
+    {"id":"sunset", "name":"Sunset Glow", "price":300, "color":"#ffb04a", "description":"Palm trees and a huge setting sun."},
+    {"id":"ocean", "name":"Ocean Breeze", "price":500, "color":"#7fe3f5", "description":"A lighthouse and a little boat at sea."},
+    {"id":"autumn", "name":"Autumn Grove", "price":600, "color":"#ffa347", "description":"Red and gold trees on misty hills."},
+    {"id":"emerald", "name":"Emerald Magic", "price":700, "color":"#d8a8ff", "description":"A hidden castle and giant green crystals."},
+    {"id":"frost", "name":"Frostfall", "price":900, "color":"#8dffb0", "description":"Northern lights over a snowy cabin."},
+    {"id":"candy", "name":"Candy Carnival", "price":1200, "color":"#9df5e6", "description":"Lollipops, sprinkles and a rainbow."},
+    {"id":"challenger", "name":"Challenger Flame", "price":0, "level_required":10, "color":"#a8d8ff", "description":"Level 10 reward. A torchlit arena."},
+    {"id":"champion", "name":"Champion Gold", "price":0, "level_required":20, "color":"#facc15", "description":"Level 20 reward. A golden trophy in a royal temple."},
+    {"id":"master", "name":"Arcade Master Neon", "price":0, "level_required":35, "color":"#ffd86b", "description":"Level 35 reward. A glowing retro horizon."},
+    {"id":"legend", "name":"Arcade Legend", "price":0, "level_required":50, "color":"#8ff2e2", "description":"Level 50 reward. Moving lights and stars around floating castles."},
+    {"id":"meadow", "name":"Moonlit Meadow", "price":0, "levels_cleared_required":100, "color":"#ffe9a0", "description":"A windmill and flowers under a full moon."},
+    {"id":"cavern", "name":"Crystal Cavern", "price":0, "achievement_claims_required":100, "color":"#86ffcb", "description":"Glowing crystals around a hidden pool."},
+    {"id":"dragonfire", "name":"Dragonfire Peak", "price":0, "product":"look_dragonfire_theme", "color":"#ff9350", "description":"Moving scene: a dragon flies past an erupting volcano."},
+    {"id":"cosmic", "name":"Cosmic Voyage", "price":0, "product":"look_cosmic_theme", "color":"#84f2d4", "description":"Moving scene: shooting stars cross a sky of planets."},
+    {"id":"neon_city", "name":"Neon City", "price":0, "product":"look_neon_city_theme", "color":"#ffe45c", "description":"Moving scene: flying cars and rain above a bright city."},
+    {"id":"firefly", "name":"Firefly Forest", "price":0, "product":"look_firefly_theme", "color":"#ffd45e", "description":"Moving scene: fireflies among glowing mushrooms."},
     {"id":"coral", "name":"Coral Kingdom", "price":0, "product":"look_coral_theme", "color":"#ff9c8f", "description":"Moving scene: fish swim around an undersea castle."},
     {"id":"sakura", "name":"Sakura Dreams", "price":0, "product":"look_sakura_theme", "color":"#ff9fc4", "description":"Moving scene: petals fall past a moonlit pagoda."},
-    {"id":"rose", "name":"Rose Sparkle", "price":0, "product":"look_rose_theme", "color":"#fb8fa6", "description":"Moving scene: hearts float through a rose garden."}
+    {"id":"rose", "name":"Rose Sparkle", "price":0, "product":"look_rose_theme", "color":"#ff93ad", "description":"Moving scene: hearts float through a rose garden."}
 ]
 # Drawn by avatar_art.gd. Every avatar reacts when a level ends. Every premium avatar also moves.
 const SHOP_AVATARS := [
