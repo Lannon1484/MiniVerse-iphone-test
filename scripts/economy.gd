@@ -186,7 +186,13 @@ const PRODUCTS := [
     {"id": "look_coral_theme", "name": "Coral Kingdom Theme", "kind": "non_consumable", "coins": 0, "mock_price": "$2.99", "blurb": "Fish swim and bubbles rise around an undersea castle.", "unlocks": [{"kind": "theme", "id": "coral"}]},
     {"id": "look_sakura_theme", "name": "Sakura Dreams Theme", "kind": "non_consumable", "coins": 0, "mock_price": "$2.99", "blurb": "Cherry blossom petals fall past a moonlit pagoda.", "unlocks": [{"kind": "theme", "id": "sakura"}]},
     {"id": "look_rose_theme", "name": "Rose Sparkle Theme", "kind": "non_consumable", "coins": 0, "mock_price": "$1.99", "blurb": "Hearts float through a moonlit rose garden.", "unlocks": [{"kind": "theme", "id": "rose"}]},
-    {"id": "look_robot_avatar", "name": "Pocket Robot Avatar", "kind": "non_consumable", "coins": 0, "mock_price": "$1.99", "blurb": "A friendly robot for your profile.", "unlocks": [{"kind": "avatar", "id": "robot"}]},
+    {"id": "look_dragon_avatar", "name": "Baby Dragon Avatar", "kind": "non_consumable", "coins": 0, "mock_price": "$3.99", "blurb": "Flaps its wings and puffs out fire.", "unlocks": [{"kind": "avatar", "id": "dragon"}]},
+    {"id": "look_unicorn_avatar", "name": "Rainbow Unicorn Avatar", "kind": "non_consumable", "coins": 0, "mock_price": "$2.99", "blurb": "A rippling rainbow mane and a glowing golden horn.", "unlocks": [{"kind": "avatar", "id": "unicorn"}]},
+    {"id": "look_astronaut_avatar", "name": "Space Hamster Avatar", "kind": "non_consumable", "coins": 0, "mock_price": "$2.99", "blurb": "Its helmet glints as a planet drifts by.", "unlocks": [{"kind": "avatar", "id": "astronaut"}]},
+    {"id": "look_ninja_avatar", "name": "Red Panda Ninja Avatar", "kind": "non_consumable", "coins": 0, "mock_price": "$2.99", "blurb": "Its headband flutters as petals fall.", "unlocks": [{"kind": "avatar", "id": "ninja"}]},
+    {"id": "look_ghost_avatar", "name": "Lantern Ghost Avatar", "kind": "non_consumable", "coins": 0, "mock_price": "$2.99", "blurb": "Floats along with a flickering lantern.", "unlocks": [{"kind": "avatar", "id": "ghost"}]},
+    {"id": "look_pirate_avatar", "name": "Captain Parrot Avatar", "kind": "non_consumable", "coins": 0, "mock_price": "$2.99", "blurb": "A parrot captain on the rolling sea.", "unlocks": [{"kind": "avatar", "id": "pirate"}]},
+    {"id": "look_robot_avatar", "name": "Pocket Robot Avatar", "kind": "non_consumable", "coins": 0, "mock_price": "$1.99", "blurb": "Flashing lights and a heart that pulses.", "unlocks": [{"kind": "avatar", "id": "robot"}]},
     {"id": "look_hearts_effect", "name": "Heart Burst Effect", "kind": "non_consumable", "coins": 0, "mock_price": "$1.99", "blurb": "Pink hearts when you win.", "unlocks": [{"kind": "effect", "id": "hearts"}]},
     {"id": "look_legend_frame", "name": "Legendary Rose Frame", "kind": "non_consumable", "coins": 0, "mock_price": "$1.99", "blurb": "A bold rose border for your avatar.", "unlocks": [{"kind": "frame", "id": "legend"}]},
     {"id": "look_diamonds_decoration", "name": "Diamonds Decoration", "kind": "non_consumable", "coins": 0, "mock_price": "$0.99", "blurb": "Sharp crystals on your banner.", "unlocks": [{"kind": "decoration", "id": "diamonds"}]},
@@ -217,12 +223,28 @@ const SHOP_THEMES := [
     {"id":"sakura", "name":"Sakura Dreams", "price":0, "product":"look_sakura_theme", "color":"#ff9fc4", "description":"Moving scene: petals fall past a moonlit pagoda."},
     {"id":"rose", "name":"Rose Sparkle", "price":0, "product":"look_rose_theme", "color":"#fb8fa6", "description":"Moving scene: hearts float through a rose garden."}
 ]
+# Drawn by avatar_art.gd. Every avatar reacts when a level ends. Every premium avatar also moves.
 const SHOP_AVATARS := [
-    {"id":"star","name":"Star Sprite","price":0,"color":"#facc15"},
-    {"id":"fox","name":"Forest Fox","price":350,"color":"#fb923c"},
-    {"id":"cat","name":"Moon Cat","price":500,"color":"#a78bfa"},
-    {"id":"slime","name":"Happy Slime","price":0,"levels_cleared_required":30,"color":"#34d399"},
-    {"id":"robot","name":"Pocket Robot","price":0,"product":"look_robot_avatar","color":"#67e8f9"}
+    {"id":"star","name":"Star Sprite","price":0,"color":"#facc15","description":"Your first MiniVerse friend."},
+    {"id":"frog","name":"Lily Frog","price":250,"color":"#8ee07a","description":"Never goes out without a flower."},
+    {"id":"fox","name":"Forest Fox","price":350,"color":"#fb923c","description":"Clever, cozy and ready for autumn."},
+    {"id":"cat","name":"Moon Cat","price":500,"color":"#a78bfa","description":"Up all night, watching the stars."},
+    {"id":"panda","name":"Bamboo Panda","price":650,"color":"#a3d977","description":"Always has a snack nearby."},
+    {"id":"owl","name":"Professor Owl","price":800,"color":"#e0a56a","description":"A monocle, a bow tie and good advice."},
+    {"id":"axolotl","name":"Bubbly Axolotl","price":1000,"color":"#ff9dbd","description":"A happy swimmer with feathery gills."},
+    {"id":"slime","name":"Happy Slime","price":0,"levels_cleared_required":30,"color":"#34d399","description":"Squishy, with a sprout on top."},
+    {"id":"knight","name":"Arena Knight","price":0,"level_required":10,"color":"#b9c6e4","description":"Level 10 reward. Shining armor and a red plume."},
+    {"id":"wizard","name":"Mouse Wizard","price":0,"level_required":25,"color":"#a99bff","description":"Level 25 reward. Small mouse, big magic."},
+    {"id":"golem","name":"Crystal Golem","price":0,"achievement_claims_required":75,"color":"#7de3f5","description":"Solid stone with glowing crystals."},
+    {"id":"lion","name":"Royal Lion","price":0,"levels_cleared_required":150,"color":"#ffc45c","description":"A golden crown for a true champion."},
+    {"id":"phoenix","name":"Blazing Phoenix","price":0,"level_required":50,"color":"#ff9a5c","description":"Level 50 reward. Moves: its feathers burn and flicker."},
+    {"id":"dragon","name":"Baby Dragon","price":0,"product":"look_dragon_avatar","color":"#b08cff","description":"Moves: flaps its wings and puffs out fire."},
+    {"id":"unicorn","name":"Rainbow Unicorn","price":0,"product":"look_unicorn_avatar","color":"#ffa3d6","description":"Moves: a rippling rainbow mane and a glowing horn."},
+    {"id":"astronaut","name":"Space Hamster","price":0,"product":"look_astronaut_avatar","color":"#a5b4ff","description":"Moves: its helmet glints as a planet drifts by."},
+    {"id":"ninja","name":"Red Panda Ninja","price":0,"product":"look_ninja_avatar","color":"#ff8a8f","description":"Moves: its headband flutters as petals fall."},
+    {"id":"ghost","name":"Lantern Ghost","price":0,"product":"look_ghost_avatar","color":"#c9b8ff","description":"Moves: floats along with a flickering lantern."},
+    {"id":"pirate","name":"Captain Parrot","price":0,"product":"look_pirate_avatar","color":"#7fd0f0","description":"Moves: sails over rolling waves."},
+    {"id":"robot","name":"Pocket Robot","price":0,"product":"look_robot_avatar","color":"#67e8f9","description":"Moves: flashing lights and a pulsing heart."}
 ]
 const SHOP_EFFECTS := [
     {"id":"classic","name":"Classic Confetti","price":0,"description":"The original rainbow celebration.","color":"#a78bfa"},

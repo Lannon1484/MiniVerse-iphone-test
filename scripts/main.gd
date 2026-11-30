@@ -45,6 +45,7 @@ const PhoneTyping = preload("res://scripts/phone_typing.gd")
 const ThemeLooks = preload("res://scripts/theme_looks.gd")
 const ThemeScene = preload("res://scripts/theme_scene.gd")
 const ThemeMarks = preload("res://scripts/theme_marks.gd")
+const AvatarArt = preload("res://scripts/avatar_art.gd")
 const RewardConfetti = preload("res://scripts/reward_confetti.gd")
 const GameplaySparkles = preload("res://scripts/gameplay_sparkles.gd")
 const SFX_TAP = preload("res://assets/sfx/tap.wav")
@@ -1008,6 +1009,7 @@ func _shell(keep_level: bool = false):
             settings()
         )
         wallet_group.add_child(settings_button)
+    wallet_group.add_child(_header_avatar(not keep_level))
     var line := ColorRect.new()
     line.color = FantasyTheme.GOLD.darkened(0.20)
     line.custom_minimum_size.y = 2
@@ -1030,6 +1032,32 @@ func _shell(keep_level: bool = false):
     content.add_theme_constant_override("margin_bottom", 28)
     scroll.add_child(content)
     _bottom_navigation(root)
+
+# Opens Profile. In games and on results it can't be tapped, so nobody leaves by accident. It also stays still there.
+func _header_avatar(can_tap: bool) -> Button:
+    var button := Button.new()
+    button.name = "HeaderAvatar"
+    button.tooltip_text = "Profile"
+    button.custom_minimum_size = Vector2(88, 80)
+    button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+    button.focus_mode = Control.FOCUS_NONE
+    button.mouse_filter = Control.MOUSE_FILTER_STOP if can_tap else Control.MOUSE_FILTER_IGNORE
+    for state in ["normal", "hover", "pressed", "disabled", "focus"]:
+        button.add_theme_stylebox_override(state, StyleBoxEmpty.new())
+    button.pressed.connect(func():
+        _play_sound(SFX_TAP)
+        _open_profile_section("overview")
+    )
+    var center := CenterContainer.new()
+    center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    center.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    button.add_child(center)
+    var avatar := _framed_avatar(equipped_avatar, 56, "", "calm", can_tap)
+    avatar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    center.add_child(avatar)
+    TouchFeedback.attach(button)
+    return button
+
 
 func _screen_tint(color: Color) -> void:
     var tint := ColorRect.new()
@@ -1747,17 +1775,8 @@ func _avatar_purchase(avatar_id: String) -> void:
     _choose_cosmetic("avatar", avatar_id)
 
 
-func _avatar_image(avatar_id: String, dimension: int = 64) -> TextureRect:
-    var picture := TextureRect.new()
-    picture.texture = load("res://assets/ui/avatar_%s.png" % avatar_id)
-    picture.custom_minimum_size = Vector2(dimension, dimension)
-    picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-    picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-    picture.mouse_filter = Control.MOUSE_FILTER_IGNORE
-    return picture
-
-
-func _framed_avatar(avatar_id: String, dimension: int = 64, frame_id: String = "") -> PanelContainer:
+# mood is "calm", "happy" or "sad". Nothing moves when Reduce Motion is on.
+func _framed_avatar(avatar_id: String, dimension: int = 64, frame_id: String = "", mood: String = "calm", can_move: bool = true) -> PanelContainer:
     var frame_color := Color("#a78bfa")
     var shown_frame: String = frame_id if frame_id != "" else equipped_avatar_frame
     for frame in AVATAR_FRAMES:
@@ -1778,7 +1797,7 @@ func _framed_avatar(avatar_id: String, dimension: int = 64, frame_id: String = "
     panel.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
     var square_size: float = float(dimension + 20)
     panel.custom_minimum_size = Vector2(square_size, square_size)
-    var avatar_picture := _avatar_image(avatar_id, dimension)
+    var avatar_picture: Control = AvatarArt.make(avatar_id, dimension, can_move and not reduce_motion, mood)
     avatar_picture.size_flags_vertical = Control.SIZE_SHRINK_CENTER
     avatar_picture.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
     panel.add_child(avatar_picture)
@@ -1946,7 +1965,7 @@ func _profile_identity_page() -> void:
     var row := HBoxContainer.new()
     row.add_theme_constant_override("separation", 14)
     preview.add_child(row)
-    row.add_child(_framed_avatar(equipped_avatar, 72))
+    row.add_child(_framed_avatar(equipped_avatar, 96))
     var col := VBoxContainer.new()
     col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     col.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -2434,9 +2453,9 @@ func _shop_buy(category: String, id: String) -> void:
             _effect_purchase(id)
 
 
-# Themes are drawn by _theme_thumb().
-func _shop_preview_texture(category: String, id: String) -> Texture2D:
-    var path: String = "res://assets/ui/avatar_%s.png" % id if category == "avatars" else "res://assets/lobby/shop_effect_%s.png" % id
+# Only effects use picture files. Themes are drawn by _theme_thumb(), and avatars by avatar_art.gd.
+func _shop_preview_texture(_category: String, id: String) -> Texture2D:
+    var path: String = "res://assets/lobby/shop_effect_%s.png" % id
     if ResourceLoader.exists(path):
         return load(path)
     return null
@@ -2485,14 +2504,7 @@ func theme_preview_page(id: String, from: String = "themes", scroll: int = 0) ->
     _home_section_title("THEME PREVIEW")
     _home_hero()
     _card(str(item["name"]), str(item["description"]))
-    var state: String = ShopRules.item_state(item, owned_themes.has(id), equipped_theme == id, coins, level)
-    var special: bool = state == "premium" or (state == "locked" and int(item.get("level_required", 0)) == 0)
-    if state != "owned" and state != "equipped":
-        _store_note(_item_lock_text(item) if Economy.unlock_type(item) != "coins" else "%d coins. You have %d." % [int(item["price"]), coins])
-    var action := _button(_item_button_text(item, "locked") if special else ShopRules.button_text(item, state), func(): _shop_buy("themes", id), _theme_color(), 72)
-    action.name = "PreviewAction"
-    action.disabled = state == "equipped" or state == "locked"
-    content.add_child(action)
+    _preview_action("themes", item)
     var sample: PanelContainer = _fantasy_reward_card("SAMPLE REWARD", "Cards, buttons, dividers and the menu bar all change to match.", "ready")
     sample.get_child(0).add_child(_pf_progress(7, 10, _theme_color()))
     var samples := HBoxContainer.new()
@@ -2504,6 +2516,55 @@ func theme_preview_page(id: String, from: String = "themes", scroll: int = 0) ->
         example.mouse_filter = Control.MOUSE_FILTER_IGNORE
         example.focus_mode = Control.FOCUS_NONE
         samples.add_child(example)
+    _preview_back(from, scroll)
+
+
+# A big picture of an avatar in the player's own frame, with its moods. Nothing is saved.
+func avatar_preview_page(id: String, from: String = "avatars", scroll: int = 0) -> void:
+    var item: Dictionary = Economy.find_item("avatar", id)
+    if item.is_empty():
+        return
+    current_tab = "shop"
+    _shell()
+    _home_section_title("AVATAR PREVIEW")
+    var stage := CenterContainer.new()
+    content.add_child(stage)
+    var big := _framed_avatar(id, 270)
+    big.name = "PreviewAvatarBig"
+    stage.add_child(big)
+    _card(str(item["name"]), str(item["description"]))
+    _preview_action("avatars", item)
+    _home_section_title("HOW IT REACTS")
+    var moods := HBoxContainer.new()
+    moods.alignment = BoxContainer.ALIGNMENT_CENTER
+    moods.add_theme_constant_override("separation", 30)
+    content.add_child(moods)
+    for pair in [["happy", "You win"], ["sad", "Try again"]]:
+        var column := VBoxContainer.new()
+        column.add_theme_constant_override("separation", 4)
+        moods.add_child(column)
+        var shown := _framed_avatar(id, 130, "", pair[0])
+        shown.name = "PreviewMood_" + pair[0]
+        shown.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+        column.add_child(shown)
+        column.add_child(_pf_text(pair[1], 22, Color("#e4eaff"), true))
+    _preview_back(from, scroll)
+
+
+# The Buy or Equip button on a preview page, with what it costs or how to earn it.
+func _preview_action(category: String, item: Dictionary) -> void:
+    var id: String = str(item["id"])
+    var state: String = ShopRules.item_state(item, _shop_owned(category).has(id), _shop_equipped_id(category) == id, coins, level)
+    var special: bool = state == "premium" or (state == "locked" and int(item.get("level_required", 0)) == 0)
+    if state != "owned" and state != "equipped":
+        _store_note(_item_lock_text(item) if Economy.unlock_type(item) != "coins" else "%d coins. You have %d." % [int(item["price"]), coins])
+    var action := _button(_item_button_text(item, "locked") if special else ShopRules.button_text(item, state), func(): _shop_buy(category, id), _theme_color(), 72)
+    action.name = "PreviewAction"
+    action.disabled = state == "equipped" or state == "locked"
+    content.add_child(action)
+
+
+func _preview_back(from: String, scroll: int) -> void:
     var back := _menu_button("BACK", func():
         _open_shop_category(from)
         _scroll_back(scroll)
@@ -2521,9 +2582,15 @@ func _scroll_back(scroll: int) -> void:
         lobby_scroll.scroll_vertical = scroll
 
 
-func _preview_button(id: String, from: String) -> Button:
-    var button := _button("PREVIEW", func(): theme_preview_page(id, from, lobby_scroll.scroll_vertical), Color("#344a76"), 62)
-    button.name = "Preview_" + id
+# kind: "theme" or "avatar"
+func _preview_button(kind: String, id: String, from: String) -> Button:
+    var button := _button("PREVIEW", func():
+        if kind == "avatar":
+            avatar_preview_page(id, from, lobby_scroll.scroll_vertical)
+        else:
+            theme_preview_page(id, from, lobby_scroll.scroll_vertical)
+    , Color("#344a76"), 62)
+    button.name = ("PreviewAvatar_" if kind == "avatar" else "Preview_") + id
     return button
 
 
@@ -2649,16 +2716,13 @@ func _shop_landing() -> void:
 func _store_page() -> void:
     _card("TEST MODE", billing.store.name() + ". Nothing here costs real money yet.")
     var looks: Array = MonetizationRules.PRODUCTS.filter(func(product): return int(product["coins"]) == 0)
-    _home_section_title("PREMIUM THEMES")
-    _store_note("Every premium theme has a moving scene. These are one-time purchases for real money. Coins can't buy them.")
-    for product in looks:
-        if str(product["unlocks"][0]["kind"]) == "theme":
-            _store_product_card(product)
-    _home_section_title("MORE PREMIUM LOOKS")
-    _store_note("These are one-time purchases for real money. Coins can't buy them.")
-    for product in looks:
-        if str(product["unlocks"][0]["kind"]) != "theme":
-            _store_product_card(product)
+    for group in [["theme", "PREMIUM THEMES", "Every premium theme has a moving scene. "], ["avatar", "PREMIUM AVATARS", "Every premium avatar moves. "], ["", "MORE PREMIUM LOOKS", ""]]:
+        _home_section_title(group[1])
+        _store_note(group[2] + "These are one-time purchases for real money. Coins can't buy them.")
+        for product in looks:
+            var kind: String = str(product["unlocks"][0]["kind"])
+            if kind == group[0] or (group[0] == "" and not kind in ["theme", "avatar"]):
+                _store_product_card(product)
     _home_section_title("SUPPORTER PACK")
     _store_product_card(MonetizationRules.find("supporter"))
     _home_section_title("COIN PACKS")
@@ -2728,16 +2792,18 @@ func _store_product_card(product: Dictionary) -> void:
     buy.name = "Buy_" + id
     buy.disabled = owned
     for look in product.get("unlocks", []):
-        if str(look["kind"]) == "theme":
-            box.add_child(_preview_button(str(look["id"]), "store"))
+        if str(look["kind"]) in ["theme", "avatar"]:
+            box.add_child(_preview_button(str(look["kind"]), str(look["id"]), "store"))
     box.add_child(buy)
 
 
 func _store_look_preview(kind: String, item: Dictionary) -> Control:
     var preview: Control
-    var picture: Texture2D = _shop_preview_texture(kind + "s", str(item["id"])) if kind in ["avatar", "effect"] else null
+    var picture: Texture2D = _shop_preview_texture(kind + "s", str(item["id"])) if kind == "effect" else null
     if kind == "theme":
         preview = _theme_thumb(str(item["id"]))
+    elif kind == "avatar":
+        preview = AvatarArt.make(str(item["id"]), 130, not reduce_motion)
     elif picture != null:
         var image := TextureRect.new()
         image.texture = picture
@@ -2755,7 +2821,7 @@ func _store_look_preview(kind: String, item: Dictionary) -> Control:
         style.border_color = Color(str(item["color"])).lightened(0.4)
         swatch.add_theme_stylebox_override("panel", style)
         preview = swatch
-    preview.custom_minimum_size = Vector2(200, 130) if kind == "theme" else Vector2(96, 96)
+    preview.custom_minimum_size = Vector2(200, 130) if kind == "theme" else (Vector2(130, 130) if kind == "avatar" else Vector2(96, 96))
     preview.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
     preview.size_flags_vertical = Control.SIZE_SHRINK_CENTER
     preview.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -2951,8 +3017,10 @@ func _shop_category_page() -> void:
     if items.is_empty():
         var hint: String = "You own everything here. Nice collection!" if shop_filter == "AVAILABLE" else "Nothing owned in this category yet."
         _card("NOTHING TO SHOW", hint)   # _card() adds itself to the page
-    elif shop_category == "themes":
-        for group in [["money", "PREMIUM THEMES", "Every premium theme has a moving scene."], ["coins", "COIN THEMES", ""], ["earned", "THEMES TO EARN", ""], ["free", "ORIGINAL", ""]]:
+    elif shop_category in ["themes", "avatars"]:
+        var what: String = shop_category.to_upper()
+        var premium_note: String = "Every premium theme has a moving scene." if shop_category == "themes" else "Every avatar reacts when a level ends. Premium avatars also move."
+        for group in [["money", "PREMIUM " + what, premium_note], ["coins", "COIN " + what, ""], ["earned", what + " TO EARN", ""], ["free", "ORIGINAL", ""]]:
             var members: Array = items.filter(func(item): return Economy.unlock_type(item) == group[0])
             if not members.is_empty():
                 _home_section_title(group[1])
@@ -3006,6 +3074,9 @@ func _shop_item_card(category: String, item: Dictionary) -> PanelContainer:
     if category == "themes":
         picture = _theme_thumb(id)
         box.custom_minimum_size.y = 170
+    elif category == "avatars":
+        picture = AvatarArt.make(id, 190, not reduce_motion)
+        box.custom_minimum_size.y = 200
     else:
         var image := TextureRect.new()
         image.texture = _shop_preview_texture(category, id)
@@ -3068,8 +3139,8 @@ func _shop_item_card(category: String, item: Dictionary) -> PanelContainer:
     action.disabled = state == "equipped" or state == "locked"
     # Cards in a row are the same height, so this lines their buttons up.
     price_row.size_flags_vertical = Control.SIZE_EXPAND | Control.SIZE_SHRINK_END
-    if category == "themes" and not equipped:
-        col.add_child(_preview_button(id, "themes"))
+    if category in ["themes", "avatars"] and not equipped:
+        col.add_child(_preview_button("avatar" if category == "avatars" else "theme", id, category))
     col.add_child(action)
     return card
 
@@ -3601,7 +3672,7 @@ func player_profile() -> void:
     var avatar_row := HBoxContainer.new()
     avatar_row.add_theme_constant_override("separation", 14)
     avatar_panel.add_child(avatar_row)
-    avatar_row.add_child(_framed_avatar(equipped_avatar, 84))
+    avatar_row.add_child(_framed_avatar(equipped_avatar, 124))
     var profile_details := VBoxContainer.new()
     profile_details.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     avatar_row.add_child(profile_details)
@@ -4133,7 +4204,7 @@ func _home_player_card() -> void:
     var identity_row := HBoxContainer.new()
     identity_row.add_theme_constant_override("separation", 12)
     identity_stack.add_child(identity_row)
-    identity_row.add_child(_framed_avatar(equipped_avatar, 62))
+    identity_row.add_child(_framed_avatar(equipped_avatar, 112))
     var identity_text := VBoxContainer.new()
     identity_text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     identity_row.add_child(identity_text)
@@ -5650,7 +5721,7 @@ func _settings_general_tab() -> void:
     plus.size_flags_vertical = Control.SIZE_SHRINK_CENTER
     volume_row.add_child(plus)
     _settings_toggle_row("HAPTICS", "A short vibration on taps and wins (phones and tablets).", haptics_enabled, "haptics")
-    _settings_toggle_row("REDUCE MOTION", "No confetti or sparkles. Theme scenes and the avatar banner stay still.", reduce_motion, "reduce_motion")
+    _settings_toggle_row("REDUCE MOTION", "No confetti or sparkles. Theme scenes, avatars and banners stay still.", reduce_motion, "reduce_motion")
     _home_section_title("HELP")
     _settings_action_row("HOW TO PLAY", "Review the instructions for any game.", "OPEN", func(): _settings_page("tutorials"), Color("#344a9b"))
 
@@ -6930,7 +7001,20 @@ func _results_page(id: String, score: int, reward: int, record: bool, earned_xp:
     stars_row.name = "ResultStars"
     stars_row.alignment = BoxContainer.ALIGNMENT_CENTER
     stars_row.add_theme_constant_override("separation", 10)
-    column.add_child(stars_row)
+    # The player's avatar reacts beside the stars.
+    var reaction := HBoxContainer.new()
+    reaction.alignment = BoxContainer.ALIGNMENT_CENTER
+    reaction.add_theme_constant_override("separation", 22)
+    column.add_child(reaction)
+    var result_avatar := _framed_avatar(equipped_avatar, 116, "", "happy" if passed else "sad")
+    result_avatar.name = "ResultAvatar"
+    result_avatar.pivot_offset = Vector2(68, 68)
+    reaction.add_child(result_avatar)
+    reaction.add_child(stars_row)
+    if passed and not reduce_motion:
+        var cheer := create_tween().bind_node(result_avatar)
+        for turn in [-0.10, 0.10, -0.06, 0.0]:
+            cheer.tween_property(result_avatar, "rotation", turn, 0.16).set_trans(Tween.TRANS_SINE)
     for star_index in range(3):
         var earned_star: bool = ResultsRules.star_earned(star_index, stars_earned)
         var star_icon := TextureRect.new()

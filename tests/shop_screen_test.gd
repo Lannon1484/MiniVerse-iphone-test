@@ -81,8 +81,8 @@ func _run() -> void:
     await _frames(4)
     var missing := 0
     for category in Rules.CATEGORIES:
-        # Themes are drawn instead (see phase_64_test.gd).
-        for entry in main._shop_items(category) if category != "themes" else []:
+        # Themes and avatars are drawn instead (see phase_64_test.gd and phase_65_test.gd).
+        for entry in main._shop_items(category) if category == "effects" else []:
             if main._shop_preview_texture(category, str(entry["id"])) == null:
                 missing += 1
     if not _check(missing == 0, "every shop item has a preview picture"):
@@ -100,7 +100,7 @@ func _run() -> void:
     var landing: Array = _texts(main.content)
     if not _check(tiles.size() == 4 and landing.has("✦  CHOOSE A CATEGORY  ✦"), "the landing page shows four category tiles"):
         return
-    if not _check(landing.has("1 / 20 OWNED") and landing.has("1 / 5 OWNED") and landing.has("1 / 4 OWNED"), "category tiles show how many items are owned"):
+    if not _check(landing.count("1 / 20 OWNED") == 2 and landing.has("1 / 4 OWNED"), "category tiles show how many items are owned"):
         return
     # themes
     main._open_shop_category("themes")
