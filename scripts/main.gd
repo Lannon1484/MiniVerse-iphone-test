@@ -40,6 +40,7 @@ const ProfileRules = preload("res://scripts/profile_rules.gd")
 const SettingsRules = preload("res://scripts/settings_rules.gd")
 const SkyHopper = preload("res://scripts/sky_hopper.gd")
 const RhythmRush = preload("res://scripts/rhythm_rush.gd")
+const RhythmSongs = preload("res://scripts/rhythm_songs.gd")
 const RewardConfetti = preload("res://scripts/reward_confetti.gd")
 const GameplaySparkles = preload("res://scripts/gameplay_sparkles.gd")
 const SFX_TAP = preload("res://assets/sfx/tap.wav")
@@ -204,6 +205,8 @@ var earned_badges: Dictionary = {}
 var game_stat_cache: Dictionary = {}
 var game_goal_notice := ""
 var mastery_rank_notice := ""
+var new_song_notice := ""
+var rhythm_song_player: AudioStreamPlayer
 var title_earned_notice := ""
 var achievement_update_notice := ""
 var achievement_selected_game := ""
@@ -5704,6 +5707,7 @@ func reset_progress():
     earned_badges = {}
     game_goal_notice = ""
     mastery_rank_notice = ""
+    new_song_notice = ""
     title_earned_notice = ""
     achievement_update_notice = ""
     cosmetic_rewards_claimed = {}
@@ -6642,6 +6646,8 @@ func _finished(id: String, score: int, extra: Dictionary = {}):
     game_goal_notice = "" if new_goals.is_empty() else "%s: %s. Claim it in Earn > Achievements." % [_game_name(id), ", ".join(new_goals)]
     mastery_rank_notice = "%s reached %s mastery! Claim your reward in Earn > Mastery." % [_game_name(id), _mastery_tier_name(id)] if _mastery_rank(id) > rank_before else ""
     title_earned_notice = ", ".join(_keep_titles_and_badges())
+    var next_song: Dictionary = RhythmSongs.starting_at(played_level + 1) if id == "rhythm" and passed and not already_cleared else {}
+    new_song_notice = "" if next_song.is_empty() else "%s plays from level %d." % [str(next_song["name"]), played_level + 1]
     achievement_update_notice = ""
     var ready_before: int = _daily_rewards_ready() + _weekly_rewards_ready() - (1 if _login_can_claim() else 0)
     _mission_record(id, passed)
@@ -6675,23 +6681,18 @@ func _finished(id: String, score: int, extra: Dictionary = {}):
     _play_sound(SFX_WIN if passed else SFX_OOPS)
     _results(id, score, reward, record, earned_xp, stars_earned, played_level, goal, passed)
 
-# Full recordings of the original level melodies. Only play after a successful clear.
-const RHYTHM_COMPLETION_SONGS := [
-    preload("res://assets/sfx/rhythm_song_1.wav"),
-    preload("res://assets/sfx/rhythm_song_2.wav"),
-    preload("res://assets/sfx/rhythm_song_3.wav"),
-    preload("res://assets/sfx/rhythm_song_4.wav"),
-    preload("res://assets/sfx/rhythm_song_5.wav")
-]
-
+# The full version of the level's song. It only plays after a win, and never over itself.
 func _play_completed_rhythm_song(played_level: int) -> void:
     if not sound_enabled:
         return
-    var melody_player := AudioStreamPlayer.new()
-    melody_player.stream = RHYTHM_COMPLETION_SONGS[clampi(played_level - 1, 0, RHYTHM_COMPLETION_SONGS.size() - 1)]
-    melody_player.volume_db = -7.0
-    content.add_child(melody_player)
-    melody_player.play()
+    if is_instance_valid(rhythm_song_player):
+        rhythm_song_player.stop()
+        rhythm_song_player.queue_free()
+    rhythm_song_player = AudioStreamPlayer.new()
+    rhythm_song_player.stream = RhythmSongs.full_song(RhythmSongs.for_level(played_level))
+    rhythm_song_player.volume_db = -7.0
+    content.add_child(rhythm_song_player)
+    rhythm_song_player.play()
 
 func _results(id: String, score: int, reward: int, record: bool, earned_xp: int, stars_earned: int, played_level: int, goal: int, passed: bool):
     _results_page(id, score, reward, record, earned_xp, stars_earned, played_level, goal, passed)
@@ -6838,6 +6839,9 @@ func _result_notices(id: String, passed: bool) -> void:
         level_up_notice = ""
     if not achievement_new.is_empty():
         _fantasy_reward_card("NEW ACHIEVEMENT!", " • ".join(achievement_new) + "\nBonus coins and XP added to your wallet.", "ready")
+    if new_song_notice != "":
+        _fantasy_reward_card("NEW SONG UNLOCKED!", new_song_notice, "ready")
+        new_song_notice = ""
     if title_earned_notice != "":
         _fantasy_reward_card("NEW TITLE!", title_earned_notice + "\nChoose it in Profile > Customize > Titles.", "ready")
         title_earned_notice = ""

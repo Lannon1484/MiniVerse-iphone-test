@@ -4,6 +4,7 @@ const FantasyObjects = preload("res://scripts/fantasy_arcade_objects.gd")
 const GameplayPop = preload("res://scripts/gameplay_pop.gd")
 const Difficulty = preload("res://scripts/difficulty.gd")
 const LevelData = preload("res://scripts/level_data.gd")
+const RhythmSongs = preload("res://scripts/rhythm_songs.gd")
 signal finished(game_id: String, score: int, extra: Dictionary)
 const COLORS := [Color("#ff82bd"), Color("#76d9ff"), Color("#ffe18b"), Color("#a58bff")]
 # Early levels are slower and more forgiving; later rounds ramp up gently.
@@ -17,27 +18,8 @@ var travel_time := 2.2
 # Level data (Phase 31): goal 0 = this level has no data and the original generated notes are used.
 var goal := 0
 var three_score := 0
-# Original eight-note melody, played one note at a time by the player.
-const MELODY_SOUNDS := [
-    preload("res://assets/sfx/melody_0.wav"),
-    preload("res://assets/sfx/melody_1.wav"),
-    preload("res://assets/sfx/melody_2.wav"),
-    preload("res://assets/sfx/melody_3.wav"),
-    preload("res://assets/sfx/melody_4.wav"),
-    preload("res://assets/sfx/melody_5.wav"),
-    preload("res://assets/sfx/melody_6.wav"),
-    preload("res://assets/sfx/melody_7.wav")
-]
-# Five original pentatonic phrases. Later levels use longer, more varied tunes.
-# Each entry indexes the eight generated bell sounds above.
-const SONG_NAMES := ["First Steps", "Little Lanterns", "Cloud Parade", "Starlight Dance", "Sky Festival"]
-const SONGS := [
-    [0, 2, 3, 2, 0, 2, 3, 0],
-    [0, 1, 2, 3, 2, 1, 0, 3, 2, 3, 4, 3, 2, 1, 0, 0],
-    [0, 2, 4, 3, 2, 1, 3, 2, 1, 3, 5, 4, 3, 2, 1, 0],
-    [2, 3, 5, 3, 4, 3, 2, 1, 0, 2, 3, 4, 5, 4, 3, 2],
-    [0, 2, 3, 5, 4, 3, 2, 0, 1, 3, 4, 5, 6, 5, 4, 3]
-]
+# The song for this level (see rhythm_songs.gd). Each correct tap plays one note of it.
+var song: Dictionary = {}
 var song_name := "First Steps"
 var sound_enabled := true
 var note_players: Array[AudioStreamPlayer] = []
@@ -57,9 +39,8 @@ var hit_lane := 0
 
 func start_game() -> void:
     rng.randomize()
-    for i in range(MELODY_SOUNDS.size()):
+    for i in range(8):
         var player := AudioStreamPlayer.new()
-        player.stream = MELODY_SOUNDS[i]
         player.volume_db = -8.0
         add_child(player)
         note_players.append(player)
@@ -114,7 +95,27 @@ func start_game() -> void:
     level = Difficulty.level("rhythm")
     _restart()
 
+# Gives each of the eight players its note in this level's song.
+func _load_song() -> void:
+    var next_song: Dictionary = RhythmSongs.for_level(level)
+    if song == next_song:
+        return
+    song = next_song
+    song_name = str(song["name"])
+    for i in range(note_players.size()):
+        var sample: Dictionary = RhythmSongs.sample_for(str(song["instrument"]), int(song["tonic"]) + int(song["scale"][i]))
+        note_players[i].stream = sample["stream"]
+        note_players[i].pitch_scale = float(sample["pitch"])
+
+
+func _set_pitches() -> void:
+    var pitches: Array[int] = RhythmSongs.pitches(song, notes.map(func(note): return note["time"]))
+    for i in range(notes.size()):
+        notes[i]["pitch"] = pitches[i]
+
+
 func _restart() -> void:
+    _load_song()
     goal = 0
     three_score = 0
     var cfg: Dictionary = LevelData.get_level("rhythm", level)
@@ -136,9 +137,6 @@ func _restart() -> void:
     misses = 0
     running = true
     notes.clear()
-    var song_index: int = mini(level - 1, SONGS.size() - 1)
-    song_name = SONG_NAMES[song_index]
-    var song: Array = SONGS[song_index]
     var lane := rng.randi_range(0, active_lanes - 1)
     for i in range(note_total):
         # Level 1 teaches a predictable left/right rhythm.
@@ -149,7 +147,8 @@ func _restart() -> void:
             lane = int(i / 2) % 2
         elif active_lanes > 1:
             lane = rng.randi_range(0, active_lanes - 1)
-        notes.append({"lane": lane, "time": 2.6 + i * beat_interval, "state": 0, "pitch": int(song[i % song.size()])})
+        notes.append({"lane": lane, "time": 2.6 + i * beat_interval, "state": 0, "pitch": 0})
+    _set_pitches()
     feedback.text = "LEVEL %d - %s: Catch notes to play the tune!" % [level, song_name]
     _refresh()
 
@@ -170,13 +169,11 @@ func _restart_from_data(cfg: Dictionary) -> void:
     misses = 0
     running = true
     notes.clear()
-    var song_index: int = mini(level - 1, SONGS.size() - 1)
-    song_name = SONG_NAMES[song_index]
-    var song: Array = SONGS[song_index]
     var chart: Array = params["chart"]
     for i in range(chart.size()):
         var entry: Array = chart[i]
-        notes.append({"lane": int(entry[1]), "time": 2.6 + float(entry[0]) * beat_interval, "state": 0, "pitch": int(song[i % song.size()])})
+        notes.append({"lane": int(entry[1]), "time": 2.6 + float(entry[0]) * beat_interval, "state": 0, "pitch": 0})
+    _set_pitches()
     note_total = notes.size()
     feedback.text = "LEVEL %d - %s: Score %d to clear it!" % [level, song_name, goal]
     _refresh()
@@ -251,9 +248,9 @@ func _hit(lane: int) -> void:
 func _refresh() -> void:
     if is_instance_valid(stats):
         if goal > 0:
-            stats.text = "LV %d  %s  |  SCORE %d / %d  COMBO %d  %d/%d" % [level, song_name, score, goal, combo, hits + misses, note_total]
+            stats.text = "LV %d  %s | SCORE %d / %d  COMBO %d  %d/%d" % [level, song_name, score, goal, combo, hits + misses, note_total]
         else:
-            stats.text = "LV %d  %s  |  SCORE %d  COMBO %d  %d/%d" % [level, song_name, score, combo, hits + misses, note_total]
+            stats.text = "LV %d  %s | SCORE %d  COMBO %d  %d/%d" % [level, song_name, score, combo, hits + misses, note_total]
     if is_instance_valid(arena):
         arena.queue_redraw()
 
