@@ -1055,6 +1055,15 @@ func _lobby_button_style(color: Color) -> StyleBoxFlat:
     style.shadow_offset = Vector2(0, 4)
     return style
 
+# The same size as a normal button, but flat and without the gold border, so it does not look tappable.
+func _disabled_button_style() -> StyleBoxFlat:
+    var style := _lobby_button_style(Color("#2b2558"))
+    style.bg_color = Color("#2b2558")
+    style.border_color = Color("#5f558f")
+    style.shadow_size = 0
+    style.shadow_offset = Vector2.ZERO
+    return style
+
 func _lobby_card_style(accent: Color) -> StyleBoxFlat:
     var style := _style(FantasyTheme.PANEL.lerp(_theme_color(), 0.07), 18)
     style.content_margin_left = 16
@@ -1147,10 +1156,11 @@ func _button(text: String, cb: Callable, color := ACCENT, height := 56) -> Butto
     b.add_theme_color_override("font_hover_color", _button_text_color(button_color.lightened(0.12)))
     b.add_theme_color_override("font_pressed_color", _button_text_color(button_color.darkened(0.12)))
     b.add_theme_color_override("font_focus_color", normal_text)
-    b.add_theme_color_override("font_disabled_color", normal_text.darkened(0.25) if normal_text.r > 0.5 else normal_text.lightened(0.25))
+    b.add_theme_color_override("font_disabled_color", Color("#d6d0f2"))
     b.add_theme_stylebox_override("normal", _lobby_button_style(button_color))
     b.add_theme_stylebox_override("hover", _lobby_button_style(button_color.lightened(0.12)))
     b.add_theme_stylebox_override("pressed", _lobby_button_style(button_color.darkened(0.12)))
+    b.add_theme_stylebox_override("disabled", _disabled_button_style())
     b.add_theme_stylebox_override("focus", FantasyTheme.focus_style())
     b.add_theme_constant_override("outline_size", 0)
     b.pressed.connect(func():

@@ -92,7 +92,7 @@ const ACHIEVEMENT_INFO := [
     {"id":"twenty_plays", "title":"Arcade Regular", "desc":"Play twenty rounds.", "coins":20, "xp":150},
     {"id":"five_wins", "title":"Rising Star", "desc":"Win five rounds.", "coins":15, "xp":100},
     {"id":"twenty_wins", "title":"Champion", "desc":"Win twenty rounds.", "coins":35, "xp":250},
-    {"id":"explorer", "title":"World Explorer", "desc":"Try all ten mini-games.", "coins":25, "xp":180},
+    {"id":"explorer", "title":"World Explorer", "desc":"Try 10 different mini-games.", "coins":25, "xp":180},
     {"id":"score_500", "title":"High Scorer", "desc":"Score 500 or more in a single round.", "coins":15, "xp":125},
     {"id":"game_fast", "title":"Quick Reflexes", "desc":"Win 3 Fast Fingers rounds.", "coins":10, "xp":90},
     {"id":"game_merge", "title":"Merge Master", "desc":"Win 3 Number Merge rounds.", "coins":10, "xp":90},
