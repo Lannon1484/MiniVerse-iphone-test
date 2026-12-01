@@ -554,13 +554,13 @@ func _achievement_looks_stay_equipped() -> void:
         await _frames(2)
     _check(reset.is_empty(), "achievement banners and decorations stay equipped after reopening the game: %s" % [reset])
 
-# The name preview used to be squeezed to one letter per line.
+# The name preview used to be squeezed to one letter per line. Now it's a nameplate.
 func _name_previews() -> void:
     main._open_profile_section("name_styles")
     await _frames(5)
     var squeezed: Array = []
     for item in main.NAME_STYLES:
-        for label in main.find_child("Cosmetic_" + str(item["id"]), true, false).find_children("*", "Label", true, false):
-            if (label as Label).text.ends_with(main.custom_player_name) and (label as Label).get_line_count() > 2:
-                squeezed.append(item["id"])
+        var plates: Array = main.find_child("Cosmetic_" + str(item["id"]), true, false).find_children("*", "Control", true, false).filter(func(c): return c.get_script() == main.NameArt)
+        if plates.size() != 1 or plates[0].text != main.custom_player_name or plates[0].text_size < 22:
+            squeezed.append(item["id"])
     _check(squeezed.is_empty(), "name style previews are readable: %s" % [squeezed])

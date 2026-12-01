@@ -3,7 +3,9 @@ extends RefCounted
 # An item is a Dictionary from the catalogs in economy.gd, which also explains the unlock types.
 const Economy = preload("res://scripts/economy.gd")
 
-const CATEGORIES := ["themes", "avatars", "frames", "effects"]
+const CATEGORIES := ["themes", "avatars", "frames", "name_styles", "effects"]
+# What the Shop calls a category, if it isn't just its name.
+const LABELS := {"name_styles": "NAMES"}
 const FILTERS := ["ALL", "OWNED", "AVAILABLE"]
 
 
@@ -29,6 +31,10 @@ static func button_text(item: Dictionary, state: String) -> String:
         "locked":
             return "UNLOCK AT LEVEL %d" % int(item.get("level_required", 0))
     return "BUY FOR %d COINS" % int(item.get("price", 0))
+
+
+static func label(category: String) -> String:
+    return str(LABELS.get(category, category.to_upper()))
 
 
 static func price_text(item: Dictionary, state: String) -> String:

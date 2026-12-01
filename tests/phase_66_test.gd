@@ -128,7 +128,7 @@ func _catalog() -> void:
 func _shop_tile() -> void:
     main._open_shop_category("home")
     await _frames(SETTLE)
-    _check(_text().contains("1 / %d OWNED" % main.AVATAR_FRAMES.size()) and not _text().contains("In Profile"), "the Shop's Frames tile shows how many frames you own")
+    _check(_text().contains("1 / %d OWNED" % main.AVATAR_FRAMES.size()), "the Shop's Frames tile shows how many frames you own")
     for tile in main.content.find_children("*", "TextureButton", true, false):
         if tile.texture_normal != null and tile.texture_normal.resource_path.ends_with("shop_cat_frames.png"):
             tile.pressed.emit()
@@ -251,7 +251,7 @@ func _shop() -> void:
     for button in main.content.find_children("*", "Button", true, false):
         if button.get_global_rect().end.x > 705.0:
             wide.append(button.text)
-    _check(wide.is_empty(), "the four Shop tabs fit: %s" % [wide])
+    _check(wide.is_empty(), "the Shop tabs fit: %s" % [wide])
     for node in main.content.find_children("*", "Button", true, false):
         if node.text == "BUY FOR 250 COINS":
             main.lobby_scroll.scroll_vertical = int(node.global_position.y - main.content.global_position.y) - 500

@@ -73,7 +73,8 @@ func _cb(main: Node, card_name: String) -> Button:
         return null
     var buttons: Array = []
     _collect(card, buttons, "Button")
-    return buttons[0] if buttons.size() > 0 else null
+    # Some cards have a Preview button first.
+    return buttons[-1] if buttons.size() > 0 else null
 
 func _open(main, section: String) -> void:
     main.profile_section = section

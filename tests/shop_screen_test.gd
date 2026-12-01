@@ -81,7 +81,7 @@ func _run() -> void:
     await _frames(4)
     var missing := 0
     for category in Rules.CATEGORIES:
-        # The others are drawn instead (see phase_64_test.gd, phase_65_test.gd and phase_66_test.gd).
+        # The others are drawn instead (see phase_64_test.gd, phase_65_test.gd, phase_66_test.gd and phase_67_test.gd).
         for entry in main._shop_items(category) if category == "effects" else []:
             if main._shop_preview_texture(category, str(entry["id"])) == null:
                 missing += 1
@@ -98,7 +98,7 @@ func _run() -> void:
     var tiles: Array = []
     _collect(main.content, tiles, "TextureButton")
     var landing: Array = _texts(main.content)
-    if not _check(tiles.size() == 4 and landing.has("✦  CHOOSE A CATEGORY  ✦"), "the landing page shows four category tiles"):
+    if not _check(tiles.size() == 6 and landing.has("✦  CHOOSE A CATEGORY  ✦"), "the landing page shows six tiles"):
         return
     if not _check(landing.count("1 / 20 OWNED") == 3 and landing.has("1 / 4 OWNED"), "category tiles show how many items are owned"):
         return

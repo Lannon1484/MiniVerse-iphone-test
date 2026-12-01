@@ -52,7 +52,7 @@ func _run() -> void:
         return
 
     # ---- rules: products ----
-    if not _check(Rules.PRODUCTS.size() == 28 and not Rules.find("coins_small").is_empty() and Rules.find("nope").is_empty(), "product catalogue"):
+    if not _check(Rules.PRODUCTS.size() == 33 and not Rules.find("coins_small").is_empty() and Rules.find("nope").is_empty(), "product catalogue"):
         return
     var ledger: Array = []
     if not _check(Rules.can_buy("coins_small", ledger) and Rules.can_buy("supporter", ledger) and not Rules.can_buy("nope", ledger), "can buy anything that exists"):

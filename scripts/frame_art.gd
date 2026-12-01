@@ -1,4 +1,4 @@
-extends Control
+extends "res://scripts/drawn_look.gd"
 # Phase 66: draws the avatar frames at any size, with no picture files. Names, prices and unlocks are in economy.gd.
 # Every frame in Economy.AVATAR_FRAMES needs a line in LIVING, a function named after its id, and a line in _draw().
 #
@@ -6,11 +6,6 @@ extends Control
 # large decorations near the edges and corners, so they don't cover its face.
 # "living" frames move. Every premium frame does. Movement depends only on the clock, so it carries on smoothly when a new
 # page opens. Lights always fade slowly and never flash. Frames never take taps.
-const Marks = preload("res://scripts/theme_marks.gd")
-const ThemeScene = preload("res://scripts/theme_scene.gd")
-const FRAME_TIME := 1.0 / 30.0
-# Where everything is when nothing moves.
-const STILL_TIME := 1.0
 # How much bigger a frame is than its avatar.
 const SCALE := 1.32
 # The band goes around the avatar's edge. INSET is how far in its middle is, and WIDE is how thick it is.
@@ -28,14 +23,6 @@ const LIVING := {
     "dragon": true, "legend": true, "butterfly": true, "storm": true, "arcade": true, "koi": true, "orbit": true,
 }
 
-var id := "classic"
-var moving := false
-var since_drawn := 0.0
-# The clock, for whatever is being drawn now.
-var time := STILL_TIME
-# Tests use this to draw a chosen moment. Below 0, the real clock is used.
-var chosen_time := -1.0
-
 
 # can_move is false in games and when Reduce Motion is on. Only "living" frames ever move.
 static func make(frame_id: String, can_move: bool = false) -> Control:
@@ -46,26 +33,11 @@ static func make(frame_id: String, can_move: bool = false) -> Control:
     return frame
 
 
-func _ready() -> void:
-    resized.connect(queue_redraw)
-    set_process(moving)
-
-
-func _process(delta: float) -> void:
-    since_drawn += delta
-    # Only what can be seen is redrawn.
-    if since_drawn >= FRAME_TIME and is_visible_in_tree() and get_global_rect().intersects(get_viewport_rect()):
-        since_drawn = 0.0
-        queue_redraw()
-
-
 func _draw() -> void:
     var side := minf(size.x, size.y)
     if side < 4.0:
         return
-    time = Time.get_ticks_msec() / 1000.0 if moving else STILL_TIME
-    if moving and chosen_time >= 0.0:
-        time = chosen_time
+    _set_time()
     draw_set_transform((size - Vector2(side, side)) * 0.5, 0.0, Vector2.ONE * side / 100.0)
     match id:
         "classic": _classic()
@@ -152,68 +124,6 @@ func _rims(color: Color, wide: float = WIDE) -> void:
     _edge(INSET + wide * 0.5, color, 1.3)
 
 
-# A filled shape with a darker outline, which also hides its jagged edges.
-func _shape(points: PackedVector2Array, color: Color, line: float = 1.0) -> void:
-    draw_colored_polygon(points, color)
-    if line > 0.0:
-        var rim := points.duplicate()
-        rim.append(points[0])
-        draw_polyline(rim, color.darkened(0.55), line, true)
-
-
-# Straight edges.
-func _hard(place: Transform2D, list: Array, color: Color, line: float = 1.0) -> void:
-    var points := PackedVector2Array()
-    for point in list:
-        points.append(place * Vector2(point[0], point[1]))
-    _shape(points, color, line)
-
-
-# A smooth curve through the points.
-func _soft(place: Transform2D, list: Array, color: Color, line: float = 1.0) -> void:
-    var points := PackedVector2Array()
-    var count := list.size()
-    for k in range(count):
-        var a := _point(list[(k + count - 1) % count])
-        var b := _point(list[k])
-        var c := _point(list[(k + 1) % count])
-        var d := _point(list[(k + 2) % count])
-        for step in range(5):
-            points.append(place * b.cubic_interpolate(c, a, d, step / 5.0))
-    _shape(points, color, line)
-
-
-func _point(pair: Array) -> Vector2:
-    return Vector2(pair[0], pair[1])
-
-
-# An upright place. turn is in radians.
-func _at(x: float, y: float, grow: float = 1.0, turn: float = 0.0) -> Transform2D:
-    return Transform2D(turn, Vector2(grow, grow), 0.0, Vector2(x, y))
-
-
-func _ball(at: Vector2, r: float, color: Color) -> void:
-    draw_circle(at, r, color.darkened(0.55), true, -1.0, true)
-    draw_circle(at, r - minf(0.8, r * 0.35), color, true, -1.0, true)
-    draw_circle(at + Vector2(-0.3, -0.35) * r, r * 0.26, Color(color.lightened(0.75), 0.9), true, -1.0, true)
-
-
-func _mark(kind: String, at: Vector2, r: float, color: Color, turn: float = 0.0) -> void:
-    Marks.draw_mark(self, kind, at, r + 0.9, color.darkened(0.6), turn)
-    Marks.draw_mark(self, kind, at, r, color, turn)
-
-
-func _jewel(at: Vector2, r: float, color: Color, turn: float = 0.0) -> void:
-    var place := _at(at.x, at.y, r, turn)
-    _hard(place, [[0, -1], [0.75, -0.35], [0.75, 0.35], [0, 1], [-0.75, 0.35], [-0.75, -0.35]], color)
-    _hard(place, [[0, -0.75], [0.5, -0.2], [0, 0.05], [-0.5, -0.2]], color.lightened(0.5), 0.0)
-
-
-# From 0 to 1 and back, every "seconds" seconds. It never flashes.
-func _pulse(seconds: float, shift: float = 0.0) -> float:
-    return 0.5 - 0.5 * cos(TAU * (time / seconds + shift))
-
-
 # ---- free ----
 func _classic() -> void:
     _band(Color("#c6b3ff"), Color("#7d5cf0"))
@@ -254,13 +164,6 @@ func _vine() -> void:
         _mark("leaf", place * Vector2(0, out * 3.4), 4.4, Color("#8fdb5e") if k % 3 else Color("#5fc257"), place.get_rotation() + out * 0.7)
     for flower in [[12, 12, 8.5, "#ff8fc0"], [24, 7, 5.5, "#ffe08a"], [88, 88, 8.5, "#ff8fc0"], [76, 93, 5.5, "#b9a2ff"], [90, 13, 6.0, "#ffffff"], [10, 87, 6.0, "#ffb36b"]]:
         _flower(Vector2(flower[0], flower[1]), flower[2], Color(str(flower[3])))
-
-
-func _flower(at: Vector2, r: float, color: Color, turn: float = 0.0) -> void:
-    for pass_number in range(2):
-        for k in range(5):
-            draw_circle(at + Vector2.from_angle(turn - PI / 2.0 + TAU * k / 5.0) * r * 0.55, r * 0.42 + (0.8 if pass_number == 0 else 0.0), color.darkened(0.5) if pass_number == 0 else color, true, -1.0, true)
-    draw_circle(at, r * 0.30, Color("#ffd24a") if color != Color("#ffe08a") else Color("#e8813a"), true, -1.0, true)
 
 
 func _ocean() -> void:
@@ -554,19 +457,6 @@ func _legend() -> void:
     Marks.draw_mark(self, "sparkle", Vector2(18, 10) if glint == 0 else Vector2(90, 82), 5.5 * sin(fposmod(time * 0.5, 1.0) * PI), Color("#ffffff"))
 
 
-func _rose(at: Vector2, r: float, color: Color) -> void:
-    for layer in [[0.60, 0.40, 0.00, 5, 0.0], [0.40, 0.34, 0.16, 5, 0.6], [0.20, 0.26, -0.14, 3, 0.2]]:
-        var shade: Color = color.lightened(layer[2]) if layer[2] >= 0.0 else color.darkened(-layer[2])
-        for k in range(layer[3]):
-            var middle: Vector2 = at + Vector2.from_angle(layer[4] + TAU * k / layer[3]) * r * layer[0]
-            draw_circle(middle, r * layer[1], color.darkened(0.45), true, -1.0, true)
-            draw_circle(middle, r * layer[1] - minf(0.8, r * 0.065), shade, true, -1.0, true)
-    var swirl := PackedVector2Array()
-    for k in range(16):
-        swirl.append(at + Vector2.from_angle(k * 0.6) * k * r * 0.024)
-    draw_polyline(swirl, color.darkened(0.45), r * 0.07, true)
-
-
 func _butterfly() -> void:
     _band(Color("#c9f5d0"), Color("#5fc1a8"))
     for k in range(20):
@@ -580,20 +470,6 @@ func _butterfly() -> void:
     for bug in [[15, 16, 1.18, -0.5, "#ff8fd0", "#ffd24a"], [86, 14, 0.85, 0.5, "#6fb8ff", "#d8f3ff"], [85, 85, 1.12, 0.4, "#a97bff", "#ffb3e6"], [13, 85, 0.82, -0.4, "#ffa54a", "#fff0a0"]]:
         var shift: float = bug[0] * 0.13 + bug[1] * 0.07
         _flutter(Vector2(bug[0] + sin(time * 0.9 + shift) * 1.8, bug[1] + sin(time * 1.3 + shift) * 1.8), bug[2], bug[3] + sin(time * 0.8 + shift) * 0.15, Color(str(bug[4])), Color(str(bug[5])), 0.62 + 0.38 * sin(time * 4.2 + shift * 5.0))
-
-
-# spread is how open the wings are, from about 0.2 to 1.
-func _flutter(at: Vector2, grow: float, turn: float, color: Color, spot: Color, spread: float) -> void:
-    for side in [-1.0, 1.0]:
-        var place := Transform2D(turn, at) * Transform2D(0.0, Vector2(side * grow * spread, grow), 0.0, Vector2.ZERO)
-        _soft(place, [[0.5, 1], [6, 1.5], [9, 6], [6, 10], [2, 7]], color.lightened(0.22), 0.9)
-        _soft(place, [[0.5, -1], [4, -8], [10, -11], [13, -6], [10, 1], [4, 2]], color, 1.0)
-        draw_circle(place * Vector2(9, -6), 1.7 * grow * minf(spread + 0.2, 1.0), spot, true, -1.0, true)
-        draw_circle(place * Vector2(5.6, 6), 1.2 * grow * minf(spread + 0.2, 1.0), spot, true, -1.0, true)
-    var body := Transform2D(turn, Vector2(grow, grow), 0.0, at)
-    for side in [-1.0, 1.0]:
-        draw_line(body * Vector2(0, -6), body * Vector2(side * 3.2, -11), Color("#43265e"), 0.8, true)
-    _soft(body, [[0, -7.5], [1.5, -4], [1.3, 4], [0, 8], [-1.3, 4], [-1.5, -4]], Color("#5c3a80"), 0.6)
 
 
 func _storm() -> void:
@@ -616,15 +492,6 @@ func _storm() -> void:
     var drift := sin(time * 0.7) * 1.4
     _cloud([[10, 20, 6.5], [90, 20, 6.5], [22, 14, 7.0], [78, 14, 7.0]], Color("#5d6ba8"), -drift)
     _cloud([[13, 12, 9.0], [25, 9, 7.0], [36, 9, 6.0], [50, 8, 6.5], [64, 9, 6.0], [75, 9, 7.0], [87, 12, 9.0]], Color("#c3cff2"), drift)
-
-
-func _cloud(parts: Array, color: Color, drift: float) -> void:
-    for part in parts:
-        draw_circle(Vector2(part[0] + drift, part[1]), part[2] + 1.0, color.darkened(0.6), true, -1.0, true)
-    for part in parts:
-        draw_circle(Vector2(part[0] + drift, part[1]), part[2], color, true, -1.0, true)
-    for part in parts:
-        draw_circle(Vector2(part[0] + drift - part[2] * 0.25, part[1] - part[2] * 0.3), part[2] * 0.5, Color(color.lightened(0.6), 0.55), true, -1.0, true)
 
 
 func _arcade() -> void:

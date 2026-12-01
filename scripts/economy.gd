@@ -201,6 +201,11 @@ const PRODUCTS := [
     {"id": "look_arcade_frame", "name": "Arcade Lights Frame", "kind": "non_consumable", "coins": 0, "mock_price": "$1.99", "blurb": "Colorful bulbs light up in turn.", "unlocks": [{"kind": "frame", "id": "arcade"}]},
     {"id": "look_koi_frame", "name": "Koi Pond Frame", "kind": "non_consumable", "coins": 0, "mock_price": "$1.99", "blurb": "Koi swim past the lilies.", "unlocks": [{"kind": "frame", "id": "koi"}]},
     {"id": "look_orbit_frame", "name": "Starry Orbit Frame", "kind": "non_consumable", "coins": 0, "mock_price": "$1.99", "blurb": "Planets and a comet circle your avatar.", "unlocks": [{"kind": "frame", "id": "orbit"}]},
+    {"id": "look_dragon_name", "name": "Dragon's Roar Name Style", "kind": "non_consumable", "coins": 0, "mock_price": "$1.99", "blurb": "A dragon guards your name and breathes fire.", "unlocks": [{"kind": "name_style", "id": "dragon"}]},
+    {"id": "look_inferno_name", "name": "Inferno Name Style", "kind": "non_consumable", "coins": 0, "mock_price": "$0.99", "blurb": "Your name burns above the embers.", "unlocks": [{"kind": "name_style", "id": "inferno"}]},
+    {"id": "look_rainbow_name", "name": "Rainbow Wave Name Style", "kind": "non_consumable", "coins": 0, "mock_price": "$0.99", "blurb": "Rainbow letters ripple and flow.", "unlocks": [{"kind": "name_style", "id": "rainbow"}]},
+    {"id": "look_neon_name", "name": "Neon Sign Name Style", "kind": "non_consumable", "coins": 0, "mock_price": "$0.99", "blurb": "A glowing sign with lights that take turns.", "unlocks": [{"kind": "name_style", "id": "neon"}]},
+    {"id": "look_garden_name", "name": "Enchanted Garden Name Style", "kind": "non_consumable", "coins": 0, "mock_price": "$0.99", "blurb": "Fireflies glow and a butterfly flutters.", "unlocks": [{"kind": "name_style", "id": "garden"}]},
     {"id": "look_diamonds_decoration", "name": "Diamonds Decoration", "kind": "non_consumable", "coins": 0, "mock_price": "$0.99", "blurb": "Sharp crystals on your banner.", "unlocks": [{"kind": "decoration", "id": "diamonds"}]},
     {"id": "look_lava_background", "name": "Lava Background", "kind": "non_consumable", "coins": 0, "mock_price": "$0.99", "blurb": "A glowing red background for the menus.", "unlocks": [{"kind": "background", "id": "lava"}]}
 ]
@@ -281,14 +286,29 @@ const AVATAR_FRAMES := [
     {"id":"koi", "name":"Koi Pond", "price":0, "product":"look_koi_frame", "color":"#5fd3d0", "description":"Moves: koi swim past lilies."},
     {"id":"orbit", "name":"Starry Orbit", "price":0, "product":"look_orbit_frame", "color":"#a99bff", "description":"Moves: planets and a comet circle your avatar."}
 ]
+# Drawn by name_art.gd. Every premium name style moves.
 const NAME_STYLES = [
-    {"id":"classic","name":"Classic","color":"#ffffff","symbol":"","description":"Simple white name"},
-    {"id":"sky","name":"Sky Blue","color":"#8ad8ff","symbol":"✦","description":"Bright blue name with a star"},
-    {"id":"rose","name":"Rose","color":"#ffb5d1","symbol":"♥","description":"Soft pink name with a heart"},
-    {"id":"mint","name":"Mint","color":"#a3f7c5","symbol":"❖","description":"Fresh green name with a flourish","price":250},
-    {"id":"gold","name":"Golden","color":"#ffe08a","symbol":"★","description":"A shining golden nameplate","product":"supporter"},
-    {"id":"royal","name":"Royal","color":"#d5b5ff","symbol":"♛","description":"Regal violet nameplate","level_required":5},
-    {"id":"legend","name":"Legend","color":"#ffca92","symbol":"◆","description":"Exclusive level-ten nameplate","level_required":10}
+    {"id":"classic", "name":"Classic", "price":0, "color":"#a3b5ff", "description":"A clean blue nameplate."},
+    {"id":"sky", "name":"Sky Blue", "price":0, "color":"#8ad8ff", "description":"Sunshine and fluffy clouds."},
+    {"id":"rose", "name":"Rose", "price":0, "color":"#ffb5d1", "description":"Soft pink with happy hearts."},
+    {"id":"mint", "name":"Mint", "price":250, "color":"#a3f7c5", "description":"Cool green with a fresh sprig."},
+    {"id":"bubblegum", "name":"Bubblegum", "price":350, "color":"#ff9de2", "description":"Chunky letters, sticky drips and bubbles."},
+    {"id":"woodland", "name":"Woodland Sign", "price":450, "color":"#d9a05c", "description":"A wooden sign with mushrooms and leaves."},
+    {"id":"pixel", "name":"Pixel Quest", "price":600, "color":"#7ee87a", "description":"A blocky heart, a gold coin and bright green letters."},
+    {"id":"comic", "name":"Comic Hero", "price":800, "color":"#ffd84a", "description":"Slanted letters and a big, bold burst."},
+    {"id":"frozen", "name":"Frozen", "price":1000, "color":"#a6e6ff", "description":"Snow on top, icicles below."},
+    {"id":"royal", "name":"Royal", "price":0, "level_required":5, "color":"#d5b5ff", "description":"Level 5 reward. A golden crown on royal purple."},
+    {"id":"legend", "name":"Legend", "price":0, "level_required":10, "color":"#ffca92", "description":"Level 10 reward. A winged shield with a bright gem."},
+    {"id":"explorer", "name":"Explorer's Map", "price":0, "levels_cleared_required":30, "color":"#e2c182", "description":"A compass, and a trail to the treasure."},
+    {"id":"medal", "name":"Star Medal", "price":0, "achievement_claims_required":25, "color":"#8fb8f5", "description":"A shining medal for achievement hunters."},
+    {"id":"victory", "name":"Victory Banner", "price":0, "levels_cleared_required":100, "color":"#ff8f9f", "description":"A golden trophy on a grand red banner."},
+    {"id":"celestial", "name":"Celestial", "price":0, "level_required":50, "color":"#b9a8ff", "description":"Level 50 reward. Moves: colors flow under a glowing moon."},
+    {"id":"gold", "name":"Golden", "price":0, "product":"supporter", "color":"#ffe08a", "description":"Moves: a bright shine sweeps across golden letters."},
+    {"id":"dragon", "name":"Dragon's Roar", "price":0, "product":"look_dragon_name", "color":"#b08cff", "description":"Moves: a dragon guards your name and breathes fire."},
+    {"id":"inferno", "name":"Inferno", "price":0, "product":"look_inferno_name", "color":"#ff9a5c", "description":"Moves: your name burns above the embers."},
+    {"id":"rainbow", "name":"Rainbow Wave", "price":0, "product":"look_rainbow_name", "color":"#ffb3d9", "description":"Moves: rainbow letters ripple and flow."},
+    {"id":"neon", "name":"Neon Sign", "price":0, "product":"look_neon_name", "color":"#ff8be6", "description":"Moves: a glowing sign with lights that take turns."},
+    {"id":"garden", "name":"Enchanted Garden", "price":0, "product":"look_garden_name", "color":"#8fe0a0", "description":"Moves: fireflies glow and a butterfly flutters."}
 ]
 const BANNER_DECORATIONS = [
     {"id":"none","name":"None","symbol":"","description":"A clean, minimal banner"},
