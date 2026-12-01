@@ -118,7 +118,7 @@ func _run() -> void:
     await _frames(3)
     _button(main.content, "BUY FOR 300 COINS").pressed.emit()
     await _frames(3)
-    if not _check(not main.owned_themes.has("sunset") and main.coins == 10 and _texts(main.content).has("You need 290 more coins to unlock Sunset Glow."), "not enough coins: nothing is bought and a message explains why"):
+    if not _check(not main.owned_themes.has("sunset") and main.coins == 10 and _texts(main).has("You need 290 more coins to unlock Sunset Glow."), "not enough coins: nothing is bought and a message explains why"):
         return
     # buying
     main.coins = 1200

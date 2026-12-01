@@ -118,7 +118,6 @@ var profile_games_pages := 1
 var profile_section := "overview"
 var showcased_badge := "none"
 var showcased_game := "none"
-var showcase_notice := ""
 var showcase_pages := 1
 var content: VBoxContainer
 var lobby_scroll: ScrollContainer
@@ -229,6 +228,9 @@ var achievement_new: Array[String] = []
 var owned_themes: Dictionary = {"classic": true}
 var equipped_theme := "classic"
 var shop_message := ""
+# How far down the Shop page was, so it can go back there. It's only updated once the page has finished opening.
+var shop_place := 0
+var shop_place_ready := false
 # The theme being tried out on its preview page. Opening any other page ends the preview.
 var previewing_theme := ""
 var next_preview := ""
@@ -247,7 +249,6 @@ var cosmetic_rewards_claimed: Dictionary = {}
 var cosmetic_reward_notice := ""
 const COSMETIC_REWARD_MILESTONES = Economy.COSMETIC_REWARD_MILESTONES
 var equipped_profile_badge := "rookie"
-var badge_notice := ""
 const PROFILE_BADGES = Economy.PROFILE_BADGES
 var equipped_avatar_frame := "classic"
 var frame_notice := ""
@@ -300,7 +301,6 @@ var login_total_claims := 0
 
 # Titles are earned through existing stats, never purchased.
 var equipped_title := "explorer"
-var title_notice := ""
 const PROFILE_TITLES = Economy.PROFILE_TITLES
 
 var tutorial_overlay: Control
@@ -841,7 +841,8 @@ func _bottom_navigation(root: VBoxContainer) -> void:
                 "home": home()
                 "games": library()
                 "rewards": _rewards_hub()
-                "shop": shop()
+                # Goes back to the same place. If the Shop is already open, it goes to the top.
+                "shop": shop(0 if shop_place_ready else -1)
                 "profile": player_profile()
         )
         bar.add_child(button)
@@ -897,6 +898,9 @@ func _fantasy_section_art() -> void:
 # to the player's current level, so Play never starts an old one.
 func _shell(keep_level: bool = false):
     page_serial += 1
+    if shop_place_ready and is_instance_valid(lobby_scroll):
+        shop_place = lobby_scroll.scroll_vertical
+    shop_place_ready = false
     previewing_theme = next_preview
     next_preview = ""
     FantasyTheme.apply(_theme_id(), ThemeLooks.find(_theme_id()))
@@ -1627,7 +1631,7 @@ func _choose_cosmetic(kind: String, id: String) -> void:
         match Economy.unlock_type(item):
             "money":
                 if _in_bundle(item):
-                    _open_shop_category("store")
+                    _open_shop_category("store", 0, "Product_supporter")
                 else:
                     _store_buy(str(item["product"]), kind)
                 return
@@ -1673,13 +1677,68 @@ func _cosmetic_notice(kind: String, text: String) -> void:
 
 
 func _show_cosmetic_page(kind: String) -> void:
+    var notice := ""
     match kind:
-        "frame": _open_profile_section("frames")
-        "name_style": _open_profile_section("name_styles")
-        "decoration": _open_profile_section("decorations")
-        "banner": _open_profile_section("banners")
-        "background": _settings_page("backgrounds")
+        "frame":
+            notice = frame_notice
+            frame_notice = ""
+            _reopen_page(func(): _open_profile_section("frames"), notice)
+        "name_style":
+            notice = name_style_notice
+            name_style_notice = ""
+            _reopen_page(func(): _open_profile_section("name_styles"), notice)
+        "decoration":
+            notice = banner_decoration_notice
+            banner_decoration_notice = ""
+            _reopen_page(func(): _open_profile_section("decorations"), notice)
+        "banner":
+            notice = cosmetic_unlock_message
+            cosmetic_unlock_message = ""
+            _reopen_page(func(): _open_profile_section("banners"), notice)
+        "background":
+            notice = cosmetic_unlock_message
+            cosmetic_unlock_message = ""
+            _reopen_page(func(): _settings_page("backgrounds"), notice)
         _: shop()
+
+
+# Shows the page the player is on again, after something on it changes, without moving them.
+func _reopen_page(open: Callable, notice: String = "") -> void:
+    var place: int = lobby_scroll.scroll_vertical if is_instance_valid(lobby_scroll) else 0
+    open.call()
+    _scroll_back(place)
+    _toast(notice)
+
+
+# A message that stays in view wherever the page is scrolled to. It never blocks taps, and goes away by itself.
+func _toast(text: String) -> void:
+    if text == "":
+        return
+    var toast := PanelContainer.new()
+    toast.name = "Toast"
+    var style := _fantasy_game_card_style()
+    style.bg_color = FantasyTheme.PANEL
+    style.border_color = FantasyTheme.CYAN
+    toast.add_theme_stylebox_override("panel", style)
+    toast.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    toast.set_anchors_preset(Control.PRESET_TOP_WIDE)
+    # Just below the top of the page.
+    toast.offset_left = 24
+    toast.offset_right = -24
+    toast.offset_top = 106
+    var label := Label.new()
+    label.text = text
+    label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    label.add_theme_font_size_override("font_size", TextSize.px(22))
+    label.add_theme_color_override("font_color", Color("#e4eaff"))
+    label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    toast.add_child(label)
+    add_child(toast)
+    # Longer messages stay for longer.
+    var tween := toast.create_tween()
+    tween.tween_interval(3.0 + text.length() * 0.04)
+    tween.tween_callback(toast.queue_free)
 
 
 # Adds everything bought with real money. Safe to call at any time.
@@ -2044,9 +2103,6 @@ func _profile_badges_page() -> void:
         if _badge_unlocked(str(badge["id"])):
             earned += 1
     _earn_strip("EARNED", earned, PROFILE_BADGES.size(), Color("#fbbf24"))
-    if badge_notice != "":
-        _fantasy_reward_card("BADGE EQUIPPED", badge_notice, "ready")
-        badge_notice = ""
     var grid := _pf_grid()
     for badge in PROFILE_BADGES:
         var id: String = str(badge["id"])
@@ -2064,9 +2120,6 @@ func _profile_badges_page() -> void:
 
 func _profile_titles_page() -> void:
     _heading("Player Titles", "Earn titles through gameplay, then choose one to display.")
-    if title_notice != "":
-        _fantasy_reward_card("TITLE EQUIPPED", title_notice, "ready")
-        title_notice = ""
     for item in PROFILE_TITLES:
         var id: String = str(item["id"])
         var unlocked: bool = _title_unlocked(id)
@@ -2090,9 +2143,6 @@ func _profile_showcase_page() -> void:
     summary.add_child(summary_col)
     summary_col.add_child(_showcase_label())
     summary_col.add_child(_showcase_game_label())
-    if showcase_notice != "":
-        _fantasy_reward_card("SHOWCASE UPDATE", showcase_notice, "ready")
-        showcase_notice = ""
     _home_section_title("FEATURED BADGE")
     var grid := _pf_grid()
     for badge in PROFILE_BADGES:
@@ -2117,7 +2167,7 @@ func _profile_showcase_page() -> void:
     if shown < GAMES.size():
         content.add_child(_button("SHOW MORE  (%d MORE)" % (GAMES.size() - shown), func():
             showcase_pages += 1
-            player_profile()
+            _reopen_page(player_profile)
         , PANEL2, 52))
     _pf_view_home()
 
@@ -2358,12 +2408,14 @@ func _effect_purchase(effect_id: String) -> void:
     _choose_cosmetic("effect", effect_id)
 
 
-func _open_shop_category(category: String) -> void:
+# See shop() for place and target. A different category opens at the top unless place says otherwise.
+func _open_shop_category(category: String, place: int = -1, target: String = "") -> void:
     if category != shop_category:
         shop_filter = "ALL"
         shop_message = ""
+        place = maxi(place, 0)
     shop_category = category
-    shop()
+    shop(place, target)
 
 
 func _open_profile_section(section: String) -> void:
@@ -2501,10 +2553,12 @@ func theme_preview_page(id: String, from: String = "themes", scroll: int = 0) ->
     current_tab = "shop"
     next_preview = id
     _shell()
+    shop_place = scroll
     _home_section_title("THEME PREVIEW")
     _home_hero()
     _card(str(item["name"]), str(item["description"]))
     _preview_action("themes", item)
+    _preview_back(from, scroll)
     var sample: PanelContainer = _fantasy_reward_card("SAMPLE REWARD", "Cards, buttons, dividers and the menu bar all change to match.", "ready")
     sample.get_child(0).add_child(_pf_progress(7, 10, _theme_color()))
     var samples := HBoxContainer.new()
@@ -2516,7 +2570,6 @@ func theme_preview_page(id: String, from: String = "themes", scroll: int = 0) ->
         example.mouse_filter = Control.MOUSE_FILTER_IGNORE
         example.focus_mode = Control.FOCUS_NONE
         samples.add_child(example)
-    _preview_back(from, scroll)
 
 
 # A big picture of an avatar in the player's own frame, with its moods. Nothing is saved.
@@ -2526,6 +2579,7 @@ func avatar_preview_page(id: String, from: String = "avatars", scroll: int = 0) 
         return
     current_tab = "shop"
     _shell()
+    shop_place = scroll
     _home_section_title("AVATAR PREVIEW")
     var stage := CenterContainer.new()
     content.add_child(stage)
@@ -2534,6 +2588,7 @@ func avatar_preview_page(id: String, from: String = "avatars", scroll: int = 0) 
     stage.add_child(big)
     _card(str(item["name"]), str(item["description"]))
     _preview_action("avatars", item)
+    _preview_back(from, scroll)
     _home_section_title("HOW IT REACTS")
     var moods := HBoxContainer.new()
     moods.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -2548,7 +2603,6 @@ func avatar_preview_page(id: String, from: String = "avatars", scroll: int = 0) 
         shown.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
         column.add_child(shown)
         column.add_child(_pf_text(pair[1], 22, Color("#e4eaff"), true))
-    _preview_back(from, scroll)
 
 
 # The Buy or Equip button on a preview page, with what it costs or how to earn it.
@@ -2565,21 +2619,34 @@ func _preview_action(category: String, item: Dictionary) -> void:
 
 
 func _preview_back(from: String, scroll: int) -> void:
-    var back := _menu_button("BACK", func():
-        _open_shop_category(from)
-        _scroll_back(scroll)
-    , PANEL2, "back", 72)
+    var back := _menu_button("BACK", func(): _open_shop_category(from, scroll), PANEL2, "back", 72)
     back.name = "PreviewBack"
     content.add_child(back)
 
 
-# Waits until the page has its full height, then goes back to where the player was.
-func _scroll_back(scroll: int) -> void:
+# Goes to a place on the page that just opened, or to the item called "target" if there is one. The page only gets
+# its full height after a few frames, so it stays hidden until then. Otherwise its top would flash first.
+func _scroll_back(place: int, target: String = "") -> void:
+    if place <= 0 and target == "":
+        return
     var page: int = page_serial
-    for i in range(3):
+    var scroll: ScrollContainer = lobby_scroll
+    scroll.modulate.a = 0.0
+    var last_height := -1.0
+    for i in range(10):
         await get_tree().process_frame
-    if page == page_serial and is_instance_valid(lobby_scroll):
-        lobby_scroll.scroll_vertical = scroll
+        if page != page_serial or not is_instance_valid(scroll):
+            return
+        var item: Control = content.find_child(target, true, false) if target != "" else null
+        if item != null:
+            place = int(item.global_position.y - content.global_position.y)
+        scroll.scroll_vertical = place
+        var height: float = content.size.y
+        var furthest: int = maxi(int(height - scroll.size.y), 0)
+        if i >= 2 and height == last_height and scroll.scroll_vertical >= mini(place, furthest):
+            break
+        last_height = height
+    scroll.modulate.a = 1.0
 
 
 # kind: "theme" or "avatar"
@@ -2594,9 +2661,22 @@ func _preview_button(kind: String, id: String, from: String) -> Button:
     return button
 
 
-func shop() -> void:
+# place: how far down to open the page. -1 stays in the same place. target: the name of an item to open it at.
+func shop(place: int = -1, target: String = "") -> void:
     current_tab = "shop"
     _shell()
+    if place >= 0:
+        shop_place = place
+    _toast(shop_message)
+    shop_message = ""
+    _shop_page()
+    var page: int = page_serial
+    await _scroll_back(shop_place, target)
+    if page == page_serial:
+        shop_place_ready = true
+
+
+func _shop_page() -> void:
     var banner := TextureRect.new()
     banner.texture = SHOP_BANNER
     banner.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -2605,19 +2685,6 @@ func shop() -> void:
     banner.mouse_filter = Control.MOUSE_FILTER_IGNORE
     content.add_child(banner)
     _shop_wallet()
-    if shop_message != "":
-        var note := PanelContainer.new()
-        var note_style := _fantasy_game_card_style()
-        note_style.border_color = FantasyTheme.CYAN
-        note.add_theme_stylebox_override("panel", note_style)
-        var note_label := Label.new()
-        note_label.text = shop_message
-        note_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-        note_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-        note_label.add_theme_font_size_override("font_size", TextSize.px(19))
-        note_label.add_theme_color_override("font_color", Color("#e4eaff"))
-        note.add_child(note_label)
-        content.add_child(note)
     if shop_category == "store":
         _store_page()
         return
@@ -2996,7 +3063,8 @@ func _shop_category_page() -> void:
     content.add_child(tabs)
     for category in ShopRules.CATEGORIES:
         var key: String = str(category)
-        var tab := _button(key.to_upper(), func(): _open_shop_category(key), _theme_color() if shop_category == key else Color("#344a76"), 50)
+        # The tabs stay under the player's finger.
+        var tab := _button(key.to_upper(), func(): _open_shop_category(key, lobby_scroll.scroll_vertical), _theme_color() if shop_category == key else Color("#344a76"), 50)
         tab.custom_minimum_size = Vector2(0, 52)
         tab.add_theme_font_size_override("font_size", TextSize.px(17))
         tabs.add_child(tab)
@@ -3309,9 +3377,8 @@ func _equip_profile_title(title_id: String) -> void:
     if not _title_unlocked(title_id):
         return
     equipped_title = title_id
-    title_notice = "Now displaying: %s" % _title_display_name(title_id)
     _save()
-    player_profile()
+    _reopen_page(player_profile, "Now displaying: %s" % _title_display_name(title_id))
 
 
 # Overall player ranks are derived from the existing level and XP.
@@ -3460,9 +3527,8 @@ func _choose_showcase_game(selected_id: String) -> void:
         if not found:
             return
     showcased_game = selected_id
-    showcase_notice = "Featured game updated!"
     _save()
-    _open_profile_section("showcase")
+    _reopen_page(func(): _open_profile_section("showcase"), "Featured game updated!")
 
 
 func _showcase_label() -> Label:
@@ -3480,13 +3546,12 @@ func _showcase_label() -> Label:
 
 
 func _choose_showcase_badge(badge_id: String) -> void:
-    if badge_id != "none" and not _badge_unlocked(badge_id):
-        showcase_notice = "That badge is still locked."
-    else:
+    var notice := "That badge is still locked."
+    if badge_id == "none" or _badge_unlocked(badge_id):
         showcased_badge = badge_id
-        showcase_notice = "Showcase updated!"
+        notice = "Showcase updated!"
         _save()
-    _open_profile_section("showcase")
+    _reopen_page(func(): _open_profile_section("showcase"), notice)
 
 
 func _badge_label() -> Label:
@@ -3503,9 +3568,8 @@ func _equip_profile_badge(badge_id: String) -> void:
     if not _badge_unlocked(badge_id):
         return
     equipped_profile_badge = badge_id
-    badge_notice = "Now displaying: %s" % str(_badge_data(badge_id)["name"])
     _save()
-    player_profile()
+    _reopen_page(player_profile, "Now displaying: %s" % str(_badge_data(badge_id)["name"]))
 
 
 func _profile_badge_collection() -> void:
@@ -5946,7 +6010,6 @@ func reset_progress():
     login_total_claims = 0
     login_notice = ""
     equipped_title = "explorer"
-    title_notice = ""
     mission_day = ""
     mission_progress = {}
     mission_claimed = {}
