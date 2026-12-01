@@ -81,7 +81,7 @@ func _run() -> void:
     await _frames(4)
     var missing := 0
     for category in Rules.CATEGORIES:
-        # The others are drawn instead (see phase_64_test.gd, phase_65_test.gd, phase_66_test.gd and phase_67_test.gd).
+        # The others are drawn instead (see phase_64_test.gd, phase_65_test.gd, phase_66_test.gd, phase_67_test.gd and phase_68_test.gd).
         for entry in main._shop_items(category) if category == "effects" else []:
             if main._shop_preview_texture(category, str(entry["id"])) == null:
                 missing += 1
@@ -136,7 +136,7 @@ func _run() -> void:
     _collect(main.content, owned_cards, "GridContainer")
     var shown := 0
     for grid in owned_cards:
-        shown += grid.get_child_count()
+        shown += grid.get_child_count() if grid.name != "ShopTabs" else 0
     if not _check(shown == 2, "OWNED filter shows the two owned themes"):
         return
     main.shop_filter = "AVAILABLE"
@@ -146,7 +146,7 @@ func _run() -> void:
     _collect(main.content, owned_cards, "GridContainer")
     shown = 0
     for grid in owned_cards:
-        shown += grid.get_child_count()
+        shown += grid.get_child_count() if grid.name != "ShopTabs" else 0
     if not _check(shown == 18, "AVAILABLE filter shows the 18 themes not owned yet"):
         return
     # avatars and effects use the same screen

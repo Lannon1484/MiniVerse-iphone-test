@@ -150,7 +150,7 @@ func _shop_tiles() -> void:
     var tiles: Array = main.content.find_children("*", "TextureButton", true, false)
     var small: Array = tiles.filter(func(tile): return tile.size.x < 200.0 or tile.size.y < 160.0 or tile.texture_normal == null)
     _check(tiles.size() == 6 and small.is_empty(), "there are six tiles that are easy to tap (%d)" % tiles.size())
-    for pair in [["prof_banners.png", "profile", "banners"], ["prof_name_styles.png", "shop", "name_styles"]]:
+    for pair in [["prof_banners.png", "shop", "banners"], ["prof_name_styles.png", "shop", "name_styles"]]:
         main._open_shop_category("home")
         await _frames(3)
         for tile in main.content.find_children("*", "TextureButton", true, false):

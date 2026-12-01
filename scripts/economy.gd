@@ -206,6 +206,11 @@ const PRODUCTS := [
     {"id": "look_rainbow_name", "name": "Rainbow Wave Name Style", "kind": "non_consumable", "coins": 0, "mock_price": "$0.99", "blurb": "Rainbow letters ripple and flow.", "unlocks": [{"kind": "name_style", "id": "rainbow"}]},
     {"id": "look_neon_name", "name": "Neon Sign Name Style", "kind": "non_consumable", "coins": 0, "mock_price": "$0.99", "blurb": "A glowing sign with lights that take turns.", "unlocks": [{"kind": "name_style", "id": "neon"}]},
     {"id": "look_garden_name", "name": "Enchanted Garden Name Style", "kind": "non_consumable", "coins": 0, "mock_price": "$0.99", "blurb": "Fireflies glow and a butterfly flutters.", "unlocks": [{"kind": "name_style", "id": "garden"}]},
+    {"id": "look_dragon_banner", "name": "Dragon's Hoard Banner", "kind": "non_consumable", "coins": 0, "mock_price": "$2.99", "blurb": "A dragon guards its gold and breathes fire.", "unlocks": [{"kind": "banner", "id": "dragon"}]},
+    {"id": "look_whale_banner", "name": "Whale Song Banner", "kind": "non_consumable", "coins": 0, "mock_price": "$1.99", "blurb": "A whale swims past glowing jellyfish.", "unlocks": [{"kind": "banner", "id": "whale"}]},
+    {"id": "look_rocket_banner", "name": "Rocket Voyage Banner", "kind": "non_consumable", "coins": 0, "mock_price": "$1.99", "blurb": "A rocket flies past planets and rushing stars.", "unlocks": [{"kind": "banner", "id": "rocket"}]},
+    {"id": "look_carnival_banner", "name": "Carnival Night Banner", "kind": "non_consumable", "coins": 0, "mock_price": "$1.99", "blurb": "A Ferris wheel turns under colorful lights.", "unlocks": [{"kind": "banner", "id": "carnival"}]},
+    {"id": "look_racer_banner", "name": "Neon Racer Banner", "kind": "non_consumable", "coins": 0, "mock_price": "$1.99", "blurb": "A sports car races into a neon sunset.", "unlocks": [{"kind": "banner", "id": "racer"}]},
     {"id": "look_diamonds_decoration", "name": "Diamonds Decoration", "kind": "non_consumable", "coins": 0, "mock_price": "$0.99", "blurb": "Sharp crystals on your banner.", "unlocks": [{"kind": "decoration", "id": "diamonds"}]},
     {"id": "look_lava_background", "name": "Lava Background", "kind": "non_consumable", "coins": 0, "mock_price": "$0.99", "blurb": "A glowing red background for the menus.", "unlocks": [{"kind": "background", "id": "lava"}]}
 ]
@@ -334,21 +339,35 @@ const MENU_BACKGROUNDS = [
     {"id":"ice","name":"Frost","color":"#133c53","description":"Earn at player level 5","level_required":5},
     {"id":"gold","name":"Golden Hour","color":"#443719","description":"Earn at player level 10","level_required":10}
 ]
+# Drawn by banner_art.gd. "color" is for the cards behind it. Every premium banner moves.
 const PROFILE_BANNERS = [
-    {"id":"starlight","name":"Starlight","color":"#3450a2","description":"A bright blue welcome"},
-    {"id":"aurora","name":"Aurora","color":"#286f73","description":"Cool northern lights"},
-    {"id":"royal","name":"Royal Purple","color":"#6d3e9b","description":"A bold purple banner"},
-    {"id":"ember","name":"Ember","color":"#a14c42","description":"Warm sunset energy"},
-    {"id":"prism","name":"Prism","color":"#5c448f","description":"A vivid violet banner","price":250},
-    {"id":"champion","name":"Grand Champion","color":"#8d6333","description":"Clear 120 different levels","levels_cleared_required":120},
-    {"id":"supporter","name":"Supporter","color":"#a03d6b","description":"A thank-you from NLan Mobile Studios","product":"supporter"},
-    {"id":"explorer","name":"Explorer","color":"#29745c","description":"Earn at player level 5","level_required":5},
-    {"id":"legend","name":"Legend","color":"#873d73","description":"Earn at player level 10","level_required":10},
-    {"id":"bronze_master","name":"Bronze Master","color":"#77503d","description":"Clear 15 different levels","levels_cleared_required":15},
-    {"id":"diamond_master","name":"Diamond Master","color":"#236e91","description":"Clear 80 different levels","levels_cleared_required":80},
-    {"id":"achievement_hunter","name":"Achievement Hunter","color":"#5b3581","description":"Claim 10 game achievements","achievement_claims_required":10},
-    {"id":"achievement_legend","name":"Achievement Legend","color":"#805329","description":"Claim 75 game achievements","achievement_claims_required":75}
+    {"id":"starlight", "name":"Starlight", "price":0, "color":"#3450a2", "description":"A crescent moon above the clouds."},
+    {"id":"aurora", "name":"Aurora", "price":0, "color":"#286f73", "description":"Northern lights over snowy mountains."},
+    {"id":"royal", "name":"Royal Purple", "price":0, "color":"#6d3e9b", "description":"A jeweled crown between velvet curtains."},
+    {"id":"ember", "name":"Ember", "price":0, "color":"#a14c42", "description":"A desert sunset with blooming cacti."},
+    {"id":"prism", "name":"Prism", "price":250, "color":"#5c448f", "description":"Light goes in, and a rainbow comes out."},
+    {"id":"balloons", "name":"Balloon Skies", "price":350, "color":"#2c6ca8", "description":"Hot-air balloons float over green hills."},
+    {"id":"sunflower", "name":"Sunflower Farm", "price":450, "color":"#46762e", "description":"A red barn in a field of sunflowers."},
+    {"id":"cove", "name":"Pirate Cove", "price":600, "color":"#1c6d92", "description":"A pirate ship, a palm tree and treasure."},
+    {"id":"railway", "name":"Mountain Railway", "price":800, "color":"#5d5f9e", "description":"A steam train crosses an autumn bridge."},
+    {"id":"manor", "name":"Moonlit Manor", "price":1000, "color":"#59327f", "description":"Bats, pumpkins and a spooky old house."},
+    {"id":"explorer", "name":"Explorer", "price":0, "level_required":5, "color":"#29745c", "description":"Level 5 reward. A campfire under the mountains."},
+    {"id":"legend", "name":"Legend", "price":0, "level_required":10, "color":"#873d73", "description":"Level 10 reward. A sword waits in a stone."},
+    {"id":"bronze_master", "name":"Bronze Master", "price":0, "levels_cleared_required":15, "color":"#77503d", "description":"A bronze shield with a wreath and swords."},
+    {"id":"diamond_master", "name":"Diamond Master", "price":0, "levels_cleared_required":80, "color":"#236e91", "description":"A giant diamond among blue crystals."},
+    {"id":"champion", "name":"Grand Champion", "price":0, "levels_cleared_required":120, "color":"#8d6333", "description":"A golden trophy, confetti and a cheering crowd."},
+    {"id":"achievement_hunter", "name":"Achievement Hunter", "price":0, "achievement_claims_required":10, "color":"#5b3581", "description":"Arrows on target in a forest clearing."},
+    {"id":"achievement_legend", "name":"Achievement Legend", "price":0, "achievement_claims_required":75, "color":"#805329", "description":"A winged star in a golden hall."},
+    {"id":"sky_kingdom", "name":"Sky Kingdom", "price":0, "levels_cleared_required":150, "color":"#3a5fb0", "description":"Moves: a castle floats among clouds and a rainbow."},
+    {"id":"supporter", "name":"Supporter", "price":0, "product":"supporter", "color":"#a03d6b", "description":"Moves: heart lanterns rise. A thank-you from NLan Mobile Studios."},
+    {"id":"dragon", "name":"Dragon's Hoard", "price":0, "product":"look_dragon_banner", "color":"#63359f", "description":"Moves: a dragon guards its gold and breathes fire."},
+    {"id":"whale", "name":"Whale Song", "price":0, "product":"look_whale_banner", "color":"#1c62a0", "description":"Moves: a whale swims past glowing jellyfish."},
+    {"id":"rocket", "name":"Rocket Voyage", "price":0, "product":"look_rocket_banner", "color":"#54398f", "description":"Moves: a rocket flies past planets and rushing stars."},
+    {"id":"carnival", "name":"Carnival Night", "price":0, "product":"look_carnival_banner", "color":"#7a3f8a", "description":"Moves: a Ferris wheel turns under colorful lights."},
+    {"id":"racer", "name":"Neon Racer", "price":0, "product":"look_racer_banner", "color":"#86267f", "description":"Moves: a sports car races into a neon sunset."}
 ]
+# The banners that could be earned before 68.0, when earned banners weren't saved.
+const EARLIER_EARNED_BANNERS := ["explorer", "legend", "bronze_master", "diamond_master", "champion", "achievement_hunter", "achievement_legend"]
 const CATALOGS := {
     "theme": SHOP_THEMES, "avatar": SHOP_AVATARS, "effect": SHOP_EFFECTS, "frame": AVATAR_FRAMES,
     "name_style": NAME_STYLES, "decoration": BANNER_DECORATIONS, "background": MENU_BACKGROUNDS, "banner": PROFILE_BANNERS
