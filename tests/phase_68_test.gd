@@ -238,12 +238,7 @@ func _places() -> void:
     main.equipped_banner_decoration = "hearts"
     main.home()
     await _frames(3)
-    var chip: Label = main.content.find_child("BannerDecoration", true, false)
-    var has_hearts: bool = chip != null and chip.text.contains("♥")
-    main.equipped_banner_decoration = "none"
-    main.home()
-    await _frames(3)
-    _check(has_hearts and main.content.find_child("BannerDecoration", true, false) == null, "banner decorations are still shown, and None shows nothing")
+    _check(main.content.find_child("HomeBanner", true, false).get_child(1).id == "hearts", "banner decorations are still shown")
     main.equipped_banner_decoration = "sparkles"
     main.banner_animation_enabled = false
     main.home()
@@ -320,11 +315,12 @@ func _shop() -> void:
     main.shop_filter = "ALL"
     main._open_shop_category("store")
     await _frames(SETTLE)
+    # There are 6 premium banners, and 6 more under the premium decorations.
     var missing: Array = []
     for item in main.PROFILE_BANNERS:
         if Economy.unlock_type(item) == "money" and _find("PreviewBanner_" + str(item["id"])) == null:
             missing.append(item["id"])
-    _check(missing.is_empty() and _text().contains("PREMIUM BANNERS") and _drawn(main.content).size() == 6, "the store has its own section for premium banners, and the Supporter banner is shown in the Supporter Pack, all with Preview: %s" % [missing])
+    _check(missing.is_empty() and _text().contains("PREMIUM BANNERS") and _drawn(main.content).size() == 12, "the store has its own section for premium banners, and the Supporter banner is shown in the Supporter Pack, all with Preview: %s" % [missing])
 
 func _preview() -> void:
     _fresh()

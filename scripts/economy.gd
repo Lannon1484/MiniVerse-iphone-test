@@ -211,7 +211,12 @@ const PRODUCTS := [
     {"id": "look_rocket_banner", "name": "Rocket Voyage Banner", "kind": "non_consumable", "coins": 0, "mock_price": "$1.99", "blurb": "A rocket flies past planets and rushing stars.", "unlocks": [{"kind": "banner", "id": "rocket"}]},
     {"id": "look_carnival_banner", "name": "Carnival Night Banner", "kind": "non_consumable", "coins": 0, "mock_price": "$1.99", "blurb": "A Ferris wheel turns under colorful lights.", "unlocks": [{"kind": "banner", "id": "carnival"}]},
     {"id": "look_racer_banner", "name": "Neon Racer Banner", "kind": "non_consumable", "coins": 0, "mock_price": "$1.99", "blurb": "A sports car races into a neon sunset.", "unlocks": [{"kind": "banner", "id": "racer"}]},
-    {"id": "look_diamonds_decoration", "name": "Diamonds Decoration", "kind": "non_consumable", "coins": 0, "mock_price": "$0.99", "blurb": "Sharp crystals on your banner.", "unlocks": [{"kind": "decoration", "id": "diamonds"}]},
+    {"id": "look_diamonds_decoration", "name": "Diamonds Decoration", "kind": "non_consumable", "coins": 0, "mock_price": "$0.99", "blurb": "Giant crystals glitter in every corner of your banner.", "unlocks": [{"kind": "decoration", "id": "diamonds"}]},
+    {"id": "look_dragon_decoration", "name": "Dragon Guard Decoration", "kind": "non_consumable", "coins": 0, "mock_price": "$1.99", "blurb": "A dragon climbs your banner and breathes fire.", "unlocks": [{"kind": "decoration", "id": "dragon"}]},
+    {"id": "look_kitten_decoration", "name": "Playful Kitten Decoration", "kind": "non_consumable", "coins": 0, "mock_price": "$0.99", "blurb": "A kitten blinks and watches its yarn.", "unlocks": [{"kind": "decoration", "id": "kitten"}]},
+    {"id": "look_lights_decoration", "name": "Fairy Lights Decoration", "kind": "non_consumable", "coins": 0, "mock_price": "$0.99", "blurb": "Colorful lights take turns glowing.", "unlocks": [{"kind": "decoration", "id": "lights"}]},
+    {"id": "look_butterflies_decoration", "name": "Butterflies Decoration", "kind": "non_consumable", "coins": 0, "mock_price": "$0.99", "blurb": "Butterflies flutter over the flowers.", "unlocks": [{"kind": "decoration", "id": "butterflies"}]},
+    {"id": "look_blossom_decoration", "name": "Cherry Blossom Decoration", "kind": "non_consumable", "coins": 0, "mock_price": "$0.99", "blurb": "Petals drift down from a blooming branch.", "unlocks": [{"kind": "decoration", "id": "blossom"}]},
     {"id": "look_lava_background", "name": "Lava Background", "kind": "non_consumable", "coins": 0, "mock_price": "$0.99", "blurb": "A glowing red background for the menus.", "unlocks": [{"kind": "background", "id": "lava"}]}
 ]
 
@@ -315,18 +320,29 @@ const NAME_STYLES = [
     {"id":"neon", "name":"Neon Sign", "price":0, "product":"look_neon_name", "color":"#ff8be6", "description":"Moves: a glowing sign with lights that take turns."},
     {"id":"garden", "name":"Enchanted Garden", "price":0, "product":"look_garden_name", "color":"#8fe0a0", "description":"Moves: fireflies glow and a butterfly flutters."}
 ]
+# Drawn by decor_art.gd. Every premium decoration moves.
 const BANNER_DECORATIONS = [
-    {"id":"none","name":"None","symbol":"","description":"A clean, minimal banner"},
-    {"id":"sparkles","name":"Sparkles","symbol":"✦","description":"Classic shimmering stars"},
-    {"id":"hearts","name":"Hearts","symbol":"♥","description":"A cheerful heart accent"},
-    {"id":"crown","name":"Royal Crown","symbol":"♛","description":"A regal banner accent","price":350},
-    {"id":"diamonds","name":"Diamonds","symbol":"◆","description":"Sharp crystal decorations","product":"look_diamonds_decoration"},
-    {"id":"stars","name":"Champion Stars","symbol":"★","description":"Earned at player level 5","level_required":5},
-    {"id":"laurel","name":"Victory Laurel","symbol":"❖","description":"Earned at player level 10","level_required":10},
-    {"id":"master_flame","name":"Master Flame","symbol":"✹","description":"Clear 40 different levels","levels_cleared_required":40},
-    {"id":"master_gem","name":"Master Gem","symbol":"✧","description":"Clear 150 different levels","levels_cleared_required":150},
-    {"id":"achievement_star","name":"Achievement Star","symbol":"✪","description":"Claim 25 game achievements","achievement_claims_required":25},
-    {"id":"achievement_crown","name":"Achievement Crown","symbol":"♕","description":"Claim all 200 game achievements","achievement_claims_required":200}
+    {"id":"none", "name":"None", "price":0, "color":"#8f9bd0", "description":"Just your banner, with nothing on it."},
+    {"id":"sparkles", "name":"Sparkles", "price":0, "color":"#ffe05a", "description":"Bright sparkles around the edges."},
+    {"id":"hearts", "name":"Hearts", "price":0, "color":"#ff8fb0", "description":"Pink hearts on a ribbon."},
+    {"id":"garland", "name":"Flower Garland", "price":250, "color":"#8fd87a", "description":"Roses, daisies and fresh green leaves."},
+    {"id":"crown", "name":"Royal Crown", "price":350, "color":"#ffcf4a", "description":"A jeweled crown on red velvet, with pearls."},
+    {"id":"shells", "name":"Seashells", "price":450, "color":"#ffb59c", "description":"Starfish, shells and pearls on soft sand."},
+    {"id":"candy", "name":"Sweet Treats", "price":600, "color":"#ff9fd0", "description":"Dripping icing, sprinkles and lollipops."},
+    {"id":"cobweb", "name":"Friendly Spider", "price":800, "color":"#b093f0", "description":"Cobwebs, pumpkins and a smiling spider."},
+    {"id":"icicles", "name":"Icicles", "price":1000, "color":"#a6e6ff", "description":"Deep snow, snowflakes and icy points."},
+    {"id":"stars", "name":"Champion Stars", "price":0, "level_required":5, "color":"#ffd84a", "description":"Level 5 reward. Golden stars with red bows."},
+    {"id":"laurel", "name":"Victory Laurel", "price":0, "level_required":10, "color":"#e8c04a", "description":"Level 10 reward. Golden leaves and emeralds."},
+    {"id":"master_flame", "name":"Master Flame", "price":0, "levels_cleared_required":40, "color":"#ff9a4a", "description":"Fire along the bottom and iron torches above."},
+    {"id":"master_gem", "name":"Master Gem", "price":0, "levels_cleared_required":150, "color":"#7fd8f5", "description":"Four huge gems on golden chains."},
+    {"id":"achievement_star", "name":"Achievement Star", "price":0, "achievement_claims_required":25, "color":"#8fb8f5", "description":"A golden medal with blue and red ribbons."},
+    {"id":"achievement_crown", "name":"Achievement Crown", "price":0, "achievement_claims_required":200, "color":"#ffe27a", "description":"Moves: stars circle a glowing crown."},
+    {"id":"diamonds", "name":"Diamonds", "price":0, "product":"look_diamonds_decoration", "color":"#9fd0ff", "description":"Moves: giant crystals glitter in every corner."},
+    {"id":"dragon", "name":"Dragon Guard", "price":0, "product":"look_dragon_decoration", "color":"#b08cff", "description":"Moves: a dragon climbs your banner and breathes fire."},
+    {"id":"kitten", "name":"Playful Kitten", "price":0, "product":"look_kitten_decoration", "color":"#ffb87a", "description":"Moves: a kitten blinks and watches its yarn."},
+    {"id":"lights", "name":"Fairy Lights", "price":0, "product":"look_lights_decoration", "color":"#8fe0a0", "description":"Moves: colorful lights take turns glowing."},
+    {"id":"butterflies", "name":"Butterflies", "price":0, "product":"look_butterflies_decoration", "color":"#e3a0f0", "description":"Moves: butterflies flutter over the flowers."},
+    {"id":"blossom", "name":"Cherry Blossom", "price":0, "product":"look_blossom_decoration", "color":"#ffb5d3", "description":"Moves: petals drift down from a blooming branch."}
 ]
 const MENU_BACKGROUNDS = [
     {"id":"midnight","name":"Midnight","color":"#0b1026","description":"Your theme's own colors"},
@@ -368,6 +384,8 @@ const PROFILE_BANNERS = [
 ]
 # The banners that could be earned before 68.0, when earned banners weren't saved.
 const EARLIER_EARNED_BANNERS := ["explorer", "legend", "bronze_master", "diamond_master", "champion", "achievement_hunter", "achievement_legend"]
+# The same for banner decorations before 69.0.
+const EARLIER_EARNED_DECORATIONS := ["stars", "laurel", "master_flame", "master_gem", "achievement_star", "achievement_crown"]
 const CATALOGS := {
     "theme": SHOP_THEMES, "avatar": SHOP_AVATARS, "effect": SHOP_EFFECTS, "frame": AVATAR_FRAMES,
     "name_style": NAME_STYLES, "decoration": BANNER_DECORATIONS, "background": MENU_BACKGROUNDS, "banner": PROFILE_BANNERS

@@ -164,12 +164,12 @@ func _run() -> void:
     main.coins = 0
     main.game_achievement_claimed = {}
     await _open(main, "decorations")
-    var dec_ids := ["none", "sparkles", "hearts", "crown", "diamonds", "stars", "laurel", "master_flame", "master_gem", "achievement_star", "achievement_crown"]
+    var dec_ids := ["none", "sparkles", "hearts", "crown", "diamonds", "stars", "laurel", "master_flame", "master_gem", "achievement_star", "achievement_crown", "garland", "shells", "candy", "cobweb", "icicles", "dragon", "kitten", "lights", "butterflies", "blossom"]
     var missing := 0
     for id in dec_ids:
         if main.find_child("Cosmetic_" + id, true, false) == null:
             missing += 1
-    if not _check(missing == 0 and _has(main, "YOUR CURRENT LOOK"), "all 11 decoration cards exist"):
+    if not _check(missing == 0 and _has(main, "YOUR CURRENT LOOK"), "all 21 decoration cards exist"):
         return
     var flame: Button = _cb(main, "Cosmetic_master_flame")
     var bars: Array = []

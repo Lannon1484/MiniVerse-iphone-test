@@ -49,6 +49,7 @@ const AvatarArt = preload("res://scripts/avatar_art.gd")
 const FrameArt = preload("res://scripts/frame_art.gd")
 const NameArt = preload("res://scripts/name_art.gd")
 const BannerArt = preload("res://scripts/banner_art.gd")
+const DecorArt = preload("res://scripts/decor_art.gd")
 const RewardConfetti = preload("res://scripts/reward_confetti.gd")
 const GameplaySparkles = preload("res://scripts/gameplay_sparkles.gd")
 const SFX_TAP = preload("res://assets/sfx/tap.wav")
@@ -1286,13 +1287,15 @@ func _background_name() -> String:
     return "Midnight"
 
 
-# Something on a banner. The banner the player uses also stays still when Animated Banner is off in Settings.
-func _on_banner(banner_id: String, inner: Control, tall: float, worn: bool = true) -> PanelContainer:
+# Something on a decorated banner. What the player uses also stays still when Animated Banner is off in Settings.
+func _on_banner(banner_id: String, decoration_id: String, inner: Control, tall: float, worn: bool = true) -> PanelContainer:
     var box := PanelContainer.new()
     box.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
     box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     box.mouse_filter = Control.MOUSE_FILTER_IGNORE
-    box.add_child(BannerArt.make(banner_id, tall, not reduce_motion and (banner_animation_enabled or not worn)))
+    var can_move: bool = not reduce_motion and (banner_animation_enabled or not worn)
+    box.add_child(BannerArt.make(banner_id, tall, can_move))
+    box.add_child(DecorArt.make(decoration_id, can_move))
     var space := MarginContainer.new()
     space.mouse_filter = Control.MOUSE_FILTER_IGNORE
     for side in ["left", "right", "top", "bottom"]:
@@ -1302,8 +1305,8 @@ func _on_banner(banner_id: String, inner: Control, tall: float, worn: bool = tru
     return box
 
 
-# A banner with the player's avatar, nameplate and banner decoration on it. banner_id "" is the one they use.
-func _player_banner(banner_id: String = "", avatar_size: int = 116, mood: String = "calm") -> PanelContainer:
+# A banner with a decoration and the player's avatar and nameplate on it. "" is the banner or decoration they use.
+func _player_banner(banner_id: String = "", avatar_size: int = 116, mood: String = "calm", decoration_id: String = "") -> PanelContainer:
     var row := HBoxContainer.new()
     row.mouse_filter = Control.MOUSE_FILTER_IGNORE
     row.add_theme_constant_override("separation", 10)
@@ -1314,16 +1317,6 @@ func _player_banner(banner_id: String = "", avatar_size: int = 116, mood: String
     column.mouse_filter = Control.MOUSE_FILTER_IGNORE
     column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     row.add_child(column)
-    var symbol: String = _banner_decoration_symbol()
-    if symbol != "":
-        var chip := Label.new()
-        chip.name = "BannerDecoration"
-        chip.text = " %s " % symbol
-        chip.size_flags_horizontal = Control.SIZE_SHRINK_END
-        chip.add_theme_font_size_override("font_size", TextSize.px(22))
-        chip.add_theme_color_override("font_color", Color("#ffe39c"))
-        chip.add_theme_stylebox_override("normal", _style(Color("#120b2e", 0.82), 12))
-        column.add_child(chip)
     var gap := Control.new()
     gap.size_flags_vertical = Control.SIZE_EXPAND_FILL
     gap.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -1331,12 +1324,22 @@ func _player_banner(banner_id: String = "", avatar_size: int = 116, mood: String
     var plate := _nameplate()
     plate.name = "BannerName"
     column.add_child(plate)
-    return _on_banner(banner_id if banner_id != "" else equipped_banner, row, 206, banner_id == "")
+    return _on_banner(banner_id if banner_id != "" else equipped_banner, decoration_id if decoration_id != "" else equipped_banner_decoration, row, 206, banner_id == "" and decoration_id == "")
 
 
 # A banner in a list, with nothing on it.
 func _banner_sample(banner_id: String, tall: float = 180.0) -> Control:
     return BannerArt.make(banner_id, tall, not reduce_motion)
+
+
+# A decoration in a list, on the player's own banner. The banner stays still, so the decoration stands out and there is
+# less to draw.
+func _decoration_sample(decoration_id: String, banner_id: String = "", tall: float = 180.0) -> Control:
+    var sample := BannerArt.make(banner_id if banner_id != "" else equipped_banner, tall)
+    var decoration := DecorArt.make(decoration_id, not reduce_motion)
+    decoration.set_anchors_preset(Control.PRESET_FULL_RECT)
+    sample.add_child(decoration)
+    return sample
 
 
 func _save_player_identity(new_name: String, new_motto: String) -> void:
@@ -1364,19 +1367,6 @@ func _name_style_owned(item: Dictionary) -> bool:
 
 func _choose_name_style(item_id: String) -> void:
     _choose_cosmetic("name_style", item_id)
-
-
-func _banner_decoration_symbol() -> String:
-    for item in BANNER_DECORATIONS:
-        if str(item["id"]) == equipped_banner_decoration:
-            var symbol: String = str(item["symbol"])
-            return symbol + "   " + symbol if symbol != "" else ""
-    return "✦   ✦"
-
-
-func _decorated_banner_title() -> String:
-    var symbol: String = _banner_decoration_symbol()
-    return symbol + "  " + _banner_name().to_upper() + "  " + symbol if symbol != "" else _banner_name().to_upper()
 
 
 # ---- Phase 62: how goals are measured. Only different levels count, so replays and losses don't help. ----
@@ -1694,7 +1684,11 @@ func _cosmetic_notice(kind: String, text: String) -> void:
                 shop_message = text
             else:
                 name_style_notice = text
-        "decoration": banner_decoration_notice = text
+        "decoration":
+            if current_tab == "shop":
+                shop_message = text
+            else:
+                banner_decoration_notice = text
         "banner":
             if current_tab == "shop":
                 shop_message = text
@@ -1708,7 +1702,7 @@ func _show_cosmetic_page(kind: String) -> void:
     var notice := ""
     match kind:
         "frame":
-            # Frames, name styles and banners are in both the Shop and Profile.
+            # Frames, name styles, banners and decorations are in both the Shop and Profile.
             if current_tab == "shop":
                 shop()
                 return
@@ -1723,9 +1717,12 @@ func _show_cosmetic_page(kind: String) -> void:
             name_style_notice = ""
             _reopen_page(func(): _open_profile_section("name_styles"), notice, profile_place)
         "decoration":
+            if current_tab == "shop":
+                shop()
+                return
             notice = banner_decoration_notice
             banner_decoration_notice = ""
-            _reopen_page(func(): _open_profile_section("decorations"), notice)
+            _reopen_page(func(): _open_profile_section("decorations"), notice, profile_place)
         "banner":
             if current_tab == "shop":
                 shop()
@@ -2108,11 +2105,12 @@ func _profile_identity_page() -> void:
 
 
 func _profile_decorations_page() -> void:
-    _heading("Banner Decorations", "Choose an accent for your banner. It goes in the top right corner.")
-    _fantasy_reward_card("YOUR CURRENT LOOK", _decorated_banner_title(), "ready")
+    _heading("Banner Decorations", "They go around the edges of any banner, and premium ones move. Here they are on yours.")
+    _fantasy_reward_card("YOUR CURRENT LOOK", str(Economy.find_item("decoration", equipped_banner_decoration)["name"]), "ready")
     if banner_decoration_notice != "":
         _fantasy_reward_card("DECORATION UPDATE", banner_decoration_notice, "ready")
     var grid := _pf_grid()
+    grid.columns = 1
     for item in BANNER_DECORATIONS:
         var id: String = str(item["id"])
         var owned: bool = _banner_decoration_owned(item)
@@ -2120,8 +2118,8 @@ func _profile_decorations_page() -> void:
         var chosen: String = id
         var press_cb: Callable = func(): _choose_banner_decoration(chosen)
         grid.add_child(_pf_cosmetic_card({"id": id, "title": str(item["name"]), "desc": str(item["description"]),
-            "preview": _pf_symbol(str(item.get("symbol", "")), FantasyTheme.GOLD),
-            "on_press": press_cb, "color": _theme_color()}.merged(_item_unlock_spec(item, state))))
+            "preview": _decoration_sample(id), "wide": true, "preview_kind": "decoration",
+            "on_press": press_cb, "color": Color(str(item["color"]))}.merged(_item_unlock_spec(item, state))))
     _pf_view_home()
 
 
@@ -2525,6 +2523,8 @@ func _shop_items(category: String) -> Array:
             return NAME_STYLES
         "banners":
             return PROFILE_BANNERS
+        "decorations":
+            return BANNER_DECORATIONS
         "effects":
             return SHOP_EFFECTS
     return []
@@ -2538,7 +2538,7 @@ func _shop_owned(category: String) -> Dictionary:
             return owned_avatars
         "frames":
             return owned_avatar_frames
-        "name_styles", "banners":
+        "name_styles", "banners", "decorations":
             # The free ones aren't saved as owned.
             var owned := {}
             for item in _shop_items(category):
@@ -2562,6 +2562,8 @@ func _shop_equipped_id(category: String) -> String:
             return equipped_name_style
         "banners":
             return equipped_banner
+        "decorations":
+            return equipped_banner_decoration
         "effects":
             return equipped_effect
     return ""
@@ -2579,6 +2581,8 @@ func _shop_buy(category: String, id: String) -> void:
             _choose_name_style(id)
         "banners":
             _equip_banner(id)
+        "decorations":
+            _choose_banner_decoration(id)
         "effects":
             _effect_purchase(id)
 
@@ -2740,6 +2744,24 @@ func banner_preview_page(id: String, from: String = "banners", scroll: int = 0) 
     content.add_child(_banner_sample(id, 206))
 
 
+# A decoration on the player's own banner, then on two others. Nothing is saved. "from" is a shop page, or "profile".
+func decoration_preview_page(id: String, from: String = "decorations", scroll: int = 0) -> void:
+    var item: Dictionary = Economy.find_item("decoration", id)
+    if item.is_empty():
+        return
+    _open_preview(from, scroll)
+    _home_section_title("DECORATION PREVIEW")
+    var big := _player_banner("", 124, "calm", id)
+    big.name = "PreviewDecorBig"
+    content.add_child(big)
+    _card(str(item["name"]), str(item["description"]))
+    _preview_action("decorations", item)
+    _preview_back(from, scroll)
+    _home_section_title("ON OTHER BANNERS")
+    for banner_id in ["balloons", "starlight", "aurora"].filter(func(other): return other != equipped_banner).slice(0, 2):
+        content.add_child(_decoration_sample(id, banner_id, 206))
+
+
 # A big picture of a frame around the player's own avatar. Nothing is saved. "from" is a shop page, or "profile".
 func frame_preview_page(id: String, from: String = "frames", scroll: int = 0) -> void:
     var item: Dictionary = Economy.find_item("frame", id)
@@ -2813,7 +2835,7 @@ func _scroll_back(place: int, target: String = "") -> void:
     scroll.modulate.a = 1.0
 
 
-# kind: "theme", "avatar", "frame", "name_style" or "banner"
+# kind: "theme", "avatar", "frame", "name_style", "banner" or "decoration"
 func _preview_button(kind: String, id: String, from: String) -> Button:
     var button := _button("PREVIEW", func():
         match kind:
@@ -2821,9 +2843,10 @@ func _preview_button(kind: String, id: String, from: String) -> Button:
             "frame": frame_preview_page(id, from, lobby_scroll.scroll_vertical)
             "name_style": name_preview_page(id, from, lobby_scroll.scroll_vertical)
             "banner": banner_preview_page(id, from, lobby_scroll.scroll_vertical)
+            "decoration": decoration_preview_page(id, from, lobby_scroll.scroll_vertical)
             _: theme_preview_page(id, from, lobby_scroll.scroll_vertical)
     , Color("#344a76"), 62)
-    button.name = {"avatar": "PreviewAvatar_", "frame": "PreviewFrame_", "name_style": "PreviewName_", "banner": "PreviewBanner_"}.get(kind, "Preview_") + id
+    button.name = {"avatar": "PreviewAvatar_", "frame": "PreviewFrame_", "name_style": "PreviewName_", "banner": "PreviewBanner_", "decoration": "PreviewDecor_"}.get(kind, "Preview_") + id
     return button
 
 
@@ -2930,6 +2953,10 @@ func _shop_landing() -> void:
         caption.add_theme_font_size_override("font_size", TextSize.px(15))
         caption.add_theme_color_override("font_color", MUTED)
         column.add_child(caption)
+    # A wide button instead of a tile, so the Store button can still be seen without scrolling.
+    var decor := _button("BANNER DECORATIONS   %d / %d OWNED" % [_shop_owned("decorations").size(), BANNER_DECORATIONS.size()], func(): _open_shop_category("decorations"), Color("#7a3f9c"), 62)
+    decor.name = "ShopDecorations"
+    content.add_child(decor)
     content.add_child(_button("STORE: PREMIUM LOOKS & COINS", func(): _open_shop_category("store"), Color("#b8860b"), 56))
     var note := Label.new()
     note.text = "Badges, titles and more are in Profile > Customize.\nCosmetics never affect gameplay."
@@ -2944,12 +2971,12 @@ func _shop_landing() -> void:
 func _store_page() -> void:
     _card("TEST MODE", billing.store.name() + ". Nothing here costs real money yet.")
     var looks: Array = MonetizationRules.PRODUCTS.filter(func(product): return int(product["coins"]) == 0)
-    for group in [["theme", "PREMIUM THEMES", "Every premium theme has a moving scene. "], ["avatar", "PREMIUM AVATARS", "Every premium avatar moves. "], ["frame", "PREMIUM FRAMES", "Every premium frame moves. "], ["name_style", "PREMIUM NAME STYLES", "Every premium name style moves. Golden is in the Supporter Pack. "], ["banner", "PREMIUM BANNERS", "Every premium banner moves. The Supporter banner is in the Supporter Pack. "], ["", "MORE PREMIUM LOOKS", ""]]:
+    for group in [["theme", "PREMIUM THEMES", "Every premium theme has a moving scene. "], ["avatar", "PREMIUM AVATARS", "Every premium avatar moves. "], ["frame", "PREMIUM FRAMES", "Every premium frame moves. "], ["name_style", "PREMIUM NAME STYLES", "Every premium name style moves. Golden is in the Supporter Pack. "], ["banner", "PREMIUM BANNERS", "Every premium banner moves. The Supporter banner is in the Supporter Pack. "], ["decoration", "PREMIUM DECORATIONS", "Every premium banner decoration moves, and they fit every banner. "], ["", "MORE PREMIUM LOOKS", ""]]:
         _home_section_title(group[1])
         _store_note(group[2] + "These are one-time purchases for real money. Coins can't buy them.")
         for product in looks:
             var kind: String = str(product["unlocks"][0]["kind"])
-            if kind == group[0] or (group[0] == "" and not kind in ["theme", "avatar", "frame", "name_style", "banner"]):
+            if kind == group[0] or (group[0] == "" and not kind in ["theme", "avatar", "frame", "name_style", "banner", "decoration"]):
                 _store_product_card(product)
     _home_section_title("SUPPORTER PACK")
     _store_product_card(MonetizationRules.find("supporter"))
@@ -2996,9 +3023,13 @@ func _store_product_card(product: Dictionary) -> void:
     header.add_theme_constant_override("separation", 12)
     box.add_child(header)
     for look in product.get("unlocks", []):
-        if str(look["kind"]) in ["name_style", "banner"]:
+        if str(look["kind"]) in ["name_style", "banner", "decoration"]:
             # These are too wide to go beside the words.
-            var sample: Control = _nameplate(90, str(look["id"]), true) if str(look["kind"]) == "name_style" else _banner_sample(str(look["id"]))
+            var sample: Control
+            match str(look["kind"]):
+                "name_style": sample = _nameplate(90, str(look["id"]), true)
+                "banner": sample = _banner_sample(str(look["id"]))
+                _: sample = _decoration_sample(str(look["id"]))
             box.add_child(sample)
             box.move_child(sample, 0)
         elif int(product["coins"]) == 0:
@@ -3025,7 +3056,7 @@ func _store_product_card(product: Dictionary) -> void:
     buy.name = "Buy_" + id
     buy.disabled = owned
     for look in product.get("unlocks", []):
-        if str(look["kind"]) in ["theme", "avatar", "frame", "name_style", "banner"]:
+        if str(look["kind"]) in ["theme", "avatar", "frame", "name_style", "banner", "decoration"]:
             box.add_child(_preview_button(str(look["kind"]), str(look["id"]), "store"))
     box.add_child(buy)
 
@@ -3045,8 +3076,6 @@ func _store_look_preview(kind: String, item: Dictionary) -> Control:
         preview = image
     elif kind == "frame":
         preview = _frame_sample(str(item["id"]), 100)
-    elif item.has("symbol"):
-        preview = _pf_symbol(str(item["symbol"]), FantasyTheme.GOLD)
     else:
         var swatch := Panel.new()
         var style := _style(Color(str(item["color"])), 14)
@@ -3226,7 +3255,7 @@ func _shop_category_page() -> void:
     # tabs
     var tabs := GridContainer.new()
     tabs.name = "ShopTabs"
-    tabs.columns = 3
+    tabs.columns = 4
     tabs.add_theme_constant_override("h_separation", 6)
     tabs.add_theme_constant_override("v_separation", 6)
     content.add_child(tabs)
@@ -3254,9 +3283,9 @@ func _shop_category_page() -> void:
     if items.is_empty():
         var hint: String = "You own everything here. Nice collection!" if shop_filter == "AVAILABLE" else "Nothing owned in this category yet."
         _card("NOTHING TO SHOW", hint)   # _card() adds itself to the page
-    elif shop_category in ["themes", "avatars", "frames", "name_styles", "banners"]:
+    elif shop_category in ["themes", "avatars", "frames", "name_styles", "banners", "decorations"]:
         var what: String = ShopRules.label(shop_category)
-        var premium_note: String = {"themes": "Every premium theme has a moving scene.", "avatars": "Every avatar reacts when a level ends. Premium avatars also move.", "frames": "Every premium frame moves.", "name_styles": "Every premium nameplate moves. Yours is shown on Home, in Profile and after every game.", "banners": "Every premium banner moves. Yours is shown on Home, in Profile and after every game."}[shop_category]
+        var premium_note: String = {"themes": "Every premium theme has a moving scene.", "avatars": "Every avatar reacts when a level ends. Premium avatars also move.", "frames": "Every premium frame moves.", "name_styles": "Every premium nameplate moves. Yours is shown on Home, in Profile and after every game.", "banners": "Every premium banner moves. Yours is shown on Home, in Profile and after every game.", "decorations": "Every premium decoration moves. They go around the edges of any banner. Here they are on yours."}[shop_category]
         for group in [["money", "PREMIUM " + what, premium_note], ["coins", "COIN " + what, ""], ["earned", what + " TO EARN", ""], ["free", "ORIGINAL", ""]]:
             var members: Array = items.filter(func(item): return Economy.unlock_type(item) == group[0])
             if not members.is_empty():
@@ -3272,7 +3301,7 @@ func _shop_category_page() -> void:
 func _shop_grid(items: Array) -> void:
     var grid := GridContainer.new()
     # Nameplates are full width, so long names are easy to read. Banners are wide pictures.
-    grid.columns = 1 if shop_category in ["name_styles", "banners"] else 2
+    grid.columns = 1 if shop_category in ["name_styles", "banners", "decorations"] else 2
     grid.add_theme_constant_override("h_separation", 10)
     grid.add_theme_constant_override("v_separation", 10)
     content.add_child(grid)
@@ -3327,6 +3356,8 @@ func _shop_item_card(category: String, item: Dictionary) -> PanelContainer:
         picture = _nameplate(90, id, true)
     elif category == "banners":
         picture = _banner_sample(id)
+    elif category == "decorations":
+        picture = _decoration_sample(id)
     else:
         var image := TextureRect.new()
         image.texture = _shop_preview_texture(category, id)
@@ -3338,7 +3369,8 @@ func _shop_item_card(category: String, item: Dictionary) -> PanelContainer:
     picture.mouse_filter = Control.MOUSE_FILTER_IGNORE
     box.add_child(picture)
     # A long nameplate needs all the room, and its button already says it's equipped.
-    if equipped and category != "name_styles":
+    # On a decoration, it would cover the corner.
+    if equipped and not category in ["name_styles", "decorations"]:
         var ribbon := Label.new()
         ribbon.text = " EQUIPPED "
         ribbon.position = Vector2(6, 4)
@@ -3391,13 +3423,13 @@ func _shop_item_card(category: String, item: Dictionary) -> PanelContainer:
     # Cards in a row are the same height, so this lines their buttons up.
     price_row.size_flags_vertical = Control.SIZE_EXPAND | Control.SIZE_SHRINK_END
     var buttons: BoxContainer = col
-    if category in ["name_styles", "banners"]:
+    if category in ["name_styles", "banners", "decorations"]:
         # There's room for both buttons on one line.
         buttons = HBoxContainer.new()
         buttons.add_theme_constant_override("separation", 10)
         col.add_child(buttons)
         action.custom_minimum_size.y = 62
-    if category in ["themes", "avatars", "frames", "name_styles", "banners"] and not equipped:
+    if category in ["themes", "avatars", "frames", "name_styles", "banners", "decorations"] and not equipped:
         buttons.add_child(_preview_button(category.trim_suffix("s"), id, category))
     buttons.add_child(action)
     return card
@@ -4065,7 +4097,7 @@ func _profile_tile_caption(key: String) -> String:
         "identity":
             return "Name & motto"
         "decorations":
-            return "Banner accents"
+            return "%d / %d unlocked" % [_shop_owned("decorations").size(), BANNER_DECORATIONS.size()]
         "banners":
             return "%d / %d unlocked" % [_shop_owned("banners").size(), PROFILE_BANNERS.size()]
     return "Rewards & progress"
@@ -5947,7 +5979,7 @@ func _settings_look_tab() -> void:
     _settings_action_row("MENU BACKGROUND", "Now: %s" % _background_name(), "CHANGE", func(): _settings_page("backgrounds"), _theme_color())
     _settings_toggle_row("BACKGROUND GLOW", "Soft corner lighting behind menus.", show_background_glow, "glow")
     _settings_toggle_row("COMPACT MENUS", "Smaller gaps, so more fits on screen.", compact_menus, "compact")
-    _settings_toggle_row("ANIMATED BANNER", "Your banner moves, if it's a moving one. The edge of its Home card glows softly.", banner_animation_enabled, "banner_animation")
+    _settings_toggle_row("ANIMATED BANNER", "Moving banners and decorations move. The edge of your Home card glows softly.", banner_animation_enabled, "banner_animation")
     _settings_toggle_row("HEADER TAGLINE", "The slogan under the logo.", show_header_tagline, "tagline")
     _home_section_title("YOUR STYLE")
     var shortcuts := HBoxContainer.new()
@@ -7424,11 +7456,11 @@ func _grant_milestone_cosmetics(show_notice: bool = false) -> void:
             owned_themes[cosmetic_id] = true
             newly_unlocked.append(str(item["name"]))
     # Looks earned by clearing levels or claiming achievements. Other kinds are checked when they are shown.
-    for kind in ["theme", "avatar", "effect", "frame", "name_style", "banner"]:
+    for kind in ["theme", "avatar", "effect", "frame", "name_style", "banner", "decoration"]:
         for item in Economy.CATALOGS[kind]:
             if not _owned_items(kind).has(str(item["id"])) and Economy.unlock_type(item) == "earned" and _item_goal_met(item):
                 _owned_items(kind)[str(item["id"])] = true
-                cosmetic_earned_notice += ("" if cosmetic_earned_notice == "" else "\n") + "%s is yours. Find it in %s." % [str(item["name"]) + {"name_style": " name style", "banner": " banner"}.get(kind, ""), {"frame": "Shop > Frames", "name_style": "Shop > Names", "banner": "Shop > Banners"}.get(kind, "the Shop")]
+                cosmetic_earned_notice += ("" if cosmetic_earned_notice == "" else "\n") + "%s is yours. Find it in %s." % [str(item["name"]) + {"name_style": " name style", "banner": " banner", "decoration": " decoration"}.get(kind, ""), {"decoration": "Shop > Decor", "frame": "Shop > Frames", "name_style": "Shop > Names", "banner": "Shop > Banners"}.get(kind, "the Shop")]
     if show_notice and not newly_unlocked.is_empty():
         var names: String = ", ".join(newly_unlocked)
         level_up_notice += "\nExclusive theme unlocked: " + names + "! Find it in Shop > Themes."
@@ -7679,10 +7711,14 @@ func _load_save():
         # After every owned_* list has loaded, and before the equipped items are checked.
         if int(data.get("achievement_rules", 1)) < ACHIEVEMENT_RULES:
             _upgrade_achievement_rules(data)
-        # Earned banners weren't saved before 68.0. These were already theirs, so they aren't announced.
+        # Earned banners weren't saved before 68.0, and earned decorations weren't saved before 69.0. These were already
+        # theirs, so they aren't announced.
         for banner_id in Economy.EARLIER_EARNED_BANNERS:
             if _item_goal_met(Economy.find_item("banner", banner_id)):
                 owned_banners[banner_id] = true
+        for decoration_id in Economy.EARLIER_EARNED_DECORATIONS:
+            if _item_goal_met(Economy.find_item("decoration", decoration_id)):
+                owned_banner_decorations[decoration_id] = true
         _grant_milestone_cosmetics()
         _grant_purchased_looks()
         equipped_effect = str(data.get("equipped_effect", "classic"))

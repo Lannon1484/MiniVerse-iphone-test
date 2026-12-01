@@ -81,7 +81,7 @@ func _run() -> void:
     await _frames(4)
     var missing := 0
     for category in Rules.CATEGORIES:
-        # The others are drawn instead (see phase_64_test.gd, phase_65_test.gd, phase_66_test.gd, phase_67_test.gd and phase_68_test.gd).
+        # The others are drawn instead (see phase_64_test.gd, phase_65_test.gd, phase_66_test.gd, phase_67_test.gd, phase_68_test.gd and phase_69_test.gd).
         for entry in main._shop_items(category) if category == "effects" else []:
             if main._shop_preview_texture(category, str(entry["id"])) == null:
                 missing += 1
