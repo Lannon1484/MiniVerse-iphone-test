@@ -3,7 +3,7 @@ extends RefCounted
 # An item is a Dictionary from the catalogs in economy.gd, which also explains the unlock types.
 const Economy = preload("res://scripts/economy.gd")
 
-const CATEGORIES := ["themes", "avatars", "effects"]
+const CATEGORIES := ["themes", "avatars", "frames", "effects"]
 const FILTERS := ["ALL", "OWNED", "AVAILABLE"]
 
 

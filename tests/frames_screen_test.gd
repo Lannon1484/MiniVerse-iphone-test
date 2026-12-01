@@ -80,7 +80,7 @@ func _run() -> void:
     main.profile_section = "frames"
     main.player_profile()
     await _frames(3)
-    if not _check(main.find_child("FramePreview", true, false) != null and _has(main, "WEARING") and _has(main, "1 / 5 unlocked"), "the preview shows the worn frame and the unlocked count"):
+    if not _check(main.find_child("FramePreview", true, false) != null and _has(main, "WEARING") and _has(main, "1 / 20 unlocked"), "the preview shows the worn frame and the unlocked count"):
         return
     for id in ["classic", "bronze", "ocean", "royal", "legend"]:
         if not _check(main.find_child("FrameCard_" + id, true, false) != null, "a card exists for frame " + id):
@@ -99,7 +99,7 @@ func _run() -> void:
     await _frames(3)
     if not _check(main.coins == 10 and main.owned_avatar_frames.has("bronze") and main.equipped_avatar_frame == "bronze", "unlocking bronze costs 250 coins and equips it"):
         return
-    if not _check(_has(main, "Bronze Explorer") and _has(main, "2 / 5 unlocked") and _has(main, "Unlocked and equipped"), "the page updates after buying"):
+    if not _check(_has(main, "Bronze Explorer") and _has(main, "2 / 20 unlocked") and _has(main, "Unlocked and equipped"), "the page updates after buying"):
         return
     # switch back for free
     _button(main, "EQUIP").pressed.emit()

@@ -109,7 +109,7 @@ func _run() -> void:
     if not _check(main.profile_section == "customize" and tiles.size() == 9, "Customize shows nine picture tiles"):
         return
     var cap: Array = _texts(main.content)
-    if not _check(cap.has("1 / 5 unlocked") and cap.has("Pick a badge") and cap.has("Name & motto"), "tiles show live captions (frames unlocked, hints)"):
+    if not _check(cap.has("1 / 20 unlocked") and cap.has("Pick a badge") and cap.has("Name & motto"), "tiles show live captions (frames unlocked, hints)"):
         return
     (tiles[5] as TextureButton).pressed.emit()
     await _frames(3)

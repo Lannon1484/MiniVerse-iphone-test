@@ -71,7 +71,7 @@ func _pages() -> void:
     main.purchase_ledger = []
     for theme in ["classic", "rose", "champion"]:
         main.equipped_theme = theme
-        for page in ["shop/themes", "shop/avatars", "shop/effects", "shop/store", "profile/frames", "profile/name_styles", "profile/decorations", "profile/banners", "profile/badges", "profile/showcase", "settings/backgrounds"]:
+        for page in ["shop/themes", "shop/avatars", "shop/frames", "shop/effects", "shop/store", "profile/frames", "profile/name_styles", "profile/decorations", "profile/banners", "profile/badges", "profile/showcase", "settings/backgrounds"]:
             _open_page(page)
             await _frames(4)
             var bad: Array = []

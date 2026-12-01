@@ -194,7 +194,13 @@ const PRODUCTS := [
     {"id": "look_pirate_avatar", "name": "Captain Parrot Avatar", "kind": "non_consumable", "coins": 0, "mock_price": "$2.99", "blurb": "A parrot captain on the rolling sea.", "unlocks": [{"kind": "avatar", "id": "pirate"}]},
     {"id": "look_robot_avatar", "name": "Pocket Robot Avatar", "kind": "non_consumable", "coins": 0, "mock_price": "$1.99", "blurb": "Flashing lights and a heart that pulses.", "unlocks": [{"kind": "avatar", "id": "robot"}]},
     {"id": "look_hearts_effect", "name": "Heart Burst Effect", "kind": "non_consumable", "coins": 0, "mock_price": "$1.99", "blurb": "Pink hearts when you win.", "unlocks": [{"kind": "effect", "id": "hearts"}]},
-    {"id": "look_legend_frame", "name": "Legendary Rose Frame", "kind": "non_consumable", "coins": 0, "mock_price": "$1.99", "blurb": "A bold rose border for your avatar.", "unlocks": [{"kind": "frame", "id": "legend"}]},
+    {"id": "look_dragon_frame", "name": "Dragon Guardian Frame", "kind": "non_consumable", "coins": 0, "mock_price": "$2.99", "blurb": "A dragon curls around your avatar and breathes fire.", "unlocks": [{"kind": "frame", "id": "dragon"}]},
+    {"id": "look_legend_frame", "name": "Legendary Rose Frame", "kind": "non_consumable", "coins": 0, "mock_price": "$1.99", "blurb": "Petals drift past blooming roses.", "unlocks": [{"kind": "frame", "id": "legend"}]},
+    {"id": "look_butterfly_frame", "name": "Butterfly Garden Frame", "kind": "non_consumable", "coins": 0, "mock_price": "$1.99", "blurb": "Butterflies flutter over the flowers.", "unlocks": [{"kind": "frame", "id": "butterfly"}]},
+    {"id": "look_storm_frame", "name": "Thunderstorm Frame", "kind": "non_consumable", "coins": 0, "mock_price": "$1.99", "blurb": "Rain falls and lightning glows softly.", "unlocks": [{"kind": "frame", "id": "storm"}]},
+    {"id": "look_arcade_frame", "name": "Arcade Lights Frame", "kind": "non_consumable", "coins": 0, "mock_price": "$1.99", "blurb": "Colorful bulbs light up in turn.", "unlocks": [{"kind": "frame", "id": "arcade"}]},
+    {"id": "look_koi_frame", "name": "Koi Pond Frame", "kind": "non_consumable", "coins": 0, "mock_price": "$1.99", "blurb": "Koi swim past the lilies.", "unlocks": [{"kind": "frame", "id": "koi"}]},
+    {"id": "look_orbit_frame", "name": "Starry Orbit Frame", "kind": "non_consumable", "coins": 0, "mock_price": "$1.99", "blurb": "Planets and a comet circle your avatar.", "unlocks": [{"kind": "frame", "id": "orbit"}]},
     {"id": "look_diamonds_decoration", "name": "Diamonds Decoration", "kind": "non_consumable", "coins": 0, "mock_price": "$0.99", "blurb": "Sharp crystals on your banner.", "unlocks": [{"kind": "decoration", "id": "diamonds"}]},
     {"id": "look_lava_background", "name": "Lava Background", "kind": "non_consumable", "coins": 0, "mock_price": "$0.99", "blurb": "A glowing red background for the menus.", "unlocks": [{"kind": "background", "id": "lava"}]}
 ]
@@ -252,12 +258,28 @@ const SHOP_EFFECTS := [
     {"id":"ocean","name":"Ocean Bubbles","price":0,"levels_cleared_required":60,"description":"Floating aqua circles after a victory.","color":"#22d3ee"},
     {"id":"hearts","name":"Heart Burst","price":0,"product":"look_hearts_effect","description":"Pink heart-shaped victory particles.","color":"#fb7185"}
 ]
+# Drawn by frame_art.gd. Every premium frame moves.
 const AVATAR_FRAMES := [
-    {"id":"classic", "name":"Classic", "price":0, "color":"#a78bfa", "description":"Your original purple outline."},
-    {"id":"bronze", "name":"Bronze Explorer", "price":250, "color":"#d49a65", "description":"A warm bronze border."},
-    {"id":"ocean", "name":"Ocean Glow", "price":450, "color":"#22d3ee", "description":"Bright aqua highlights."},
-    {"id":"royal", "name":"Royal Gold", "price":0, "achievement_claims_required":50, "color":"#facc15", "description":"A golden frame for achievement hunters."},
-    {"id":"legend", "name":"Legendary Rose", "price":0, "product":"look_legend_frame", "color":"#fb7185", "description":"A bold rose-colored frame."}
+    {"id":"classic", "name":"Classic", "price":0, "color":"#a78bfa", "description":"Your original purple frame."},
+    {"id":"bronze", "name":"Bronze Explorer", "price":250, "color":"#d49a65", "description":"Riveted bronze with a compass on top."},
+    {"id":"vine", "name":"Garden Vine", "price":350, "color":"#8ed66b", "description":"A leafy vine and bright flowers."},
+    {"id":"ocean", "name":"Ocean Glow", "price":450, "color":"#22d3ee", "description":"Waves, pearls and a pink shell."},
+    {"id":"candy", "name":"Candy Cane", "price":600, "color":"#ff8296", "description":"Minty stripes, swirly sweets and a bow."},
+    {"id":"gears", "name":"Clockwork", "price":800, "color":"#e0b25c", "description":"Brass rails and six shiny gears."},
+    {"id":"frost", "name":"Frosty Peaks", "price":1000, "color":"#9fdcff", "description":"Snow, icicles and sharp ice crystals."},
+    {"id":"arena", "name":"Arena Shield", "price":0, "level_required":15, "color":"#a9bbdb", "description":"Level 15 reward. Steel, banners and crossed swords."},
+    {"id":"moon", "name":"Moonlit Night", "price":0, "level_required":30, "color":"#9d93f5", "description":"Level 30 reward. A crescent moon above the clouds."},
+    {"id":"laurel", "name":"Victory Laurel", "price":0, "levels_cleared_required":60, "color":"#6fcf97", "description":"Golden leaves and a winner's ribbon."},
+    {"id":"gem", "name":"Gemstone Vault", "price":0, "levels_cleared_required":120, "color":"#9fb0ff", "description":"Big, bright jewels in every corner."},
+    {"id":"royal", "name":"Royal Gold", "price":0, "achievement_claims_required":50, "color":"#facc15", "description":"A golden crown for achievement hunters."},
+    {"id":"eternal", "name":"Eternal Star", "price":0, "achievement_claims_required":200, "color":"#ffd1f0", "description":"Moves: lights race around a rainbow. The hardest frame to earn."},
+    {"id":"dragon", "name":"Dragon Guardian", "price":0, "product":"look_dragon_frame", "color":"#b08cff", "description":"Moves: a dragon curls around you and breathes fire."},
+    {"id":"legend", "name":"Legendary Rose", "price":0, "product":"look_legend_frame", "color":"#fb7185", "description":"Moves: petals drift past blooming roses."},
+    {"id":"butterfly", "name":"Butterfly Garden", "price":0, "product":"look_butterfly_frame", "color":"#7fdcb8", "description":"Moves: butterflies flutter over the flowers."},
+    {"id":"storm", "name":"Thunderstorm", "price":0, "product":"look_storm_frame", "color":"#8fa8e8", "description":"Moves: rain falls and lightning glows."},
+    {"id":"arcade", "name":"Arcade Lights", "price":0, "product":"look_arcade_frame", "color":"#ff8bdc", "description":"Moves: colorful bulbs light up in turn."},
+    {"id":"koi", "name":"Koi Pond", "price":0, "product":"look_koi_frame", "color":"#5fd3d0", "description":"Moves: koi swim past lilies."},
+    {"id":"orbit", "name":"Starry Orbit", "price":0, "product":"look_orbit_frame", "color":"#a99bff", "description":"Moves: planets and a comet circle your avatar."}
 ]
 const NAME_STYLES = [
     {"id":"classic","name":"Classic","color":"#ffffff","symbol":"","description":"Simple white name"},
