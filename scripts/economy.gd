@@ -223,7 +223,12 @@ const PRODUCTS := [
     {"id": "look_lights_decoration", "name": "Fairy Lights Decoration", "kind": "non_consumable", "coins": 0, "mock_price": "$0.99", "blurb": "Colorful lights take turns glowing.", "unlocks": [{"kind": "decoration", "id": "lights"}]},
     {"id": "look_butterflies_decoration", "name": "Butterflies Decoration", "kind": "non_consumable", "coins": 0, "mock_price": "$0.99", "blurb": "Butterflies flutter over the flowers.", "unlocks": [{"kind": "decoration", "id": "butterflies"}]},
     {"id": "look_blossom_decoration", "name": "Cherry Blossom Decoration", "kind": "non_consumable", "coins": 0, "mock_price": "$0.99", "blurb": "Petals drift down from a blooming branch.", "unlocks": [{"kind": "decoration", "id": "blossom"}]},
-    {"id": "look_lava_background", "name": "Lava Background", "kind": "non_consumable", "coins": 0, "mock_price": "$0.99", "blurb": "A glowing red background for the menus.", "unlocks": [{"kind": "background", "id": "lava"}]}
+    {"id": "look_warp_background", "name": "Warp Speed Background", "kind": "non_consumable", "coins": 0, "mock_price": "$1.99", "blurb": "Stars rush past behind your menus, as if you're flying through space.", "unlocks": [{"kind": "background", "id": "warp"}]},
+    {"id": "look_rain_background", "name": "Neon Rain Background", "kind": "non_consumable", "coins": 0, "mock_price": "$0.99", "blurb": "Bright rain falls and ripples behind your menus.", "unlocks": [{"kind": "background", "id": "rain"}]},
+    {"id": "look_fireflies_background", "name": "Firefly Night Background", "kind": "non_consumable", "coins": 0, "mock_price": "$0.99", "blurb": "Fireflies drift and glow behind your menus.", "unlocks": [{"kind": "background", "id": "fireflies"}]},
+    {"id": "look_snow_background", "name": "Snow Globe Background", "kind": "non_consumable", "coins": 0, "mock_price": "$0.99", "blurb": "Snow falls gently behind your menus.", "unlocks": [{"kind": "background", "id": "snow"}]},
+    {"id": "look_jellyfish_background", "name": "Jellyfish Drift Background", "kind": "non_consumable", "coins": 0, "mock_price": "$0.99", "blurb": "Glowing jellyfish float up behind your menus.", "unlocks": [{"kind": "background", "id": "jellyfish"}]},
+    {"id": "look_lava_background", "name": "Lava Background", "kind": "non_consumable", "coins": 0, "mock_price": "$0.99", "blurb": "Embers rise from glowing cracks behind your menus.", "unlocks": [{"kind": "background", "id": "lava"}]}
 ]
 
 # ---- cosmetics ----
@@ -367,16 +372,31 @@ const BANNER_DECORATIONS = [
     {"id":"butterflies", "name":"Butterflies", "price":0, "product":"look_butterflies_decoration", "color":"#e3a0f0", "description":"Moves: butterflies flutter over the flowers."},
     {"id":"blossom", "name":"Cherry Blossom", "price":0, "product":"look_blossom_decoration", "color":"#ffb5d3", "description":"Moves: petals drift down from a blooming branch."}
 ]
+# Drawn by backdrop_art.gd, over the theme's scene. "color" tints the scene first. Every premium background moves.
 const MENU_BACKGROUNDS = [
-    {"id":"midnight","name":"Midnight","color":"#0b1026","description":"Your theme's own colors"},
-    {"id":"nebula","name":"Nebula","color":"#241239","description":"Violet cosmic haze"},
-    {"id":"ocean","name":"Deep Ocean","color":"#082a36","description":"Calm underwater blue"},
-    {"id":"forest","name":"Enchanted Forest","color":"#112b25","description":"Rich emerald shadows"},
-    {"id":"sunset","name":"Sunset Arcade","color":"#38202e","description":"Warm pink twilight"},
-    {"id":"galaxy","name":"Galaxy","color":"#27174b","description":"Deep starry violet","price":300},
-    {"id":"lava","name":"Lava","color":"#442019","description":"Glowing volcanic red","product":"look_lava_background"},
-    {"id":"ice","name":"Frost","color":"#133c53","description":"Earn at player level 5","level_required":5},
-    {"id":"gold","name":"Golden Hour","color":"#443719","description":"Earn at player level 10","level_required":10}
+    {"id":"midnight", "name":"Midnight", "price":0, "color":"#0b1026", "description":"Just your theme's own colors."},
+    {"id":"nebula", "name":"Nebula", "price":0, "color":"#241239", "description":"Violet and pink clouds of stardust."},
+    {"id":"ocean", "name":"Deep Ocean", "price":0, "color":"#082a36", "description":"Light shines down through rising bubbles."},
+    {"id":"forest", "name":"Enchanted Forest", "price":0, "color":"#112b25", "description":"Leaves and dim fireflies in the shadows."},
+    {"id":"sunset", "name":"Sunset Arcade", "price":0, "color":"#38202e", "description":"A warm glow, with birds on the way home."},
+    {"id":"starfield", "name":"Starfield", "price":250, "color":"#141a3a", "description":"Thousands of stars, near and far."},
+    {"id":"galaxy", "name":"Galaxy", "price":300, "color":"#27174b", "description":"A spiral galaxy among the stars."},
+    {"id":"candy", "name":"Candy Clouds", "price":450, "color":"#33203f", "description":"Pastel clouds and sprinkles."},
+    {"id":"neon", "name":"Neon Grid", "price":600, "color":"#261048", "description":"A glowing grid runs to a city skyline."},
+    {"id":"petals", "name":"Cherry Petals", "price":800, "color":"#33182c", "description":"Blossoming branches and scattered petals."},
+    {"id":"runes", "name":"Ancient Runes", "price":1000, "color":"#0f2836", "description":"Glowing circles of old runes."},
+    {"id":"ice", "name":"Frost", "price":0, "level_required":5, "color":"#133c53", "description":"Level 5 reward. Snowflakes grow in the corners."},
+    {"id":"gold", "name":"Golden Hour", "price":0, "level_required":10, "color":"#443719", "description":"Level 10 reward. Golden rays and glowing dust."},
+    {"id":"constellations", "name":"Constellations", "price":0, "achievement_claims_required":10, "color":"#121a40", "description":"Stars joined into shapes."},
+    {"id":"rings", "name":"Planet Rings", "price":0, "levels_cleared_required":40, "color":"#2a1a28", "description":"A giant ringed planet and its moons."},
+    {"id":"aurora", "name":"Northern Lights", "price":0, "levels_cleared_required":80, "color":"#0d2a33", "description":"Ribbons of green and violet light."},
+    {"id":"wormhole", "name":"Wormhole", "price":0, "achievement_claims_required":100, "color":"#1e1040", "description":"Moves: rings of light pull you into a wormhole."},
+    {"id":"lava", "name":"Lava", "price":0, "product":"look_lava_background", "color":"#442019", "description":"Moves: embers rise from glowing cracks."},
+    {"id":"warp", "name":"Warp Speed", "price":0, "product":"look_warp_background", "color":"#101238", "description":"Moves: stars rush past as you fly through space."},
+    {"id":"rain", "name":"Neon Rain", "price":0, "product":"look_rain_background", "color":"#1a1440", "description":"Moves: bright rain falls and ripples."},
+    {"id":"fireflies", "name":"Firefly Night", "price":0, "product":"look_fireflies_background", "color":"#10261e", "description":"Moves: fireflies drift and glow."},
+    {"id":"snow", "name":"Snow Globe", "price":0, "product":"look_snow_background", "color":"#1c2a44", "description":"Moves: snow falls gently."},
+    {"id":"jellyfish", "name":"Jellyfish Drift", "price":0, "product":"look_jellyfish_background", "color":"#0c2236", "description":"Moves: glowing jellyfish float up through the deep."}
 ]
 # Drawn by banner_art.gd. "color" is for the cards behind it. Every premium banner moves.
 const PROFILE_BANNERS = [
@@ -409,6 +429,8 @@ const PROFILE_BANNERS = [
 const EARLIER_EARNED_BANNERS := ["explorer", "legend", "bronze_master", "diamond_master", "champion", "achievement_hunter", "achievement_legend"]
 # The same for banner decorations before 69.0.
 const EARLIER_EARNED_DECORATIONS := ["stars", "laurel", "master_flame", "master_gem", "achievement_star", "achievement_crown"]
+# The same for menu backgrounds before 71.0.
+const EARLIER_EARNED_BACKGROUNDS := ["ice", "gold"]
 const CATALOGS := {
     "theme": SHOP_THEMES, "avatar": SHOP_AVATARS, "effect": SHOP_EFFECTS, "frame": AVATAR_FRAMES,
     "name_style": NAME_STYLES, "decoration": BANNER_DECORATIONS, "background": MENU_BACKGROUNDS, "banner": PROFILE_BANNERS

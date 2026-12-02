@@ -26,6 +26,10 @@ static var NAV_LINE := Color("#9277b6")
 static var RADIUS := 18
 # How solid the cards are. Below 1, a little of the scene shows through.
 static var SOLID := 1.0
+# How see-through cards can be with a menu background on. see_through() picks how solid they are for each theme and
+# background, so text on them is always easy to read (phase_71_test.gd).
+const SEE_THROUGH := 0.70
+const CARD_TEXT := [Color("#e4eaff"), Color("#f5f7ff"), Color("#d4c8f2")]
 static var applied := "classic"
 
 
@@ -75,6 +79,33 @@ static func apply(id: String, look: Dictionary) -> void:
     NAV_LINE = PANEL.lerp(GOLD, 0.40)
     RADIUS = int(look["radius"])
     SOLID = 0.90
+
+
+# The most see-through cards can be over a background, with text on them still easy to read (a contrast of 4.5). It
+# imagines the worst case behind a card: the brightest part of the theme's scene, the background's color, then a bright
+# part of its scenery. Call it after apply().
+static func see_through(tint: Color) -> float:
+    var behind := Color.WHITE.lerp(Color("#17103d") if applied == "classic" else NAVY, 0.35 if applied == "classic" else 0.76)
+    behind = behind.lerp(Color(tint, 1.0), 0.75).lerp(Color.WHITE, 0.5)
+    var solid := SEE_THROUGH
+    while solid < 1.0:
+        var easy := true
+        for panel in [PANEL, READY, DONE]:
+            for ink in CARD_TEXT:
+                if contrast(ink, behind.lerp(panel, solid)) < 4.5:
+                    easy = false
+        if easy:
+            return solid
+        solid += 0.02
+    return 1.0
+
+
+static func contrast(a: Color, b: Color) -> float:
+    var light: Array = []
+    for color in [a, b]:
+        var c: Color = color.srgb_to_linear()
+        light.append(0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b + 0.05)
+    return maxf(light[0], light[1]) / minf(light[0], light[1])
 
 
 static func panel_style() -> StyleBoxFlat:
