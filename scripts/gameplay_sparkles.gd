@@ -26,6 +26,7 @@ func _process(delta: float) -> void:
             _burst()
         previous_score = current
         ready_to_track = true
+    var had_particles := not particles.is_empty()
     for i in range(particles.size() - 1, -1, -1):
         var particle: Dictionary = particles[i]
         particle["life"] = float(particle["life"]) - delta
@@ -35,7 +36,8 @@ func _process(delta: float) -> void:
             particles.remove_at(i)
         else:
             particles[i] = particle
-    if not particles.is_empty():
+    # Once more after the last one fades, so none is left on screen.
+    if had_particles:
         queue_redraw()
 
 func _burst() -> void:

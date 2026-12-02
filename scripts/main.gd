@@ -53,6 +53,8 @@ const DecorArt = preload("res://scripts/decor_art.gd")
 const BackdropArt = preload("res://scripts/backdrop_art.gd")
 const EffectArt = preload("res://scripts/effect_art.gd")
 const GameplaySparkles = preload("res://scripts/gameplay_sparkles.gd")
+const RedrawClock = preload("res://scripts/redraw_clock.gd")
+const BorderGlow = preload("res://scripts/border_glow.gd")
 const SFX_TAP = preload("res://assets/sfx/tap.wav")
 const SFX_START = preload("res://assets/sfx/start.wav")
 const SFX_WIN = preload("res://assets/sfx/win.wav")
@@ -320,6 +322,7 @@ var pause_overlay: Control
 
 
 func _ready():
+    RedrawClock.calm_screen()
     SymbolFont.install()
     theme = TextSize.default_theme()
     rng.randomize()
@@ -4549,12 +4552,14 @@ func _home_player_card() -> void:
     identity.add_theme_stylebox_override("panel", identity_style)
     content.add_child(identity)
     if banner_animation_enabled and not reduce_motion:
-        # Animate only the border color; no movement or flashing of the avatar.
-        var banner_tween := create_tween().bind_node(identity)
-        banner_tween.set_loops()
-        banner_tween.set_trans(Tween.TRANS_SINE)
-        banner_tween.tween_property(identity_style, "border_color", FantasyTheme.GOLD.lightened(0.15), 2.2)
-        banner_tween.tween_property(identity_style, "border_color", FantasyTheme.GOLD.darkened(0.22), 2.2)
+        # Animate only the border color; no movement or flashing of the avatar. It steps on the shared redraw clock.
+        var glow: Node = BorderGlow.new()
+        glow.name = "BannerGlow"
+        glow.style = identity_style
+        glow.card = identity
+        glow.dark = FantasyTheme.GOLD.darkened(0.22)
+        glow.light = FantasyTheme.GOLD.lightened(0.15)
+        identity.add_child(glow)
     var identity_stack := VBoxContainer.new()
     identity_stack.add_theme_constant_override("separation", 10)
     identity.add_child(identity_stack)

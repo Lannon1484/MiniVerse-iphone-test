@@ -4,13 +4,12 @@ extends Control
 # Movement depends only on the clock, so it carries on smoothly when a new page opens. They never take taps.
 const Marks = preload("res://scripts/theme_marks.gd")
 const ThemeScene = preload("res://scripts/theme_scene.gd")
-const FRAME_TIME := 1.0 / 30.0
+const RedrawClock = preload("res://scripts/redraw_clock.gd")
 # Where everything is when nothing moves.
 const STILL_TIME := 1.0
 
 var id := "classic"
 var moving := false
-var since_drawn := 0.0
 # The clock, for whatever is being drawn now.
 var time := STILL_TIME
 # Tests use this to draw a chosen moment. Below 0, the real clock is used.
@@ -22,11 +21,9 @@ func _ready() -> void:
     set_process(moving)
 
 
-func _process(delta: float) -> void:
-    since_drawn += delta
-    # Only what can be seen is redrawn.
-    if since_drawn >= FRAME_TIME and is_visible_in_tree() and get_global_rect().intersects(get_viewport_rect()):
-        since_drawn = 0.0
+func _process(_delta: float) -> void:
+    # Only what can be seen is redrawn, on the shared clock's frames.
+    if RedrawClock.due() and is_visible_in_tree() and get_global_rect().intersects(get_viewport_rect()):
         _refresh()
 
 

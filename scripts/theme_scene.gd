@@ -8,7 +8,7 @@ const Looks = preload("res://scripts/theme_looks.gd")
 const Marks = preload("res://scripts/theme_marks.gd")
 const CLASSIC_WIDE = preload("res://assets/lobby/home_hero.png")
 const CLASSIC_TALL = preload("res://assets/lobby/fantasy_menu_backdrop.png")
-const FRAME_TIME := 1.0 / 30.0
+const RedrawClock = preload("res://scripts/redraw_clock.gd")
 # Where everything is when nothing moves.
 const STILL_TIME := 9.0
 
@@ -17,18 +17,15 @@ const STILL_TIME := 9.0
 class Motion extends Control:
     var scene: Control
     var moving := false
-    var since_drawn := 0.0
 
     func _ready() -> void:
         mouse_filter = Control.MOUSE_FILTER_IGNORE
         set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
         set_process(moving)
 
-    func _process(delta: float) -> void:
-        since_drawn += delta
-        # Only what can be seen is redrawn.
-        if since_drawn >= FRAME_TIME and is_visible_in_tree() and get_global_rect().intersects(get_viewport_rect()):
-            since_drawn = 0.0
+    func _process(_delta: float) -> void:
+        # Only what can be seen is redrawn, on the shared clock's frames.
+        if RedrawClock.due() and is_visible_in_tree() and get_global_rect().intersects(get_viewport_rect()):
             queue_redraw()
 
     func _draw() -> void:
