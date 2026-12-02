@@ -79,14 +79,7 @@ func _run() -> void:
     main.sound_enabled = false
     root.add_child(main)
     await _frames(4)
-    var missing := 0
-    for category in Rules.CATEGORIES:
-        # The others are drawn instead (see phase_64_test.gd, phase_65_test.gd, phase_66_test.gd, phase_67_test.gd, phase_68_test.gd and phase_69_test.gd).
-        for entry in main._shop_items(category) if category == "effects" else []:
-            if main._shop_preview_texture(category, str(entry["id"])) == null:
-                missing += 1
-    if not _check(missing == 0, "every shop item has a preview picture"):
-        return
+    # Every look in the Shop is drawn, with no picture files (see phase_64_test.gd to phase_70_test.gd).
     for key in ["themes", "avatars", "effects", "frames"]:
         if not _check(ResourceLoader.exists("res://assets/lobby/shop_cat_%s.png" % key), "category picture exists: " + key):
             return
@@ -100,7 +93,7 @@ func _run() -> void:
     var landing: Array = _texts(main.content)
     if not _check(tiles.size() == 6 and landing.has("✦  CHOOSE A CATEGORY  ✦"), "the landing page shows six tiles"):
         return
-    if not _check(landing.count("1 / 20 OWNED") == 3 and landing.has("1 / 4 OWNED"), "category tiles show how many items are owned"):
+    if not _check(landing.count("1 / 20 OWNED") == 4, "category tiles show how many items are owned"):
         return
     # themes
     main._open_shop_category("themes")

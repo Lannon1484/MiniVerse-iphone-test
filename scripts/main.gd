@@ -50,7 +50,7 @@ const FrameArt = preload("res://scripts/frame_art.gd")
 const NameArt = preload("res://scripts/name_art.gd")
 const BannerArt = preload("res://scripts/banner_art.gd")
 const DecorArt = preload("res://scripts/decor_art.gd")
-const RewardConfetti = preload("res://scripts/reward_confetti.gd")
+const EffectArt = preload("res://scripts/effect_art.gd")
 const GameplaySparkles = preload("res://scripts/gameplay_sparkles.gd")
 const SFX_TAP = preload("res://assets/sfx/tap.wav")
 const SFX_START = preload("res://assets/sfx/start.wav")
@@ -2587,12 +2587,18 @@ func _shop_buy(category: String, id: String) -> void:
             _effect_purchase(id)
 
 
-# Only effects use picture files. Themes are drawn by _theme_thumb(), and avatars by avatar_art.gd.
-func _shop_preview_texture(_category: String, id: String) -> Texture2D:
-    var path: String = "res://assets/lobby/shop_effect_%s.png" % id
-    if ResourceLoader.exists(path):
-        return load(path)
-    return null
+# An effect playing again and again in a dark box. With Reduce Motion on, it shows one moment.
+func _effect_sample(effect_id: String, tall: float = 190.0) -> Control:
+    var box := Panel.new()
+    var style := _style(Color("#120b2e"), 12)
+    box.add_theme_stylebox_override("panel", style)
+    box.custom_minimum_size = Vector2(0, tall)
+    box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    var effect: Control = EffectArt.make(effect_id, true, not reduce_motion)
+    effect.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    box.add_child(effect)
+    return box
 
 
 # A small picture of a theme: its scene, with one of its cards and buttons.
@@ -2762,6 +2768,37 @@ func decoration_preview_page(id: String, from: String = "decorations", scroll: i
         content.add_child(_decoration_sample(id, banner_id, 206))
 
 
+# An effect playing over a sample win, with the player's avatar. Nothing is saved. "from" is a shop page.
+func effect_preview_page(id: String, from: String = "effects", scroll: int = 0) -> void:
+    var item: Dictionary = Economy.find_item("effect", id)
+    if item.is_empty():
+        return
+    _open_preview(from, scroll)
+    _home_section_title("EFFECT PREVIEW")
+    var stage := Panel.new()
+    stage.name = "PreviewEffectBig"
+    stage.add_theme_stylebox_override("panel", _lobby_card_style(FantasyTheme.GOLD))
+    stage.custom_minimum_size = Vector2(0, 470)
+    stage.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    content.add_child(stage)
+    var middle := VBoxContainer.new()
+    middle.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    middle.alignment = BoxContainer.ALIGNMENT_CENTER
+    middle.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    stage.add_child(middle)
+    var cheer := _framed_avatar(equipped_avatar, 150, "", "happy")
+    cheer.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+    middle.add_child(cheer)
+    middle.add_child(_pf_text("✦  VICTORY!  ✦", 30, Color("#ffe69b"), true))
+    var effect: Control = EffectArt.make(id, true, not reduce_motion)
+    effect.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    effect.clip_contents = true
+    stage.add_child(effect)
+    _card(str(item["name"]), str(item["description"]) + " It plays after every win.")
+    _preview_action("effects", item)
+    _preview_back(from, scroll)
+
+
 # A big picture of a frame around the player's own avatar. Nothing is saved. "from" is a shop page, or "profile".
 func frame_preview_page(id: String, from: String = "frames", scroll: int = 0) -> void:
     var item: Dictionary = Economy.find_item("frame", id)
@@ -2835,7 +2872,7 @@ func _scroll_back(place: int, target: String = "") -> void:
     scroll.modulate.a = 1.0
 
 
-# kind: "theme", "avatar", "frame", "name_style", "banner" or "decoration"
+# kind: "theme", "avatar", "frame", "name_style", "banner", "decoration" or "effect"
 func _preview_button(kind: String, id: String, from: String) -> Button:
     var button := _button("PREVIEW", func():
         match kind:
@@ -2844,9 +2881,10 @@ func _preview_button(kind: String, id: String, from: String) -> Button:
             "name_style": name_preview_page(id, from, lobby_scroll.scroll_vertical)
             "banner": banner_preview_page(id, from, lobby_scroll.scroll_vertical)
             "decoration": decoration_preview_page(id, from, lobby_scroll.scroll_vertical)
+            "effect": effect_preview_page(id, from, lobby_scroll.scroll_vertical)
             _: theme_preview_page(id, from, lobby_scroll.scroll_vertical)
     , Color("#344a76"), 62)
-    button.name = {"avatar": "PreviewAvatar_", "frame": "PreviewFrame_", "name_style": "PreviewName_", "banner": "PreviewBanner_", "decoration": "PreviewDecor_"}.get(kind, "Preview_") + id
+    button.name = {"avatar": "PreviewAvatar_", "frame": "PreviewFrame_", "name_style": "PreviewName_", "banner": "PreviewBanner_", "decoration": "PreviewDecor_", "effect": "PreviewEffect_"}.get(kind, "Preview_") + id
     return button
 
 
@@ -2971,12 +3009,12 @@ func _shop_landing() -> void:
 func _store_page() -> void:
     _card("TEST MODE", billing.store.name() + ". Nothing here costs real money yet.")
     var looks: Array = MonetizationRules.PRODUCTS.filter(func(product): return int(product["coins"]) == 0)
-    for group in [["theme", "PREMIUM THEMES", "Every premium theme has a moving scene. "], ["avatar", "PREMIUM AVATARS", "Every premium avatar moves. "], ["frame", "PREMIUM FRAMES", "Every premium frame moves. "], ["name_style", "PREMIUM NAME STYLES", "Every premium name style moves. Golden is in the Supporter Pack. "], ["banner", "PREMIUM BANNERS", "Every premium banner moves. The Supporter banner is in the Supporter Pack. "], ["decoration", "PREMIUM DECORATIONS", "Every premium banner decoration moves, and they fit every banner. "], ["", "MORE PREMIUM LOOKS", ""]]:
+    for group in [["theme", "PREMIUM THEMES", "Every premium theme has a moving scene. "], ["avatar", "PREMIUM AVATARS", "Every premium avatar moves. "], ["frame", "PREMIUM FRAMES", "Every premium frame moves. "], ["name_style", "PREMIUM NAME STYLES", "Every premium name style moves. Golden is in the Supporter Pack. "], ["banner", "PREMIUM BANNERS", "Every premium banner moves. The Supporter banner is in the Supporter Pack. "], ["decoration", "PREMIUM DECORATIONS", "Every premium banner decoration moves, and they fit every banner. "], ["effect", "PREMIUM VICTORY EFFECTS", "The biggest shows, after every win. "], ["", "MORE PREMIUM LOOKS", ""]]:
         _home_section_title(group[1])
         _store_note(group[2] + "These are one-time purchases for real money. Coins can't buy them.")
         for product in looks:
             var kind: String = str(product["unlocks"][0]["kind"])
-            if kind == group[0] or (group[0] == "" and not kind in ["theme", "avatar", "frame", "name_style", "banner", "decoration"]):
+            if kind == group[0] or (group[0] == "" and not kind in ["theme", "avatar", "frame", "name_style", "banner", "decoration", "effect"]):
                 _store_product_card(product)
     _home_section_title("SUPPORTER PACK")
     _store_product_card(MonetizationRules.find("supporter"))
@@ -3023,12 +3061,13 @@ func _store_product_card(product: Dictionary) -> void:
     header.add_theme_constant_override("separation", 12)
     box.add_child(header)
     for look in product.get("unlocks", []):
-        if str(look["kind"]) in ["name_style", "banner", "decoration"]:
+        if str(look["kind"]) in ["name_style", "banner", "decoration", "effect"]:
             # These are too wide to go beside the words.
             var sample: Control
             match str(look["kind"]):
                 "name_style": sample = _nameplate(90, str(look["id"]), true)
                 "banner": sample = _banner_sample(str(look["id"]))
+                "effect": sample = _effect_sample(str(look["id"]), 220)
                 _: sample = _decoration_sample(str(look["id"]))
             box.add_child(sample)
             box.move_child(sample, 0)
@@ -3056,24 +3095,17 @@ func _store_product_card(product: Dictionary) -> void:
     buy.name = "Buy_" + id
     buy.disabled = owned
     for look in product.get("unlocks", []):
-        if str(look["kind"]) in ["theme", "avatar", "frame", "name_style", "banner", "decoration"]:
+        if str(look["kind"]) in ["theme", "avatar", "frame", "name_style", "banner", "decoration", "effect"]:
             box.add_child(_preview_button(str(look["kind"]), str(look["id"]), "store"))
     box.add_child(buy)
 
 
 func _store_look_preview(kind: String, item: Dictionary) -> Control:
     var preview: Control
-    var picture: Texture2D = _shop_preview_texture(kind + "s", str(item["id"])) if kind == "effect" else null
     if kind == "theme":
         preview = _theme_thumb(str(item["id"]))
     elif kind == "avatar":
         preview = AvatarArt.make(str(item["id"]), 130, not reduce_motion)
-    elif picture != null:
-        var image := TextureRect.new()
-        image.texture = picture
-        image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-        image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-        preview = image
     elif kind == "frame":
         preview = _frame_sample(str(item["id"]), 100)
     else:
@@ -3283,9 +3315,9 @@ func _shop_category_page() -> void:
     if items.is_empty():
         var hint: String = "You own everything here. Nice collection!" if shop_filter == "AVAILABLE" else "Nothing owned in this category yet."
         _card("NOTHING TO SHOW", hint)   # _card() adds itself to the page
-    elif shop_category in ["themes", "avatars", "frames", "name_styles", "banners", "decorations"]:
+    elif shop_category in ["themes", "avatars", "frames", "name_styles", "banners", "decorations", "effects"]:
         var what: String = ShopRules.label(shop_category)
-        var premium_note: String = {"themes": "Every premium theme has a moving scene.", "avatars": "Every avatar reacts when a level ends. Premium avatars also move.", "frames": "Every premium frame moves.", "name_styles": "Every premium nameplate moves. Yours is shown on Home, in Profile and after every game.", "banners": "Every premium banner moves. Yours is shown on Home, in Profile and after every game.", "decorations": "Every premium decoration moves. They go around the edges of any banner. Here they are on yours."}[shop_category]
+        var premium_note: String = {"themes": "Every premium theme has a moving scene.", "avatars": "Every avatar reacts when a level ends. Premium avatars also move.", "frames": "Every premium frame moves.", "name_styles": "Every premium nameplate moves. Yours is shown on Home, in Profile and after every game.", "banners": "Every premium banner moves. Yours is shown on Home, in Profile and after every game.", "decorations": "Every premium decoration moves. They go around the edges of any banner. Here they are on yours.", "effects": "Your effect plays over the screen after every win. The premium ones are the biggest shows."}[shop_category]
         for group in [["money", "PREMIUM " + what, premium_note], ["coins", "COIN " + what, ""], ["earned", what + " TO EARN", ""], ["free", "ORIGINAL", ""]]:
             var members: Array = items.filter(func(item): return Economy.unlock_type(item) == group[0])
             if not members.is_empty():
@@ -3359,11 +3391,8 @@ func _shop_item_card(category: String, item: Dictionary) -> PanelContainer:
     elif category == "decorations":
         picture = _decoration_sample(id)
     else:
-        var image := TextureRect.new()
-        image.texture = _shop_preview_texture(category, id)
-        image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-        image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-        picture = image
+        picture = EffectArt.make(id, true, not reduce_motion)
+        box.custom_minimum_size.y = 220
     picture.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     picture.size_flags_vertical = Control.SIZE_EXPAND_FILL
     picture.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -3429,7 +3458,7 @@ func _shop_item_card(category: String, item: Dictionary) -> PanelContainer:
         buttons.add_theme_constant_override("separation", 10)
         col.add_child(buttons)
         action.custom_minimum_size.y = 62
-    if category in ["themes", "avatars", "frames", "name_styles", "banners", "decorations"] and not equipped:
+    if category in ["themes", "avatars", "frames", "name_styles", "banners", "decorations", "effects"] and not equipped:
         buttons.add_child(_preview_button(category.trim_suffix("s"), id, category))
     buttons.add_child(action)
     return card
@@ -5969,7 +5998,7 @@ func _settings_general_tab() -> void:
     plus.size_flags_vertical = Control.SIZE_SHRINK_CENTER
     volume_row.add_child(plus)
     _settings_toggle_row("HAPTICS", "A short vibration on taps and wins (phones and tablets).", haptics_enabled, "haptics")
-    _settings_toggle_row("REDUCE MOTION", "No confetti or sparkles. Theme scenes, avatars and banners stay still.", reduce_motion, "reduce_motion")
+    _settings_toggle_row("REDUCE MOTION", "No victory effects or sparkles. Theme scenes, avatars and banners stay still.", reduce_motion, "reduce_motion")
     _home_section_title("HELP")
     _settings_action_row("HOW TO PLAY", "Review the instructions for any game.", "OPEN", func(): _settings_page("tutorials"), Color("#344a9b"))
 
@@ -7337,11 +7366,11 @@ func _results_page(id: String, score: int, reward: int, record: bool, earned_xp:
     if passed:
         _haptic(60)
     if passed and not reduce_motion:
-        var confetti := RewardConfetti.new()
-        confetti.effect_style = equipped_effect
-        confetti.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-        confetti.mouse_filter = Control.MOUSE_FILTER_IGNORE
-        add_child(confetti)
+        # It plays once over the whole screen, then removes itself.
+        var celebration: Control = EffectArt.make(equipped_effect)
+        celebration.name = "VictoryEffect"
+        celebration.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+        add_child(celebration)
     if id == "rhythm" and passed:
         _play_completed_rhythm_song(played_level)
 
@@ -7460,7 +7489,7 @@ func _grant_milestone_cosmetics(show_notice: bool = false) -> void:
         for item in Economy.CATALOGS[kind]:
             if not _owned_items(kind).has(str(item["id"])) and Economy.unlock_type(item) == "earned" and _item_goal_met(item):
                 _owned_items(kind)[str(item["id"])] = true
-                cosmetic_earned_notice += ("" if cosmetic_earned_notice == "" else "\n") + "%s is yours. Find it in %s." % [str(item["name"]) + {"name_style": " name style", "banner": " banner", "decoration": " decoration"}.get(kind, ""), {"decoration": "Shop > Decor", "frame": "Shop > Frames", "name_style": "Shop > Names", "banner": "Shop > Banners"}.get(kind, "the Shop")]
+                cosmetic_earned_notice += ("" if cosmetic_earned_notice == "" else "\n") + "%s is yours. Find it in %s." % [str(item["name"]) + {"name_style": " name style", "banner": " banner", "decoration": " decoration", "effect": " victory effect"}.get(kind, ""), {"decoration": "Shop > Decor", "effect": "Shop > Effects", "frame": "Shop > Frames", "name_style": "Shop > Names", "banner": "Shop > Banners"}.get(kind, "the Shop")]
     if show_notice and not newly_unlocked.is_empty():
         var names: String = ", ".join(newly_unlocked)
         level_up_notice += "\nExclusive theme unlocked: " + names + "! Find it in Shop > Themes."

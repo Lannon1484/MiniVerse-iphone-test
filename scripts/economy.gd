@@ -193,7 +193,13 @@ const PRODUCTS := [
     {"id": "look_ghost_avatar", "name": "Lantern Ghost Avatar", "kind": "non_consumable", "coins": 0, "mock_price": "$2.99", "blurb": "Floats along with a flickering lantern.", "unlocks": [{"kind": "avatar", "id": "ghost"}]},
     {"id": "look_pirate_avatar", "name": "Captain Parrot Avatar", "kind": "non_consumable", "coins": 0, "mock_price": "$2.99", "blurb": "A parrot captain on the rolling sea.", "unlocks": [{"kind": "avatar", "id": "pirate"}]},
     {"id": "look_robot_avatar", "name": "Pocket Robot Avatar", "kind": "non_consumable", "coins": 0, "mock_price": "$1.99", "blurb": "Flashing lights and a heart that pulses.", "unlocks": [{"kind": "avatar", "id": "robot"}]},
-    {"id": "look_hearts_effect", "name": "Heart Burst Effect", "kind": "non_consumable", "coins": 0, "mock_price": "$1.99", "blurb": "Pink hearts when you win.", "unlocks": [{"kind": "effect", "id": "hearts"}]},
+    {"id": "look_hearts_effect", "name": "Heart Burst Effect", "kind": "non_consumable", "coins": 0, "mock_price": "$1.99", "blurb": "A big heart beats as hearts float away after every win.", "unlocks": [{"kind": "effect", "id": "hearts"}]},
+    {"id": "look_fireworks_effect", "name": "Fireworks Effect", "kind": "non_consumable", "coins": 0, "mock_price": "$1.99", "blurb": "Rockets rise and burst into colorful sparks after every win.", "unlocks": [{"kind": "effect", "id": "fireworks"}]},
+    {"id": "look_dragon_effect", "name": "Dragon Flight Effect", "kind": "non_consumable", "coins": 0, "mock_price": "$2.99", "blurb": "A dragon flies past, breathing fire and dropping gold.", "unlocks": [{"kind": "effect", "id": "dragon"}]},
+    {"id": "look_butterflies_effect", "name": "Butterfly Flight Effect", "kind": "non_consumable", "coins": 0, "mock_price": "$1.99", "blurb": "A cloud of butterflies flutters up after every win.", "unlocks": [{"kind": "effect", "id": "butterflies"}]},
+    {"id": "look_rockets_effect", "name": "Rocket Launch Effect", "kind": "non_consumable", "coins": 0, "mock_price": "$1.99", "blurb": "Three rockets blast off in a trail of smoke.", "unlocks": [{"kind": "effect", "id": "rockets"}]},
+    {"id": "look_unicorn_effect", "name": "Rainbow Unicorn Effect", "kind": "non_consumable", "coins": 0, "mock_price": "$1.99", "blurb": "A unicorn gallops by on a rainbow.", "unlocks": [{"kind": "effect", "id": "unicorn"}]},
+    {"id": "look_cosmic_effect", "name": "Cosmic Portal Effect", "kind": "non_consumable", "coins": 0, "mock_price": "$1.99", "blurb": "A galaxy swirls open, and stars and planets stream out.", "unlocks": [{"kind": "effect", "id": "cosmic"}]},
     {"id": "look_dragon_frame", "name": "Dragon Guardian Frame", "kind": "non_consumable", "coins": 0, "mock_price": "$2.99", "blurb": "A dragon curls around your avatar and breathes fire.", "unlocks": [{"kind": "frame", "id": "dragon"}]},
     {"id": "look_legend_frame", "name": "Legendary Rose Frame", "kind": "non_consumable", "coins": 0, "mock_price": "$1.99", "blurb": "Petals drift past blooming roses.", "unlocks": [{"kind": "frame", "id": "legend"}]},
     {"id": "look_butterfly_frame", "name": "Butterfly Garden Frame", "kind": "non_consumable", "coins": 0, "mock_price": "$1.99", "blurb": "Butterflies flutter over the flowers.", "unlocks": [{"kind": "frame", "id": "butterfly"}]},
@@ -267,11 +273,28 @@ const SHOP_AVATARS := [
     {"id":"pirate","name":"Captain Parrot","price":0,"product":"look_pirate_avatar","color":"#7fd0f0","description":"Moves: sails over rolling waves."},
     {"id":"robot","name":"Pocket Robot","price":0,"product":"look_robot_avatar","color":"#67e8f9","description":"Moves: flashing lights and a pulsing heart."}
 ]
+# Drawn by effect_art.gd. They play after every win. The premium ones are the biggest shows.
 const SHOP_EFFECTS := [
-    {"id":"classic","name":"Classic Confetti","price":0,"description":"The original rainbow celebration.","color":"#a78bfa"},
-    {"id":"starlight","name":"Starlight Shower","price":450,"description":"Glowing golden stars after a victory.","color":"#facc15"},
-    {"id":"ocean","name":"Ocean Bubbles","price":0,"levels_cleared_required":60,"description":"Floating aqua circles after a victory.","color":"#22d3ee"},
-    {"id":"hearts","name":"Heart Burst","price":0,"product":"look_hearts_effect","description":"Pink heart-shaped victory particles.","color":"#fb7185"}
+    {"id":"classic", "name":"Classic Confetti", "price":0, "color":"#a78bfa", "description":"The original rainbow confetti."},
+    {"id":"balloons", "name":"Balloon Party", "price":250, "color":"#ff9fbf", "description":"Colorful balloons float up."},
+    {"id":"leaves", "name":"Autumn Leaves", "price":350, "color":"#ffa347", "description":"Red and gold leaves swirl down."},
+    {"id":"starlight", "name":"Starlight Shower", "price":450, "color":"#facc15", "description":"Glowing golden stars rain down."},
+    {"id":"snow", "name":"Snowfall", "price":600, "color":"#bfe9ff", "description":"Soft snowflakes drift down."},
+    {"id":"gems", "name":"Gem Rain", "price":800, "color":"#5fe0ff", "description":"Bright gems fall and bounce."},
+    {"id":"coins", "name":"Coin Fountain", "price":1000, "color":"#ffd84a", "description":"Spinning gold pieces burst up and rain down."},
+    {"id":"poppers", "name":"Party Poppers", "price":0, "level_required":15, "color":"#ff8fcb", "description":"Level 15 reward. Two poppers shoot confetti and streamers."},
+    {"id":"comets", "name":"Shooting Stars", "price":0, "level_required":30, "color":"#a8d8ff", "description":"Level 30 reward. Stars streak across the sky."},
+    {"id":"ocean", "name":"Ocean Bubbles", "price":0, "levels_cleared_required":60, "color":"#22d3ee", "description":"Bubbles rise, wobble and pop."},
+    {"id":"trophies", "name":"Trophy Rain", "price":0, "achievement_claims_required":50, "color":"#ffcf4a", "description":"Golden trophies and medals fall."},
+    {"id":"rainbow", "name":"Rainbow Bridge", "price":0, "levels_cleared_required":120, "color":"#ffb3d9", "description":"A rainbow grows across the screen and stars fall from it."},
+    {"id":"supernova", "name":"Supernova", "price":0, "achievement_claims_required":200, "color":"#c9a8ff", "description":"A star bursts with rings of light and a shower of stars."},
+    {"id":"hearts", "name":"Heart Burst", "price":0, "product":"look_hearts_effect", "color":"#fb7185", "description":"A big heart beats as hearts float away."},
+    {"id":"fireworks", "name":"Fireworks", "price":0, "product":"look_fireworks_effect", "color":"#ff9a5c", "description":"Rockets rise and burst into colorful sparks."},
+    {"id":"dragon", "name":"Dragon Flight", "price":0, "product":"look_dragon_effect", "color":"#b08cff", "description":"A dragon flies past, breathing fire and dropping gold."},
+    {"id":"butterflies", "name":"Butterfly Flight", "price":0, "product":"look_butterflies_effect", "color":"#ff9fe0", "description":"A cloud of butterflies flutters up."},
+    {"id":"rockets", "name":"Rocket Launch", "price":0, "product":"look_rockets_effect", "color":"#ff8a8f", "description":"Three rockets blast off in a trail of smoke."},
+    {"id":"unicorn", "name":"Rainbow Unicorn", "price":0, "product":"look_unicorn_effect", "color":"#ffa3d6", "description":"A unicorn gallops by on a rainbow."},
+    {"id":"cosmic", "name":"Cosmic Portal", "price":0, "product":"look_cosmic_effect", "color":"#9f8cff", "description":"A galaxy swirls open, and stars and planets stream out."}
 ]
 # Drawn by frame_art.gd. Every premium frame moves.
 const AVATAR_FRAMES := [
