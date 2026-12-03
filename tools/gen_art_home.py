@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Draws the Home screen artwork (Fantasy Arcade style), all in code:
   assets/lobby/home_hero.png            960 x 540   the MiniVerse portal scene with the logo
-  assets/lobby/concept_shortcut_games|earn|shop.png   360 x 300   big illustrated shortcut tiles
+  assets/lobby/concept_shortcut_games|earn|shop.png   360 x 300   big illustrated shortcut tiles (the "earn" one says SPOILS)
   assets/lobby/fantasy_menu_backdrop.png 600 x 1067  the soft night-sky background behind every menu
   assets/ui/logo_wordmark.png            400 x 100   the header logo
 Run from the project folder:  python3 tools/gen_art_home.py"""
@@ -121,11 +121,12 @@ def hero():
     m = Image.new("L", (W, H), 0); ImageDraw.Draw(m).rounded_rectangle([0, 0, W - 1, H - 1], 26, fill=255)
     out = Image.new("RGBA", (W, H), (0, 0, 0, 0)); out.paste(img, (0, 0), m); return out
 
-def shortcut(kind, top, bottom, label):
+def shortcut(kind, top, bottom, label, seed=None):
     W, H = 360, 300
     base = vgrad(W, H, hexc(top), hexc(bottom)).convert("RGBA")
     glow(base, 180, 120, 150, 110, hexc("#ffffff", 70))
-    rnd = random.Random(len(label)); o = Ov(base)
+    # The stars come from the seed. SPOILS keeps the stars it had when it said EARN.
+    rnd = random.Random(len(label) if seed is None else seed); o = Ov(base)
     for _ in range(26): x, y, r = rnd.uniform(0, W), rnd.uniform(0, H * .7), rnd.choice([1, 1.5, 2]); o.ellipse([x - r, y - r, x + r, y + r], fill=(255, 246, 225, rnd.randint(110, 220)))
     icon = hires({"games": ICONS.gamepad, "earn": ICONS.trophy, "shop": ICONS.shop}[kind], 190)
     sh = Image.new("RGBA", base.size, (0, 0, 0, 0)); sh.paste(icon, (85, 22), icon); base.alpha_composite(sh)
@@ -155,8 +156,8 @@ def wordmark():
 
 if __name__ == "__main__":
     hero().save(os.path.join(ROOT, "lobby", "home_hero.png")); print("hero")
-    for kind, top, bot, label in [("games", "#6a3fd8", "#2a1470", "GAMES"), ("earn", "#e08a1f", "#7a2a60", "EARN"), ("shop", "#1fa0b8", "#2a1a78", "SHOP")]:
-        shortcut(kind, top, bot, label).save(os.path.join(ROOT, "lobby", "concept_shortcut_%s.png" % kind))
+    for kind, top, bot, label, seed in [("games", "#6a3fd8", "#2a1470", "GAMES", None), ("earn", "#e08a1f", "#7a2a60", "SPOILS", 4), ("shop", "#1fa0b8", "#2a1a78", "SHOP", None)]:
+        shortcut(kind, top, bot, label, seed).save(os.path.join(ROOT, "lobby", "concept_shortcut_%s.png" % kind))
     print("shortcuts")
     backdrop().save(os.path.join(ROOT, "lobby", "fantasy_menu_backdrop.png"), optimize=True); print("backdrop")
     wordmark().save(os.path.join(ROOT, "ui", "logo_wordmark.png")); print("wordmark")

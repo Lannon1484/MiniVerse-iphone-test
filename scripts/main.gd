@@ -630,7 +630,7 @@ func _rewards_hub() -> void:
 
 
 func _earn_back_button() -> void:
-    content.add_child(_menu_button("BACK TO EARN", _rewards_hub, PANEL2, "back"))
+    content.add_child(_menu_button("BACK TO SPOILS", _rewards_hub, PANEL2, "back"))
 
 
 func _earn_login_state() -> Dictionary:
@@ -823,7 +823,7 @@ func _bottom_navigation(root: VBoxContainer) -> void:
     for item in [
         {"id":"home", "label":"Home", "icon":"home"},
         {"id":"games", "label":"Games", "icon":"library"},
-        {"id":"rewards", "label":"Earn", "icon":"achievements"},
+        {"id":"rewards", "label":"Spoils", "icon":"achievements"},
         {"id":"shop", "label":"Shop", "icon":"shop"},
         {"id":"profile", "label":"Profile", "icon":"profile"}
     ]:
@@ -834,7 +834,7 @@ func _bottom_navigation(root: VBoxContainer) -> void:
         if tab_id == "rewards":
             var ready_count: int = _rewards_ready_count()
             if ready_count > 0:
-                button.text = "Earn %d" % mini(ready_count, 9)
+                button.text = "Spoils %d" % mini(ready_count, 9)
         button.icon = load("res://assets/ui/menu_%s.png" % str(item["icon"]))
         button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
         button.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
@@ -7269,8 +7269,8 @@ func _finished(id: String, score: int, extra: Dictionary = {}):
         game_win_counts[id] = int(game_win_counts.get(id, 0)) + 1
     _award_achievements()
     var new_goals: Array[String] = _ready_game_goals(id).filter(func(goal): return not goals_before.has(goal))
-    game_goal_notice = "" if new_goals.is_empty() else "%s: %s. Claim it in Earn > Achievements." % [_game_name(id), ", ".join(new_goals)]
-    mastery_rank_notice = "%s reached %s mastery! Claim your reward in Earn > Mastery." % [_game_name(id), _mastery_tier_name(id)] if _mastery_rank(id) > rank_before else ""
+    game_goal_notice = "" if new_goals.is_empty() else "%s: %s. Claim it in Spoils > Achievements." % [_game_name(id), ", ".join(new_goals)]
+    mastery_rank_notice = "%s reached %s mastery! Claim your reward in Spoils > Mastery." % [_game_name(id), _mastery_tier_name(id)] if _mastery_rank(id) > rank_before else ""
     title_earned_notice = ", ".join(_keep_titles_and_badges())
     var next_song: Dictionary = RhythmSongs.starting_at(played_level + 1) if id == "rhythm" and passed and not already_cleared else {}
     new_song_notice = "" if next_song.is_empty() else "%s plays from level %d." % [str(next_song["name"]), played_level + 1]
@@ -7282,7 +7282,7 @@ func _finished(id: String, score: int, extra: Dictionary = {}):
     var ready_after: int = _daily_rewards_ready() + _weekly_rewards_ready() - (1 if _login_can_claim() else 0)
     if ready_after > ready_before:
         var newly_ready: int = ready_after - ready_before
-        challenge_ready_notice = "%d new challenge reward%s ready! Collect them in Earn." % [newly_ready, "" if newly_ready == 1 else "s"]
+        challenge_ready_notice = "%d new challenge reward%s ready! Collect them in Spoils." % [newly_ready, "" if newly_ready == 1 else "s"]
     else:
         challenge_ready_notice = ""
     if daily_feature_active:

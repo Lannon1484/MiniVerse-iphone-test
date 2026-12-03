@@ -250,16 +250,16 @@ func _announcements() -> void:
     _check(main.find_child("GameAchievementsButton", true, false) != null, "and has a button to claim it")
     var nav := ""
     for node in main.find_children("*", "Button", true, false):
-        if (node as Button).text.begins_with("Earn"):
+        if (node as Button).text.begins_with("Spoils"):
             nav = (node as Button).text
-    _check(main._earn_tile_badge_count("achievements") == 1 and main._rewards_ready_count() >= 2 and nav.begins_with("Earn "), "ready game achievements are counted on the Earn tab and tile (%s)" % nav)
+    _check(main._earn_tile_badge_count("achievements") == 1 and main._rewards_ready_count() >= 2 and nav.begins_with("Spoils "), "ready game achievements are counted on the Spoils tab and tile (%s)" % nav)
     if main.find_child("GameAchievementsButton", true, false) != null:
         main.find_child("GameAchievementsButton", true, false).pressed.emit()
         await _frames(2)
     _check(_text().contains("CLAIM ALL") and _text().contains("Lantern Lights"), "the button opens that game's achievements")
     await _win("lights")
     await _win("lights")
-    _check(_text().contains("NEW MASTERY RANK!") and _text().contains("Earn > Mastery"), "a new mastery rank is announced, with where to claim it")
+    _check(_text().contains("NEW MASTERY RANK!") and _text().contains("Spoils > Mastery"), "a new mastery rank is announced, with where to claim it")
     main._play_level("lights", 1)
     await _win("lights")
     _check(not _text().contains("NEW MASTERY RANK!") and not _text().contains("GAME ACHIEVEMENT READY!"), "a replay doesn't announce them again")
@@ -279,7 +279,7 @@ func _pages() -> void:
     await _frames(3)
     var bars: int = main.content.find_children("AchievementProgress*", "ProgressBar", true, false).size()
     _check(bars == main.ACHIEVEMENT_INFO.size() and _text().contains("7 / 10"), "every unfinished main achievement shows its progress (%d bars)" % bars)
-    _check(main.current_tab == "rewards" and main.find_child("AchievementTabGames", true, false) != null, "both lists are together in Earn")
+    _check(main.current_tab == "rewards" and main.find_child("AchievementTabGames", true, false) != null, "both lists are together in Spoils")
     if main.find_child("AchievementTabGames", true, false) != null:
         main.achievement_selected_game = ""
         main.find_child("AchievementTabGames", true, false).pressed.emit()
@@ -288,13 +288,13 @@ func _pages() -> void:
     var listed := true
     for goal in main.ACHIEVEMENT_MILESTONES:
         listed = listed and text.contains(str(goal))
-    _check(main.current_tab == "rewards" and text.contains("BACK TO EARN") and main.find_child("AchievementTabMain", true, false) != null and listed, "the game list is in Earn and lists every look's goal, including 50")
+    _check(main.current_tab == "rewards" and text.contains("BACK TO SPOILS") and main.find_child("AchievementTabMain", true, false) != null and listed, "the game list is in Spoils and lists every look's goal, including 50")
     main._select_achievement_game("dice")
     await _frames(3)
     _check(_text().contains("7 / 10") and main.content.find_children("AchievementProgress*", "ProgressBar", true, false).size() >= 3, "a game's goals show their progress")
     main._earn_open("mastery")
     await _frames(3)
-    _check(_text().contains("Game Mastery") and main.current_tab == "rewards" and _text().contains("BACK TO EARN"), "the Mastery tile opens mastery")
+    _check(_text().contains("Game Mastery") and main.current_tab == "rewards" and _text().contains("BACK TO SPOILS"), "the Mastery tile opens mastery")
     main._open_profile_section("titles")
     await _frames(3)
     _check(_text().contains("7 / 10"), "locked titles show their progress")

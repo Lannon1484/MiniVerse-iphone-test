@@ -136,7 +136,7 @@ func _run() -> void:
     # ---- login calendar ----
     main._login_rewards_page()
     await _frames(3)
-    if not _check(_has(main, "BACK TO EARN") and _has(main, "LOGIN STREAK") and _button(main, "CLAIM TODAY'S REWARD") != null, "login page: streak, claim button and a back button"):
+    if not _check(_has(main, "BACK TO SPOILS") and _has(main, "LOGIN STREAK") and _button(main, "CLAIM TODAY'S REWARD") != null, "login page: streak, claim button and a back button"):
         return
     var days_found: int = 0
     for d in range(1, 8):
@@ -159,7 +159,7 @@ func _run() -> void:
     # ---- missions ----
     main.daily_missions()
     await _frames(3)
-    if not _check(_has(main, "Daily Warm-Up") and _has(main, "DAILY BONUS") and _has(main, "DAILY STREAK") and _has(main, "BACK TO EARN"), "missions page shows missions, the bonus, the streak and a back button"):
+    if not _check(_has(main, "Daily Warm-Up") and _has(main, "DAILY BONUS") and _has(main, "DAILY STREAK") and _has(main, "BACK TO SPOILS"), "missions page shows missions, the bonus, the streak and a back button"):
         return
     if not _check(_any_button_starting(main, "PLAY ") != null, "an unfinished spotlight mission has a PLAY button"):
         return
@@ -178,15 +178,15 @@ func _run() -> void:
     if not _check(_has(main, "CLAIMED") and _button(main, "CLAIM") == null and _has(main, "REWARD CLAIMED"), "the claimed mission is marked and the notice shows"):
         return
     # back button returns to the hub
-    _button(main, "BACK TO EARN").pressed.emit()
+    _button(main, "BACK TO SPOILS").pressed.emit()
     await _frames(3)
-    if not _check(_has(main, "WAYS TO EARN") and _has(main, "1 / 4 done today"), "BACK TO EARN returns to the hub with updated counts"):
+    if not _check(_has(main, "WAYS TO EARN") and _has(main, "1 / 4 done today"), "BACK TO SPOILS returns to the hub with updated counts"):
         return
 
     # ---- weekly + claim all ----
     main.weekly_challenges()
     await _frames(3)
-    if not _check(_has(main, "Arcade Explorer") and _has(main, "Victory Marathon") and _has(main, "World Tour") and _has(main, "BACK TO EARN") and _has(main, "Week started Monday"), "weekly page shows the challenges"):
+    if not _check(_has(main, "Arcade Explorer") and _has(main, "Victory Marathon") and _has(main, "World Tour") and _has(main, "BACK TO SPOILS") and _has(main, "Week started Monday"), "weekly page shows the challenges"):
         return
     main._weekly_reset_if_needed()
     main.weekly_progress["rounds"] = 15
@@ -211,7 +211,7 @@ func _run() -> void:
     main.earn_achievement_pages = 1
     main.achievements()
     await _frames(3)
-    if not _check(_has(main, "ALL (21)") and _has(main, "UNLOCKED (0)") and _has(main, "LOCKED (21)") and _has(main, "BACK TO EARN"), "achievements page shows the three filters with counts"):
+    if not _check(_has(main, "ALL (21)") and _has(main, "UNLOCKED (0)") and _has(main, "LOCKED (21)") and _has(main, "BACK TO SPOILS"), "achievements page shows the three filters with counts"):
         return
     if not _check(_has(main, "First Steps") and _has(main, "Arcade Regular") and not _has(main, "Peak Performer"), "the first page lists 10 achievements"):
         return
@@ -238,7 +238,7 @@ func _run() -> void:
     # ---- events ----
     main.events()
     await _frames(3)
-    if not _check(_has(main, "DAILY DASH") and _any_button_starting(main, "PLAY TODAY") != null and _has(main, "COMING SOON") and _has(main, "MINIVERSE CUP") and _has(main, "MINIVERSE FESTIVAL") and _has(main, "BACK TO EARN") and _has(main, "DAILY GAME HISTORY"), "events page shows Daily Dash, coming-soon cards and a back button"):
+    if not _check(_has(main, "DAILY DASH") and _any_button_starting(main, "PLAY TODAY") != null and _has(main, "COMING SOON") and _has(main, "MINIVERSE CUP") and _has(main, "MINIVERSE FESTIVAL") and _has(main, "BACK TO SPOILS") and _has(main, "DAILY GAME HISTORY"), "events page shows Daily Dash, coming-soon cards and a back button"):
         return
 
     print("QA_ALL_PASS earn_screen")
