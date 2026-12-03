@@ -73,9 +73,15 @@ static func browse(games: Array, filter: String, query: String, sort_mode: Strin
             rows.append({"game": g, "index": i})
     var plays: Dictionary = ctx.get("play_counts", {})
     var done: Dictionary = ctx.get("completed", {})
+    # 73.1: games the player owns come before games that are for sale, whatever the sort.
+    var locked: Dictionary = ctx.get("locked", {})
     rows.sort_custom(func(a, b) -> bool:
         var ga: Dictionary = a["game"]
         var gb: Dictionary = b["game"]
+        var la: bool = locked.has(str(ga.id))
+        var lb: bool = locked.has(str(gb.id))
+        if la != lb:
+            return lb
         match sort_mode:
             "A-Z":
                 return str(ga.title).naturalnocasecmp_to(str(gb.title)) < 0

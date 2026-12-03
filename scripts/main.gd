@@ -4749,6 +4749,15 @@ func _game_owned(id: String) -> bool:
     return every_game_owned or Economy.FREE_GAMES.has(id) or owned_games.has(id)
 
 
+# The games the player hasn't got yet, as {id: true}.
+func _locked_games() -> Dictionary:
+    var locked: Dictionary = {}
+    for g in GAMES:
+        if not _game_owned(str(g.id)):
+            locked[str(g.id)] = true
+    return locked
+
+
 func _owned_game_count() -> int:
     return GAMES.filter(func(g): return _game_owned(str(g.id))).size()
 
@@ -5448,6 +5457,7 @@ func _library_context() -> Dictionary:
         "favorites": favorite_games,
         "play_counts": game_play_counts,
         "completed": Difficulty.completed_map(),
+        "locked": _locked_games(),
     }
 
 
