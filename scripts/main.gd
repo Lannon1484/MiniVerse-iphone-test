@@ -884,8 +884,8 @@ func _bottom_navigation(root: VBoxContainer) -> void:
                 "home": home()
                 "games": library()
                 "rewards": _rewards_hub()
-                # Goes back to the same place. If the Shop is already open, it goes to the top.
-                "shop": shop(0 if shop_place_ready else -1)
+                # 74.1: always opens the Shop's front page, at the top.
+                "shop": _open_shop_category("home", 0)
                 "profile":
                     # During a preview, it goes back to the same place on the page it was opened from.
                     if profile_place >= 0:

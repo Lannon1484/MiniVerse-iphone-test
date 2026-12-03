@@ -352,7 +352,11 @@ func _preview() -> void:
         await _frames(SETTLE)
         (_find("PreviewBack") if pair[1] == "Back" else _nav("Shop")).pressed.emit()
         await _frames(SETTLE)
-        _check(place > 0 and main.shop_category == pair[0] and absi(_place() - place) <= 1, "after a preview from %s, %s keeps your place (%d -> %d)" % [pair[0], pair[1], place, _place()])
+        # 74.1: Back returns to your place; the Shop tab opens the Shop's front page.
+        if pair[1] == "Back":
+            _check(place > 0 and main.shop_category == pair[0] and absi(_place() - place) <= 1, "after a preview from %s, Back keeps your place (%d -> %d)" % [pair[0], place, _place()])
+        else:
+            _check(main.shop_category == "home" and _place() == 0, "after a preview from %s, the Shop tab opens the Shop's front page (%s, %d)" % [pair[0], main.shop_category, _place()])
     main.background_preview_page("rain")
     await _frames(SETTLE)
     var big: Control = main.content.find_child("PreviewBackgroundNote", true, false)
