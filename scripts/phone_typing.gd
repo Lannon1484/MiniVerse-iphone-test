@@ -6,6 +6,10 @@ extends Node
 # game's one. It is invisible until it is tapped, and what is typed is copied to the game.
 #
 # Computers and phone apps use the game's own text box, so nothing is added there.
+#
+# Phase 72.1: a button inside a text box, such as CLEAR in the game search, is handled by the web page. A tap on it
+# closes the keyboard, which moves the page under the finger, so the game used to get the tap in the wrong place.
+# Now the page catches that tap before the game sees it, empties the box and tells the game.
 
 const SPACE_NAME := "TypingSpace"
 # Gap left above a text box when it moves to the top for typing. Boxes with a label need room for it.
@@ -52,11 +56,52 @@ const PAGE_CODE := """
     // Touching the game closes the keyboard.
     canvas.addEventListener('touchstart', closeAll, { passive: true });
 
+    // A tap on a button inside a text box (CLEAR) is caught here, before the game or the code above sees it, so the
+    // keyboard doesn't close and nothing moves under the finger. The rest of that touch is kept from the game too.
+    var caught = {};
+    function onButton(touch) {
+        var rect = canvas.getBoundingClientRect();
+        if (rect.width <= 0 || rect.height <= 0) { return null; }
+        var x = (touch.clientX - rect.left) / rect.width, y = (touch.clientY - rect.top) / rect.height;
+        var found = null;
+        Object.keys(boxes).forEach(function (id) {
+            var b = boxes[id].button;
+            if (!found && b && x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h) { found = boxes[id]; }
+        });
+        return found;
+    }
+    function keep(event) {
+        if (event.cancelable) { event.preventDefault(); }
+        event.stopPropagation();
+    }
+    document.addEventListener('touchstart', function (event) {
+        var hit = null;
+        for (var i = 0; i < event.changedTouches.length; i++) {
+            var box = onButton(event.changedTouches[i]);
+            if (box) { hit = box; caught[event.changedTouches[i].identifier] = true; }
+        }
+        if (!hit) { return; }
+        keep(event);
+        hit.el.value = '';
+        hit.send('clear');
+    }, { capture: true, passive: false });
+    ['touchmove', 'touchend', 'touchcancel'].forEach(function (name) {
+        document.addEventListener(name, function (event) {
+            var mine = event.changedTouches.length > 0;
+            for (var i = 0; i < event.changedTouches.length; i++) {
+                var touchId = event.changedTouches[i].identifier;
+                if (!caught[touchId]) { mine = false; }
+                if (name !== 'touchmove') { delete caught[touchId]; }
+            }
+            if (mine) { keep(event); }
+        }, { capture: true, passive: false });
+    });
+
     window.MiniVerseTyping = {
         touch: 'ontouchstart' in window || navigator.maxTouchPoints > 0,
         add: function (id, callback, label, kind, maxLength) {
             var el = document.createElement('input');
-            var box = { el: el, live: true };
+            var box = { el: el, live: true, button: null };
             var startY = 0, lastY = 0, swiping = false;
             boxes[id] = box;
             el.type = 'text';
@@ -75,6 +120,7 @@ const PAGE_CODE := """
             function send(kindOfEvent, amount) {
                 if (box.live) { callback(kindOfEvent, el.value, el.selectionEnd || 0, amount || 0); }
             }
+            box.send = send;
             el.addEventListener('focus', function () {
                 hold();
                 el.style.opacity = '1';
@@ -115,6 +161,8 @@ const PAGE_CODE := """
             if (!box) { return; }
             var el = box.el, at = JSON.parse(json), style = el.style;
             var typing = document.activeElement === el;
+            // Where its button is, as shares of the game, or nothing.
+            box.button = at.button && at.button.length === 4 ? { x: at.button[0], y: at.button[1], w: at.button[2], h: at.button[3] } : null;
             // Hiding a text box closes the keyboard, so never do that while someone is typing.
             if (at.w <= 0 || at.h <= 0) {
                 if (!typing) { style.display = 'none'; }
@@ -218,6 +266,7 @@ func _on_page_event(args: Array) -> void:
         "type": typed(str(args[1]), int(args[2]))
         "end": ended()
         "swipe": swiped(float(args[3]))
+        "clear": cleared()
 
 
 # Someone tapped the text box. Move it to the top, so the keyboard doesn't cover it.
@@ -252,6 +301,11 @@ func typed(text: String, caret: int) -> void:
     field.caret_column = mini(caret, field.text.length())
 
 
+# The button inside the text box (CLEAR) was tapped. The page already emptied its own box.
+func cleared() -> void:
+    typed("", 0)
+
+
 func ended() -> void:
     if typing_now == self:
         typing_now = null
@@ -275,6 +329,20 @@ func screen_area() -> Rect2:
     var area := field.get_global_rect()
     if is_instance_valid(beside) and beside.visible:
         area.end.x = minf(area.end.x, beside.global_position.x)
+    return _on_screen(area)
+
+
+# Where the button inside the text box (CLEAR) is, as shares of the screen. Empty when it can't be seen or tapped.
+func button_area() -> Rect2:
+    if not field.is_visible_in_tree() or not is_instance_valid(beside) or not beside.is_visible_in_tree():
+        return Rect2()
+    if beside is BaseButton and (beside as BaseButton).disabled:
+        return Rect2()
+    return _on_screen(beside.get_global_rect())
+
+
+# The part of a game area that can be seen in the page's scrolling part, as shares of the screen.
+func _on_screen(area: Rect2) -> Rect2:
     var scroll := _scroll()
     if scroll != null:
         area = area.intersection(scroll.get_global_rect())
@@ -300,6 +368,7 @@ func _place() -> void:
         "color": "#" + field.get_theme_color("font_color").to_html(false),
         "back": "#" + back.to_html(false),
         "text": field.text,
+        "button": _shares(button_area()),
         "window": "%dx%d" % [window.x, window.y],
         # Place it again when typing stops, in case the page skipped an update while typing.
         "typing": typing_now == self,
@@ -307,6 +376,10 @@ func _place() -> void:
     if place != last_place:
         last_place = place
         page.place(id, place)
+
+
+func _shares(area: Rect2) -> Array:
+    return [area.position.x, area.position.y, area.size.x, area.size.y] if area.has_area() else []
 
 
 # Removing the space can move the page. If that happened as the keyboard closed, the tap that
