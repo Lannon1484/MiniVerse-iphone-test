@@ -130,6 +130,11 @@ var content: VBoxContainer
 var lobby_scroll: ScrollContainer
 var lobby_wallet_label: Label
 var lobby_touch_scrolling := true
+# Phase 72.3: a finger that moves this far (game pixels) is scrolling, not tapping, so the button it started on
+# doesn't fire when it lifts.
+const TAP_SLOP := 16.0
+var touch_start := Vector2.ZERO
+var touch_scrolled := false
 var coins := 0
 var xp := 0
 var level := 1
@@ -339,9 +344,25 @@ func _input(event: InputEvent) -> void:
     # a child button, artwork or card captures the touch event.
     if not lobby_touch_scrolling or not is_instance_valid(lobby_scroll):
         return
+    if event is InputEventScreenTouch and event.index == 0 and event.pressed:
+        touch_start = event.position
+        touch_scrolled = false
+    # Phase 72.3: once a swipe is a scroll, the button under the finger must not fire when it lifts. The page moves
+    # with the finger, so the finger is still over that button. The pretend mouse that follows the finger is moved
+    # away from it once, and kept away until the finger lifts.
+    if touch_scrolled and event is InputEventMouseMotion and event.device == InputEvent.DEVICE_ID_EMULATION:
+        get_viewport().set_input_as_handled()
+        return
     if event is InputEventScreenDrag:
         lobby_scroll.scroll_vertical -= int(event.relative.y)
         get_viewport().set_input_as_handled()
+        if event.index == 0 and not touch_scrolled and event.position.distance_to(touch_start) > TAP_SLOP:
+            touch_scrolled = true
+            var away := InputEventMouseMotion.new()
+            away.position = Vector2(-100000, -100000)
+            away.global_position = away.position
+            away.button_mask = MOUSE_BUTTON_MASK_LEFT
+            get_viewport().push_input(away)
 
 func _daily_rewards_ready() -> int:
     _mission_reset_if_needed()
