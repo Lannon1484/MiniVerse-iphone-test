@@ -7,6 +7,8 @@ const Slide = preload("res://scripts/tile_slide.gd")
 var results: Array = []
 
 func _initialize() -> void:
+    # 73.0: this test starts games that are for sale, so it owns every game.
+    load("res://scripts/main.gd").every_game_owned = true
     # If a script error stops the test half-way, Godot would otherwise wait forever. Fail loudly after 3 minutes instead.
     create_timer(180.0).timeout.connect(_watchdog)
     call_deferred("_run")

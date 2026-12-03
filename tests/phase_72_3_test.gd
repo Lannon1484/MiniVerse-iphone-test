@@ -12,6 +12,8 @@ var next_touch := 0
 
 
 func _initialize() -> void:
+    # 73.0: the PLAY buttons on screen belong to games that are for sale, so this test owns every game.
+    load("res://scripts/main.gd").every_game_owned = true
     create_timer(90.0).timeout.connect(_watchdog)
     call_deferred("_run")
 

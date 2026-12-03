@@ -257,6 +257,11 @@ var settings_message := ""
 # Phase 59: purchases and rewarded ads. Mock providers only (see scripts/monetization.gd); a real SDK replaces `billing` later.
 var billing = Monetization.new()
 var purchase_ledger: Array = []
+# 73.0: games bought with coins or in a pack, and games played before they were for sale. The free games are not listed.
+var owned_games: Dictionary = {}
+# Tests that start any game set this, so they don't have to buy it first. Never set by the game.
+static var every_game_owned := false
+var game_notice := ""
 var page_serial := 0   # goes up whenever a new screen opens (see _store_finish)
 var cosmetic_earned_notice := ""
 var ad_state: Dictionary = {}
@@ -1601,6 +1606,7 @@ func _owned_items(kind: String) -> Dictionary:
         "decoration": return owned_banner_decorations
         "banner": return owned_banners
         "background": return owned_backgrounds
+        "game": return owned_games
     return {}
 
 
@@ -1744,6 +1750,8 @@ func _cosmetic_notice(kind: String, text: String) -> void:
                 shop_message = text
             else:
                 cosmetic_unlock_message = text
+        "game":
+            game_notice = text
         _: shop_message = text
 
 
@@ -1786,6 +1794,14 @@ func _show_cosmetic_page(kind: String) -> void:
             notice = cosmetic_unlock_message
             cosmetic_unlock_message = ""
             _reopen_page(func(): _settings_page("backgrounds"), notice, settings_place)
+        "game":
+            notice = game_notice
+            game_notice = ""
+            if current_tab == "games" and library_detail_id != "":
+                var id: String = library_detail_id
+                _reopen_page(func(): library_game_page(id), notice)
+            else:
+                _toast(notice)
         _: shop()
 
 
@@ -3104,7 +3120,7 @@ func _shop_landing() -> void:
     var backgrounds := _button("BACKGROUNDS\n%d / %d OWNED" % [_shop_owned("backgrounds").size(), MENU_BACKGROUNDS.size()], func(): _open_shop_category("backgrounds"), Color("#2f5f9c"), 76)
     backgrounds.name = "ShopBackgrounds"
     more.add_child(backgrounds)
-    content.add_child(_button("STORE: PREMIUM LOOKS & COINS", func(): _open_shop_category("store"), Color("#b8860b"), 56))
+    content.add_child(_button("STORE: GAME PACKS, LOOKS & COINS", func(): _open_shop_category("store"), Color("#b8860b"), 56))
     var note := Label.new()
     note.text = "Badges, titles and more are in Profile > Customize.\nCosmetics never affect gameplay."
     note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -3117,7 +3133,11 @@ func _shop_landing() -> void:
 
 func _store_page() -> void:
     _card("TEST MODE", billing.store.name() + ". Nothing here costs real money yet.")
-    var looks: Array = MonetizationRules.PRODUCTS.filter(func(product): return int(product["coins"]) == 0)
+    _home_section_title("GAME PACKS")
+    _store_note("Each pack unlocks 4 games for good. Any game can also be unlocked on its own for %d coins on its page in Games." % Economy.GAME_PRICE)
+    for pack in Economy.game_packs():
+        _store_product_card(pack)
+    var looks: Array = MonetizationRules.PRODUCTS.filter(func(product): return int(product["coins"]) == 0 and str(product["unlocks"][0]["kind"]) != "game")
     for group in [["theme", "PREMIUM THEMES", "Every premium theme has a moving scene. "], ["avatar", "PREMIUM AVATARS", "Every premium avatar moves. "], ["frame", "PREMIUM FRAMES", "Every premium frame moves. "], ["name_style", "PREMIUM NAME STYLES", "Every premium name style moves. Golden is in the Supporter Pack. "], ["banner", "PREMIUM BANNERS", "Every premium banner moves. The Supporter banner is in the Supporter Pack. "], ["decoration", "PREMIUM DECORATIONS", "Every premium banner decoration moves, and they fit every banner. "], ["effect", "PREMIUM VICTORY EFFECTS", "The biggest shows, after every win. "], ["background", "PREMIUM BACKGROUNDS", "Every premium menu background moves. "], ["", "MORE PREMIUM LOOKS", ""]]:
         _home_section_title(group[1])
         _store_note(group[2] + "These are one-time purchases for real money. Coins can't buy them.")
@@ -3142,7 +3162,7 @@ func _store_page() -> void:
     var restore := _button("RESTORE PURCHASES", func(): _restore_purchases(), Color("#344a76"), 52)
     restore.name = "RestorePurchases"
     content.add_child(restore)
-    _store_note("Coins and purchases only change how things look. They never change gameplay or difficulty.")
+    _store_note("Purchases never make a game easier or harder.")
     content.add_child(_menu_button("BACK TO SHOP", func(): _open_shop_category("home"), PANEL2, "back"))
 
 
@@ -3156,7 +3176,8 @@ func _store_note(text: String) -> void:
     content.add_child(note)
 
 
-func _store_product_card(product: Dictionary) -> void:
+# origin: where the purchase starts ("store", or "game" on a game's page).
+func _store_product_card(product: Dictionary, origin: String = "store") -> void:
     var id: String = str(product["id"])
     var owned: bool = _product_owned(product)
     var row := PanelContainer.new()
@@ -3169,7 +3190,29 @@ func _store_product_card(product: Dictionary) -> void:
     var header := HBoxContainer.new()
     header.add_theme_constant_override("separation", 12)
     box.add_child(header)
+    var games: Array = product.get("unlocks", []).filter(func(look): return str(look["kind"]) == "game")
+    if not games.is_empty():
+        var tiles := GridContainer.new()
+        tiles.columns = 2
+        tiles.add_theme_constant_override("h_separation", 8)
+        tiles.add_theme_constant_override("v_separation", 8)
+        tiles.mouse_filter = Control.MOUSE_FILTER_IGNORE
+        box.add_child(tiles)
+        box.move_child(tiles, 0)
+        for look in games:
+            var tile := TextureRect.new()
+            tile.texture = load("res://assets/lobby/tile_%s.png" % str(look["id"]))
+            tile.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+            tile.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+            tile.custom_minimum_size = Vector2(0, 130)
+            tile.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+            tile.mouse_filter = Control.MOUSE_FILTER_IGNORE
+            if _game_owned(str(look["id"])):
+                tile.modulate = Color(1, 1, 1, 0.45)
+            tiles.add_child(tile)
     for look in product.get("unlocks", []):
+        if str(look["kind"]) == "game":
+            continue
         if str(look["kind"]) in ["name_style", "banner", "decoration", "effect", "background"]:
             # These are too wide to go beside the words.
             var sample: Control
@@ -3197,11 +3240,14 @@ func _store_product_card(product: Dictionary) -> void:
     words.add_child(title)
     var blurb := Label.new()
     blurb.text = str(product["blurb"])
+    var have: int = games.filter(func(look): return _game_owned(str(look["id"]))).size()
+    if have > 0 and have < games.size():
+        blurb.text += " You already own %d of them." % have
     blurb.add_theme_font_size_override("font_size", TextSize.px(16))
     blurb.add_theme_color_override("font_color", MUTED)
     blurb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     words.add_child(blurb)
-    var buy := _button("OWNED" if owned else "BUY  " + str(billing.store.price_text(product)), func(): _store_buy(id), Color("#2f7d4f") if not owned else Color("#344a76"), 54)
+    var buy := _button("OWNED" if owned else "BUY  " + str(billing.store.price_text(product)), func(): _store_buy(id, origin), Color("#2f7d4f") if not owned else Color("#344a76"), 54)
     buy.name = "Buy_" + id
     buy.disabled = owned
     for look in product.get("unlocks", []):
@@ -3274,8 +3320,14 @@ func _store_finish(product_id: String, result: Dictionary, origin: String = "sto
         if int(product["coins"]) > 0:
             message += " +%d coins added." % int(product["coins"])
         var names: Array = []
+        var game_names: Array = []
         for look in product.get("unlocks", []):
-            names.append(str(Economy.find_item(str(look["kind"]), str(look["id"]))["name"]))
+            if str(look["kind"]) == "game":
+                game_names.append(_game_name(str(look["id"])))
+            else:
+                names.append(str(Economy.find_item(str(look["kind"]), str(look["id"]))["name"]))
+        if not game_names.is_empty():
+            message += " Unlocked %s, %s, %s and %s. They're ready to play in Games." % game_names if game_names.size() == 4 else " Unlocked: %s." % ", ".join(game_names)
         if not names.is_empty():
             message += " Unlocked: %s. Equip %s whenever you like." % [" and ".join(names), "it" if names.size() == 1 else "them"]
     else:
@@ -4692,6 +4744,76 @@ func _home_recent_tile(g: Dictionary) -> VBoxContainer:
     column.add_child(level_label)
     return column
 
+# ---- 73.0: games for sale ----
+func _game_owned(id: String) -> bool:
+    return every_game_owned or Economy.FREE_GAMES.has(id) or owned_games.has(id)
+
+
+func _owned_game_count() -> int:
+    return GAMES.filter(func(g): return _game_owned(str(g.id))).size()
+
+
+# Games played before they went on sale stay the player's, so no levels or stars are lost.
+func _keep_played_games() -> void:
+    var played: Array = []
+    for id in game_play_counts.keys():
+        if int(game_play_counts[id]) > 0:
+            played.append(str(id))
+    played.append_array(best_scores.keys())
+    played.append_array(level_records.keys())
+    var done: Dictionary = Difficulty.completed_map()
+    for id in done.keys():
+        if int(done[id]) > 0:
+            played.append(str(id))
+    for id in played:
+        if not Economy.FREE_GAMES.has(str(id)) and not _game_data(str(id)).is_empty():
+            owned_games[str(id)] = true
+
+
+# The day's pick when the player owns it, otherwise one of the games they own.
+func _owned_mission_game(n: int) -> String:
+    var pick: String = str(MISSION_GAMES[posmod(n, MISSION_GAMES.size())])
+    if _game_owned(pick):
+        return pick
+    var owned: Array = MISSION_GAMES.filter(func(id): return _game_owned(str(id)))
+    if owned.is_empty():
+        return str(Economy.FREE_GAMES[0])
+    return str(owned[posmod(n, owned.size())])
+
+
+func _buy_game_with_coins(id: String) -> void:
+    if _game_owned(id):
+        launch(id)
+        return
+    var game_name: String = _game_name(id)
+    if coins < Economy.GAME_PRICE:
+        _toast("You need %d more coins to unlock %s." % [Economy.GAME_PRICE - coins, game_name])
+        return
+    coins -= Economy.GAME_PRICE
+    owned_games[id] = true
+    _play_sound(SFX_COLLECT)
+    _save()
+    _reopen_page(func(): library_game_page(id), "Unlocked %s for %d coins! Tap PLAY to start." % [game_name, Economy.GAME_PRICE])
+
+
+# A small padlock for the top-right corner of a locked game's picture.
+func _lock_badge() -> TextureRect:
+    var lock := TextureRect.new()
+    lock.name = "LockBadge"
+    lock.texture = preload("res://assets/ui/earn_lock.png")
+    lock.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+    lock.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+    # Top right, clear of the NEW label in the top left.
+    lock.anchor_left = 1.0
+    lock.anchor_right = 1.0
+    lock.offset_left = -46.0
+    lock.offset_right = -6.0
+    lock.offset_top = 6.0
+    lock.offset_bottom = 46.0
+    lock.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    return lock
+
+
 func _toggle_game_favorite(id: String) -> void:
     if bool(favorite_games.get(id, false)):
         favorite_games.erase(id)
@@ -4777,7 +4899,8 @@ func _compact_game_card(g: Dictionary) -> PanelContainer:
     return card
 
 
-func _game_card(g: Dictionary) -> PanelContainer:
+# on_page: the card is on the game's own page, where a locked game can be bought.
+func _game_card(g: Dictionary, on_page: bool = false) -> PanelContainer:
     var card := PanelContainer.new()
     card.add_theme_stylebox_override("panel", _fantasy_game_card_style())
     var column := VBoxContainer.new()
@@ -4863,7 +4986,17 @@ func _game_card(g: Dictionary) -> PanelContainer:
     favorite_button.add_theme_font_size_override("font_size", TextSize.px(16))
     favorite_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     actions.add_child(favorite_button)
-    var play := _button("▶ PLAY", func(): launch(str(g.id)), FantasyTheme.BLUE, 60)
+    var play: Button
+    if not _game_owned(favorite_id) and on_page:
+        play = _button("UNLOCK: %d COINS" % Economy.GAME_PRICE, func(): _buy_game_with_coins(favorite_id), Color("#2f7d4f"), 60)
+        play.name = "BuyWithCoins"
+    else:
+        play = _button("▶ PLAY", func(): launch(str(g.id)), FantasyTheme.BLUE, 60)
+    if not _game_owned(favorite_id):
+        if not on_page:
+            play.text = "UNLOCK"
+            play.name = "Unlock_" + favorite_id
+        level_info.text = "LOCKED"
     play.add_theme_font_size_override("font_size", TextSize.px(19))
     play.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     actions.add_child(play)
@@ -5391,7 +5524,7 @@ func _library_summary() -> void:
     box.add_theme_constant_override("separation", 6)
     panel.add_child(box)
     var line := Label.new()
-    line.text = "%d OF %d GAMES RELEASED  •  %d DISCOVERED  •  %d LEVELS CLEARED" % [GAMES.size(), LibraryRules.TARGET_GAMES, discovered, cleared]
+    line.text = "%d OF %d GAMES OWNED  •  %d DISCOVERED  •  %d LEVELS CLEARED" % [_owned_game_count(), GAMES.size(), discovered, cleared]
     line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     line.add_theme_font_size_override("font_size", TextSize.px(16))
     line.add_theme_color_override("font_color", Color("#ffe29e"))
@@ -5553,6 +5686,9 @@ func _library_tile(g: Dictionary, ctx: Dictionary) -> PanelContainer:
     var earned: int = clampi(int(best_stars.get(id, 0)), 0, 3)
     var level_label := Label.new()
     level_label.text = "LEVEL %d / %d   %s%s" % [current_level, max_level, "★".repeat(earned), "☆".repeat(3 - earned)]
+    if not _game_owned(id):
+        level_label.text = "LOCKED  •  %d COINS" % Economy.GAME_PRICE
+        tile.add_child(_lock_badge())
     level_label.add_theme_font_size_override("font_size", TextSize.px(14))
     level_label.add_theme_color_override("font_color", Color("#ffe29e"))
     col.add_child(level_label)
@@ -5582,6 +5718,9 @@ func _library_tile(g: Dictionary, ctx: Dictionary) -> PanelContainer:
     heart.add_theme_font_size_override("font_size", TextSize.px(24))
     actions.add_child(heart)
     var play := _button("▶ PLAY", func(): launch(id), FantasyTheme.BLUE, 56)
+    if not _game_owned(id):
+        play.text = "UNLOCK"
+        play.name = "Unlock_" + id
     play.custom_minimum_size = Vector2(0, 56)
     play.add_theme_font_size_override("font_size", TextSize.px(18))
     actions.add_child(play)
@@ -5621,7 +5760,10 @@ func library_game_page(id: String) -> void:
     library_detail_id = id
     _shell()
     content.add_child(_menu_button("BACK TO LIBRARY", library, PANEL2, "back"))
-    content.add_child(_game_card(g))
+    content.add_child(_game_card(g, true))
+    if not _game_owned(id):
+        _locked_game_section(id)
+        return
     var completed: int = int(Difficulty.completed_map().get(id, 0))
     var max_level: int = LevelData.max_level(id)
     var progress: String = "Levels cleared: %d / %d\nCurrent level: %d" % [mini(completed, max_level), max_level, Difficulty.level(id)]
@@ -5633,11 +5775,27 @@ func library_game_page(id: String) -> void:
     content.add_child(_button("LEVEL RECORDS", level_records_page, _theme_color(), 52))
 
 
+# How to get a game that is for sale: on its own for coins, or in its pack with 3 others.
+func _locked_game_section(id: String) -> void:
+    var pack: Dictionary = Economy.game_pack(id)
+    var others: Array = []
+    for unlock in pack.get("unlocks", []):
+        if str(unlock["id"]) != id:
+            others.append(_game_name(str(unlock["id"])))
+    var text: String = "Unlock %s for %d coins. You have %d." % [_game_name(id), Economy.GAME_PRICE, coins]
+    if others.size() == 3:
+        text += "\nOr get the %s: %s, %s and %s come with it." % [str(pack["name"]), others[0], others[1], others[2]]
+    _card("THIS GAME IS LOCKED", text)
+    if not pack.is_empty():
+        _home_section_title("GET IT IN A PACK")
+        _store_product_card(pack, "game")
+
+
 # Phase 60: every level with its stars. Cleared levels and the current one can be played; later ones are locked.
 func level_picker_page(id: String) -> void:
     var g: Dictionary = _game_data(id)
-    if g.is_empty():
-        library()
+    if g.is_empty() or not _game_owned(id):
+        library_game_page(id)
         return
     current_tab = "games"
     _shell()
@@ -6301,7 +6459,7 @@ func _reset_all_levels() -> void:
 
 func _confirm_reset_progress() -> void:
     _shell()
-    _heading("Erase Everything?", "This clears coins, XP, scores, stars, game levels, cosmetics, favorites and rewards on this device. Looks bought with real money stay, but coins from packs are erased. It cannot be undone.")
+    _heading("Erase Everything?", "This clears coins, XP, scores, stars, game levels, cosmetics, favorites and rewards on this device. Games and looks bought with real money stay, but games bought with coins, and coins from packs, are erased. It cannot be undone.")
     content.add_child(_button("YES, ERASE EVERYTHING", reset_progress, Color("#f9738f")))
     content.add_child(_button("CANCEL", settings, PANEL2))
 
@@ -6384,6 +6542,9 @@ func reset_progress():
     challenge_streak_last_day = ""
     cosmetic_earned_notice = ""
     replay_reward_note = ""
+    # Games bought with coins are erased with the coins. Games and looks bought with real money are never erased.
+    owned_games = {}
+    game_notice = ""
     # Looks bought with real money are never erased.
     _grant_purchased_looks()
     Difficulty.reset_all()
@@ -6399,9 +6560,14 @@ func reset_progress():
     settings()
 
 func _random_game():
-    launch(GAMES[rng.randi_range(0, GAMES.size()-1)].id)
+    var choices: Array = GAMES.filter(func(g): return _game_owned(str(g.id)))
+    launch(str(choices[rng.randi_range(0, choices.size()-1)].id))
 
 func launch(id: String):
+    # 73.0: a game that is for sale opens its page, where it can be bought.
+    if not _game_owned(id):
+        library_game_page(id)
+        return
     if game_id != id:
         Difficulty.clear_retry_level(game_id)
     _play_sound(SFX_START)
@@ -6955,8 +7121,8 @@ func _mission_definitions() -> Array[Dictionary]:
     # Three deterministic missions per calendar day; no internet required.
     var day_info: Dictionary = Time.get_datetime_dict_from_datetime_string(mission_day, false)
     var day_number: int = int(day_info.get("year", 2026)) * 372 + int(day_info.get("month", 1)) * 31 + int(day_info.get("day", 1))
-    var focus_game: String = MISSION_GAMES[day_number % MISSION_GAMES.size()]
-    var other_game: String = MISSION_GAMES[(day_number + 4) % MISSION_GAMES.size()]
+    var focus_game: String = _owned_mission_game(day_number)
+    var other_game: String = _owned_mission_game(day_number + 4)
     return [
         {"id":"play_three", "title":"Daily Warm-Up", "detail":"Finish any 3 mini-game rounds.", "target":3, "coins":Economy.MISSION_COINS["play_three"], "xp":45},
         {"id":"focus", "title":"Spotlight: %s" % _game_name(focus_game), "detail":"Finish 2 rounds of %s." % _game_name(focus_game), "target":2, "coins":Economy.MISSION_COINS["focus"], "xp":70, "game":focus_game},
@@ -6973,7 +7139,7 @@ func _daily_bonus_definition() -> Dictionary:
         1:
             return {"title":"Bonus: Winning Day", "detail":"Win 2 rounds in any mini-games.", "target":2, "type":"wins", "coins":Economy.DAILY_BONUS_COINS["wins"], "xp":80}
         _:
-            return {"title":"Bonus: Game Explorer", "detail":"Finish 3 rounds in the featured bonus game.", "target":3, "type":"focus", "game":MISSION_GAMES[(day_number + 7) % MISSION_GAMES.size()], "coins":Economy.DAILY_BONUS_COINS["focus"], "xp":70}
+            return {"title":"Bonus: Game Explorer", "detail":"Finish 3 rounds in the featured bonus game.", "target":3, "type":"focus", "game":_owned_mission_game(day_number + 7), "coins":Economy.DAILY_BONUS_COINS["focus"], "xp":70}
 
 
 func _daily_bonus_record(id: String, passed: bool) -> void:
@@ -7143,7 +7309,7 @@ func _daily_feature() -> Dictionary:
     var date_string: String = Time.get_date_string_from_system()
     var day_number: int = int(Time.get_unix_time_from_datetime_string(date_string + "T12:00:00") / 86400.0)
     var index: int = posmod(day_number, MISSION_GAMES.size())
-    var featured_id: String = str(MISSION_GAMES[index])
+    var featured_id: String = _owned_mission_game(index)
     var mode: int = posmod(int(day_number / MISSION_GAMES.size()), 2)
     return {"date": date_string, "id": featured_id, "mode": mode}
 
@@ -7702,7 +7868,7 @@ func _save():
     _apply_level_rewards()
     _keep_titles_and_badges()
     _grant_milestone_cosmetics()
-    _write_save_safely(JSON.stringify({"save_version":SAVE_VERSION,"achievement_rules":ACHIEVEMENT_RULES,"earned_titles":earned_titles,"earned_badges":earned_badges,"coins":coins,"xp":xp,"level":level,"xp_curve_version":2,"last_rewarded_level":last_rewarded_level,"best_scores":best_scores,"best_stars":best_stars,"level_records":level_records,"level_rounds":level_rounds,"level_wins":level_wins,"level_stars":level_stars,"replay_milestones_claimed":replay_milestones_claimed,"recent_games":recent_games,"favorite_games":favorite_games,"discovery_rewards_claimed":discovery_rewards_claimed,"collection_milestones_claimed":collection_milestones_claimed,"seen_tutorials":seen_tutorials,"sound_enabled":sound_enabled,"master_volume":master_volume,"haptics_enabled":haptics_enabled,"reduce_motion":reduce_motion,"show_background_glow":show_background_glow,"compact_menus":compact_menus,"show_header_tagline":show_header_tagline,"equipped_background":equipped_background,"equipped_banner":equipped_banner,"equipped_banner_decoration":equipped_banner_decoration,"custom_player_name":custom_player_name,"custom_player_motto":custom_player_motto,"equipped_name_style":equipped_name_style,"showcased_badge":showcased_badge,"showcased_game":showcased_game,"owned_name_styles":owned_name_styles,"owned_banner_decorations":owned_banner_decorations,"banner_animation_enabled":banner_animation_enabled,"owned_backgrounds":owned_backgrounds,"owned_banners":owned_banners,"achievement_claimed":achievement_claimed,"total_games_played":total_games_played,"total_wins":total_wins,"game_play_counts":game_play_counts,"game_win_counts":game_win_counts,"mastery_rewards_claimed":mastery_rewards_claimed,"game_achievement_claimed":game_achievement_claimed,"owned_themes":owned_themes,"equipped_theme":equipped_theme,"owned_avatars":owned_avatars,"equipped_avatar":equipped_avatar,"owned_avatar_frames":owned_avatar_frames,"equipped_avatar_frame":equipped_avatar_frame,"equipped_profile_badge":equipped_profile_badge,"cosmetic_rewards_claimed":cosmetic_rewards_claimed,"owned_effects":owned_effects,"equipped_effect":equipped_effect,"mission_day":mission_day,"mission_progress":mission_progress,"mission_claimed":mission_claimed,"daily_bonus_progress":daily_bonus_progress,"daily_bonus_claimed":daily_bonus_claimed,"login_last_claim":login_last_claim,"login_streak":login_streak,"login_total_claims":login_total_claims,"equipped_title":equipped_title,"weekly_key":weekly_key,"weekly_progress":weekly_progress,"weekly_claimed":weekly_claimed,"weekly_games":weekly_games,"challenge_streak":challenge_streak,"challenge_streak_last_day":challenge_streak_last_day,"daily_feature_reward_day":daily_feature_reward_day,"daily_feature_history":daily_feature_history,"purchase_ledger":purchase_ledger,"ad_state":ad_state}))
+    _write_save_safely(JSON.stringify({"save_version":SAVE_VERSION,"achievement_rules":ACHIEVEMENT_RULES,"earned_titles":earned_titles,"earned_badges":earned_badges,"coins":coins,"xp":xp,"level":level,"xp_curve_version":2,"last_rewarded_level":last_rewarded_level,"best_scores":best_scores,"best_stars":best_stars,"level_records":level_records,"level_rounds":level_rounds,"level_wins":level_wins,"level_stars":level_stars,"replay_milestones_claimed":replay_milestones_claimed,"recent_games":recent_games,"favorite_games":favorite_games,"discovery_rewards_claimed":discovery_rewards_claimed,"collection_milestones_claimed":collection_milestones_claimed,"seen_tutorials":seen_tutorials,"sound_enabled":sound_enabled,"master_volume":master_volume,"haptics_enabled":haptics_enabled,"reduce_motion":reduce_motion,"show_background_glow":show_background_glow,"compact_menus":compact_menus,"show_header_tagline":show_header_tagline,"equipped_background":equipped_background,"equipped_banner":equipped_banner,"equipped_banner_decoration":equipped_banner_decoration,"custom_player_name":custom_player_name,"custom_player_motto":custom_player_motto,"equipped_name_style":equipped_name_style,"showcased_badge":showcased_badge,"showcased_game":showcased_game,"owned_name_styles":owned_name_styles,"owned_banner_decorations":owned_banner_decorations,"banner_animation_enabled":banner_animation_enabled,"owned_backgrounds":owned_backgrounds,"owned_banners":owned_banners,"achievement_claimed":achievement_claimed,"total_games_played":total_games_played,"total_wins":total_wins,"game_play_counts":game_play_counts,"game_win_counts":game_win_counts,"mastery_rewards_claimed":mastery_rewards_claimed,"game_achievement_claimed":game_achievement_claimed,"owned_themes":owned_themes,"equipped_theme":equipped_theme,"owned_avatars":owned_avatars,"equipped_avatar":equipped_avatar,"owned_avatar_frames":owned_avatar_frames,"equipped_avatar_frame":equipped_avatar_frame,"equipped_profile_badge":equipped_profile_badge,"cosmetic_rewards_claimed":cosmetic_rewards_claimed,"owned_effects":owned_effects,"equipped_effect":equipped_effect,"mission_day":mission_day,"mission_progress":mission_progress,"mission_claimed":mission_claimed,"daily_bonus_progress":daily_bonus_progress,"daily_bonus_claimed":daily_bonus_claimed,"login_last_claim":login_last_claim,"login_streak":login_streak,"login_total_claims":login_total_claims,"equipped_title":equipped_title,"weekly_key":weekly_key,"weekly_progress":weekly_progress,"weekly_claimed":weekly_claimed,"weekly_games":weekly_games,"challenge_streak":challenge_streak,"challenge_streak_last_day":challenge_streak_last_day,"daily_feature_reward_day":daily_feature_reward_day,"daily_feature_history":daily_feature_history,"purchase_ledger":purchase_ledger,"owned_games":owned_games,"ad_state":ad_state}))
 
 func _load_save():
     var data = _read_save_dictionary(SAVE_PATH)
@@ -7840,6 +8006,13 @@ func _load_save():
         for played_id in game_play_counts.keys():
             if int(game_play_counts[played_id]) > 0:
                 discovery_rewards_claimed[str(played_id)] = true
+        owned_games = {}
+        var saved_games = data.get("owned_games", {})
+        if typeof(saved_games) == TYPE_DICTIONARY:
+            for saved_id in saved_games.keys():
+                if not _game_data(str(saved_id)).is_empty():
+                    owned_games[str(saved_id)] = true
+        _keep_played_games()
         owned_themes = data.get("owned_themes", {"classic": true})
         owned_themes["classic"] = true
         owned_avatars = data.get("owned_avatars", {"star": true})

@@ -171,6 +171,25 @@ const FREE_COINS_AD := 10
 const AD_BONUS_MIN := 5
 const AD_BONUS_MAX := 40
 
+# ---- games for sale (73.0) ----
+# These 10 come with the app. Every other game is bought on its own for coins, or 4 at a time in a pack (see PRODUCTS).
+const FREE_GAMES := ["fast", "merge", "stack", "memory", "whack", "sort", "snake", "dots", "hopper", "rhythm"]
+const GAME_PRICE := 500
+
+
+# The pack that sells a game, or {} for a free game.
+static func game_pack(game_id: String) -> Dictionary:
+    for product in PRODUCTS:
+        for unlock in product.get("unlocks", []):
+            if str(unlock["kind"]) == "game" and str(unlock["id"]) == game_id:
+                return product
+    return {}
+
+
+static func game_packs() -> Array:
+    return PRODUCTS.filter(func(product): return not product.get("unlocks", []).is_empty() and str(product["unlocks"][0]["kind"]) == "game")
+
+
 # ---- real money ----
 # Product ids are saved in players' purchases and registered with the app stores: never rename or delete one that has been sold.
 # "mock_price" is for the test store only. A real store supplies its own local price.
@@ -228,7 +247,18 @@ const PRODUCTS := [
     {"id": "look_fireflies_background", "name": "Firefly Night Background", "kind": "non_consumable", "coins": 0, "mock_price": "$0.99", "blurb": "Fireflies drift and glow behind your menus.", "unlocks": [{"kind": "background", "id": "fireflies"}]},
     {"id": "look_snow_background", "name": "Snow Globe Background", "kind": "non_consumable", "coins": 0, "mock_price": "$0.99", "blurb": "Snow falls gently behind your menus.", "unlocks": [{"kind": "background", "id": "snow"}]},
     {"id": "look_jellyfish_background", "name": "Jellyfish Drift Background", "kind": "non_consumable", "coins": 0, "mock_price": "$0.99", "blurb": "Glowing jellyfish float up behind your menus.", "unlocks": [{"kind": "background", "id": "jellyfish"}]},
-    {"id": "look_lava_background", "name": "Lava Background", "kind": "non_consumable", "coins": 0, "mock_price": "$0.99", "blurb": "Embers rise from glowing cracks behind your menus.", "unlocks": [{"kind": "background", "id": "lava"}]}
+    {"id": "look_lava_background", "name": "Lava Background", "kind": "non_consumable", "coins": 0, "mock_price": "$0.99", "blurb": "Embers rise from glowing cracks behind your menus.", "unlocks": [{"kind": "background", "id": "lava"}]},
+    # 73.0: the games for sale, 4 to a pack. Each game is in exactly one pack.
+    {"id": "games_reflex", "name": "Reflex Games Pack", "kind": "non_consumable", "coins": 0, "mock_price": "$1.99", "blurb": "Neon Dodge, Fruit Catch, Rune Runner and Crystal Slicer.", "unlocks": [{"kind": "game", "id": "dodge"}, {"kind": "game", "id": "fruit"}, {"kind": "game", "id": "runner"}, {"kind": "game", "id": "slicer"}]},
+    {"id": "games_timing", "name": "Timing Games Pack", "kind": "non_consumable", "coins": 0, "mock_price": "$1.99", "blurb": "Forge Master, Pulse Pop, Stop the Clock and Lantern Lift.", "unlocks": [{"kind": "game", "id": "forge"}, {"kind": "game", "id": "pulse"}, {"kind": "game", "id": "clock"}, {"kind": "game", "id": "lift"}]},
+    {"id": "games_logic", "name": "Logic Games Pack", "kind": "non_consumable", "coins": 0, "mock_price": "$1.99", "blurb": "Lantern Lights, Pipe Flow, Paint Flood and Rune Squares.", "unlocks": [{"kind": "game", "id": "lights"}, {"kind": "game", "id": "pipes"}, {"kind": "game", "id": "flood"}, {"kind": "game", "id": "runes"}]},
+    {"id": "games_puzzle", "name": "Puzzle Games Pack", "kind": "non_consumable", "coins": 0, "mock_price": "$1.99", "blurb": "Tile Slide, Bubble Burst, Gem Blocks and Crystal Swap.", "unlocks": [{"kind": "game", "id": "slide"}, {"kind": "game", "id": "bubble"}, {"kind": "game", "id": "gems"}, {"kind": "game", "id": "swap"}]},
+    {"id": "games_quick", "name": "Quick Eye Games Pack", "kind": "non_consumable", "coins": 0, "mock_price": "$1.99", "blurb": "Echo Tiles, Flash Count, Gate Sorter and Meteor Mender.", "unlocks": [{"kind": "game", "id": "echo"}, {"kind": "game", "id": "flash"}, {"kind": "game", "id": "sorter"}, {"kind": "game", "id": "mender"}]},
+    {"id": "games_path", "name": "Path Games Pack", "kind": "non_consumable", "coins": 0, "mock_price": "$1.99", "blurb": "Number Trail, Treasure Maze, Herd Home and Ice Glide.", "unlocks": [{"kind": "game", "id": "trail"}, {"kind": "game", "id": "maze"}, {"kind": "game", "id": "herd"}, {"kind": "game", "id": "glide"}]},
+    {"id": "games_aim", "name": "Aim Games Pack", "kind": "non_consumable", "coins": 0, "mock_price": "$1.99", "blurb": "Orbit Shot, Cannon Cove, Sling Sprites and Ricochet Rally.", "unlocks": [{"kind": "game", "id": "orbit"}, {"kind": "game", "id": "cove"}, {"kind": "game", "id": "sprites"}, {"kind": "game", "id": "rally"}]},
+    {"id": "games_arcade", "name": "Arcade Games Pack", "kind": "non_consumable", "coins": 0, "mock_price": "$1.99", "blurb": "Bounce Bricks, Bumper Bounce, Claw Grab and Star Guard.", "unlocks": [{"kind": "game", "id": "bricks"}, {"kind": "game", "id": "bumper"}, {"kind": "game", "id": "claw"}, {"kind": "game", "id": "guard"}]},
+    {"id": "games_brain", "name": "Brain Games Pack", "kind": "non_consumable", "coins": 0, "mock_price": "$1.99", "blurb": "Mirror Maze, Block Fit, Number Bridges and Pair Pyramid.", "unlocks": [{"kind": "game", "id": "mirror"}, {"kind": "game", "id": "blocks"}, {"kind": "game", "id": "bridges"}, {"kind": "game", "id": "pyramid"}]},
+    {"id": "games_wildcard", "name": "Wildcard Games Pack", "kind": "non_consumable", "coins": 0, "mock_price": "$1.99", "blurb": "Meadow Golf, Lane Defender, Color Blend and Dice Quest.", "unlocks": [{"kind": "game", "id": "golf"}, {"kind": "game", "id": "lane"}, {"kind": "game", "id": "blend"}, {"kind": "game", "id": "dice"}]}
 ]
 
 # ---- cosmetics ----

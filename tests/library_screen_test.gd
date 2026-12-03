@@ -197,17 +197,17 @@ func _run() -> void:
     _collect(main.library_dynamic, tiles, "TextureButton")
     if not _check(tiles.size() == 1, "the FAVORITES filter shows the favourite"):
         return
-    # detail page
-    main.library_game_page("gems")
+    # detail page (73.0: Color Sort comes with the app; Gem Blocks is for sale)
+    main.library_game_page("sort")
     for i in range(3):
         await process_frame
     var detail: Array = _texts(main.content)
-    if not _check(main.library_detail_id == "gems" and detail.has("BACK TO LIBRARY") and detail.has("YOUR PROGRESS") and detail.has("Gem Blocks"), "a game page shows the card, the progress and a back button"):
+    if not _check(main.library_detail_id == "sort" and detail.has("BACK TO LIBRARY") and detail.has("YOUR PROGRESS") and detail.has("Color Sort"), "a game page shows the card, the progress and a back button"):
         return
-    main._toggle_game_favorite("gems")
+    main._toggle_game_favorite("sort")
     for i in range(3):
         await process_frame
-    if not _check(main.library_detail_id == "gems" and bool(main.favorite_games.get("gems", false)), "favoriting on the game page stays on the game page"):
+    if not _check(main.library_detail_id == "sort" and bool(main.favorite_games.get("sort", false)), "favoriting on the game page stays on the game page"):
         return
     main.library()
     for i in range(3):

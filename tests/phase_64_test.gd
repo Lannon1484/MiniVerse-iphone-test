@@ -13,6 +13,8 @@ var Fantasy = load("res://ui/fantasy_theme.gd")
 var main
 
 func _initialize() -> void:
+    # 73.0: this test starts games that are for sale, so it owns every game.
+    load("res://scripts/main.gd").every_game_owned = true
     create_timer(220.0).timeout.connect(_watchdog)
     call_deferred("_run")
 

@@ -23,6 +23,8 @@ class LateStore extends RefCounted:
         pass
 
 func _initialize() -> void:
+    # 73.0: this test starts games that are for sale, so it owns every game.
+    load("res://scripts/main.gd").every_game_owned = true
     create_timer(120.0).timeout.connect(_watchdog)
     call_deferred("_run")
 
@@ -283,6 +285,8 @@ func _groups() -> void:
     var dangling: Array = []
     for product in Rules.PRODUCTS:
         for look in product.get("unlocks", []):
+            if str(look["kind"]) == "game":
+                continue   # 73.0: game packs unlock games, not cosmetics
             var found := false
             for item in _catalog(str(look["kind"])):
                 found = found or (str(item["id"]) == str(look["id"]) and str(item.get("product", "")) == str(product["id"]))
