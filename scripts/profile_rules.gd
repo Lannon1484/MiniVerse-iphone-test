@@ -2,7 +2,8 @@ extends RefCounted
 # Phase 42: pure Profile rules (no UI): which top tab a sub-page belongs to, the customization tiles, the games list.
 
 const TABS := ["overview", "customize", "progress", "games"]
-const CUSTOMIZE_SECTIONS := ["showcase", "name_styles", "identity", "decorations", "banners", "frames", "badges", "titles", "collection"]
+# 74.2: "avatars" added, so avatars can be changed here as well as in the Shop.
+const CUSTOMIZE_SECTIONS := ["showcase", "name_styles", "identity", "decorations", "banners", "avatars", "frames", "badges", "titles", "collection"]
 const PROGRESS_SECTIONS := ["milestones"]
 const GAMES_PAGE_SIZE := 10
 

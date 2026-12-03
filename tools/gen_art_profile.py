@@ -2,8 +2,9 @@
 """Draws the Profile artwork (Fantasy Arcade style), all in code:
   assets/lobby/profile_banner.png        960 x 260   'HERO HALL' header
   assets/lobby/prof_<key>.png            300 x 250   customization tiles (showcase, name_styles, identity, decorations,
-                                                     banners, frames, badges, titles, collection)
-Run from the project folder:  python3 tools/gen_art_profile.py"""
+                                                     banners, avatars, frames, badges, titles, collection)
+Run from the project folder:  python3 tools/gen_art_profile.py
+One tile only:                 python3 tools/gen_art_profile.py avatars"""
 import os, sys, math, random
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from art_kit import *
@@ -46,7 +47,7 @@ def banner():
 TILES = {  # key: (label, top, bottom)
     "showcase": ("SHOWCASE", "#e08a1f", "#7a2a60"), "name_styles": ("NAME STYLE", "#d94f9a", "#4a1670"),
     "identity": ("IDENTITY", "#1fa0b8", "#2a1a78"), "decorations": ("DECOR", "#6a3fd8", "#2a1470"),
-    "banners": ("BANNERS", "#2f8f5f", "#1a2a6a"), "frames": ("FRAMES", "#c04a4a", "#4a1a60"),
+    "banners": ("BANNERS", "#2f8f5f", "#1a2a6a"), "avatars": ("AVATARS", "#2f9fd0", "#3a1a78"), "frames": ("FRAMES", "#c04a4a", "#4a1a60"),
     "badges": ("BADGES", "#d9a21f", "#6a2a60"), "titles": ("TITLES", "#3f6ad8", "#241470"),
     "collection": ("COLLECTION", "#1f9a8a", "#2a1a78")}
 
@@ -72,6 +73,12 @@ def tile(key):
     elif key == "banners":
         L.rrect((cx - 52, cy - 62, cx - 46, cy + 70), 3, hexc("#8a5a2b"), light=.3, dark=-.2)
         L.poly([(cx - 46, cy - 58), (cx + 70, cy - 58), (cx + 48, cy - 22), (cx + 70, cy + 14), (cx - 46, cy + 14)], PINK, light=.25, dark=-.25); L.poly(star_points(cx + 6, cy - 22, 17, 7), GOLD_L)
+    elif key == "avatars":   # a friendly face, like the Shop's Avatars tile (74.2)
+        L.ellipse((cx - 60, cy - 60, cx + 60, cy + 60), hexc("#ffd36a"), light=.3, dark=-.15)
+        L.ellipse((cx - 47, cy - 47, cx + 47, cy + 47), hexc("#fff0b8"), light=.2, dark=-.05)
+        L.ellipse((cx - 26, cy - 16, cx - 12, cy + 4), PLUM_D, light=0, dark=0); L.ellipse((cx + 12, cy - 16, cx + 26, cy + 4), PLUM_D, light=0, dark=0)
+        L.shape(lambda d, s: d.arc([(cx - 24) * s, (cy - 4) * s, (cx + 24) * s, (cy + 32) * s], 15, 165, fill=255, width=6 * s), PLUM_D, light=0, dark=0)
+        L.ellipse((cx - 43, cy + 5, cx - 27, cy + 19), hexc("#ff9ec0", 200), light=0, dark=0); L.ellipse((cx + 27, cy + 5, cx + 43, cy + 19), hexc("#ff9ec0", 200), light=0, dark=0)
     elif key == "frames":
         L.ellipse((cx - 62, cy - 62, cx + 62, cy + 62), GOLD, light=.35, dark=-.2); L.ellipse((cx - 44, cy - 44, cx + 44, cy + 44), hexc("#2a1258"), light=0, dark=0); L.ellipse((cx - 36, cy - 36, cx + 36, cy + 36), hexc("#4a2a8f"), light=.1, dark=-.1)
         for a, c in ((-90, PINK), (30, CYAN), (150, GREEN)): gem(L, cx + 62 * math.cos(math.radians(a)), cy + 62 * math.sin(math.radians(a)), 26, c)
@@ -92,6 +99,8 @@ def tile(key):
     return card_frame(base, radius=30)
 
 if __name__ == "__main__":
+    if sys.argv[1:] and sys.argv[1] in TILES:
+        tile(sys.argv[1]).save(os.path.join(ROOT, "prof_%s.png" % sys.argv[1])); sys.exit()
     banner().save(os.path.join(ROOT, "profile_banner.png")); print("banner")
     for k in TILES: tile(k).save(os.path.join(ROOT, "prof_%s.png" % k))
     print("tiles")

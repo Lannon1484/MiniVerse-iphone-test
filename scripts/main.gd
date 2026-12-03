@@ -1770,6 +1770,11 @@ func _cosmetic_notice(kind: String, text: String) -> void:
                 cosmetic_unlock_message = text
         "game":
             game_notice = text
+        "avatar":
+            if current_tab == "profile":
+                cosmetic_unlock_message = text
+            else:
+                shop_message = text
         _: shop_message = text
 
 
@@ -1812,6 +1817,14 @@ func _show_cosmetic_page(kind: String) -> void:
             notice = cosmetic_unlock_message
             cosmetic_unlock_message = ""
             _reopen_page(func(): _settings_page("backgrounds"), notice, settings_place)
+        "avatar":
+            # 74.2: avatars are in both the Shop and Profile.
+            if current_tab != "profile":
+                shop()
+                return
+            notice = cosmetic_unlock_message
+            cosmetic_unlock_message = ""
+            _reopen_page(func(): _open_profile_section("avatars"), notice, profile_place)
         "game":
             notice = game_notice
             game_notice = ""
@@ -2229,6 +2242,43 @@ func _profile_banners_page() -> void:
             "preview": _banner_sample(id), "wide": true, "preview_kind": "banner",
             "on_press": press_cb, "color": Color(str(item["color"]))}.merged(_item_unlock_spec(item, state))))
     _pf_view_home()
+
+
+# 74.2: avatars in Profile > Customize, as well as in the Shop.
+func _profile_avatars_page() -> void:
+    _heading("Avatars", "Every avatar reacts when a level ends, and premium avatars move. Yours is shown on Home, in Profile and after every game.")
+    if cosmetic_unlock_message != "":
+        _fantasy_reward_card("CUSTOMIZATION", cosmetic_unlock_message, "ready")
+        cosmetic_unlock_message = ""
+    var wearing := PanelContainer.new()
+    wearing.name = "AvatarWearing"
+    wearing.add_theme_stylebox_override("panel", _fantasy_game_card_style())
+    content.add_child(wearing)
+    var row := HBoxContainer.new()
+    row.add_theme_constant_override("separation", 16)
+    row.alignment = BoxContainer.ALIGNMENT_CENTER
+    wearing.add_child(row)
+    row.add_child(_framed_avatar(equipped_avatar, 96))
+    var words := VBoxContainer.new()
+    words.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+    row.add_child(words)
+    # Plain labels, like the Frames page: wrapping labels in this row shrink to one letter wide.
+    for line in [["EQUIPPED", 14, MUTED], [str(Economy.find_item("avatar", equipped_avatar).get("name", "Star")), 24, FantasyTheme.GOLD]]:
+        var label := Label.new()
+        label.text = str(line[0])
+        label.add_theme_font_size_override("font_size", TextSize.px(int(line[1])))
+        label.add_theme_color_override("font_color", line[2])
+        words.add_child(label)
+    words.add_child(_earn_reward_row_coins(coins))
+    var grid := _pf_grid()
+    for item in SHOP_AVATARS:
+        var id: String = str(item["id"])
+        var state: String = ProfileRules.cosmetic_state(_item_owned("avatar", item), equipped_avatar == id)
+        var chosen: String = id
+        var press_cb: Callable = func(): _avatar_purchase(chosen)
+        var spec: Dictionary = {"id": id, "title": str(item["name"]), "desc": str(item["description"]),
+            "preview": _framed_avatar(id, 110), "preview_kind": "avatar", "on_press": press_cb, "color": Color(str(item["color"]))}.merged(_item_unlock_spec(item, state))
+        grid.add_child(_pf_cosmetic_card(spec))
 
 
 func _profile_badges_page() -> void:
@@ -2779,9 +2829,8 @@ func avatar_preview_page(id: String, from: String = "avatars", scroll: int = 0) 
     var item: Dictionary = Economy.find_item("avatar", id)
     if item.is_empty():
         return
-    current_tab = "shop"
-    _shell()
-    shop_place = scroll
+    # 74.2: opened from Profile too, so it goes back to the page it came from.
+    _open_preview(from, scroll)
     _home_section_title("AVATAR PREVIEW")
     var stage := CenterContainer.new()
     content.add_child(stage)
@@ -4411,6 +4460,8 @@ func player_profile() -> void:
         _profile_banners_page()
     if profile_section == "frames":
         _profile_frames_page()
+    if profile_section == "avatars":
+        _profile_avatars_page()
     if profile_section == "badges":
         _profile_badge_collection()
     if profile_section == "collection":
@@ -4479,6 +4530,8 @@ func _profile_tile_caption(key: String) -> String:
             return "%d / %d unlocked" % [_shop_owned("decorations").size(), BANNER_DECORATIONS.size()]
         "banners":
             return "%d / %d unlocked" % [_shop_owned("banners").size(), PROFILE_BANNERS.size()]
+        "avatars":
+            return "%d / %d unlocked" % [SHOP_AVATARS.filter(func(item): return _item_owned("avatar", item)).size(), SHOP_AVATARS.size()]
     return "Rewards & progress"
 
 

@@ -106,12 +106,12 @@ func _run() -> void:
     await _frames(3)
     var tiles: Array = []
     _collect(main.content, tiles, "TextureButton")
-    if not _check(main.profile_section == "customize" and tiles.size() == 9, "Customize shows nine picture tiles"):
+    if not _check(main.profile_section == "customize" and tiles.size() == 10, "Customize shows ten picture tiles, Avatars included (74.2)"):
         return
     var cap: Array = _texts(main.content)
     if not _check(cap.has("1 / 20 unlocked") and cap.has("Pick a badge") and cap.has("Name & motto"), "tiles show live captions (frames unlocked, hints)"):
         return
-    (tiles[5] as TextureButton).pressed.emit()
+    (tiles[6] as TextureButton).pressed.emit()   # Frames, after Avatars (74.2)
     await _frames(3)
     if not _check(main.profile_section == "frames" and _button(main.content, "BACK TO CUSTOMIZATION") != null, "a tile opens its page with a back button"):
         return
