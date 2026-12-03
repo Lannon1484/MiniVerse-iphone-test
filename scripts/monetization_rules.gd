@@ -10,6 +10,9 @@ const AD_COOLDOWN_S = Economy.AD_COOLDOWN_S
 const FREE_COINS_AD = Economy.FREE_COINS_AD
 const BONUS_MIN = Economy.AD_BONUS_MIN
 const BONUS_MAX = Economy.AD_BONUS_MAX
+const PASS = Economy.AD_SKIP_PASS
+const SKIPS_PER_DAY = Economy.AD_SKIPS_PER_DAY
+const PASS_SECONDS = Economy.PASS_DAYS * 86400
 
 
 static func find(product_id: String) -> Dictionary:
@@ -33,28 +36,78 @@ static func has_transaction(ledger: Array, tx: String) -> bool:
     return false
 
 
-# A one-time product that is already owned cannot be bought again.
-static func can_buy(product_id: String, ledger: Array) -> bool:
+# A one-time product that is already owned cannot be bought again. A subscription can, once it has ended.
+static func can_buy(product_id: String, ledger: Array, now: int = -1) -> bool:
     var p: Dictionary = find(product_id)
     if p.is_empty():
         return false
+    if str(p["kind"]) == "subscription":
+        return not subscription_active(ledger, product_id, now if now >= 0 else int(Time.get_unix_time_from_system()))
     return str(p["kind"]) == "consumable" or not has_purchase(ledger, product_id)
+
+
+# ---- subscriptions (74.0) ----
+# Each purchase or renewal is a ledger entry, active for PASS_SECONDS from its time.
+static func subscription_ends(ledger: Array, product_id: String) -> int:
+    var ends := 0
+    for e in ledger:
+        if typeof(e) == TYPE_DICTIONARY and str(e.get("product", "")) == product_id:
+            ends = maxi(ends, int(e.get("time", 0)) + PASS_SECONDS)
+    return ends
+
+
+static func subscription_active(ledger: Array, product_id: String, now: int) -> bool:
+    return subscription_ends(ledger, product_id) > now
+
+
+# How many ad skips are left today: none without an active pass.
+static func skips_left(state: Dictionary, ledger: Array, today: String, now: int) -> int:
+    if not subscription_active(ledger, PASS, now):
+        return 0
+    var used: int = int(state.get("skips", 0)) if str(state.get("skip_day", "")) == today else 0
+    return maxi(0, SKIPS_PER_DAY - used)
+
+
+# "ok", "none" (no pass or no skips left) or "cap" (the day's ads are used up). Skips don't wait between ads.
+static func check_skip(state: Dictionary, ledger: Array, today: String, now: int) -> String:
+    if skips_left(state, ledger, today, now) <= 0:
+        return "none"
+    if ads_left(state, today) <= 0:
+        return "cap"
+    return "ok"
+
+
+# A skip uses one skip and counts as one of the day's ads.
+static func record_skip(state: Dictionary, today: String) -> Dictionary:
+    var out: Dictionary = state.duplicate()
+    out["day"] = today
+    out["count"] = ads_today(state, today) + 1
+    out["skip_day"] = today
+    out["skips"] = (int(state.get("skips", 0)) if str(state.get("skip_day", "")) == today else 0) + 1
+    return out
 
 
 # Adds a purchase to the ledger. Returns false (and changes nothing) for an unknown product, a repeated transaction id, or an owned one-time product.
 static func record(ledger: Array, product_id: String, tx: String, now: int) -> bool:
-    if tx == "" or find(product_id).is_empty() or has_transaction(ledger, tx) or not can_buy(product_id, ledger):
+    if tx == "" or find(product_id).is_empty() or has_transaction(ledger, tx) or not can_buy(product_id, ledger, now):
         return false
     ledger.append({"product": product_id, "tx": tx, "time": now})
     return true
 
 
 # Which one-time products the store reports as owned but the save does not know about yet. Unknown ids and consumables are ignored.
-static func restore_plan(store_owned: Array, ledger: Array) -> Array:
+# A subscription the store reports is restored when the save doesn't have it running.
+static func restore_plan(store_owned: Array, ledger: Array, now: int = -1) -> Array:
     var plan: Array = []
     for id in store_owned:
         var p: Dictionary = find(str(id))
-        if p.is_empty() or str(p["kind"]) != "non_consumable" or has_purchase(ledger, str(id)) or plan.has(str(id)):
+        if p.is_empty() or plan.has(str(id)):
+            continue
+        if str(p["kind"]) == "subscription":
+            if can_buy(str(id), ledger, now):
+                plan.append(str(id))
+            continue
+        if str(p["kind"]) != "non_consumable" or has_purchase(ledger, str(id)):
             continue
         plan.append(str(id))
     return plan
@@ -94,7 +147,11 @@ static func check_ad(state: Dictionary, today: String, now: int) -> String:
 
 
 static func record_ad(state: Dictionary, today: String, now: int) -> Dictionary:
-    return {"day": today, "count": ads_today(state, today) + 1, "last": now}
+    var out: Dictionary = state.duplicate()
+    out["day"] = today
+    out["count"] = ads_today(state, today) + 1
+    out["last"] = now
+    return out
 
 
 static func ad_status_text(status: String) -> String:
@@ -135,4 +192,4 @@ static func clean_ledger(raw) -> Array:
 static func clean_ad_state(raw) -> Dictionary:
     if typeof(raw) != TYPE_DICTIONARY:
         return {}
-    return {"day": str(raw.get("day", "")), "count": maxi(0, int(raw.get("count", 0))), "last": maxi(0, int(raw.get("last", 0)))}
+    return {"day": str(raw.get("day", "")), "count": maxi(0, int(raw.get("count", 0))), "last": maxi(0, int(raw.get("last", 0))), "skip_day": str(raw.get("skip_day", "")), "skips": maxi(0, int(raw.get("skips", 0)))}

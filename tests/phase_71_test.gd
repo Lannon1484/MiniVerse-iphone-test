@@ -159,7 +159,8 @@ func _shop_button() -> void:
     var font: Font = button.get_theme_font("font") if button != null else null
     var fits: bool = button != null and [button, decor].all(func(b): return b.size.y >= 62.0 and Array(b.text.split("\n")).all(func(line): return font.get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, b.get_theme_font_size("font_size")).x <= b.size.x - 8.0))
     _check(fits and button.text.contains("5 / 23 OWNED") and decor.text.contains("3 / 21 OWNED"), "the main Shop page has buttons for backgrounds and decorations, which count the free ones")
-    _check(store.get_global_rect().end.y <= bottom, "the Store button can still be seen without scrolling (%d of %d)" % [int(store.get_global_rect().end.y), int(bottom)])
+    # 74.0: the gold Store button became 4 Store tiles, further down the page.
+    _check(store == null and main.content.find_child("StoreTiles", true, false) != null, "the Store has its own tiles on the Shop's front page")
     if button != null:
         button.pressed.emit()
         await _frames(SETTLE)

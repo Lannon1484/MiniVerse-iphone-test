@@ -35,7 +35,7 @@ class MockStore extends RefCounted:
                 done.call({"ok": false, "error": "error"})
             _:
                 counter += 1
-                if str(p["kind"]) == "non_consumable" and not owned.has(product_id):
+                if str(p["kind"]) in ["non_consumable", "subscription"] and not owned.has(product_id):
                     owned.append(product_id)
                 done.call({"ok": true, "transaction_id": "mock-%d-%d" % [Time.get_ticks_usec(), counter], "product_id": product_id})
 

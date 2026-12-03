@@ -91,7 +91,7 @@ func _run() -> void:
     var tiles: Array = []
     _collect(main.content, tiles, "TextureButton")
     var landing: Array = _texts(main.content)
-    if not _check(tiles.size() == 6 and landing.has("✦  CHOOSE A CATEGORY  ✦"), "the landing page shows six tiles"):
+    if not _check(tiles.size() == 10 and landing.has("✦  CHOOSE A CATEGORY  ✦"), "the landing page shows six category tiles and 4 Store tiles (74.0)"):
         return
     if not _check(landing.count("1 / 20 OWNED") == 4, "category tiles show how many items are owned"):
         return

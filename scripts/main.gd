@@ -1874,6 +1874,8 @@ func _grant_purchased_looks() -> void:
 func _product_owned(product: Dictionary) -> bool:
     if str(product["kind"]) == "consumable":
         return false
+    if str(product["kind"]) == "subscription":
+        return MonetizationRules.subscription_active(purchase_ledger, str(product["id"]), int(Time.get_unix_time_from_system()))
     if MonetizationRules.has_purchase(purchase_ledger, str(product["id"])):
         return true
     var looks: Array = product.get("unlocks", [])
@@ -3053,7 +3055,7 @@ func _shop_page() -> void:
     banner.mouse_filter = Control.MOUSE_FILTER_IGNORE
     content.add_child(banner)
     _shop_wallet()
-    if shop_category == "store":
+    if STORE_PAGES.has(shop_category):
         _store_page()
         return
     if not ShopRules.CATEGORIES.has(shop_category):
@@ -3132,7 +3134,7 @@ func _shop_landing() -> void:
         caption.add_theme_font_size_override("font_size", TextSize.px(15))
         caption.add_theme_color_override("font_color", MUTED)
         column.add_child(caption)
-    # Buttons instead of tiles, so the Store button can still be seen without scrolling.
+    # Buttons instead of tiles, so the page stays short. The Store tiles follow (74.0).
     var more := HBoxContainer.new()
     more.add_theme_constant_override("separation", 10)
     content.add_child(more)
@@ -3142,7 +3144,7 @@ func _shop_landing() -> void:
     var backgrounds := _button("BACKGROUNDS\n%d / %d OWNED" % [_shop_owned("backgrounds").size(), MENU_BACKGROUNDS.size()], func(): _open_shop_category("backgrounds"), Color("#2f5f9c"), 76)
     backgrounds.name = "ShopBackgrounds"
     more.add_child(backgrounds)
-    content.add_child(_button("STORE: GAME PACKS, LOOKS & COINS", func(): _open_shop_category("store"), Color("#b8860b"), 56))
+    _store_tiles()
     var note := Label.new()
     note.text = "Badges, titles and more are in Profile > Customize.\nCosmetics never affect gameplay."
     note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -3153,34 +3155,138 @@ func _shop_landing() -> void:
 
 # ---- Phase 59: Coin Store (mock providers: no real money, no real ads) ----
 
+# 74.0: the Store is four pages, each with a tile on the Shop's front page. "store" is the Premium Looks page.
+const STORE_PAGES := {"store_games": "GAME PACKS", "store": "PREMIUM", "store_coins": "COINS", "store_pass": "AD SKIPS"}
+const STORE_TILES := {"store_games": "games", "store": "looks", "store_coins": "coins", "store_pass": "pass"}
+
+
+func _store_tiles() -> void:
+    _home_section_title("STORE")
+    var grid := GridContainer.new()
+    grid.name = "StoreTiles"
+    grid.columns = 2
+    grid.add_theme_constant_override("h_separation", 10)
+    grid.add_theme_constant_override("v_separation", 10)
+    content.add_child(grid)
+    var now: int = int(Time.get_unix_time_from_system())
+    var today: String = Time.get_date_string_from_system()
+    for key in STORE_PAGES:
+        var page: String = str(key)
+        var column := VBoxContainer.new()
+        column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+        column.add_theme_constant_override("separation", 3)
+        grid.add_child(column)
+        var tile := TextureButton.new()
+        tile.name = "StoreTile_" + page
+        tile.texture_normal = load("res://assets/lobby/shop_cat_store_%s.png" % STORE_TILES[page])
+        tile.texture_hover = tile.texture_normal
+        tile.texture_pressed = tile.texture_normal
+        tile.ignore_texture_size = true
+        tile.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
+        var tile_width: float = (get_viewport_rect().size.x - 48.0 - 10.0) / 2.0
+        tile.custom_minimum_size = Vector2(0, maxf(140.0, tile_width * 300.0 / 360.0))
+        tile.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+        tile.mouse_filter = Control.MOUSE_FILTER_PASS
+        tile.pressed.connect(func():
+            _play_sound(SFX_TAP)
+            _open_shop_category(page)
+        )
+        column.add_child(tile)
+        var caption := Label.new()
+        match page:
+            "store_games":
+                caption.text = "%d / %d GAMES OWNED" % [_owned_game_count(), GAMES.size()]
+            "store":
+                var looks: Array = _premium_looks()
+                caption.text = "%d / %d OWNED" % [looks.filter(func(product): return _product_owned(product)).size(), looks.size()]
+            "store_coins":
+                caption.text = "PACKS AND FREE COINS"
+            _:
+                caption.text = "ACTIVE: %d SKIPS LEFT TODAY" % MonetizationRules.skips_left(ad_state, purchase_ledger, today, now) if _pass_active() else "%s A MONTH" % str(MonetizationRules.find(Economy.AD_SKIP_PASS)["mock_price"])
+        caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+        caption.add_theme_font_size_override("font_size", TextSize.px(15))
+        caption.add_theme_color_override("font_color", MUTED)
+        column.add_child(caption)
+
+
+# The products that sell looks for real money, Supporter Pack included.
+func _premium_looks() -> Array:
+    return MonetizationRules.PRODUCTS.filter(func(product): return int(product["coins"]) == 0 and str(product["kind"]) == "non_consumable" and not product.get("unlocks", []).is_empty() and str(product["unlocks"][0]["kind"]) != "game")
+
+
+func _pass_active() -> bool:
+    return MonetizationRules.subscription_active(purchase_ledger, Economy.AD_SKIP_PASS, int(Time.get_unix_time_from_system()))
+
+
+func _skips_left() -> int:
+    return MonetizationRules.skips_left(ad_state, purchase_ledger, Time.get_date_string_from_system(), int(Time.get_unix_time_from_system()))
+
+
 func _store_page() -> void:
+    # Tabs between the four Store pages, like the Shop's category pages.
+    var tabs := GridContainer.new()
+    tabs.name = "StoreTabs"
+    tabs.columns = 4
+    tabs.add_theme_constant_override("h_separation", 6)
+    content.add_child(tabs)
+    for key in STORE_PAGES:
+        var page: String = str(key)
+        var tab := _button(str(STORE_PAGES[page]), func(): _open_shop_category(page), _theme_color() if shop_category == page else Color("#344a76"), 50)
+        tab.name = "StoreTab_" + page
+        tab.custom_minimum_size = Vector2(0, 52)
+        tab.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+        tab.add_theme_font_size_override("font_size", TextSize.px(14))
+        tabs.add_child(tab)
     _card("TEST MODE", billing.store.name() + ". Nothing here costs real money yet.")
-    _home_section_title("GAME PACKS")
-    _store_note("Each pack unlocks 4 games for good. Any game can also be unlocked on its own for %d coins on its page in Games." % Economy.GAME_PRICE)
-    for pack in Economy.game_packs():
-        _store_product_card(pack)
-    var looks: Array = MonetizationRules.PRODUCTS.filter(func(product): return int(product["coins"]) == 0 and str(product["unlocks"][0]["kind"]) != "game")
-    for group in [["theme", "PREMIUM THEMES", "Every premium theme has a moving scene. "], ["avatar", "PREMIUM AVATARS", "Every premium avatar moves. "], ["frame", "PREMIUM FRAMES", "Every premium frame moves. "], ["name_style", "PREMIUM NAME STYLES", "Every premium name style moves. Golden is in the Supporter Pack. "], ["banner", "PREMIUM BANNERS", "Every premium banner moves. The Supporter banner is in the Supporter Pack. "], ["decoration", "PREMIUM DECORATIONS", "Every premium banner decoration moves, and they fit every banner. "], ["effect", "PREMIUM VICTORY EFFECTS", "The biggest shows, after every win. "], ["background", "PREMIUM BACKGROUNDS", "Every premium menu background moves. "], ["", "MORE PREMIUM LOOKS", ""]]:
-        _home_section_title(group[1])
-        _store_note(group[2] + "These are one-time purchases for real money. Coins can't buy them.")
-        for product in looks:
-            var kind: String = str(product["unlocks"][0]["kind"])
-            if kind == group[0] or (group[0] == "" and not kind in ["theme", "avatar", "frame", "name_style", "banner", "decoration", "effect", "background"]):
-                _store_product_card(product)
-    _home_section_title("SUPPORTER PACK")
-    _store_product_card(MonetizationRules.find("supporter"))
-    _home_section_title("COIN PACKS")
-    var still_to_buy: int = _coin_items_cost()
-    _store_note("The coin looks you don't own cost %d coins in total. You have %d." % [still_to_buy, coins] if still_to_buy > 0 else "You own every look that is sold for coins.")
-    for product in MonetizationRules.PRODUCTS:
-        if str(product["kind"]) == "consumable":
-            _store_product_card(product)
-    _home_section_title("FREE COINS")
-    var left: int = MonetizationRules.ads_left(ad_state, Time.get_date_string_from_system())
-    var ad_button := _button("WATCH AN AD: +%d COINS" % MonetizationRules.FREE_COINS_AD, func(): _store_watch_ad(), Color("#344a9b"), 54)
-    ad_button.name = "FreeCoinsAd"
-    content.add_child(ad_button)
-    _store_note("Optional. %d bonus ads left today. %s" % [left, billing.ads.name()])
+    match shop_category:
+        "store_games":
+            _home_section_title("GAME PACKS")
+            _store_note("Each pack unlocks 4 games for good. Any game can also be unlocked on its own for %d coins on its page in Games." % Economy.GAME_PRICE)
+            for pack in Economy.game_packs():
+                _store_product_card(pack)
+        "store_coins":
+            _home_section_title("COIN PACKS")
+            var still_to_buy: int = _coin_items_cost()
+            _store_note("The coin looks you don't own cost %d coins in total. You have %d." % [still_to_buy, coins] if still_to_buy > 0 else "You own every look that is sold for coins.")
+            for product in MonetizationRules.PRODUCTS:
+                if str(product["kind"]) == "consumable":
+                    _store_product_card(product)
+            _home_section_title("FREE COINS")
+            var left: int = MonetizationRules.ads_left(ad_state, Time.get_date_string_from_system())
+            var ad_button := _button("WATCH AN AD: +%d COINS" % MonetizationRules.FREE_COINS_AD, func(): _store_watch_ad(), Color("#344a9b"), 54)
+            ad_button.name = "FreeCoinsAd"
+            content.add_child(ad_button)
+            if _skips_left() > 0:
+                var skip := _button("SKIP THE AD: +%d COINS  (%d SKIPS LEFT)" % [MonetizationRules.FREE_COINS_AD, _skips_left()], func(): _store_skip_ad(), Color("#2f7d4f"), 54)
+                skip.name = "FreeCoinsSkip"
+                content.add_child(skip)
+            _store_note("Optional. %d bonus ads left today. %s" % [left, billing.ads.name()])
+            if not _pass_active():
+                _store_note("With the Ad Skip Pass, you get these coins without watching. See AD SKIPS.")
+        "store_pass":
+            _home_section_title("AD SKIP PASS")
+            var status: String = "Not active. Every ad in MiniVerse is optional: watch one for free coins, or for bonus coins after a round."
+            if _pass_active():
+                var ends: int = MonetizationRules.subscription_ends(purchase_ledger, Economy.AD_SKIP_PASS)
+                status = "ACTIVE. %d of %d skips left today.\nRenews on %s." % [_skips_left(), Economy.AD_SKIPS_PER_DAY, Time.get_date_string_from_unix_time(ends)]
+            _card("YOUR PASS", status)
+            _store_product_card(MonetizationRules.find(Economy.AD_SKIP_PASS))
+            _store_note("Where an ad would give you coins, SKIP THE AD gives them straight away. You get %d skips a day, and unused skips don't carry over. A skip counts as one of the day's %d bonus ads." % [Economy.AD_SKIPS_PER_DAY, MonetizationRules.AD_DAILY_CAP])
+            _store_note("Cancel any time in your app store account settings.")
+        _:
+            var looks: Array = _premium_looks()
+            for group in [["theme", "PREMIUM THEMES", "Every premium theme has a moving scene. "], ["avatar", "PREMIUM AVATARS", "Every premium avatar moves. "], ["frame", "PREMIUM FRAMES", "Every premium frame moves. "], ["name_style", "PREMIUM NAME STYLES", "Every premium name style moves. Golden is in the Supporter Pack. "], ["banner", "PREMIUM BANNERS", "Every premium banner moves. The Supporter banner is in the Supporter Pack. "], ["decoration", "PREMIUM DECORATIONS", "Every premium banner decoration moves, and they fit every banner. "], ["effect", "PREMIUM VICTORY EFFECTS", "The biggest shows, after every win. "], ["background", "PREMIUM BACKGROUNDS", "Every premium menu background moves. "], ["", "MORE PREMIUM LOOKS", ""]]:
+                var members: Array = looks.filter(func(product):
+                    var kind: String = str(product["unlocks"][0]["kind"])
+                    return str(product["id"]) != "supporter" and (kind == group[0] or (group[0] == "" and not kind in ["theme", "avatar", "frame", "name_style", "banner", "decoration", "effect", "background"])))
+                if members.is_empty():
+                    continue
+                _home_section_title(group[1])
+                _store_note(group[2] + "These are one-time purchases for real money. Coins can't buy them.")
+                for product in members:
+                    _store_product_card(product)
+            _home_section_title("SUPPORTER PACK")
+            _store_product_card(MonetizationRules.find("supporter"))
     var restore := _button("RESTORE PURCHASES", func(): _restore_purchases(), Color("#344a76"), 52)
     restore.name = "RestorePurchases"
     content.add_child(restore)
@@ -3269,7 +3375,12 @@ func _store_product_card(product: Dictionary, origin: String = "store") -> void:
     blurb.add_theme_color_override("font_color", MUTED)
     blurb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     words.add_child(blurb)
-    var buy := _button("OWNED" if owned else "BUY  " + str(billing.store.price_text(product)), func(): _store_buy(id, origin), Color("#2f7d4f") if not owned else Color("#344a76"), 54)
+    var price_label: String = "BUY  " + str(billing.store.price_text(product))
+    var owned_label: String = "OWNED"
+    if str(product["kind"]) == "subscription":
+        price_label = "SUBSCRIBE  %s / %s" % [str(billing.store.price_text(product)), str(product.get("period", "MONTH"))]
+        owned_label = "ACTIVE"
+    var buy := _button(owned_label if owned else price_label, func(): _store_buy(id, origin), Color("#2f7d4f") if not owned else Color("#344a76"), 54)
     buy.name = "Buy_" + id
     buy.disabled = owned
     for look in product.get("unlocks", []):
@@ -3339,6 +3450,8 @@ func _store_finish(product_id: String, result: Dictionary, origin: String = "sto
         _grant_purchased_looks()
         _save()
         message = "Thank you!"
+        if str(product["kind"]) == "subscription":
+            message += " Your Ad Skip Pass is active: %d ad skips a day." % Economy.AD_SKIPS_PER_DAY
         if int(product["coins"]) > 0:
             message += " +%d coins added." % int(product["coins"])
         var names: Array = []
@@ -3369,11 +3482,13 @@ func _restore_finish(result: Dictionary, origin: String, page: int) -> void:
     if not bool(result.get("ok", false)):
         message = "Could not reach the store. Please try again later."
     else:
-        var plan: Array = MonetizationRules.restore_plan(result.get("products", []), purchase_ledger)
+        var now: int = int(Time.get_unix_time_from_system())
+        var plan: Array = MonetizationRules.restore_plan(result.get("products", []), purchase_ledger, now)
         var names: Array = []
         for id in plan:
-            # A restore brings the item back but never pays its coins a second time.
-            if MonetizationRules.record(purchase_ledger, str(id), "restore-" + str(id), int(Time.get_unix_time_from_system())):
+            # A restore brings the item back but never pays its coins a second time. A subscription can be restored again later.
+            var tx: String = "restore-" + str(id) if str(MonetizationRules.find(str(id))["kind"]) != "subscription" else "restore-%s-%d" % [id, now]
+            if MonetizationRules.record(purchase_ledger, str(id), tx, now):
                 names.append(str(MonetizationRules.find(str(id))["name"]))
         if names.is_empty():
             message = "Nothing to restore. Your purchases are up to date."
@@ -3434,6 +3549,23 @@ func _store_watch_ad() -> void:
     )
 
 
+# 74.0: with the Ad Skip Pass, the free coins without watching. A skip counts as one of the day's ads.
+func _store_skip_ad() -> void:
+    var today: String = Time.get_date_string_from_system()
+    match MonetizationRules.check_skip(ad_state, purchase_ledger, today, int(Time.get_unix_time_from_system())):
+        "ok":
+            ad_state = MonetizationRules.record_skip(ad_state, today)
+            coins += MonetizationRules.FREE_COINS_AD
+            _save()
+            shop_message = "Ad skipped! +%d coins added." % MonetizationRules.FREE_COINS_AD
+        "cap":
+            shop_message = MonetizationRules.ad_status_text("cap")
+        _:
+            shop_message = "No ad skips left today."
+    if current_tab == "shop":
+        shop()
+
+
 # Optional bonus on the results screen: the same coins again, once per result.
 func _result_ad_button(reward: int) -> void:
     var bonus: int = MonetizationRules.bonus_for(reward)
@@ -3444,10 +3576,39 @@ func _result_ad_button(reward: int) -> void:
     # A real ad answers later, when the player may have left this screen and the button is gone.
     # Hold it weakly, pay first, and only then update the button if it still exists.
     var button_ref: WeakRef = weakref(ad_button)
+    # 74.0: with the Ad Skip Pass, a second button pays the bonus without the ad. Either one uses up the bonus.
+    var skip_button: Button = null
+    var skip_ref: WeakRef = null
+    if _skips_left() > 0:
+        skip_button = _button("SKIP THE AD: +%d BONUS COINS  (%d LEFT)" % [bonus, _skips_left()], func(): pass, Color("#2f7d4f"), 52)
+        skip_button.name = "ResultSkipButton"
+        skip_ref = weakref(skip_button)
+        skip_button.pressed.connect(func():
+            var today: String = Time.get_date_string_from_system()
+            var shown: Button = skip_ref.get_ref() as Button
+            var status: String = MonetizationRules.check_skip(ad_state, purchase_ledger, today, int(Time.get_unix_time_from_system()))
+            if status == "ok":
+                ad_state = MonetizationRules.record_skip(ad_state, today)
+                coins += bonus
+                _save()
+                if is_instance_valid(lobby_wallet_label):
+                    lobby_wallet_label.text = "%d" % coins
+            if shown != null:
+                shown.text = "+%d BONUS COINS ADDED" % bonus if status == "ok" else (MonetizationRules.ad_status_text("cap") if status == "cap" else "No ad skips left today.")
+                shown.disabled = true
+            var other: Button = button_ref.get_ref() as Button
+            if other != null and status == "ok":
+                other.disabled = true
+                other.visible = false
+        )
     ad_button.pressed.connect(func():
         var pressed_button: Button = button_ref.get_ref() as Button
         if pressed_button != null:
             pressed_button.disabled = true
+        var skip_shown: Button = skip_ref.get_ref() as Button if skip_ref != null else null
+        if skip_shown != null:
+            skip_shown.disabled = true
+            skip_shown.visible = false
         _run_ad("result_bonus", func(outcome: String):
             if outcome == "rewarded":
                 coins += bonus
@@ -3465,6 +3626,8 @@ func _result_ad_button(reward: int) -> void:
         )
     )
     content.add_child(ad_button)
+    if skip_button != null:
+        content.add_child(skip_button)
 
 
 func _shop_category_page() -> void:

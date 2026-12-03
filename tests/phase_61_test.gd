@@ -378,14 +378,18 @@ func _money_items() -> void:
     _check(count >= 8 and wrong_page.is_empty(), "every page shows the real price, or which pack the item is in: %s" % [wrong_page])
     _check(count >= 8 and not_unlocked.is_empty(), "buying unlocks each item once, it can be equipped, and Restore brings it back without coins: %s" % [not_unlocked])
     # The store lists every product, and refuses to sell something the player has.
+    # 74.0: the Store is four pages. Every product is on one of them.
     _wipe_owned()
+    var unlisted: Array = Rules.PRODUCTS.map(func(product): return str(product["id"]))
+    for page in ["store_games", "store", "store_coins", "store_pass"]:
+        main._open_shop_category(page)
+        await _frames(2)
+        for product in Rules.PRODUCTS:
+            var button: Button = main.find_child("Buy_" + str(product["id"]), true, false)
+            if button != null and button.text.contains(str(product["mock_price"])) and button.size.y >= 52.0:
+                unlisted.erase(str(product["id"]))
     main._open_shop_category("store")
     await _frames(2)
-    var unlisted: Array = []
-    for product in Rules.PRODUCTS:
-        var button: Button = main.find_child("Buy_" + str(product["id"]), true, false)
-        if button == null or not button.text.contains(str(product["mock_price"])) or button.size.y < 52.0:
-            unlisted.append(product["id"])
     _check(unlisted.is_empty(), "the store lists every product with its price: %s" % [unlisted])
     var charged: Array = []
     for kind in KINDS:

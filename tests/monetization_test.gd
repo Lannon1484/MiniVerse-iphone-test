@@ -52,7 +52,7 @@ func _run() -> void:
         return
 
     # ---- rules: products ----
-    if not _check(Rules.PRODUCTS.size() == 64 and not Rules.find("coins_small").is_empty() and Rules.find("nope").is_empty(), "product catalogue"):
+    if not _check(Rules.PRODUCTS.size() == 65 and not Rules.find("coins_small").is_empty() and Rules.find("nope").is_empty(), "product catalogue"):
         return
     var ledger: Array = []
     if not _check(Rules.can_buy("coins_small", ledger) and Rules.can_buy("supporter", ledger) and not Rules.can_buy("nope", ledger), "can buy anything that exists"):
@@ -126,9 +126,10 @@ func _run() -> void:
     main.purchase_ledger = []
     main.ad_state = {}
     main.shop_message = ""
-    main._open_shop_category("store")
+    # 74.0: coin packs and free coins are on the Store's Coins page, and the Supporter Pack on its Premium page.
+    main._open_shop_category("store_coins")
     await _frames(3)
-    if not _check(_has(main, "TEST MODE") and main.find_child("Buy_coins_small", true, false) != null and main.find_child("Buy_supporter", true, false) != null and main.find_child("RestorePurchases", true, false) != null and main.find_child("FreeCoinsAd", true, false) != null, "store page shows packs, test-mode notice, free coins and restore"):
+    if not _check(_has(main, "TEST MODE") and main.find_child("Buy_coins_small", true, false) != null and main.find_child("RestorePurchases", true, false) != null and main.find_child("FreeCoinsAd", true, false) != null, "the Coins page shows packs, test-mode notice, free coins and restore"):
         return
     main.find_child("Buy_coins_small", true, false).pressed.emit()
     await _frames(3)
@@ -145,6 +146,8 @@ func _run() -> void:
     if not _check(main.coins == 600 and _has(main, "went wrong"), "failed purchase changes nothing"):
         return
     main.billing.store.mode = "ok"
+    main._open_shop_category("store")
+    await _frames(3)
     main.find_child("Buy_supporter", true, false).pressed.emit()
     await _frames(3)
     if not _check(main.coins == 2100 and Rules.is_supporter(main.purchase_ledger) and main.find_child("Buy_supporter", true, false).disabled, "supporter pack pays once and becomes OWNED"):
@@ -160,6 +163,8 @@ func _run() -> void:
     if not _check(main.coins == 2100 and main.purchase_ledger.size() == 1 and _has(main, "Nothing to restore"), "a second restore does nothing"):
         return
     # free-coins ad
+    main._open_shop_category("store_coins")
+    await _frames(3)
     main.find_child("FreeCoinsAd", true, false).pressed.emit()
     await _frames(3)
     if not _check(main.coins == 2110 and Rules.ads_today(main.ad_state, Time.get_date_string_from_system()) == 1, "free-coins ad pays and is counted"):

@@ -153,7 +153,7 @@ func _run() -> void:
     # The store lists the packs, and a pack of games the player owns says OWNED.
     main.owned_games["lights"] = true
     main.owned_games["flood"] = true
-    main._open_shop_category("store")
+    main._open_shop_category("store_games")   # 74.0: the Store's Game Packs page
     await _frames(3)
     var listed: Array = packs.filter(func(p): return main.content.find_child("Product_" + str(p["id"]), true, false) != null)
     _check(listed.size() == 10 and _texts().contains("GAME PACKS"), "the store lists all 10 game packs")

@@ -196,7 +196,7 @@ func _shop() -> void:
     _check(main.shop_category == "home" and _place() == 0, "BACK TO SHOP opens the category page at the top")
 
 func _store() -> void:
-    main._open_shop_category("store")
+    main._open_shop_category("store_coins")   # 74.0: coins, free coins and restore are on the Store's Coins page
     await _frames(SETTLE)
     await _stays("buying coins", main.find_child("Buy_coins_small", true, false), "+500 coins")
     await _stays("watching an ad", main.find_child("FreeCoinsAd", true, false), "Thanks for watching")

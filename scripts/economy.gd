@@ -168,6 +168,11 @@ const OLD_RULES := {
 const AD_DAILY_CAP := 5
 const AD_COOLDOWN_S := 30
 const FREE_COINS_AD := 10
+# 74.0: the Ad Skip Pass, a subscription. While it's active, a skip pays an ad's coins without watching it. A skip
+# still counts as one of the day's AD_DAILY_CAP ads, so the pass saves time but pays no extra coins.
+const AD_SKIP_PASS := "ad_skip_pass"
+const AD_SKIPS_PER_DAY := 5
+const PASS_DAYS := 30
 const AD_BONUS_MIN := 5
 const AD_BONUS_MAX := 40
 
@@ -248,6 +253,8 @@ const PRODUCTS := [
     {"id": "look_snow_background", "name": "Snow Globe Background", "kind": "non_consumable", "coins": 0, "mock_price": "$0.99", "blurb": "Snow falls gently behind your menus.", "unlocks": [{"kind": "background", "id": "snow"}]},
     {"id": "look_jellyfish_background", "name": "Jellyfish Drift Background", "kind": "non_consumable", "coins": 0, "mock_price": "$0.99", "blurb": "Glowing jellyfish float up behind your menus.", "unlocks": [{"kind": "background", "id": "jellyfish"}]},
     {"id": "look_lava_background", "name": "Lava Background", "kind": "non_consumable", "coins": 0, "mock_price": "$0.99", "blurb": "Embers rise from glowing cracks behind your menus.", "unlocks": [{"kind": "background", "id": "lava"}]},
+    # 74.0: a monthly subscription. A real store reports when it renews or ends; the test store lasts PASS_DAYS.
+    {"id": "ad_skip_pass", "name": "Ad Skip Pass", "kind": "subscription", "coins": 0, "mock_price": "$4.99", "period": "MONTH", "blurb": "5 ad skips every day: get an ad's coins straight away, without watching it. Renews every month until you cancel."},
     # 73.0: the games for sale, 4 to a pack. Each game is in exactly one pack.
     {"id": "games_reflex", "name": "Reflex Games Pack", "kind": "non_consumable", "coins": 0, "mock_price": "$1.99", "blurb": "Neon Dodge, Fruit Catch, Rune Runner and Crystal Slicer.", "unlocks": [{"kind": "game", "id": "dodge"}, {"kind": "game", "id": "fruit"}, {"kind": "game", "id": "runner"}, {"kind": "game", "id": "slicer"}]},
     {"id": "games_timing", "name": "Timing Games Pack", "kind": "non_consumable", "coins": 0, "mock_price": "$1.99", "blurb": "Forge Master, Pulse Pop, Stop the Clock and Lantern Lift.", "unlocks": [{"kind": "game", "id": "forge"}, {"kind": "game", "id": "pulse"}, {"kind": "game", "id": "clock"}, {"kind": "game", "id": "lift"}]},

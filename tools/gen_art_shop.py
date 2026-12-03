@@ -2,8 +2,10 @@
 """Draws the Shop artwork (Fantasy Arcade style), all in code:
   assets/lobby/shop_banner.png                    960 x 260   'TREASURE MARKET' header
   assets/lobby/shop_cat_<themes|avatars|effects|frames>.png   360 x 300   category tiles
+  assets/lobby/shop_cat_store_<games|looks|coins|pass>.png       360 x 300   Store tiles (74.0)
   assets/lobby/shop_effect_<id>.png               128 x 128   victory-effect icons
-Run from the project folder:  python3 tools/gen_art_shop.py"""
+Run from the project folder:  python3 tools/gen_art_shop.py
+Only the Store tiles:          python3 tools/gen_art_shop.py store"""
 import os, sys, math, random
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from art_kit import *
@@ -45,7 +47,7 @@ def banner():
     img.alpha_composite(S.final(outline=False))
     return card_frame(img, radius=26)
 
-def category(kind, top, bottom, label):
+def category(kind, top, bottom, label, label_size=50):
     W, H = 360, 300
     base = vgrad(W, H, hexc(top), hexc(bottom)).convert("RGBA")
     glow(base, 180, 115, 150, 105, hexc("#ffffff", 70))
@@ -70,6 +72,24 @@ def category(kind, top, bottom, label):
             if k % 2 == 0: L.poly(star_points(x, y, 15, 6), col)
             else: L.ellipse((x - 9, y - 9, x + 9, y + 9), col)
         L.poly(star_points(cx, cy, 36, 15), GOLD_L)
+    elif kind == "store_games":   # four game tiles
+        for i, (dx, dy, c) in enumerate([(-38, -34, PINK), (38, -34, CYAN), (-38, 40, GREEN), (38, 40, GOLD)]):
+            L.rrect((cx + dx - 32, cy + dy - 30, cx + dx + 32, cy + dy + 30), 12, c, light=.3, dark=-.2)
+            L.poly(star_points(cx + dx, cy + dy, 13, 5.5), hexc("#fff6d8"), light=0, dark=-.1)
+    elif kind == "store_looks":   # crown over a gem
+        L.poly([(cx - 70, cy - 30), (cx - 40, cy + 8), (cx, cy - 56), (cx + 40, cy + 8), (cx + 70, cy - 30), (cx + 58, cy + 30), (cx - 58, cy + 30)], GOLD, light=.35, dark=-.2)
+        L.rrect((cx - 60, cy + 22, cx + 60, cy + 42), 6, GOLD_D, light=.2, dark=-.2)
+        for x, y, c in [(cx - 70, cy - 34, PINK), (cx, cy - 60, CYAN), (cx + 70, cy - 34, GREEN)]: L.ellipse((x - 11, y - 11, x + 11, y + 11), c)
+        gem(L, cx, cy + 6, 34, PURPLE)
+    elif kind == "store_coins":   # chest and a pile of coins
+        chest(L, cx - 20, cy + 6, 140)
+        for x, y, r in [(cx + 70, cy + 44, 24), (cx + 46, cy + 52, 20), (cx + 92, cy + 50, 18), (cx + 70, cy + 18, 20)]: coin(L, x, y, r)
+    elif kind == "store_pass":    # a golden ticket with a skip arrow
+        L.rrect((cx - 92, cy - 52, cx + 92, cy + 52), 18, GOLD, light=.35, dark=-.2)
+        L.rrect((cx - 78, cy - 40, cx + 78, cy + 40), 12, hexc("#4a2a8f"), light=.1, dark=-.1)
+        for x0 in (-46, 0):
+            L.poly([(cx + x0 - 10, cy - 28), (cx + x0 + 34, cy), (cx + x0 - 10, cy + 28)], hexc("#7fe8ff"), light=.25, dark=-.15)
+        L.rrect((cx + 38, cy - 28, cx + 50, cy + 28), 3, hexc("#7fe8ff"), light=.25, dark=-.15)
     else:                     # ornate frame
         L.ellipse((cx - 76, cy - 76, cx + 76, cy + 76), GOLD, light=.35, dark=-.2)
         L.ellipse((cx - 56, cy - 56, cx + 56, cy + 56), hexc("#2a1258"), light=0, dark=0)
@@ -78,7 +98,7 @@ def category(kind, top, bottom, label):
             x, y = cx + 76 * math.cos(math.radians(a)), cy + 76 * math.sin(math.radians(a)); gem(L, x, y, 30, [PINK, CYAN, GREEN][(a + 90) // 120])
     for x, y, r in [(46, 60, 9), (318, 80, 11), (300, 190, 7), (52, 180, 8)]: sparkle(L, x, y, r, hexc("#fff6d8"))
     base.alpha_composite(L.final())
-    t = title_text(340, 90, label, 50, fill_top=hexc("#fff3a8"), fill_bottom=hexc("#ffb43a"), stroke=8); base.alpha_composite(t, (10, 206))
+    t = title_text(340, 90, label, label_size, fill_top=hexc("#fff3a8"), fill_bottom=hexc("#ffb43a"), stroke=8); base.alpha_composite(t, (10, 206))
     return card_frame(base, radius=34)
 
 def effect_icon(kind):
@@ -100,11 +120,22 @@ def effect_icon(kind):
             L.poly([(x - s * .55, y - s * .18), (x + s * .55, y - s * .18), (x, y + s * .5)], c)
     return L.final()
 
+STORE_TILES = [("store_games", "#2f8f5a", "#173a6e", "GAME PACKS", 42), ("store_looks", "#b8508f", "#3a1a78", "PREMIUM", 50),
+               ("store_coins", "#c98a1f", "#6a2a3a", "COINS", 50), ("store_pass", "#2a7fd0", "#2a1470", "AD SKIPS", 46)]
+
+def store_tiles(out):
+    for kind, top, bot, label, size in STORE_TILES:
+        category(kind, top, bot, label, size).save(os.path.join(out, "shop_cat_%s.png" % kind))
+    print("store tiles")
+
 if __name__ == "__main__":
     out = os.path.join(ROOT, "lobby")
+    if sys.argv[1:] == ["store"]:
+        store_tiles(out); sys.exit()
     banner().save(os.path.join(out, "shop_banner.png")); print("banner")
     for kind, top, bot, label in [("themes", "#d94f9a", "#4a1670", "THEMES"), ("avatars", "#e08a1f", "#7a2a60", "AVATARS"), ("effects", "#1fa0b8", "#2a1a78", "EFFECTS"), ("frames", "#6a3fd8", "#2a1470", "FRAMES")]:
         category(kind, top, bot, label).save(os.path.join(out, "shop_cat_%s.png" % kind))
     print("categories")
+    store_tiles(out)
     for e in ("classic", "starlight", "ocean", "hearts"): effect_icon(e).save(os.path.join(out, "shop_effect_%s.png" % e))
     print("effect icons")

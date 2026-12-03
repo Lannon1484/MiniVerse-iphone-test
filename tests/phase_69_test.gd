@@ -154,7 +154,8 @@ func _shop_button() -> void:
             store = node
     var bottom: float = main.lobby_scroll.get_global_rect().end.y
     _check(decor != null and decor.text.contains("3 / 21 OWNED") and decor.size.y >= 62.0, "the main Shop page has a button for decorations, which counts the free ones")
-    _check(store.get_global_rect().end.y <= bottom, "the Store button can still be seen without scrolling (%d of %d)" % [int(store.get_global_rect().end.y), int(bottom)])
+    # 74.0: the gold Store button became 4 Store tiles, further down the page.
+    _check(store == null and main.content.find_child("StoreTiles", true, false) != null, "the Store has its own tiles on the Shop's front page")
     if decor != null:
         decor.pressed.emit()
         await _frames(SETTLE)

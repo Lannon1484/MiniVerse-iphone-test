@@ -155,7 +155,8 @@ func _shop_tiles() -> void:
         if node.text.begins_with("STORE:"):
             store = node
     var bottom: float = main.lobby_scroll.get_global_rect().end.y
-    _check(store.get_global_rect().end.y <= bottom, "the Store button can still be seen without scrolling (%d of %d)" % [int(store.get_global_rect().end.y), int(bottom)])
+    # 74.0: the gold Store button became 4 Store tiles, further down the page.
+    _check(store == null and main.content.find_child("StoreTiles", true, false) != null, "the Store has its own tiles on the Shop's front page")
     for tile in main.content.find_children("*", "TextureButton", true, false):
         if tile.texture_normal != null and tile.texture_normal.resource_path.ends_with("prof_banners.png"):
             tile.pressed.emit()
