@@ -14,7 +14,7 @@ MiniVerse now has background music: light electronic loops, one for the menus an
 - **Rhythm Rush plays no background music**, since its notes and songs are the music. Its results page stays quiet too, so the full song can play.
 - The results page keeps the game's music. Leaving a game goes back to the menu music.
 - Tracks crossfade (0.9 s in, 0.6 s out). Moving between menu pages doesn't restart the menu music.
-- The music sits a little under the sound effects (-13 dB against -11 dB), and follows the VOLUME setting.
+- The music sits a little under the sound effects (-17.4 dB against -11 dB since 75.1; it was -13 dB in 75.0), and follows the VOLUME setting.
 
 ## Settings
 - **MUSIC** in Settings > General, under SOUND EFFECTS, turns the music on or off. It's saved (`music_enabled`) and on by default.
@@ -28,7 +28,7 @@ MiniVerse now has background music: light electronic loops, one for the menus an
 ## Code
 - `scripts/music.gd`: the music player, a node kept across pages (like the sound-effects player). `play(track)` changes the track at the end of the frame, so a page and the game on it don't both start one. `track_for_game(id, categories)` picks a game's track.
 - `main.gd`: `_shell()` asks for the menu music, and `_mount_game()` and `_results_page()` ask for the game's music right after it.
-- On the web, browsers keep sound off until the first tap, and a track started before then can stay stuck at its silent starting volume. So the first tap starts the track again with a fresh fade-in (`restart()`).
+- On the web, browsers keep sound off until the first tap, and a fade that runs before then doesn't take effect. Since 75.1 the first track starts at full level as the game loads, so it simply begins with the first tap (75.0 restarted it on the first tap instead).
 - Headless runs (the tests) keep the music silent, because they can quit before the audio engine lets go of a playing track, which reports a leak. `phase_75_test.gd` turns it on.
 
 ## Checks

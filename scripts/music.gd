@@ -11,7 +11,7 @@ const TRACKS := {
     "strategy": "res://assets/music/strategy.wav",
 }
 const NO_MUSIC_GAMES := ["rhythm"]
-const VOLUME_DB := -13.0     # under the sound effects (-11 dB), so taps and wins stay clear
+const VOLUME_DB := -17.4     # under the sound effects (-11 dB). 75.1: 60% of 75.0's loudness (-13 dB), which was too loud
 const SILENT_DB := -45.0
 const FADE_IN := 0.9
 const FADE_OUT := 0.6
@@ -27,6 +27,11 @@ var players: Array[AudioStreamPlayer] = []
 var front := 0
 var fade: Tween
 var _pending := false
+# 75.1: the first track (the menu music, as the game loads) starts at full level instead of fading in. Browsers
+# keep sound off until the first tap, and a fade that runs before then doesn't take effect on the web, so the music
+# would stay silent. At full level it simply starts with the first tap, from the beginning of the track.
+# (75.0 restarted the track on the first tap instead, which came in late and felt jarring.)
+var started := false
 
 
 # The track for a game: its Library category, or "" for games with their own music.
@@ -44,26 +49,6 @@ func _ready() -> void:
         player.volume_db = SILENT_DB
         add_child(player)
         players.append(player)
-
-
-# Browsers keep sound off until the first tap, and a track started before then can stay stuck at its starting
-# (silent) volume. So on the web, the first tap starts the track again, with a fresh fade-in.
-var waiting_for_first_tap := OS.has_feature("web")
-
-func _input(event: InputEvent) -> void:
-    if not waiting_for_first_tap:
-        return
-    if (event is InputEventMouseButton or event is InputEventScreenTouch) and event.pressed:
-        waiting_for_first_tap = false
-        get_tree().create_timer(0.25).timeout.connect(restart)
-
-
-# Starts the current track again from the beginning, fading in.
-func restart() -> void:
-    if current == "":
-        return
-    current = ""
-    _apply()
 
 
 # Stops and lets go of the music, so nothing is still playing when the game closes.
@@ -110,10 +95,12 @@ func _apply() -> void:
         front = 1 - front
         var player: AudioStreamPlayer = players[front]
         player.stream = load(str(TRACKS[target]))
-        player.volume_db = SILENT_DB
+        player.volume_db = SILENT_DB if started else VOLUME_DB
         if play_when_headless or DisplayServer.get_name() != "headless":
             player.play()
-        fade.tween_property(player, "volume_db", VOLUME_DB, FADE_IN)
+        if started:
+            fade.tween_property(player, "volume_db", VOLUME_DB, FADE_IN)
+        started = true
     for player in _others():
         if player.playing:
             fade.tween_property(player, "volume_db", SILENT_DB, FADE_OUT)

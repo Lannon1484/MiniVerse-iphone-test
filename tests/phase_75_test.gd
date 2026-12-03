@@ -91,12 +91,6 @@ func _run() -> void:
     await _settle()
     _check(main.music == music_node and is_instance_valid(music_node) and main.music.current == "menu" and _audible().size() == 1, "it keeps playing, without restarting, from page to page")
 
-    # On the web, the first tap starts the track again (browsers keep sound off until then).
-    var old_front: int = main.music.front
-    main.music.restart()
-    await _settle()
-    _check(not main.music.waiting_for_first_tap and main.music.current == "menu" and main.music.front != old_front and _audible().size() == 1, "restart() plays the same track again from the start, fading in")
-
     # Each game type.
     var heard: Array = []
     for id in ["whack", "merge", "fast", "sort"]:
