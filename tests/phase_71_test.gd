@@ -61,7 +61,11 @@ func _moving(node: Node) -> int:
     return _drawn(node).filter(func(decoration): return decoration.is_processing()).size()
 
 func _find(button_name: String) -> Button:
-    return main.content.find_child(button_name, true, false)
+    var found: Node = main.content.find_child(button_name, true, false)
+    # 73.2: a pinned back button is in the strip under the header.
+    if found == null and is_instance_valid(main.pinned_bar):
+        found = main.pinned_bar.find_child(button_name, true, false)
+    return found
 
 # The Shop, Profile and other buttons along the bottom.
 func _nav(text: String) -> Button:

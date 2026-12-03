@@ -158,7 +158,7 @@ func _run() -> void:
     if not _check(main.owned_effects.has("starlight") and main.equipped_effect == "starlight", "buying a victory effect works"):
         return
     # back to the landing page
-    _button(main.content, "BACK TO SHOP").pressed.emit()
+    _button(main.pinned_bar, "BACK TO SHOP").pressed.emit()   # 73.2: pinned under the header
     await _frames(3)
     if not _check(main.shop_category == "home", "BACK TO SHOP returns to the landing page"):
         return

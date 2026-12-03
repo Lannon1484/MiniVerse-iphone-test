@@ -33,7 +33,8 @@ func _place() -> int:
     return main.lobby_scroll.scroll_vertical
 
 func _find(text: String, nth: int = 0) -> Button:
-    for node in main.content.find_children("*", "Button", true, false):
+    # 73.2: a pinned back button is in the strip under the header.
+    for node in main.content.find_children("*", "Button", true, false) + main.pinned_bar.find_children("*", "Button", true, false):
         if (node as Button).text.begins_with(text) and not (node as Button).disabled:
             if nth == 0:
                 return node

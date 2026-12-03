@@ -128,6 +128,8 @@ var showcased_game := "none"
 var showcase_pages := 1
 var content: VBoxContainer
 var lobby_scroll: ScrollContainer
+# 73.2: the strip under the header that holds a pinned back button. Hidden on pages without one.
+var pinned_bar: MarginContainer
 var lobby_wallet_label: Label
 var lobby_touch_scrolling := true
 # Phase 72.3: a finger that moves this far (game pixels) is scrolling, not tapping, so the button it started on
@@ -1074,6 +1076,13 @@ func _shell(keep_level: bool = false):
     line.color = FantasyTheme.GOLD.darkened(0.20)
     line.custom_minimum_size.y = 2
     root.add_child(line)
+    # 73.2: a strip under the header that doesn't scroll, for a back button that must always show (_pin_back).
+    pinned_bar = MarginContainer.new()
+    pinned_bar.name = "PinnedBar"
+    pinned_bar.add_theme_constant_override("margin_top", 10)
+    pinned_bar.add_theme_constant_override("margin_bottom", 4)
+    pinned_bar.visible = false
+    root.add_child(pinned_bar)
     var scroll := ScrollContainer.new()
     scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
     scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -1092,6 +1101,15 @@ func _shell(keep_level: bool = false):
     content.add_theme_constant_override("margin_bottom", 28)
     scroll.add_child(content)
     _bottom_navigation(root)
+
+# Puts a back button in the strip under the header, so it shows however far down the page is scrolled.
+func _pin_back(button: Button) -> void:
+    if not is_instance_valid(pinned_bar):
+        content.add_child(button)
+        return
+    pinned_bar.add_child(button)
+    pinned_bar.visible = true
+
 
 # Opens Profile. In games and on results it can't be tapped, so nobody leaves by accident. It also stays still there.
 func _header_avatar(can_tap: bool) -> Button:
@@ -2962,7 +2980,11 @@ func _preview_back(from: String, scroll: int) -> void:
             _open_shop_category(from, scroll)
     , PANEL2, "back", 72)
     back.name = "PreviewBack"
-    content.add_child(back)
+    # From the Shop, it stays at the top of the screen (73.2). From Profile and Settings, it stays in the page.
+    if from == "settings" or from == "profile":
+        content.add_child(back)
+    else:
+        _pin_back(back)
 
 
 # Goes to a place on the page that just opened, or to the item called "target" if there is one. The page only gets
@@ -3163,7 +3185,7 @@ func _store_page() -> void:
     restore.name = "RestorePurchases"
     content.add_child(restore)
     _store_note("Purchases never make a game easier or harder.")
-    content.add_child(_menu_button("BACK TO SHOP", func(): _open_shop_category("home"), PANEL2, "back"))
+    _pin_back(_menu_button("BACK TO SHOP", func(): _open_shop_category("home"), PANEL2, "back"))
 
 
 func _store_note(text: String) -> void:
@@ -3489,7 +3511,7 @@ func _shop_category_page() -> void:
                 _shop_grid(members)
     else:
         _shop_grid(items)
-    content.add_child(_menu_button("BACK TO SHOP", func(): _open_shop_category("home"), PANEL2, "back"))
+    _pin_back(_menu_button("BACK TO SHOP", func(): _open_shop_category("home"), PANEL2, "back"))
 
 
 func _shop_grid(items: Array) -> void:

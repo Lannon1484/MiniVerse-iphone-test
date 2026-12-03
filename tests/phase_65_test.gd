@@ -263,7 +263,7 @@ func _preview() -> void:
     _check(again.equipped_avatar == "star" and not again.owned_avatars.has("unicorn"), "a preview is never saved")
     again.queue_free()
     await _frames(2)
-    main.content.find_child("PreviewBack", true, false).pressed.emit()
+    main.pinned_bar.find_child("PreviewBack", true, false).pressed.emit()   # 73.2: pinned under the header
     await _frames(8)
     _check(main.shop_category == "avatars" and main.lobby_scroll.scroll_vertical == 700, "Back returns to the same place in the shop (%d)" % main.lobby_scroll.scroll_vertical)
     main.avatar_preview_page("frog")
