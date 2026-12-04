@@ -41,7 +41,6 @@ const SettingsRules = preload("res://scripts/settings_rules.gd")
 const SkyHopper = preload("res://scripts/sky_hopper.gd")
 const RhythmRush = preload("res://scripts/rhythm_rush.gd")
 const RhythmSongs = preload("res://scripts/rhythm_songs.gd")
-const Music = preload("res://scripts/music.gd")
 const PhoneTyping = preload("res://scripts/phone_typing.gd")
 const ThemeLooks = preload("res://scripts/theme_looks.gd")
 const ThemeScene = preload("res://scripts/theme_scene.gd")
@@ -160,7 +159,6 @@ var game_id := ""
 var game_root: Control
 var rng := RandomNumberGenerator.new()
 var sound_enabled := true
-var music_enabled := true         # Phase 75: background music in menus and games
 var show_background_glow := true
 var compact_menus := false
 var show_header_tagline := true
@@ -197,7 +195,6 @@ const MENU_BACKGROUNDS = Economy.MENU_BACKGROUNDS
 const PROFILE_BANNERS = Economy.PROFILE_BANNERS
 
 var sound_player: AudioStreamPlayer
-var music: Node                   # Phase 75: music.gd, kept across pages
 var library_filter := "ALL"
 var library_query := ""
 var library_sort := "NEWEST"
@@ -346,10 +343,6 @@ func _ready():
     sound_player = AudioStreamPlayer.new()
     sound_player.volume_db = -11.0
     add_child(sound_player)
-    music = Music.new()
-    music.name = "Music"
-    music.enabled = music_enabled
-    add_child(music)
     _shell()
     home()
 
@@ -971,10 +964,8 @@ func _shell(keep_level: bool = false):
     pause_overlay = null
     lobby_touch_scrolling = true
     for c in get_children():
-        if c != sound_player and c != music:
+        if c != sound_player:
             c.queue_free()
-    # Menus play the menu music. A game page or its results asks for the game's music right after this.
-    _play_music("menu")
     # The theme's scene, behind the menus. It stays still in games.
     var scene: Control = ThemeScene.make(_theme_id(), not keep_level and not reduce_motion)
     scene.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -1332,11 +1323,6 @@ func _menu_button(label: String, cb: Callable, color: Color, icon_name: String, 
     button.expand_icon = true
     button.add_theme_constant_override("icon_max_width", 34)
     return button
-
-# Phase 75: asks music.gd for a track ("" for silence). It changes at the end of the frame, with a crossfade.
-func _play_music(track: String) -> void:
-    if is_instance_valid(music):
-        music.play(track)
 
 func _play_sound(stream: AudioStream) -> void:
     if sound_enabled and is_instance_valid(sound_player):
@@ -6366,9 +6352,6 @@ func _settings_toggle(option: String) -> void:
             show_header_tagline = not show_header_tagline
         "sound":
             sound_enabled = not sound_enabled
-        "music":
-            music_enabled = not music_enabled
-            music.set_enabled(music_enabled)
         "haptics":
             haptics_enabled = not haptics_enabled
         "reduce_motion":
@@ -6517,7 +6500,6 @@ func _settings_action_row(title: String, description: String, button_text: Strin
 func _settings_general_tab() -> void:
     _home_section_title("SOUND & FEEL")
     _settings_toggle_row("SOUND EFFECTS", "Game and menu sounds.", sound_enabled, "sound")
-    _settings_toggle_row("MUSIC", "Background music in menus and games.", music_enabled, "music")
     var volume_row: HBoxContainer = _settings_row_panel()
     _settings_row_text(volume_row, "VOLUME", "Overall loudness.")
     var minus := _button("-", func(): _settings_change_volume(-SettingsRules.VOLUME_STEP), Color("#344a76"), 56)
@@ -6913,7 +6895,6 @@ func _mount_game(g: Control):
     if g.has_signal("gameplay_sound"):
         g.connect("gameplay_sound", _gameplay_sound)
     _shell(true)
-    _play_music(Music.track_for_game(game_id, GAME_CATEGORIES))
     lobby_touch_scrolling = false
     game_root = g
     # Shared fantasy gameplay identity for all 17 mini-games.
@@ -7782,7 +7763,6 @@ func _results(id: String, score: int, reward: int, record: bool, earned_xp: int,
 # buttons right away (no scrolling past notices), then everything you earned as compact cards. Rules: results_rules.gd.
 func _results_page(id: String, score: int, reward: int, record: bool, earned_xp: int, stars_earned: int, played_level: int, goal: int, passed: bool) -> void:
     _shell(true)
-    _play_music(Music.track_for_game(id, GAME_CATEGORIES))
     var hero := PanelContainer.new()
     hero.name = "ResultHero"
     var hero_style: StyleBoxFlat = _lobby_card_style(FantasyTheme.GOLD if passed else Color("#9da7ed"))
@@ -8136,7 +8116,7 @@ func _save():
     _apply_level_rewards()
     _keep_titles_and_badges()
     _grant_milestone_cosmetics()
-    _write_save_safely(JSON.stringify({"save_version":SAVE_VERSION,"achievement_rules":ACHIEVEMENT_RULES,"earned_titles":earned_titles,"earned_badges":earned_badges,"coins":coins,"xp":xp,"level":level,"xp_curve_version":2,"last_rewarded_level":last_rewarded_level,"best_scores":best_scores,"best_stars":best_stars,"level_records":level_records,"level_rounds":level_rounds,"level_wins":level_wins,"level_stars":level_stars,"replay_milestones_claimed":replay_milestones_claimed,"recent_games":recent_games,"favorite_games":favorite_games,"discovery_rewards_claimed":discovery_rewards_claimed,"collection_milestones_claimed":collection_milestones_claimed,"seen_tutorials":seen_tutorials,"sound_enabled":sound_enabled,"music_enabled":music_enabled,"master_volume":master_volume,"haptics_enabled":haptics_enabled,"reduce_motion":reduce_motion,"show_background_glow":show_background_glow,"compact_menus":compact_menus,"show_header_tagline":show_header_tagline,"equipped_background":equipped_background,"equipped_banner":equipped_banner,"equipped_banner_decoration":equipped_banner_decoration,"custom_player_name":custom_player_name,"custom_player_motto":custom_player_motto,"equipped_name_style":equipped_name_style,"showcased_badge":showcased_badge,"showcased_game":showcased_game,"owned_name_styles":owned_name_styles,"owned_banner_decorations":owned_banner_decorations,"banner_animation_enabled":banner_animation_enabled,"owned_backgrounds":owned_backgrounds,"owned_banners":owned_banners,"achievement_claimed":achievement_claimed,"total_games_played":total_games_played,"total_wins":total_wins,"game_play_counts":game_play_counts,"game_win_counts":game_win_counts,"mastery_rewards_claimed":mastery_rewards_claimed,"game_achievement_claimed":game_achievement_claimed,"owned_themes":owned_themes,"equipped_theme":equipped_theme,"owned_avatars":owned_avatars,"equipped_avatar":equipped_avatar,"owned_avatar_frames":owned_avatar_frames,"equipped_avatar_frame":equipped_avatar_frame,"equipped_profile_badge":equipped_profile_badge,"cosmetic_rewards_claimed":cosmetic_rewards_claimed,"owned_effects":owned_effects,"equipped_effect":equipped_effect,"mission_day":mission_day,"mission_progress":mission_progress,"mission_claimed":mission_claimed,"daily_bonus_progress":daily_bonus_progress,"daily_bonus_claimed":daily_bonus_claimed,"login_last_claim":login_last_claim,"login_streak":login_streak,"login_total_claims":login_total_claims,"equipped_title":equipped_title,"weekly_key":weekly_key,"weekly_progress":weekly_progress,"weekly_claimed":weekly_claimed,"weekly_games":weekly_games,"challenge_streak":challenge_streak,"challenge_streak_last_day":challenge_streak_last_day,"daily_feature_reward_day":daily_feature_reward_day,"daily_feature_history":daily_feature_history,"purchase_ledger":purchase_ledger,"owned_games":owned_games,"ad_state":ad_state}))
+    _write_save_safely(JSON.stringify({"save_version":SAVE_VERSION,"achievement_rules":ACHIEVEMENT_RULES,"earned_titles":earned_titles,"earned_badges":earned_badges,"coins":coins,"xp":xp,"level":level,"xp_curve_version":2,"last_rewarded_level":last_rewarded_level,"best_scores":best_scores,"best_stars":best_stars,"level_records":level_records,"level_rounds":level_rounds,"level_wins":level_wins,"level_stars":level_stars,"replay_milestones_claimed":replay_milestones_claimed,"recent_games":recent_games,"favorite_games":favorite_games,"discovery_rewards_claimed":discovery_rewards_claimed,"collection_milestones_claimed":collection_milestones_claimed,"seen_tutorials":seen_tutorials,"sound_enabled":sound_enabled,"master_volume":master_volume,"haptics_enabled":haptics_enabled,"reduce_motion":reduce_motion,"show_background_glow":show_background_glow,"compact_menus":compact_menus,"show_header_tagline":show_header_tagline,"equipped_background":equipped_background,"equipped_banner":equipped_banner,"equipped_banner_decoration":equipped_banner_decoration,"custom_player_name":custom_player_name,"custom_player_motto":custom_player_motto,"equipped_name_style":equipped_name_style,"showcased_badge":showcased_badge,"showcased_game":showcased_game,"owned_name_styles":owned_name_styles,"owned_banner_decorations":owned_banner_decorations,"banner_animation_enabled":banner_animation_enabled,"owned_backgrounds":owned_backgrounds,"owned_banners":owned_banners,"achievement_claimed":achievement_claimed,"total_games_played":total_games_played,"total_wins":total_wins,"game_play_counts":game_play_counts,"game_win_counts":game_win_counts,"mastery_rewards_claimed":mastery_rewards_claimed,"game_achievement_claimed":game_achievement_claimed,"owned_themes":owned_themes,"equipped_theme":equipped_theme,"owned_avatars":owned_avatars,"equipped_avatar":equipped_avatar,"owned_avatar_frames":owned_avatar_frames,"equipped_avatar_frame":equipped_avatar_frame,"equipped_profile_badge":equipped_profile_badge,"cosmetic_rewards_claimed":cosmetic_rewards_claimed,"owned_effects":owned_effects,"equipped_effect":equipped_effect,"mission_day":mission_day,"mission_progress":mission_progress,"mission_claimed":mission_claimed,"daily_bonus_progress":daily_bonus_progress,"daily_bonus_claimed":daily_bonus_claimed,"login_last_claim":login_last_claim,"login_streak":login_streak,"login_total_claims":login_total_claims,"equipped_title":equipped_title,"weekly_key":weekly_key,"weekly_progress":weekly_progress,"weekly_claimed":weekly_claimed,"weekly_games":weekly_games,"challenge_streak":challenge_streak,"challenge_streak_last_day":challenge_streak_last_day,"daily_feature_reward_day":daily_feature_reward_day,"daily_feature_history":daily_feature_history,"purchase_ledger":purchase_ledger,"owned_games":owned_games,"ad_state":ad_state}))
 
 func _load_save():
     var data = _read_save_dictionary(SAVE_PATH)
@@ -8190,7 +8170,6 @@ func _load_save():
         daily_bonus_claimed = bool(data.get("daily_bonus_claimed", false))
         _mission_reset_if_needed()
         sound_enabled = bool(data.get("sound_enabled", true))
-        music_enabled = bool(data.get("music_enabled", true))
         master_volume = clampi(int(data.get("master_volume", 100)), 0, 100)
         haptics_enabled = bool(data.get("haptics_enabled", true))
         reduce_motion = bool(data.get("reduce_motion", false))
